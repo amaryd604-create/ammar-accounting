@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounting in English | منصة عمار بن دهيش</title>
+<meta name="claude:search" content="An English learning platform for Principles of Financial Accounting: a summary of each unit, step-by-step solved examples for journal entries, posting, balancing, the trial balance, adjustments and merchandising, interactive trainers, unit quizzes and a configurable final exam, plus a professional certifications guide. Dark green and gold design with an Arabic version.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: معلّم واضح وهادئ، خطوة بخطوة، بلا حشو
+   IDEA: تطبيق تعليمي أنيق بطابع دفتر الأستاذ — حرف T، عمود مدين وعمود دائن
+   PICTURE: حساب T كبير يحمل الاسم، ودائرة الدورة المحاسبية كخريطة للوحدات
+   COLOUR and TYPE: أخضر داكن سائد، أبيض، ذهبي للتمييز وأخضر زمردي للأزرار؛ مدين أزرق ودائن عنابي. Tajawal للعناوين و IBM Plex Sans Arabic للنص
+   LAYOUT: شريط علوي بتبويبين، شريط عنوان عريض، ثم ألواح بيضاء بعرض 1180px */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f6,#061a17);--hbg:light-dark(linear-gradient(180deg,#e9f3ef,#f5f7f6),linear-gradient(180deg,#0b2622,#061a17));--pan:light-dark(#fff,#0d2723);--ink:light-dark(#10201d,#e6f0ed);--mut:light-dark(#5b6b67,#9fb5af);--ln:light-dark(#dfe8e5,#1d3a35);--ox:#0a3d36;--ox2:light-dark(#0a3d36,#e6f0ed);--acc:light-dark(#0b8a60,#34c995);--accs:light-dark(#dff3ea,#123d33);--gold:#e3b23c;--dr:light-dark(#1d4ed8,#7aa2ff);--cr:light-dark(#b42350,#ff7fae);--ok:light-dark(#0b8a60,#4fd1a0);--soft:light-dark(#eff5f3,#12302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:800;font-family:"Plus Jakarta Sans","IBM Plex Sans",sans-serif;line-height:1.25;margin:0 0 .5em;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cyc .n{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+html{scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{var t=localStorage.getItem('acc-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+.top{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+.top .brand{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif}
+.eseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;max-width:640px;font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.eseg a{display:grid;gap:2px;text-align:start;border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:14px;padding:12px 16px;min-height:44px;text-decoration:none}
+.eseg a b{font-size:17px}.eseg a small{color:#cfe3dd;font-size:13px}
+.eseg a[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0a3d36}
+.eseg a[aria-pressed=true] small{color:#0a3d36}
+@media(max-width:560px){.eseg{grid-template-columns:1fr}}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f3cd6b'/><stop offset='1' stop-color='%23d9a52c'/></linearGradient></defs><rect width='40' height='40' rx='11' fill='url(%23lg)'/><path d='M8.5 12.5h23M20 12.5v18' stroke='%230a3d36' stroke-width='3.2' stroke-linecap='round'/><path d='M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5' stroke='%230a3d36' stroke-width='2.2' stroke-linecap='round' opacity='.75'/></svg>">
+<style>
+.brand .logo{width:40px;height:40px;flex:none;filter:drop-shadow(0 3px 8px #d9a52c40)}
+.brand .bt{display:grid;line-height:1.15}
+.brand .bt b{font-size:18px;font-weight:800}
+.brand .bt small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:11.5px;font-weight:500;color:var(--mut);letter-spacing:0}
+.sec-h{position:relative;padding-bottom:10px}
+.sec-h::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),#f3cd6b)}
+@media(min-width:900px){.chans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.foot{background:#072d28;color:#cfe3dd;margin-top:10px}
+.foot .fw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:40px 22px}
+.foot a{color:#cfe3dd;text-decoration:none}
+.foot .fb{display:flex;gap:12px;align-items:center;text-align:start}
+.foot .fb .logo{width:46px;height:46px}
+.foot .fb b{display:block;color:#fff;font-family:"Tajawal";font-size:20px;line-height:1.2}
+.foot .fb small{color:#9fc0b8;font-size:13px}
+.foot .ftag{margin:0;max-width:52ch;line-height:1.8;font-size:15px;color:#b9d3cc}
+.foot .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:15px;font-weight:600}
+.foot .fl a:hover{color:var(--gold)}
+.foot .soc{display:flex;gap:10px}
+.foot .soc a{width:42px;height:42px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;color:#fff;transition:background .2s}
+.foot .soc a:hover{background:var(--gold);color:#0a3d36}
+.foot .cp{width:100%;border-top:1px solid #ffffff1a;padding-top:16px;font-size:13px;color:#8fb3aa}
+@media(max-width:700px){.foot{padding-bottom:84px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--pan) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ox2)}
+.brand i{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--gold),#f6d47a);color:#0a3d36;font-style:normal;font-size:18px}
+.thm{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;font-size:14px}
+.thm .moon{display:none}.isdark .thm .sun{display:none}.isdark .thm .moon{display:block}
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px}
+.tab{background:transparent;border:0;color:var(--mut);border-radius:11px;padding:8px 16px;min-height:44px;font-weight:700;display:flex;align-items:center;gap:6px}
+.tab[aria-current=true]{background:var(--pan);color:var(--acc);box-shadow:0 1px 4px #0001}
+.tab svg{display:none}
+@media(max-width:700px){
+ body{padding-bottom:76px}
+ .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--pan)}
+ .tabs{position:fixed;inset:auto 0 0 0;z-index:30;border-radius:0;background:var(--pan);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+ .tab{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 4px;justify-content:center}
+ .tab svg{display:block}
+ .tab[aria-current=true]{box-shadow:none;background:var(--accs)}
+}
+</style>
+<header class="top" dir="rtl" lang="ar"><div class="wrap">
+  <a class="brand" href="index.html#about"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#0a3d36" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#0a3d36" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span class="bt"><b>عمار بن دهيش</b><small>منصة مبادئ المحاسبة</small></span></a>
+  <nav class="tabs" aria-label="الصفحات">
+    <a class="tab" href="index.html#about" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>عني</a>
+    <button class="tab" data-go="course"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>مبادئ المحاسبة</button>
+    <a class="tab" href="index.html#certs" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>الشهادات المهنية</a>
+    <a class="tab" href="index.html#op" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>فرص التدريب</a>
+    <a class="tab" href="index.html#iv" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h12v8H8l-5 4z"/><path d="M15 9h6v8l-4-3h-6v-1"/></svg>المقابلات</a>
+    <a class="tab" href="index.html#eng" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 13l2.5-6 2.5 6M8.8 11h3.4M15 8v5"/></svg>تعلّم إنجليزي</a>
+  </nav>
+  <button class="thm" id="thm" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الداكن / الفاتح"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span id="thmT">داكن</span></button>
+  </div></header>
+
+
+<style>
+.hero{background:var(--hbg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,72px)}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.1;margin:14px 0 10px;color:var(--ox2)}
+.hero .sub{font-size:18px;color:var(--mut);margin:0 0 20px}
+.bio{background:var(--pan);border:1px solid var(--ln);border-inline-start:4px solid var(--gold);border-radius:16px;padding:16px 18px;margin:0 0 14px}.bio h2{font-size:20px;margin:0 0 6px;color:var(--ox2)}.bio p{margin:0;font-size:16.5px;line-height:1.9}
+.creds{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.creds li{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:500}
+.creds .see{margin-inline-start:auto;font-size:14px;color:var(--acc);font-weight:700;text-decoration:none;white-space:nowrap;padding:8px 0}
+.creds .ck{flex:none;width:32px;height:32px;border-radius:10px;background:var(--accs);color:var(--acc);display:grid;place-items:center}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;font-size:16px}
+.cta.o{background:var(--pan);color:var(--ink);border:1px solid var(--ln)}
+.prof{position:relative;background:var(--ox);color:#fff;border-radius:28px;padding:30px 26px;overflow:hidden;box-shadow:0 24px 60px -24px #0a3d3680}
+.prof::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 37px,#ffffff10 37px 38px)}
+.prof::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:58%;width:2px;background:#ffffff1f}
+.prof>*{position:relative}
+.ph{margin:-30px -26px 0;position:relative}.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}.ph figcaption{position:absolute;bottom:12px;inset-inline-start:12px;background:#0a3d36d9;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+.av{width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,var(--gold),#f6d47a);color:var(--ox);display:grid;place-items:center;font:700 46px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 10px 24px -8px #0008}
+.prof h2{font-size:24px;margin:18px 0 4px}
+.prof p{margin:0;color:#cfe3dd}
+.prof .role{color:var(--gold);font-weight:700;font-size:17px;margin:0}.prof .qt{margin:14px 0 0;padding:12px 16px;border-inline-start:4px solid var(--gold);background:#ffffff10;border-radius:10px;font-size:18px;line-height:1.7;color:#fff}
+.prof .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.prof .tags span{background:#ffffff1a;border:1px solid #ffffff30;border-radius:999px;padding:5px 12px;font-size:14px}
+.band{padding:clamp(28px,4vw,60px) 0}
+.sec-h{font-size:clamp(24px,3.2vw,34px)}
+.lead{color:var(--mut);max-width:68ch;margin-top:-4px}
+.chans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
+.chan{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;text-decoration:none;transition:transform .2s,border-color .2s}
+.chan:hover{border-color:var(--acc);transform:translateY(-2px)}
+.chan .ic{width:46px;height:46px;border-radius:14px;background:var(--ox);color:#fff;display:grid;place-items:center}
+.chan h3{font-size:18px;margin:8px 0 0}
+.chan p{margin:0;color:var(--mut);font-size:15px}
+.chan .h{font-size:14px;color:var(--acc);direction:ltr;text-align:right;font-weight:700;margin-top:auto;padding-top:6px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.prof{order:-1}}
+</style>
+<main id="v-about" class="view" hidden></main>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Certificate"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
+
+
+
+<style>
+.pbar{background:var(--ox);color:#fff}
+.pbar .wrap{padding-block:clamp(26px,4vw,52px)}
+.pbar h1{font-size:clamp(30px,4.6vw,46px)}
+.pbar p{color:#cfe3dd;max-width:64ch;margin:0}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.path{margin-top:14px}.path .pg{display:block;width:100%;background:none!important;border:0!important;padding:0!important;color:var(--gold);font-weight:800;font-size:15px}.path a{background:#ffffff14;border:2px solid #ffffff30;border-radius:12px;padding:8px 14px;font-weight:700;color:#fff;text-decoration:none}.path a:hover{background:var(--gold);color:#0a3d36}
+.path span{background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:8px 14px;font-weight:500}
+.path span.g{background:var(--gold);color:var(--ox);border-color:var(--gold)}
+.path b{color:var(--gold)}
+.certs{display:grid;gap:16px}
+.advice{display:flex;gap:14px;align-items:flex-start;margin-top:20px;background:#fff;color:#10201d;border-radius:18px;padding:18px 20px;border-inline-start:6px solid var(--gold);max-width:820px}.advice svg{flex:none;color:#b8860b}.advice b{font-family:"Plus Jakarta Sans";font-size:19px}.advice p{margin:6px 0 0;color:#3d4b48;line-height:1.8}
+.cqz{margin-top:16px;border-top:1px dashed var(--ln);padding-top:14px}
+.cqz .qi{border-top:1px solid var(--ln);padding:14px 0}.cqz .qi:first-of-type{border-top:0}
+.cqz .qt2{font-weight:700;margin-bottom:8px}
+.cqz .sc{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--accs);border-radius:12px;padding:10px 14px;font-weight:700}
+.cert{background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:clamp(18px,2.6vw,28px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(14px,3vw,32px)}
+.cert .side{border-inline-end:1px solid var(--ln);padding-inline-end:clamp(12px,2vw,24px)}
+.cert .badge{width:56px;height:56px;border-radius:16px;background:var(--accs);color:var(--acc);display:grid;place-items:center;margin-bottom:10px}
+.cert h3{font-size:22px;margin:0 0 4px}
+.cert .org{color:var(--mut);font-size:14px}
+.cert .lvl{display:inline-block;margin-top:10px;background:var(--gold);color:var(--ox);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:0 0 12px}
+.facts div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.facts dt{font-size:13px;color:var(--mut)}
+.facts dd{margin:0;font-weight:700}
+.cert h4{font-size:16px;margin:12px 0 4px}
+.cert ul{margin:0;padding-inline-start:1.2em}.cert li{margin:.2em 0}
+.src{display:inline-flex;margin-top:12px;color:var(--acc);font-weight:700;text-decoration:none}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+@media(max-width:700px){.cert{grid-template-columns:1fr}.cert .side{border:0;padding:0}}
+</style>
+<main id="v-certs" class="view" hidden></main>
+
+
+<style>
+.cbar{background:var(--ox);color:#fff}
+.cbar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(28px,4vw,56px)}
+.cbar h1{font-size:clamp(32px,4.6vw,48px)}
+.cbar p{color:#cfe3dd;max-width:56ch}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.how li{background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:6px 14px;font-size:14px}
+.cyc{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.cyc .n{cursor:pointer}.cyc .n:hover circle{fill:#e3b23c}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ucard{background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;text-align:start;color:var(--ink)}
+.ucard:hover{border-color:var(--dr)}
+.ucard .k{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.ucard .k b{background:var(--accs);color:var(--acc)!important;color:#fff;border-radius:8px;padding:2px 10px;font-weight:500}
+.ucard h3{font-size:20px;margin:0}
+.ucard p{margin:0;color:var(--mut);font-size:15px}
+.meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.ucard .st{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.cbar .wrap{grid-template-columns:1fr}}
+</style>
+<main id="v-course" class="view" hidden>
+<section class="cbar"><div class="wrap">
+  <div>
+    <h1>Principles of Financial Accounting</h1>
+    <p>Five units in the same order as the Technical Colleges course, ending with Unit 6: a comprehensive final exam. Each unit has four stops — follow them in order:</p>
+    <ul class="how"><li>1. Summary</li><li>2. Step-by-step examples</li><li>3. Practice entries</li><li>4. Test yourself</li></ul>
+    <div class="eseg" dir="rtl" lang="ar"><a href="index.html#course" aria-pressed="false"><b>بالعربي</b><small>الشرح والأمثلة والتدريب والاختبارات</small></a><a href="#course" aria-pressed="true" data-go="course"><b dir="ltr">Accounting in English</b><small>شرح مبادئ المحاسبة بالإنجليزي</small></a></div>
+  </div>
+  <svg class="cyc" id="cyc" viewBox="0 0 420 400" role="img" aria-label="The accounting cycle linked to the units"></svg>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 class="sec-h">Units</h2>
+  <p class="lead">Your quiz scores are saved in your browser so you can track your progress.</p>
+  <div class="units" id="units"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec-h">All videos</h2>
+  <p class="lead">Silent visual explanations in English, each under a minute.</p><p class="vnote" hidden>Videos cannot play in a file preview. Open the site in a browser (Safari or Chrome) to watch them.</p>
+  <div class="vrow" id="allv"></div>
+</div></section>
+</main>
+
+
+<style>
+.fx{display:grid;gap:16px;max-width:860px;margin:0 auto}
+.fset{display:grid;gap:18px}
+.fset h3{font-size:19px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer;background:var(--pan)}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.chk:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:46px;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--accs);color:var(--acc)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{border:2px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:16px;padding:16px;text-align:start;min-height:44px}
+.mode b{display:block;font-size:18px;font-family:"Plus Jakarta Sans"}.mode span{color:var(--mut);font-size:14px}
+.mode[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.nq{font-family:"Plus Jakarta Sans";font-weight:800;font-size:28px;color:var(--acc)}
+.fbar{position:sticky;top:72px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--ox);color:#fff;border-radius:14px;padding:10px 16px}
+.fbar .tm{font-family:"Plus Jakarta Sans";font-weight:800;font-size:22px;direction:ltr}
+.fbar .tm.low{color:#ffb4b4}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:34px;height:34px;border-radius:9px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);font-size:13px;font-weight:700;padding:0}
+.dots button.ans{background:var(--accs);border-color:var(--acc)}
+.dots button.cur{outline:3px solid var(--gold)}
+.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dots button.no{background:var(--cr);color:#fff;border-color:var(--cr)}
+.qcard .unitag{font-size:13px;color:var(--mut)}
+.qcard .qq{font-size:19px;font-weight:700;margin:8px 0 14px;line-height:1.7}
+.opt.sel{border-color:var(--acc);background:var(--accs)}
+.res-top{text-align:center}
+.res-top .big{font-family:"Plus Jakarta Sans";font-weight:800;font-size:clamp(48px,10vw,72px);color:var(--acc);line-height:1}
+.ubars{display:grid;gap:10px;margin-top:8px}
+.ubars div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.ubars .m{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;grid-column:1/-1}.ubars .m i{display:block;height:100%;background:var(--gold)}
+.rv{border-top:1px solid var(--ln);padding:12px 0}
+.rv .s{font-weight:800}.rv .s.ok{color:var(--ok)}.rv .s.no{color:var(--cr)}
+@media(max-width:600px){.modes{grid-template-columns:1fr}}
+</style>
+<main id="v-final" class="view" hidden>
+<section class="uhead"><div class="wrap">
+  <button class="back" data-go="course">← All units</button>
+  <span style="color:#cfe3dd;display:block">Unit 6</span><h1>Final Exam</h1>
+  <p>A comprehensive exam from all five units: choose the units, number of questions and time, and whether you want <b>review</b> (answer after each question) or <b>exam</b> (results at the end).</p>
+</div></section>
+<section class="band"><div class="wrap"><div class="fx" id="fx"></div></div></section>
+</main>
+<style>
+.uhead{background:var(--ox);color:#fff}
+.uhead .wrap{padding-block:clamp(22px,3vw,40px)}
+.back{background:none;border:0;color:#cfe3dd;padding:6px 0;min-height:44px}
+.uhead h1{font-size:clamp(28px,4vw,42px);margin-top:4px}
+.uhead p{color:#cfe3dd;max-width:70ch;margin:0}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.stab{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:8px 16px;min-height:44px}
+.stab[aria-selected=true]{background:#fff;color:var(--ox);font-weight:700}
+.pane{display:grid;gap:16px}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:clamp(16px,2.4vw,26px)}
+.card h3{font-size:20px}
+.card p{margin:.3em 0 .7em}
+.card ul,.card ol{margin:.2em 0 .6em;padding-inline-start:1.3em}
+.card li{margin:.25em 0}
+.en{font-size:13px;color:var(--mut);direction:ltr;unicode-bidi:isolate;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mini{background:var(--soft);border-radius:12px;padding:14px}
+.mini b{display:block;font-family:"Plus Jakarta Sans";font-weight:500;margin-bottom:2px}
+.mini p{margin:0;font-size:15px}
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.vc{flex:none;width:min(240px,62vw);margin:0;scroll-snap-align:start;display:grid;gap:8px}
+.vc video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#0a3d36;display:block}
+.vc figcaption{font-weight:700;font-size:15px;line-height:1.4}
+.vnote{background:var(--soft);border-inline-start:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.vu{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.pf{display:grid;gap:8px;margin:12px 0}
+.pa{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px}
+.tagn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0a3d36;display:grid;place-items:center;font-weight:800;font-size:14px}
+.rl{display:grid;gap:10px}.rl>div{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.rl span{flex:none;width:40px;height:40px;border-radius:12px;background:var(--ox);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:20px}
+.rl p{margin:0}
+.tip{border-inline-start:4px solid var(--acc);background:var(--soft);padding:12px 14px;border-radius:8px;margin:.6em 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:.6em 0}
+.flow div{flex:1 1 150px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.flow div b{display:block;font-family:"Plus Jakarta Sans";color:var(--dr)}
+.eq{font-family:"Plus Jakarta Sans";font-size:clamp(18px,2.4vw,24px);text-align:center;background:var(--ox);color:#fff;border-radius:12px;padding:14px;margin:.6em 0}
+.dr{color:var(--dr);font-weight:700}.cr{color:var(--cr);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--ln);padding:7px 10px;text-align:start;vertical-align:top}
+th{background:var(--soft);font-family:"Plus Jakarta Sans";font-weight:500}
+td.n,th.n{text-align:left}
+.scroll{overflow-x:auto}
+.jr td.n{width:110px}
+.jr .ind{padding-inline-start:2.2em}
+.jr .note{color:var(--mut);font-size:14px}
+</style>
+<main id="v-unit" class="view" hidden>
+<section class="uhead"><div class="wrap">
+  <button class="back" data-go="course">← All units</button>
+  <div id="uMeta"></div>
+  <div class="stabs" role="tablist" id="stabs"></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="pane" id="pane"></div></div></section>
+</main>
+
+<style>
+.ex .story{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.step{display:flex;gap:12px;padding:10px 0;border-top:1px dashed var(--ln);animation:in .35s ease}
+.step .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ox);color:#fff;display:grid;place-items:center;font-size:14px;font-family:"Plus Jakarta Sans"}
+.step>div{flex:1}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.b{border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:10px;padding:9px 16px;min-height:44px}
+.b.p{background:var(--ox);color:#fff;border-color:var(--ox)}
+:root[data-theme=dark] .b.p{background:#14594f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.p{background:#14594f}}
+.b.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.b:disabled{opacity:.45;cursor:default}
+.q{border-top:1px solid var(--ln);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q .qt{font-weight:500;margin-bottom:8px}
+.q .qt small{color:var(--mut);font-weight:400}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--dr)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.bad{border-color:var(--cr);background:color-mix(in srgb,var(--cr) 12%,transparent)}
+.tf{grid-template-columns:repeat(2,minmax(0,140px))}
+.why{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+.score{position:sticky;top:72px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ox);color:#fff;border-radius:12px;padding:10px 16px}
+.score b{font-size:20px;font-family:"Plus Jakarta Sans"}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.tr label{display:grid;gap:4px;font-weight:500}
+select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);min-height:44px}
+.tx{font-size:18px;font-family:"Plus Jakarta Sans";font-weight:500}
+.res{min-height:28px;font-weight:500}
+.eqt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.eqt div{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+.eqt b{display:block;font-size:clamp(18px,2.6vw,26px);font-family:"Plus Jakarta Sans"}
+.eqt>div>span{font-size:14px;color:var(--mut)}
+.chg{background:color-mix(in srgb,var(--acc) 16%,transparent)!important}
+.tacc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.ta h4{text-align:center;font-size:16px;margin:0 0 4px}
+.ta table{font-size:13px}.ta td{padding:6px 8px}.ta td.n{white-space:nowrap}
+.ta td{border-top:0;border-bottom:0}
+.ta .tot td{border-top:2px solid var(--ink);font-weight:700}
+.ta .bal{color:var(--acc);font-weight:500}
+.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.res-big{color:var(--acc);font-weight:700}
+@media(max-width:600px){.tr{grid-template-columns:1fr}.eqt{grid-template-columns:1fr}table{font-size:13px}.jr td.n{width:80px}}
+</style>
+
+
+<footer class="foot" dir="rtl" lang="ar"><div class="wrap fw">
+  <a class="fb" href="index.html#about"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#0a3d36" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#0a3d36" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span><b>عمار بن دهيش</b><small>منصة مبادئ المحاسبة</small></span></a>
+  <p class="ftag">منصة مجانية تساعد طلاب وخريجي المحاسبة على الفهم والتدريب والاستعداد لسوق العمل.</p>
+  <nav class="fl" aria-label="روابط الموقع"><a href="index.html#course">مبادئ المحاسبة</a><a href="index.html#certs">الشهادات المهنية</a><a href="index.html#iv">المقابلات</a><a href="index.html#op">فرص التدريب</a><a href="index.html#eng">تعلّم إنجليزي</a></nav>
+  <div class="soc"><a href="https://www.linkedin.com/in/ammar-bin-yasser-ifrs-lcgpa-6021a9213" target="_blank" rel="noopener" aria-label="لينكدإن"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="https://x.com/amaryd012" target="_blank" rel="noopener" aria-label="إكس"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://www.tiktok.com/@ammar_ifrs" target="_blank" rel="noopener" aria-label="تيك توك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2c.4 2.3 1.9 3.8 4.4 4v3.3c-1.6 0-3.1-.5-4.4-1.4v6.6A6.5 6.5 0 1 1 10 8v3.4a3.1 3.1 0 1 0 3.2 3.1V2z"/></svg></a><a href="mailto:amaryd604@gmail.com" aria-label="الإيميل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
+  <div class="cp">© 2026 عمار بن ياسر بن دهيش — جميع الحقوق محفوظة</div>
+</div></footer>
+<script>window.VPATH='en';window.VPOS='en';</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const f=n=>Number(n).toLocaleString('en-US');
+const N=n=>`<span class="num">${f(n)}</span>`;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Journal entry ---------- */
+function jrows(e){
+  const dr=e.dr,cr=e.cr,n=dr.length+cr.length+1;let r='';
+  dr.forEach((a,i)=>r+=`<tr>${i===0?`<td rowspan="${n}">${e.d||''}</td>`:''}<td>${a[0]} <span class="dr">Dr</span></td><td class="n">${N(a[1])}</td><td></td></tr>`);
+  cr.forEach(a=>r+=`<tr><td class="ind">To ${a[0]}</td><td></td><td class="n">${N(a[1])}</td></tr>`);
+  r+=`<tr><td class="note">(${e.note||''})</td><td></td><td></td></tr>`;
+  return r;
+}
+const jhead=`<thead><tr><th>Date</th><th>Particulars</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead>`;
+const J=(es)=>`<div class="scroll"><table class="jr">${jhead}<tbody>${[].concat(es).map(jrows).join('')}</tbody></table></div>`;
+
+/* ---------- Ledger and trial balance ---------- */
+function ledger(es){
+  const L={},ord=[];
+  const add=(acc,side,row)=>{if(!L[acc]){L[acc]={d:[],c:[]};ord.push(acc)}L[acc][side].push(row)};
+  es.forEach((e,i)=>{
+    const other=(arr)=>arr.length>1?'Sundries':arr[0][0];
+    e.dr.forEach(a=>add(a[0],'d',{t:'To '+other(e.cr),a:a[1],d:e.d,n:i+1}));
+    e.cr.forEach(a=>add(a[0],'c',{t:'By '+other(e.dr),a:a[1],d:e.d,n:i+1}));
+  });
+  return ord.map(k=>{const sd=L[k].d.reduce((s,x)=>s+x.a,0),sc=L[k].c.reduce((s,x)=>s+x.a,0);return{k,...L[k],sd,sc,bal:Math.abs(sd-sc),side:sd>=sc?'d':'c'}});
+}
+function Tacc(a){
+  const tot=Math.max(a.sd,a.sc),rows=Math.max(a.d.length+(a.side==='c'?1:0),a.c.length+(a.side==='d'?1:0));
+  const D=[...a.d],C=[...a.c];
+  if(a.bal){ if(a.side==='d') C.push({t:'Balance c/d',a:a.bal,bal:1}); else D.push({t:'Balance c/d',a:a.bal,bal:1}); }
+  let r='';
+  for(let i=0;i<rows;i++){const x=D[i],y=C[i];
+    r+=`<tr><td class="${x&&x.bal?'bal':''}">${x?x.t:''}</td><td class="n ${x&&x.bal?'bal':''}">${x?N(x.a):''}</td><td style="border-inline-start:3px solid var(--ink)" class="${y&&y.bal?'bal':''}">${y?y.t:''}</td><td class="n ${y&&y.bal?'bal':''}">${y?N(y.a):''}</td></tr>`;}
+  if(!a.noBal) r+=`<tr class="tot"><td></td><td class="n">${N(tot)}</td><td style="border-inline-start:3px solid var(--ink)"></td><td class="n">${N(tot)}</td></tr>`;
+  else r+=`<tr><td style="height:28px"></td><td></td><td style="border-inline-start:3px solid var(--ink)"></td><td></td></tr>`;
+  const bl=a.noBal?'':a.bal?`<p style="margin:4px 0 0;font-size:14px">Balance b/d: ${N(a.bal)} <span class="${a.side==='d'?'dr':'cr'}">${a.side==='d'?'Debit':'Credit'}</span></p>`:`<p style="margin:4px 0 0;font-size:14px">Account closed (no balance)</p>`;
+  return `<div class="ta card" style="padding:12px"><h4>${a.k} Account</h4><div class="scroll"><table style="table-layout:fixed"><colgroup><col style="width:27%"><col style="width:23%"><col style="width:27%"><col style="width:23%"></colgroup><thead><tr><th colspan="2" class="dr">Debit</th><th colspan="2" class="cr" style="border-inline-start:3px solid var(--ink)">Credit</th></tr></thead><tbody>${r}</tbody></table></div>${bl}</div>`;
+}
+function TB(ls,title){
+  let sd=0,sc=0;const rows=ls.filter(a=>a.bal).map(a=>{const d=a.side==='d'?a.bal:0,c=a.side==='c'?a.bal:0;sd+=d;sc+=c;return `<tr><td>${a.k}</td><td class="n">${d?N(d):''}</td><td class="n">${c?N(c):''}</td></tr>`}).join('');
+  return `<div class="scroll"><table><caption style="font-family:'Plus Jakarta Sans';padding:6px">${title}</caption><thead><tr><th>Account</th><th class="n dr">Debit</th><th class="n cr">Credit</th></tr></thead><tbody>${rows}<tr class="sum"><td>Total ${sd===sc?'✓ balanced':''}</td><td class="n">${N(sd)}</td><td class="n">${N(sc)}</td></tr></tbody></table></div>`;
+}
+/* ================= DATA (English) ================= */
+const U=[
+/* ---------------- Unit 1 ---------------- */
+{t:'Introduction to Accounting',s:'What is accounting, why do we need it, and the assumptions and principles behind every entry.',
+goal:'Understand the nature and objectives of accounting, the assumptions and principles that govern it, who uses its information, and the key terms.',
+sum:`
+<div class="card"><h3>1. Accounting is an information system</h3>
+<p>Like every science, accounting exists because society needs it: businesses grew, and the parties interested in them need <b>information to make decisions</b>. Accounting produces that information in three stages:</p>
+<div class="flow"><div><b>Inputs</b>Economic events: purchases, sales, changes in resources and obligations</div><div><b>Processing</b>Identify → measure → record → classify → summarize</div><div><b>Outputs</b>Financial statements: income, financial position, equity, cash flows</div><div><b>Users</b>Management, owners, investors, lenders, government, employees</div></div>
+<div class="tip"><b>Definition:</b> Accounting is an information system that translates economic events into useful information that helps many parties make economic decisions.</div></div>
+
+<div class="card"><h3>2. Objectives of accounting</h3><ol>
+<li>Determine the result of the business: profit or loss.</li>
+<li>Determine the entity's resources, its obligations, and the changes in them.</li>
+<li>Give management information for planning and control.</li>
+<li>Give external parties information for investment, lending and liquidity decisions.</li></ol>
+<h3>Qualities of useful information</h3>
+<div class="grid2">
+<div class="mini"><b>Accuracy</b><p>As free from error as possible.</p></div>
+<div class="mini"><b>Clarity</b><p>Easy to understand, focused on what matters.</p></div>
+<div class="mini"><b>Relevance</b><p>Related to the decision being made.</p></div>
+<div class="mini"><b>Objectivity</b><p>Based on real evidence, free from bias.</p></div>
+<div class="mini"><b>Timeliness</b><p>Available in time; late information has no value.</p></div></div></div>
+
+<div class="card"><h3>3. The four accounting assumptions</h3>
+<p>Assumptions are the foundations the principles are built on. Learn each with its example:</p>
+<div class="grid2">
+<div class="mini"><b>Economic Entity</b><p>The business is separate from its owner and from his other businesses. The owner's home bills are not recorded in the business books.</p></div>
+<div class="mini"><b>Going Concern</b><p>We assume the business will continue for a long time, so assets are recorded at historical cost and split into current and non-current.</p></div>
+<div class="mini"><b>Periodicity (Time Period)</b><p>The life of the business is divided into periods (usually a year) and results are measured each period instead of waiting for liquidation.</p></div>
+<div class="mini"><b>Monetary Unit</b><p>Money (e.g. the Saudi riyal) is the unit of measurement; what cannot be measured in money is not recorded.</p></div></div></div>
+
+<div class="card"><h3>4. The seven accounting principles</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Principle</th><th>In short</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Historical Cost</b></td><td>Record at actual cost at the date of the transaction and do not change it with the market.</td><td>Land bought for 500,000 stays at 500,000 even if it is now worth more.</td></tr>
+<tr><td><b>Matching</b></td><td>Match the period's revenues with the expenses that helped earn them.</td><td>Installation revenue of 90,000 is matched with 70,000 of materials and wages spent on it.</td></tr>
+<tr><td><b>Consistency</b></td><td>Do not change accounting methods from year to year without a reason, and disclose any change.</td><td>Keep using straight-line depreciation so years can be compared.</td></tr>
+<tr><td><b>Accrual</b></td><td>Revenues and expenses belong to the year they relate to, whether cash was received/paid or not.</td><td>Rent for this year paid next year is still this year's expense.</td></tr>
+<tr><td><b>Revenue Recognition</b></td><td>Record revenue only when earned: (1) an exchange took place (2) goods delivered or service performed.</td><td>Furniture in the showroom is not revenue until the customer receives it.</td></tr>
+<tr><td><b>Conservatism</b></td><td>Record expected losses; do not record expected gains until realized.</td><td>A lawsuit against the company: show the expected compensation as a loss.</td></tr>
+<tr><td><b>Full Disclosure</b></td><td>Show all information users need to make decisions.</td><td>Hiding a lawsuit against the company breaches disclosure.</td></tr>
+</tbody></table></div></div>
+
+<div class="card"><h3>5. Users and branches of accounting</h3>
+<div class="grid2">
+<div class="mini"><b>Users</b><p>Management (planning and control) — owners (success of the business) — investors (investment decisions) — lenders (ability to repay) — government agencies (zakat, tax, planning) — employees (job security).</p></div>
+<div class="mini"><b>Branches</b><p>Financial — Cost — Managerial — Governmental — Zakat and Tax — Accounting Systems — Auditing.</p></div></div></div>
+
+<div class="card"><h3>6. Financial statements and key terms</h3>
+<div class="grid2">
+<div class="mini"><b>Income Statement</b><p>Profit or loss <u>for a period</u>: revenues − expenses.</p></div>
+<div class="mini"><b>Statement of Financial Position (Balance Sheet)</b><p>Financial position <u>at a specific date</u>: assets, liabilities, equity.</p></div>
+<div class="mini"><b>Statement of Changes in Equity</b><p>Opening capital + investments + net profit − drawings.</p></div>
+<div class="mini"><b>Statement of Cash Flows</b><p>Cash in and out from operating, investing and financing activities.</p></div></div>
+<ul style="margin-top:12px">
+<li><b>Assets:</b> resources owned by the business — current (cash, bank, receivables, inventory, notes receivable), non-current/fixed (land, buildings, machinery, vehicles), intangible (patents, goodwill).</li>
+<li><b>Liabilities:</b> amounts owed to others — current, due within a year (payables, notes payable), non-current, due after a year (long-term loans).</li>
+<li><b>Owner's equity:</b> what the business owes its owner = assets − liabilities.</li>
+<li><b>Revenues:</b> what the business earns from selling goods and services. <b>Expenses:</b> costs incurred to earn revenues.</li></ul></div>`,
+ex:[
+{h:'Spot the principle',story:'A company bought land for 500,000. Two years later its market value is 650,000. At what amount does the land appear in the books?',
+steps:['Identify the question type: it asks about the <b>recorded value of an asset</b> after the market changed.','Which principle governs recorded value? → <b>Historical cost</b>: record at actual purchase cost and ignore market value.','Answer: the land stays at <span class="res-big">500,000</span>. Reason: the amount is supported by a document and free from personal estimates.']},
+{h:'How much belongs to year one?',story:'A company rented a building for 18 months for 60,000, starting at the beginning of the year, payable at the end of the period.',
+steps:['Monthly rent: 60,000 ÷ 18 ≈ 3,333.33.','Year one (12 months): 60,000 × 12 ÷ 18 = <b>40,000</b>; the remaining six months = 20,000.','Do we charge year one even though nothing was paid? Yes — the <b>accrual principle</b>: the expense belongs to the year whether paid or not.','Ignoring it would charge the full 60,000 to year two and distort both years.']},
+{h:'Which statement?',story:'A manager asks: "How much profit did we make this year?" A lender asks: "How much does the company owe today?"',
+steps:['"Profit this year" = result <b>for a period</b> → <b>Income Statement</b>.','"What it owes today" = position <b>at a date</b> → <b>Statement of Financial Position</b>.','Memory tip: the income statement is a movie of the whole period; the balance sheet is a photo of one moment.']}
+],
+quiz:[
+{tf:1,q:'The going concern assumption means balance sheet items are shown at historical cost.',a:0,w:'True. Because we assume the business will continue, there is no need to value assets at liquidation prices.'},
+{tf:1,q:'The income statement is prepared at a specific moment because it measures the wealth of the business.',a:1,w:'False. The income statement covers a period and measures performance. The statement prepared at a moment is the balance sheet.'},
+{tf:1,q:'The balance sheet is prepared for a period because it shows the result of operations.',a:1,w:'False. The balance sheet is at a specific date and shows assets, liabilities and equity.'},
+{tf:1,q:'All assets have a physical, tangible existence.',a:1,w:'False. There are intangible assets such as patents and goodwill.'},
+{tf:1,q:'There is no connection between financial accounting and cost accounting.',a:1,w:'False. They are branches of one system, and product costs flow into the financial statements.'},
+{q:'Which principle leads to immediate recognition of an expected loss?',o:['Matching','Consistency','Fairness','Conservatism'],a:3,w:'Conservatism: expected losses are recognized before they happen, gains only when realized.'},
+{q:'The principle that makes a company\'s statements comparable across years:',o:['Relevance','Disclosure','Consistency','Objectivity'],a:2,w:'Consistency: not changing accounting methods makes the years comparable.'},
+{q:'Preparing financial statements for equal periods applies:',o:['Objectivity','Realization','The periodicity assumption','The monetary unit'],a:2,w:'The periodicity assumption divides the life of the business into equal periods (usually a year).'},
+{q:'The matching principle means:',o:['Matching cash received with cash paid only','Matching accrued revenues with accrued expenses only','Matching revenues earned in a period with the expenses that helped earn them','Matching assets with liabilities and equity'],a:2,w:'Matching ignores whether cash moved; what matters is that the expense helped earn the same period\'s revenue.'},
+{q:'The owner paid his home electricity bill from his personal account. Which assumption prevents recording it in the business books?',o:['Going concern','Economic entity','Monetary unit','Periodicity'],a:1,w:'Economic entity: the business is separate from its owner, so his personal transactions are not recorded.'},
+{q:'"The excess of revenues earned over related expenses during a period" is:',o:['Assets','Owner\'s equity','Net profit','Revenues'],a:2,w:'Net profit = revenues − expenses.'},
+{q:'The Zakat authority uses accounting information to assess zakat. It belongs to which user group?',o:['Investors','Government agencies','Lenders','Management'],a:1,w:'Government agencies use the information for planning, control and collecting zakat and tax.'}
+]},
+
+/* ---------------- Unit 2 ---------------- */
+{t:'Analyzing Transactions and Accounts',s:'The accounting equation, the normal balance of each account (debit or credit), and double entry.',
+goal:'Analyze any transaction into its debit and credit sides using the accounting equation.',
+sum:`
+<div class="card"><h3>1. Financial transaction</h3>
+<p>An economic event of the business that can be expressed in money: contributing capital, borrowing, buying, selling, collecting, paying…</p>
+<h3>2. The accounting equation</h3>
+<p>The idea is balance: <b>where did the money go?</b> = <b>where did the money come from?</b></p>
+<div class="eq">Assets = Liabilities + Owner's Equity</div>
+<p>Because revenues increase equity and expenses decrease it, the expanded equation is:</p>
+<div class="eq">Assets + Expenses = Liabilities + Capital + Revenues</div>
+<div class="tip">The equation is <b>always balanced</b> after every transaction — no transaction can break it.</div></div>
+
+<div class="card"><h3>3. How transactions affect the equation</h3><ul>
+<li>One asset up, another asset down (buying furniture for cash) → total unchanged.</li>
+<li>An asset up with liabilities or equity up (buying on credit, owner investing) → both sides up by the same amount.</li>
+<li><b>Expenses</b> → assets down or liabilities up, with equity down.</li>
+<li><b>Revenues</b> → assets up (cash or credit) with equity up.</li>
+<li><b>Owner's drawings</b> are not an expense: they reduce assets and equity and are not part of profit.</li></ul></div>
+
+<div class="card"><h3>4. The account and its normal balance</h3>
+<p>An account collects the effect of transactions on one item. It looks like a <b>T</b>: name on top, <span class="dr">debit on the left</span>, <span class="cr">credit on the right</span>.</p>
+<div class="grid2"><div class="mini"><b>Real (permanent) accounts</b><p>Balance sheet items: assets, liabilities, equity — balances carry forward.</p></div><div class="mini"><b>Nominal (temporary) accounts</b><p>Income statement items: revenues, expenses — closed at year end.</p></div></div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Account type</th><th>Normal balance</th><th>Increases on</th><th>Decreases on</th></tr></thead><tbody>
+<tr><td>Assets</td><td class="dr">Debit</td><td class="dr">Debit</td><td class="cr">Credit</td></tr>
+<tr><td>Expenses (and drawings)</td><td class="dr">Debit</td><td class="dr">Debit</td><td class="cr">Credit</td></tr>
+<tr><td>Liabilities</td><td class="cr">Credit</td><td class="cr">Credit</td><td class="dr">Debit</td></tr>
+<tr><td>Owner's equity (capital)</td><td class="cr">Credit</td><td class="cr">Credit</td><td class="dr">Debit</td></tr>
+<tr><td>Revenues</td><td class="cr">Credit</td><td class="cr">Credit</td><td class="dr">Debit</td></tr>
+</tbody></table></div>
+<div class="tip">Golden rule: an account <b>increases</b> when recorded on the same side as its normal balance, and <b>decreases</b> when recorded on the opposite side.</div></div>
+
+<div class="card"><h3>5. Double entry</h3>
+<p>Every transaction has two equal sides: a <span class="dr">use of funds (debit)</span> and a <span class="cr">source of funds (credit)</span>; total debits = total credits.</p>
+<p><b>Example:</b> furniture bought for 5,000 by cheque → Furniture <span class="dr">debit</span> (funds used to get it) and Bank <span class="cr">credit</span> (source of funds).</p>
+<p style="color:var(--mut)">Another way to remember: <b>the receiver is debited, the giver is credited</b>. Furniture received; the bank gave.</p></div>`,
+ex:[
+{h:'Four steps to analyze any transaction',story:'The business bought equipment for 60,000 on credit from Al-Zahid Co.',
+steps:['<b>Which accounts?</b> Equipment and Al-Zahid (accounts payable).','<b>Type of each?</b> Equipment = asset (normal debit); payables = liability (normal credit).','<b>Up or down?</b> Equipment increased → recorded on its normal side, <span class="dr">debit</span>. Payables increased → <span class="cr">credit</span>.','<b>Check the equation:</b> assets +60,000 = liabilities +60,000 ✓ balanced.'],
+entry:{d:'',dr:[['Equipment',60000]],cr:[['Accounts Payable (Al-Zahid)',60000]],note:'Equipment bought on credit'}},
+{h:'Revenue partly in cash, rest on credit',story:'The business performed maintenance for 20,000, received 4,000 in cash and the rest on account.',
+steps:['Accounts: cash, accounts receivable, revenue (three accounts → compound entry).','Cash, an asset, up 4,000 → <span class="dr">debit</span>. Receivables, an asset, up 16,000 → <span class="dr">debit</span>.','Revenue up 20,000 → <span class="cr">credit</span>. Note: full revenue even though only 4,000 was collected (revenue recognition).','Equation: assets +20,000 = equity +20,000 ✓'],
+entry:{d:'',dr:[['Cash',4000],['Accounts Receivable',16000]],cr:[['Revenue',20000]],note:'Service performed, part cash, rest on credit'}},
+{h:'Owner\'s drawings',story:'The owner withdrew 10,000 from the business bank account for personal use.',
+steps:['Accounts: drawings and bank.','Drawings reduce equity → recorded as a <span class="dr">debit</span> (opposite of equity\'s normal side).','Bank, an asset, decreased → <span class="cr">credit</span>.','Note: drawings are not an expense and do not appear in the income statement.'],
+entry:{d:'',dr:[['Drawings',10000]],cr:[['Bank',10000]],note:'Owner withdrawal for personal use'}}
+],
+quiz:[
+{tf:1,q:'If an asset increases, there must be a decrease in another asset or an increase in liabilities or equity.',a:0,w:'True. This is the heart of the equation\'s balance.'},
+{tf:1,q:'Capital always equals assets minus liabilities.',a:1,w:'False. Assets − liabilities = owner\'s equity, which includes capital + profits − drawings.'},
+{tf:1,q:'Paying an expense decreases assets, increases liabilities and decreases equity.',a:1,w:'False. Paying an expense in cash decreases assets and equity only; liabilities are not affected.'},
+{tf:1,q:'Some transactions do not change total assets and liabilities.',a:0,w:'True. E.g. buying an asset for cash: one asset up, one down, total unchanged.'},
+{tf:1,q:'Revenues increase assets even if not collected in cash.',a:0,w:'True. Credit revenue increases accounts receivable, an asset.'},
+{tf:1,q:'Paying a liability owed to others does not affect equity.',a:0,w:'True. Assets and liabilities fall by the same amount only.'},
+{q:'Which transaction increases assets on one side and liabilities/equity on the other by the same amount?',o:['A debtor paying his balance by cheque','The owner withdrawing cash','Buying office supplies on credit','None of these'],a:2,w:'Supplies (asset) up and payables (liability) up by the same amount.'},
+{q:'Total assets are 330,000 and total liabilities 65,000. Owner\'s equity is:',o:['395,000','265,000','330,000','65,000'],a:1,w:'Equity = assets − liabilities = 330,000 − 65,000 = 265,000.'},
+{q:'Owner\'s equity is broader than capital because it may:',o:['Exceed capital','Be less than capital','Equal capital','All of these'],a:3,w:'It increases with profits, decreases with losses and drawings, and equals capital at the start.'},
+{q:'When must the accounting equation be balanced?',o:['Only at the start of the period','Always, throughout the period','Only when buying an asset for cash','Only when preparing statements'],a:1,w:'The equation balances after every transaction and throughout the period.'},
+{q:'Effect of "borrowing from the bank" on (assets / liabilities / equity):',o:['+ / + / no effect','+ / no effect / +','− / + / no effect','+ / − / no effect'],a:0,w:'Bank (asset) up, loan (liability) up, equity not affected.'},
+{q:'Effect of "collecting cash from a customer":',o:['Assets +, liabilities −','Assets + and − (total unchanged)','Assets −, equity −','Assets +, equity +'],a:1,w:'Cash up and receivables down — both assets.'},
+{q:'"Paying a creditor in cash" — the debit side of the entry is:',o:['Cash','Accounts payable','Capital','Expenses'],a:1,w:'Payables (liability) decreased → debit. Cash is credited.'}
+]},
+
+/* ---------------- Unit 3 ---------------- */
+{t:'The Accounting Cycle: Journal, Posting and Trial Balance',s:'Recording in the journal, posting to the ledger, balancing, the trial balance and errors.',
+goal:'Record transactions in the journal, post and balance them in the ledger, prepare the trial balance and detect errors.',
+sum:`
+<div class="card"><h3>1. Steps of the accounting cycle</h3>
+<div class="flow"><div><b>1</b>Identify transactions</div><div><b>2</b>Record in the journal</div><div><b>3</b>Post to the ledger and balance</div><div><b>4</b>Trial balance</div><div><b>5</b>Adjusting entries</div><div><b>6</b>Adjusted trial balance</div><div><b>7</b>Financial statements</div></div>
+<p><b>Identifying transactions:</b> record only events that (1) <b>belong to the business</b> and (2) <b>can be measured in money</b>. Hiring a person or holding a job interview → <b>no entry</b>.</p></div>
+
+<div class="card"><h3>2. The general journal</h3>
+<p>The book of original entry: every transaction is recorded in date order using double entry. An entry looks like this:</p>
+${'@@J1'}
+<div class="grid2" style="margin-top:12px"><div class="mini"><b>Simple entry</b><p>One account debited and one account credited.</p></div><div class="mini"><b>Compound entry</b><p>More than one account on one or both sides; total debits still equal total credits.</p></div></div>
+<p style="margin-top:10px"><b>Recording rules:</b> date order — double entry — number and date for each entry — clear narration — no changes after recording — a supporting document.</p></div>
+
+<div class="card"><h3>3. Posting to the ledger</h3>
+<div class="grid2"><div class="mini"><b>Journal</b><p>Records transactions <u>by date</u>, one entry after another.</p></div><div class="mini"><b>Ledger</b><p>Each account has its own page (a T), collecting everything that happened to <u>that account</u>.</p></div></div>
+<div class="tip"><b>Posting</b> = moving each line of a journal entry to its account in the ledger, so we can later find each account's balance.</div>
+<h4 style="margin-top:14px">Example: post this entry</h4>
+${'@@J1'}
+<div class="pf">
+ <div class="pa"><span class="tagn">1</span><div>The first line <b class="dr">Cash Dr 300,000</b> goes to the <b>Cash</b> account, <b class="dr">debit side</b>, and we write the other account's name: <b>To Capital</b>.</div></div>
+ <div class="pa"><span class="tagn">2</span><div>The second line <b class="cr">Capital Cr 300,000</b> goes to the <b>Capital</b> account, <b class="cr">credit side</b>, and we write: <b>By Cash</b>.</div></div>
+</div>
+${'@@T1'}
+<h4 style="margin-top:16px">The rule in 3 points</h4>
+<div class="rl"><div><span>1</span><p><b>The amount goes to the same side</b><br>Debit in the journal → debit in the ledger; credit → credit.</p></div>
+<div><span>2</span><p><b>In the description, write the OTHER account</b><br>Not the account itself: in the Cash account we write "Capital".</p></div>
+<div><span>3</span><p><b>To and By</b><br>Traditionally, debit-side entries start with «To» and credit-side entries with «By».</p></div></div>
+<div class="tip">If the entry is <b>compound</b> and the other side has more than one account, write <b>«Sundries»</b> instead of a name. Example: Vehicles Dr / Cash and Payables Cr → in the Vehicles account write "To Sundries".</div></div>
+
+<div class="card"><h3>4. Balancing an account</h3>
+<p>After posting, we find each account's balance. Example: Cash has 300,000 debit and 140,000 credit (equipment bought for cash).</p>
+<ol><li><b>Total the larger side:</b> debit = 300,000.</li>
+<li><b>Write the same total on both sides</b> under a line.</li>
+<li><b>The difference that completes the smaller side</b> = 300,000 − 140,000 = <b>160,000</b>, written on the smaller side as <b>"Balance c/d"</b> (carried down).</li>
+<li>The balance belongs to the larger side: <b>debit balance 160,000</b>, shown next period as "Balance b/d" (brought down) on the debit side.</li></ol>
+${'@@T2'}
+<div class="tip">If both sides are equal → the account is <b>closed</b> (zero balance) and does not appear in the trial balance.</div></div>
+
+<div class="card"><h3>5. Trial balance and errors</h3>
+<p>A list of all accounts and their balances to check recording and posting. Two types: <b>totals</b> and <b>balances</b>. Agreement is an <b>indicator</b>, not proof, that there are no errors.</p>
+<div class="grid2">
+<div class="mini"><b>Errors the trial balance reveals</b><p>Posting only one side of an entry — wrong amount on one side — posting to the wrong side — addition or balancing errors — omitting an account from the trial balance — a balance in the wrong column.</p></div>
+<div class="mini"><b>Errors it does NOT reveal</b><p>Compensating errors — omitting a whole entry — recording an entry twice — posting to the wrong account on the correct side — errors of principle (e.g. car repairs debited to Vehicles).</p></div></div>
+<div class="tip">If the trial balance does not agree: check the trial balance itself first, then the ledger, then the journal.</div></div>`,
+ex:[
+{h:'Is there an entry at all?',story:'On 6/9 Mr. Abdullah interviewed a candidate for a supervisor job with a salary of 5,000.',
+steps:['First question, always: is it a financial transaction that belongs to the business and can be measured?','The interview involved no payment, receipt or existing obligation → not a financial transaction.','Answer: <b>no journal entry</b>. (The salary is recorded later when it is due or paid.)']},
+{h:'Compound entry: part cash, rest on credit',story:'On 1/5 Othman bought a car for the workshop for 80,000 from Al-Jomaih, paying 50,000 in cash and the rest on credit.',
+steps:['Accounts: vehicles (asset up), cash (asset down), accounts payable (liability up).','Debit side: Vehicles 80,000 (one account).','Credit side: two accounts — Cash 50,000 and Accounts Payable 30,000.','Check: total debit 80,000 = total credit 50,000 + 30,000 ✓'],
+entry:{d:'1/5',dr:[['Vehicles',80000]],cr:[['Cash',50000],['Accounts Payable (Al-Jomaih)',30000]],note:'Car bought, part cash, rest on credit'}}
+],
+taj:true,
+quiz:[
+{q:'Posting means:',o:['Moving amounts from the ledger to the trial balance','Moving each line of a journal entry to its account in the ledger','Recording the transaction in the journal','Calculating each account\'s balance'],a:1,w:'Posting = journal to ledger. (Finding the balance is balancing; moving balances to the trial balance comes after.)'},
+{q:'Entry: Furniture Dr 9,000 / Bank Cr 9,000. When posting, on which side of the Furniture account do we write 9,000?',o:['Debit side','Credit side','Both sides','It is not posted'],a:0,w:'Furniture was debited in the entry → debit side of its account (rule 1: same side).'},
+{q:'Same entry (Furniture Dr / Bank Cr). What do we write in the description inside the Furniture account?',o:['By Furniture','To Furniture','To Bank','By Bank'],a:2,w:'Write the other account (Bank); on the debit side we use «To».'},
+{q:'Same entry. What do we write in the description inside the Bank account?',o:['By Furniture','To Furniture','By Bank','To Bank'],a:0,w:'Bank was credited → credit side, with the other account and «By»: By Furniture.'},
+{q:'Entry: Salaries Expense Dr 25,000 / Bank Cr 25,000. In the Bank account the amount goes on:',o:['The debit side with "To Salaries Expense"','The credit side with "By Salaries Expense"','The credit side with "To Salaries Expense"','The debit side with "By Bank"'],a:1,w:'Bank is credited → credit side, description «By» + the other account.'},
+{q:'The debit side of the Cash account shows "To Revenue 5,000". What was the journal entry?',o:['Revenue Dr / Cash Cr','Cash Dr / Revenue Cr','Sundries Dr / Cash Cr','No entry'],a:1,w:'The amount is on Cash\'s debit side → Cash was debited, and the other (credit) account is Revenue.'},
+{q:'Compound entry: Vehicles Dr 80,000 / Cash Cr 50,000 and Accounts Payable Cr 30,000. What is written inside the Vehicles account?',o:['To Cash','To Sundries','By Sundries','To Accounts Payable'],a:1,w:'The other side has more than one account, so we write «Sundries», with «To» on the debit side.'},
+{q:'Same compound entry. In the Accounts Payable account we write:',o:['30,000 on the credit side, "By Vehicles"','30,000 on the debit side, "To Vehicles"','80,000 on the credit side, "By Sundries"','50,000 on the credit side, "By Cash"'],a:0,w:'Each account takes only its own amount (30,000), and the other side is one account (Vehicles).'},
+{q:'Cash: total debits 300,000, total credits 140,000. Its balance is:',o:['160,000 credit','160,000 debit','440,000 debit','The account is closed'],a:1,w:'300,000 − 140,000 = 160,000; the balance belongs to the larger (debit) side.'},
+{q:'When balancing, "Balance c/d" is written on:',o:['The larger side','The smaller side, so it equals the larger side','The trial balance only','Both sides'],a:1,w:'Balance c/d is the figure added to the smaller side to make both sides equal.'},
+{q:'An account whose debit total equals its credit total:',o:['Has a debit balance','Has a credit balance','Is closed and does not appear in the trial balance','Contains an error'],a:2,w:'Equal sides mean a zero balance — the account is closed (like payables after full payment in the Al-Taj exercise).'},
+{tf:1,q:'An agreed trial balance is conclusive proof that recording and posting are correct.',a:1,w:'False. It is only an indicator; some errors are not revealed, such as omitting a whole entry or posting to the wrong account on the correct side.'},
+{tf:1,q:'The general journal is called the "book of original entry".',a:0,w:'True — it is the first record where transactions are entered.'},
+{tf:1,q:'All events that happen in a business are recorded in the accounting records.',a:1,w:'False. Only financial transactions measurable in money are recorded (a job interview has no entry).'},
+{q:'Which error is NOT revealed by the trial balance?',o:['Posting only the debit side of an entry','Omitting a whole transaction','An addition error on the credit side','A debit balance placed in the credit column'],a:1,w:'Omitting a whole entry removes both sides equally, so the trial balance still agrees.'}
+]},
+
+/* ---------------- Unit 4 ---------------- */
+{t:'Adjusting Entries and Financial Statements',s:'Prepaid and accrued expenses and revenues, the worksheet, the income statement and balance sheet.',
+goal:'Prepare year-end adjusting entries, then the adjusted trial balance, the income statement and the statement of financial position.',
+sum:`
+<div class="card"><h3>1. Why adjust?</h3>
+<p>Because we split the life of the business into periods (periodicity), and some transactions affect more than one year. At year end we adjust balances so each year carries only what belongs to it — applying the <b>matching</b> and <b>accrual</b> principles.</p>
+<div class="grid2">
+<div class="mini"><b>Deferrals</b><p>Cash paid or received and recorded, but it covers more than one year: prepaid expenses, unearned revenues.</p></div>
+<div class="mini"><b>Accruals</b><p>Belongs to this year but not yet paid/received and not recorded: accrued expenses, accrued revenues.</p></div></div></div>
+
+<div class="card"><h3>2. The four types and where they appear</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Adjusting entry</th><th>In the balance sheet</th></tr></thead><tbody>
+<tr><td><b>Prepaid expense</b> (asset method)</td><td>Expense Dr / Prepaid expense Cr (the portion used this year)</td><td>Remainder is a current asset</td></tr>
+<tr><td><b>Unearned revenue</b> (liability method)</td><td>Unearned revenue Dr / Revenue Cr (the portion earned)</td><td>Remainder is a current liability</td></tr>
+<tr><td><b>Accrued expense</b></td><td>Expense Dr / Accrued expense (payable) Cr</td><td>Current liability</td></tr>
+<tr><td><b>Accrued revenue</b></td><td>Accrued revenue (receivable) Dr / Revenue Cr</td><td>Current asset</td></tr></tbody></table></div>
+<div class="tip">Every adjusting entry touches one income-statement account and one balance-sheet account — and never Cash or Bank.</div></div>
+
+<div class="card"><h3>3. Two methods for prepaid expenses (same result)</h3>
+<p>Example: rent for 18 months = 60,000 paid by cheque at the start of the year → year one 40,000, year two 20,000.</p>
+<div class="grid2"><div class="mini"><b>Method 1 (asset) — preferred</b><p>On payment: Prepaid Rent Dr 60,000 / Bank Cr.<br>Adjustment: Rent Expense Dr <b>40,000</b> / Prepaid Rent Cr.</p></div>
+<div class="mini"><b>Method 2 (expense)</b><p>On payment: Rent Expense Dr 60,000 / Bank Cr.<br>Adjustment: Prepaid Rent Dr <b>20,000</b> / Rent Expense Cr.</p></div></div>
+<p style="margin-top:10px">Unearned revenue works the same way: the liability method adjusts by <b>what was earned</b>; the revenue method adjusts by <b>what was not yet earned</b>.</p>
+<div class="tip">Ask yourself before any adjustment: <b>how was the amount first recorded?</b> As an asset/liability or as an expense/revenue? The answer tells you what to move.</div></div>
+
+<div class="card"><h3>4. Worksheet and financial statements</h3>
+<p>The <b>worksheet</b> is a helpful tool (not an official record) with columns: unadjusted trial balance → adjustments → adjusted trial balance → income statement → balance sheet.</p>
+<div class="eq">Net profit = Revenues − Expenses</div>
+<div class="eq">Closing equity = Capital + Net profit − Drawings</div>
+<p>Statements follow the assumptions and principles: economic entity, periodicity, going concern, matching and revenue recognition.</p></div>`,
+ex:[
+{h:'Al-Majd Co.: three adjustments',story:'Unadjusted trial balance at year end: Prepaid Insurance 72,000 (debit), Office Supplies Expense 5,600 (debit), Unearned Revenue 18,400 (credit). Analysis: insurance for this year 12,000 — supplies on hand 1,600 — half of the unearned revenue was earned.',
+steps:['<b>Insurance:</b> recorded as an asset (prepaid). Move this year\'s portion 12,000 to expense: Insurance Expense Dr / Prepaid Insurance Cr 12,000. Remaining 60,000 is an asset.','<b>Office supplies:</b> recorded as an expense 5,600; 1,600 is still on hand → turn it into an asset: Office Supplies (inventory) Dr / Office Supplies Expense Cr 1,600. Actual expense 4,000.','<b>Unearned revenue:</b> recorded as a liability 18,400; half (9,200) was earned: Unearned Revenue Dr / Revenue Cr 9,200. Remaining 9,200 is a liability.'],
+entry:[{d:'12/30',dr:[['Insurance Expense',12000]],cr:[['Prepaid Insurance',12000]],note:'Charging the year with its insurance'},{d:'12/30',dr:[['Office Supplies (inventory)',1600]],cr:[['Office Supplies Expense',1600]],note:'Supplies on hand recorded as an asset'},{d:'12/30',dr:[['Unearned Revenue',9200]],cr:[['Revenue',9200]],note:'Unearned revenue now earned'}]},
+{h:'Al-Shathri: from trial balance to statements',story:'Unadjusted trial balance — Debit: Cash 41,000, Receivables 35,000, Prepaid Rent 18,000, Oil & Grease Expense 6,000, Salaries 15,000, Investments 45,000, Machinery 40,000 (total 200,000). Credit: Payables 8,000, Capital 157,000, Maintenance Revenue 33,000, Investment Income 2,000 (total 200,000).<br>Information: rent covers 18 months from 1/1 — oil on hand 1,000 — maintenance revenue includes 2,000 for next year\'s work — two weeks\' wages unpaid at 300 per week — investment income for the year is 10% of investments.',
+steps:['<b>Rent:</b> 18,000 × 12 ÷ 18 = 12,000 for this year → Rent Expense Dr / Prepaid Rent Cr 12,000. Remaining 6,000 is an asset.','<b>Oil:</b> recorded as expense, 1,000 left → Oil Inventory Dr / Oil Expense Cr 1,000. Expense 5,000.','<b>Unearned part of revenue:</b> → Maintenance Revenue Dr / Unearned Revenue Cr 2,000. Maintenance revenue 31,000.','<b>Accrued salaries:</b> 2 × 300 = 600 → Salaries Expense Dr / Salaries Payable Cr 600. Salaries 15,600.','<b>Accrued investment income:</b> 10% × 45,000 = 4,500, recorded 2,000 → accrued 2,500: Accrued Investment Income Dr / Investment Income Cr.','<b>Adjusted trial balance:</b> debits = Cash 41,000 + Receivables 35,000 + Prepaid Rent 6,000 + Oil Inventory 1,000 + Accrued Income 2,500 + Investments 45,000 + Machinery 40,000 + Rent 12,000 + Oil 5,000 + Salaries 15,600 = <b>203,100</b>. Credits = Payables 8,000 + Unearned 2,000 + Salaries Payable 600 + Capital 157,000 + Maintenance 31,000 + Investment Income 4,500 = <b>203,100</b> ✓',
+'<b>Income statement:</b> revenues 31,000 + 4,500 = 35,500. Expenses 12,000 + 5,000 + 15,600 = 32,600. <span class="res-big">Net profit 2,900</span>.','<b>Balance sheet:</b> assets = 170,500. Liabilities 10,600 + equity (157,000 + 2,900 = 159,900) = <b>170,500</b> ✓ balanced.']}
+],
+quiz:[
+{tf:1,q:'The worksheet is a mandatory part of the accounting records.',a:1,w:'False. The worksheet is an optional helping tool, not an official record.'},
+{tf:1,q:'Accrued revenues increase profit and assets.',a:0,w:'True. Revenue (profit) increases and the accrued revenue appears as a current asset.'},
+{tf:1,q:'The balance sheet is prepared at a specific moment in time.',a:0,w:'True. It shows the financial position at a specific date.'},
+{tf:1,q:'The income statement includes the revenues and expenses that belong to the year.',a:0,w:'True — which is the purpose of adjustments.'},
+{tf:1,q:'Adjusting entries affect only balance sheet accounts.',a:1,w:'False. Each adjusting entry affects one income statement account and one balance sheet account.'},
+{tf:1,q:'No adjustment is needed for revenue received in advance if it is recorded, even if it covers more than one year.',a:1,w:'False. We must separate this year\'s portion from future years.'},
+{tf:1,q:'Prepaid expenses and accrued revenues appear among current assets.',a:0,w:'True. Both are a benefit or right of the business.'},
+{tf:1,q:'Unearned revenues increase profit and assets.',a:1,w:'False. Unearned revenue is a liability (service not yet provided) and does not increase this year\'s profit.'},
+{q:'18 months\' rent of 60,000 was recorded as an expense on payment (method 2). The adjusting entry at the end of year one:',o:['Rent Expense Dr 40,000 / Prepaid Rent Cr','Prepaid Rent Dr 20,000 / Rent Expense Cr','Prepaid Rent Dr 40,000 / Rent Expense Cr','No adjustment needed'],a:1,w:'60,000 was recorded as expense but only 40,000 belongs to the year, so the remaining 20,000 is moved to an asset (prepaid rent).'},
+{q:'Wages of 300 for the last week are unpaid and unrecorded. The adjusting entry:',o:['Salaries Expense Dr / Cash Cr','Salaries Payable Dr / Salaries Expense Cr','Salaries Expense Dr / Salaries Payable Cr','No entry until paid'],a:2,w:'Accrued expense: charge the expense and record a liability — no cash involved.'},
+{q:'Office supplies (recorded as expense) total 3,000 and 1,600 remain at year end. Supplies expense in the income statement:',o:['3,000','1,600','1,400','4,600'],a:2,w:'Used = 3,000 − 1,600 = 1,400 expense; the 1,600 is an asset.'},
+{q:'Investments of 45,000 earn 10% a year; 2,000 of the income has been recorded. Accrued income:',o:['4,500','2,500','2,000','6,500'],a:1,w:'Total income 4,500 − recorded 2,000 = 2,500 accrued.'}
+]},
+
+/* ---------------- Unit 5 ---------------- */
+{t:'Accounting for Merchandising Operations',s:'Purchases and sales, returns and allowances, trade and cash discounts, freight, cost of goods sold.',
+goal:'Record purchase and sale transactions and related items, and prepare the income statement of a merchandising business and closing entries.',
+sum:`
+<div class="card"><h3>1. The merchandising business</h3>
+<p>It buys goods and resells them. Its main revenue is <b>sales</b>, matched by two kinds of costs: <b>cost of goods sold</b> and <b>operating expenses</b>.</p>
+<div class="flow"><div><b>Net sales</b>Sales − sales returns − sales discounts</div><div><b>− Cost of goods sold</b>Opening inventory + net purchases − closing inventory</div><div><b>= Gross profit</b>Before operating expenses</div><div><b>− Operating expenses = Net profit</b>Salaries, utilities, selling expenses…</div></div></div>
+
+<div class="card"><h3>2. Purchases</h3>
+<p><span class="dr">Debit Purchases</span> with the value of goods bought <b>for resale</b>; the credit side depends on payment: Cash / Bank (cheque) / Accounts Payable (credit).</p>
+<div class="tip">Buying a car for use is not "purchases" — it is a fixed asset (Vehicles account).</div>
+<div class="grid2">
+<div class="mini"><b>Purchase returns & allowances</b><p>Returning defective goods or getting a price reduction. A <span class="cr">credit</span> contra-purchases account: Accounts Payable (or Cash/Bank) Dr / Purchase Returns & Allowances Cr.</p></div>
+<div class="mini"><b>Freight-in</b><p>Added to the cost of purchases: Freight-in Dr / Cash Cr. (Customs and insurance on purchases are treated the same way.)</p></div></div></div>
+
+<div class="card"><h3>3. Two kinds of discount</h3>
+<div class="grid2">
+<div class="mini"><b>Trade discount</b><p>Encourages buying in quantity. <b>Not recorded in the books</b>: the purchase is recorded at the net amount.</p></div>
+<div class="mini"><b>Cash discount</b><p>Encourages early payment. For the buyer it is <b>purchase discount (discount earned)</b> — credit; for the seller it is <b>sales discount (discount allowed)</b> — debit.</p></div></div>
+<p style="margin-top:10px"><b>Reading 2/10, n/30:</b> 2% discount if paid within 10 days, otherwise the full amount within 30 days. The cash discount is calculated <b>after</b> the trade discount and returns.</p>
+<div class="eq">Net purchases = Purchases + Freight-in − Purchase returns − Purchase discounts</div></div>
+
+<div class="card"><h3>4. Sales</h3>
+<p>Cash / Bank / Accounts Receivable Dr → <span class="cr">Sales Cr</span>.</p>
+<div class="grid2">
+<div class="mini"><b>Sales returns & allowances</b><p>A <span class="dr">debit</span> contra-sales account: Sales Returns Dr / Accounts Receivable Cr.</p></div>
+<div class="mini"><b>Sales discount (discount allowed)</b><p>When the customer pays within the discount period: Cash + Sales Discount Dr / Accounts Receivable Cr.</p></div>
+<div class="mini"><b>Freight-out</b><p>A selling (operating) expense — <b>not</b> added to purchases or sales.</p></div>
+<div class="mini"><b>Closing entries</b><p>Revenues and expenses are closed to Income Summary, and net profit is closed to the owner's capital/current account.</p></div></div></div>`,
+ex:[
+{h:'A full purchase cycle with both discounts',story:'Al-Otaibi Stores bought goods on credit from Al-Mutlaq Co. at a list price of 25,000, trade discount 10%, terms 5/10, n/30. Paid 300 cash for freight, returned defective goods of 1,500, then paid by cheque within the discount period.',
+steps:['<b>Trade discount:</b> 25,000 × 10% = 2,500 → record the purchase at 22,500 only (the trade discount is not recorded): Purchases Dr / Accounts Payable Cr 22,500.','<b>Freight:</b> Freight-in Dr / Cash Cr 300.','<b>Return:</b> Accounts Payable Dr / Purchase Returns Cr 1,500. Now owed to the supplier: 21,000.','<b>Cash discount:</b> 21,000 × 5% = 1,050 discount earned; paid 19,950.','<b>Net purchases</b> = 22,500 + 300 − 1,500 − 1,050 = <span class="res-big">20,250</span>'],
+entry:[{d:'6/2',dr:[['Purchases',22500]],cr:[['Accounts Payable (Al-Mutlaq)',22500]],note:'Goods bought on credit after 10% trade discount'},{d:'6/3',dr:[['Freight-in',300]],cr:[['Cash',300]],note:'Freight on goods purchased'},{d:'6/7',dr:[['Accounts Payable (Al-Mutlaq)',1500]],cr:[['Purchase Returns & Allowances',1500]],note:'Defective goods returned'},{d:'6/11',dr:[['Accounts Payable (Al-Mutlaq)',21000]],cr:[['Purchase Discounts',1050],['Bank',19950]],note:'Paid within the discount period'}]},
+{h:'Al-Rowad: buying and selling in one month',story:'9/1 bought 100,000 on credit from Al-Qahtani, trade discount 10%, cash discount 2% within 10 days. 9/3 freight paid in cash 2,500. 9/5 sold on credit to Al-Taawun 80,000, 5% discount within 15 days. 9/8 returned 5,000 to Al-Qahtani. 9/9 sold to Riyadh Co. 20,000 by cheque. 9/10 paid Al-Qahtani by cheque. 9/13 Al-Taawun returned 4,000. 9/19 Al-Taawun paid in cash.',
+steps:['9/1: purchase at net: 100,000 − 10% = 90,000.','9/10: paid after 9 days → within the period. Owed 90,000 − 5,000 = 85,000, discount earned 2% = 1,700, paid 83,300.','9/19: collected after 14 days → within the period. Owed 80,000 − 4,000 = 76,000, discount allowed 5% = 3,800, collected 72,200.','Note: for the <b>buyer</b> the discount is earned (credit); for the <b>seller</b> it is allowed (debit).'],
+entry:[{d:'9/1',dr:[['Purchases',90000]],cr:[['Accounts Payable (Al-Qahtani)',90000]],note:'Credit purchase after trade discount'},{d:'9/3',dr:[['Freight-in',2500]],cr:[['Cash',2500]],note:'Freight on purchases'},{d:'9/5',dr:[['Accounts Receivable (Al-Taawun)',80000]],cr:[['Sales',80000]],note:'Credit sale'},{d:'9/8',dr:[['Accounts Payable (Al-Qahtani)',5000]],cr:[['Purchase Returns & Allowances',5000]],note:'Goods returned to supplier'},{d:'9/9',dr:[['Bank',20000]],cr:[['Sales',20000]],note:'Sale by cheque'},{d:'9/10',dr:[['Accounts Payable (Al-Qahtani)',85000]],cr:[['Purchase Discounts',1700],['Bank',83300]],note:'Supplier paid with cash discount'},{d:'9/13',dr:[['Sales Returns & Allowances',4000]],cr:[['Accounts Receivable (Al-Taawun)',4000]],note:'Customer returned defective goods'},{d:'9/19',dr:[['Cash',72200],['Sales Discounts',3800]],cr:[['Accounts Receivable (Al-Taawun)',76000]],note:'Customer paid with cash discount'}]},
+{h:'Income statement of a merchandiser',story:'Year-end balances: Sales 310,000 — Sales returns 5,000 — Sales discounts 3,000 — Opening inventory 12,000 — Purchases 150,000 — Freight-in 10,000 — Purchase returns 3,000 — Purchase discounts 1,000 — Sales salaries 32,000 — Salaries and wages 44,000 — Electricity and phone 7,000. Closing inventory 20,000.',
+steps:['<b>Net sales</b> = 310,000 − 5,000 − 3,000 = 302,000','<b>Net purchases</b> = 150,000 + 10,000 − 3,000 − 1,000 = 156,000','<b>Cost of goods sold</b> = 12,000 + 156,000 − 20,000 = 148,000','<b>Gross profit</b> = 302,000 − 148,000 = 154,000','<b>Operating expenses</b> = 32,000 + 44,000 + 7,000 = 83,000','<b>Net profit</b> = 154,000 − 83,000 = <span class="res-big">71,000</span> → closed to the owner\'s account.']}
+],
+quiz:[
+{tf:1,q:'The Purchases account is debited with everything the business buys.',a:1,w:'False. Only goods bought for resale; assets bought for use have their own accounts.'},
+{tf:1,q:'Purchase returns have a credit balance and purchase discounts a debit balance in the trial balance.',a:1,w:'False. Both are credit balances because both reduce purchases.'},
+{tf:1,q:'Purchase discount is what the buyer gets from the seller for paying within the discount period.',a:0,w:'True.'},
+{tf:1,q:'The cash discount is recorded by both buyer and seller, while the trade discount is recorded by the seller only.',a:1,w:'False. The trade discount is not recorded by either party.'},
+{tf:1,q:'Sales discounts reduce gross sales in the income statement.',a:0,w:'True. They are deducted from sales to reach net sales.'},
+{tf:1,q:'Net sales is the total of cash sales and credit sales.',a:1,w:'False. That is gross sales; net sales is after deducting returns and discounts.'},
+{tf:1,q:'Sales returns & allowances is a contra-sales account with a debit balance.',a:0,w:'True.'},
+{q:'When the business returns part of the goods it bought, the account used is:',o:['Sales allowances','Purchase allowances','Purchase returns','Sales returns'],a:2,w:'Returning purchased goods = purchase returns. (A price reduction without returning goods = allowance.)'},
+{q:'Cost of goods sold is 30,000 and gross profit is 20% of net sales. Gross profit:',o:['5,700','3,500','7,500','6,000'],a:2,w:'Cost = 80% of sales → sales = 30,000 ÷ 0.8 = 37,500, gross profit = 7,500.'},
+{q:'Overstating closing inventory leads to:',o:['Lower cost and lower gross profit','Higher cost and higher gross profit','Higher gross profit because cost of sales is lower','No effect'],a:2,w:'Closing inventory is subtracted in the cost formula, so overstating it lowers cost and raises gross profit.'},
+{q:'Opening inventory 30,000, cost of purchases 190,000, closing inventory 25,000. Cost of goods sold:',o:['195,000','185,000','160,000','210,000'],a:0,w:'30,000 + 190,000 − 25,000 = 195,000.'},
+{q:'Sales 200,000, cost of goods sold 155,000, operating expenses 30,000. Gross profit:',o:['170,000','200,000','45,000','15,000'],a:2,w:'Gross profit = sales − cost = 45,000. (15,000 is net profit.)'},
+{q:'When calculating cost of goods sold:',o:['Trade discount is deducted from net purchases','Freight-out is added to net purchases','Sales returns are deducted from net purchases','Freight-in is added to net purchases'],a:3,w:'Freight-in is part of the cost of purchasing. Freight-out is a selling expense.'}
+]}
+];
+
+/* ---------- Al-Taj example ---------- */
+const TAJ=[
+{s:'6/1: Al-Taj Building Maintenance started business with capital of 350,000 deposited in the bank.',w:'Bank, an asset, increased (debit) — capital increased (credit).',e:{d:'6/1',dr:[['Bank',350000]],cr:[['Capital',350000]],note:'Business started'}},
+{s:'6/5: rented an office from Al-Madar Co. for 20,000 a year, paid by cheque.',w:'Rent expense increased (debit) — bank decreased (credit).',e:{d:'6/5',dr:[['Rent Expense',20000]],cr:[['Bank',20000]],note:'Office rent paid by cheque'}},
+{s:'6/15: withdrew 15,000 from the bank and put it in the cash box.',w:'One asset up (cash) and one down (bank) — total unchanged.',e:{d:'6/15',dr:[['Cash',15000]],cr:[['Bank',15000]],note:'Cash box funded from bank'}},
+{s:'6/20: bought furniture for 9,000 by cheque.',w:'Furniture, an asset, increased (debit) — bank decreased (credit).',e:{d:'6/20',dr:[['Furniture',9000]],cr:[['Bank',9000]],note:'Furniture bought by cheque'}},
+{s:'6/25: bought a small car for 30,000 on credit from Al-Taqwa Motors.',w:'Vehicles, an asset, increased (debit) — accounts payable, a liability, increased (credit).',e:{d:'6/25',dr:[['Vehicles',30000]],cr:[['Accounts Payable',30000]],note:'Car bought on credit from Al-Taqwa'}},
+{s:'7/1: bought equipment for 120,000 by cheque.',w:'Equipment, an asset, up — bank down.',e:{d:'7/1',dr:[['Equipment',120000]],cr:[['Bank',120000]],note:'Equipment bought by cheque'}},
+{s:'7/10: renovated Al-Rushd School for 70,000, received by cheque.',w:'Bank up (debit) — revenue up (credit).',e:{d:'7/10',dr:[['Bank',70000]],cr:[['Revenue',70000]],note:'Renovation revenue received by cheque'}},
+{s:'7/15: paid the electricity bill 1,500 in cash.',w:'Electricity expense up (debit) — cash down (credit).',e:{d:'7/15',dr:[['Electricity Expense',1500]],cr:[['Cash',1500]],note:'Electricity bill paid in cash'}},
+{s:'7/20: maintenance for Al-Noor Clinic 45,000 on account.',w:'Accounts receivable, an asset, up (debit) — revenue up (credit), even though not collected.',e:{d:'7/20',dr:[['Accounts Receivable',45000]],cr:[['Revenue',45000]],note:'Maintenance revenue on credit'}},
+{s:'7/28: paid Al-Taqwa for the car by cheque.',w:'Accounts payable down (debit) — bank down (credit). No effect on profit.',e:{d:'7/28',dr:[['Accounts Payable',30000]],cr:[['Bank',30000]],note:'Car paid to Al-Taqwa'}},
+{s:'7/30: paid employees\' salaries 25,000 by cheque.',w:'Salaries expense up (debit) — bank down (credit).',e:{d:'7/30',dr:[['Salaries Expense',25000]],cr:[['Bank',25000]],note:'Salaries paid by cheque'}}
+];
+
+/* ---------- Equation tracker (Unit 2) ---------- */
+const EQ=[
+{s:'The owner deposited 300,000 in the bank as capital',A:300000,L:0,E:300000},
+{s:'Furniture bought for 50,000 by cheque',A:0,L:0,E:0,n:'one asset up, one asset down'},
+{s:'Equipment bought for 60,000 on credit from Al-Zahid',A:60000,L:60000,E:0},
+{s:'Maintenance 20,000: 4,000 cash, rest on credit',A:20000,L:0,E:20000,n:'revenue increases equity'},
+{s:'Marwa Co. serviced the equipment for 5,000 on account',A:0,L:5000,E:-5000,n:'an expense decreases equity'},
+{s:'Salaries 3,000 paid in cash',A:-3000,L:0,E:-3000},
+{s:'Paid Marwa Co. 5,000 from the bank',A:-5000,L:-5000,E:0},
+{s:'Collected 16,000 from customers into the bank',A:0,L:0,E:0,n:'asset for asset'},
+{s:'The owner withdrew 10,000 from the bank for himself',A:-10000,L:0,E:-10000,n:'drawings are not an expense'}
+];
+
+/* ---------- Journal trainer ---------- */
+const ACC=['Cash','Bank','Accounts Receivable','Furniture','Vehicles','Equipment','Capital','Drawings','Accounts Payable','Loans','Revenue','Sales','Purchases','Purchase Returns & Allowances','Sales Returns & Allowances','Freight-in','Salaries Expense','Electricity Expense','Prepaid Rent','Salaries Payable','Accrued Revenue','No entry'];
+const TR=[
+['The owner deposited 100,000 in the bank as capital.','Bank','Capital'],
+['Bought office furniture for cash.','Furniture','Cash'],
+['Bought a car for the business on credit.','Vehicles','Accounts Payable'],
+['Performed a service and received a cheque.','Bank','Revenue'],
+['Performed a service on account.','Accounts Receivable','Revenue'],
+['Paid employees\' salaries in cash.','Salaries Expense','Cash'],
+['Paid a creditor by cheque.','Accounts Payable','Bank'],
+['Collected cash from a customer.','Cash','Accounts Receivable'],
+['The owner withdrew cash for personal use.','Drawings','Cash'],
+['Withdrew cash from the bank into the cash box.','Cash','Bank'],
+['Obtained a long-term loan deposited in the bank.','Bank','Loans'],
+['Paid the electricity bill by cheque.','Electricity Expense','Bank'],
+['Bought goods for resale on credit.','Purchases','Accounts Payable'],
+['Sold goods for cash.','Cash','Sales'],
+['Returned defective goods bought on credit to the supplier.','Accounts Payable','Purchase Returns & Allowances'],
+['A customer returned goods sold to him on credit.','Sales Returns & Allowances','Accounts Receivable'],
+['Paid freight on goods purchased in cash.','Freight-in','Cash'],
+['Paid a year\'s rent in advance by cheque (recorded as an asset).','Prepaid Rent','Bank'],
+['Year-end adjustment: salaries for the year not yet paid.','Salaries Expense','Salaries Payable'],
+['Adjustment: service performed, not collected and not recorded.','Accrued Revenue','Revenue'],
+['Held a job interview with an applicant.','No entry','No entry']
+];
+
+/* ---------- Posting trainer ---------- */
+const PE=[
+ {dr:[['Bank',50000]],cr:[['Capital',50000]]},{dr:[['Furniture',9000]],cr:[['Bank',9000]]},
+ {dr:[['Vehicles',30000]],cr:[['Accounts Payable',30000]]},{dr:[['Cash',7000]],cr:[['Revenue',7000]]},
+ {dr:[['Salaries Expense',25000]],cr:[['Bank',25000]]},{dr:[['Accounts Payable',12000]],cr:[['Cash',12000]]},
+ {dr:[['Cash',4000]],cr:[['Accounts Receivable',4000]]},{dr:[['Equipment',120000]],cr:[['Bank',120000]]},
+ {dr:[['Accounts Receivable',45000]],cr:[['Revenue',45000]]},{dr:[['Electricity Expense',1500]],cr:[['Cash',1500]]},
+ {dr:[['Vehicles',80000]],cr:[['Cash',50000],['Accounts Payable',30000]]},
+ {dr:[['Cash',4000],['Accounts Receivable',16000]],cr:[['Revenue',20000]]}
+];
+
+/* ---------- Videos (Arabic narration-free graphics) ---------- */
+const VIDS=[[1,'Accounting Assumptions and Principles',0],[2,'The Accounting Equation',1],[3,'Debit and Credit',1],[4,'The Journal Entry',2],[5,'Posting Step by Step',2],[6,'Trial Balance and Errors',2],[7,'Adjusting Entries',3],[8,'Purchases and Discounts',4],[9,'Income Statement of a Merchandiser',4]];
+
+/* ---------- Extra questions for the final exam ---------- */
+const EXTRA=[
+{u:1,q:'Total liabilities are 30,000, total assets 100,000, total revenues 40,000 and total expenses 20,000. Owner\'s equity (capital) is:',o:['130,000','10,000','85,000','50,000'],a:3,w:'Use the expanded equation: Assets + Expenses = Liabilities + Equity + Revenues → 100,000 + 20,000 = 30,000 + Equity + 40,000 → Equity = 120,000 − 70,000 = 50,000.'},
+{u:2,tf:1,q:'Preparing the financial statements is the last stage of the accounting system.',a:0,w:'True. The cycle starts by identifying transactions and ends with the financial statements, the outputs of the accounting system.'},
+{u:0,tf:1,q:'Accounting is an information system with inputs, processing and outputs.',a:0,w:'True. Inputs are economic events; processing is identifying, measuring, recording, classifying and summarizing; outputs are the financial statements.'},
+{u:0,tf:1,q:'Under the economic entity assumption, the owner\'s personal expenses are recorded in the business books.',a:1,w:'False. The business is separate from its owner.'},
+{u:0,q:'Which of the following is NOT a quality of useful accounting information?',o:['Accuracy','Relevance','Timeliness','Bias'],a:3,w:'Information should be objective and unbiased. The qualities are accuracy, clarity, relevance, objectivity and timeliness.'},
+{u:0,q:'The branch of accounting that checks whether financial statements are fairly presented:',o:['Managerial accounting','Auditing','Cost accounting','Accounting systems'],a:1,w:'Auditing examines financial statements to confirm they are fairly presented.'},
+{u:1,tf:1,q:'Buying an asset for cash does not change the totals of the accounting equation.',a:0,w:'True. One asset up and another down by the same amount.'},
+{u:1,q:'Nominal accounts are:',o:['Assets and liabilities','Equity only','Revenues and expenses','Fixed assets'],a:2,w:'Nominal accounts are income statement items; real accounts are balance sheet items.'},
+{u:1,q:'Which transaction decreases both assets and equity?',o:['Buying equipment for cash','Paying creditors in cash','Paying rent in cash','Collecting from customers'],a:2,w:'Paying an expense in cash: cash down and the expense reduces equity. (Paying creditors reduces assets and liabilities.)'},
+{u:2,q:'The first step of the accounting cycle:',o:['Recording in the journal','Identifying transactions','Posting to the ledger','Preparing the trial balance'],a:1,w:'First identify the transactions that belong to the business and are measurable in money, then record them.'},
+{u:2,tf:1,q:'A compound entry has more than one account on one or both sides.',a:0,w:'True — and total debits still equal total credits.'},
+{u:2,q:'The trial balance is prepared from:',o:['Journal entries directly','Ledger account balances','The income statement','Source documents'],a:1,w:'After posting and balancing, each account\'s balance is listed in the trial balance.'},
+{u:2,tf:1,q:'A closed account appears in the trial balance with a zero balance.',a:1,w:'False. A closed account (equal sides) does not appear in the trial balance of balances.'},
+{u:3,tf:1,q:'Unearned revenue appears among current liabilities in the balance sheet.',a:0,w:'True. It is a service not yet provided — an obligation of the business.'},
+{u:3,q:'A full year\'s rent of 24,000 was paid on 7/1 and the year ends 12/30. The amount for the current year:',o:['24,000','12,000','6,000','18,000'],a:1,w:'7/1 to 12/30 = 6 months: 24,000 × 6 ÷ 12 = 12,000.'},
+{u:3,q:'Revenue of 5,000 belongs to the year but is not collected or recorded. The adjusting entry:',o:['Cash Dr / Revenue Cr','Revenue Dr / Accrued Revenue Cr','Accrued Revenue Dr / Revenue Cr','No entry needed'],a:2,w:'Accrued revenue: record the revenue in the income statement and an asset (accrued revenue) in the balance sheet.'},
+{u:3,tf:1,q:'Adjusting entries usually affect the Cash or Bank account.',a:1,w:'False. Adjusting entries never touch cash — always one income statement account and one balance sheet account.'},
+{u:4,tf:1,q:'Freight-out is added to the cost of purchases.',a:1,w:'False. Freight-in is added to purchases; freight-out is a selling (operating) expense.'},
+{u:4,q:'Goods priced at 10,000 are bought with a 5% trade discount. The amount recorded in Purchases:',o:['10,000','9,500','500','10,500'],a:1,w:'The trade discount is not recorded: 10,000 − 500 = 9,500.'},
+{u:4,q:'You bought goods for 9,500 on terms 2/10, n/30 and paid within 10 days. Amount paid:',o:['9,500','9,310','9,690','190'],a:1,w:'Discount = 9,500 × 2% = 190, paid = 9,500 − 190 = 9,310.'},
+{u:4,q:'Purchase discounts appear in the income statement:',o:['Added to sales','Deducted from purchases','Among operating expenses','Added to purchases'],a:1,w:'Purchase discounts are a contra-purchases account, so they reduce purchases.'},
+{u:4,q:'Gross profit equals:',o:['Net sales − operating expenses','Net sales − cost of goods sold','Sales − purchases','Net profit + expenses'],a:1,w:'Gross profit = net sales − cost of goods sold; operating expenses are then deducted to reach net profit.'}
+];
+/* National Contracting Co. exercise + new ideas */
+EXTRA.push(
+...[
+['started business with capital of 500,000 deposited in the bank.',['Bank','Capital'],[['Capital','Bank'],['Cash','Capital'],['Bank','Revenue']],'Bank, an asset, increased → debit; capital increased → credit.'],
+['rented an office for 25,000 paid in cash.',['Rent Expense','Cash'],[['Cash','Rent Expense'],['Rent Expense','Bank'],['Buildings','Cash']],'Rent is an expense → debit; cash decreased → credit. (Renting does not make the building an asset of the company.)'],
+['bought office furniture for 10,000 by cheque.',['Furniture','Bank'],[['Bank','Furniture'],['Furniture','Cash'],['Purchases','Bank']],'Furniture, an asset, increased → debit; bank decreased → credit. (Not Purchases — it is for use, not for resale.)'],
+['withdrew 5,000 from the bank into the cash box.',['Cash','Bank'],[['Bank','Cash'],['Drawings','Bank'],['Cash','Revenue']],'Cash up → debit; bank down → credit. Asset for asset.'],
+['bought a car from Honda for 30,000 on credit.',['Vehicles','Accounts Payable'],[['Accounts Payable','Vehicles'],['Vehicles','Bank'],['Vehicles','Accounts Receivable']],'Vehicles, an asset, up → debit; payables (Honda), a liability, up → credit.'],
+['bought machinery and equipment for 60,000 by cheque.',['Equipment','Bank'],[['Bank','Equipment'],['Equipment','Accounts Payable'],['Expenses','Bank']],'Equipment, an asset, up → debit; bank down → credit.'],
+['completed a project for Al-Noor Co. for 30,000 received in cash.',['Cash','Revenue'],[['Revenue','Cash'],['Accounts Receivable','Revenue'],['Cash','Capital']],'Cash up → debit; revenue up → credit.'],
+['paid Honda for the car, 30,000 by cheque.',['Accounts Payable','Bank'],[['Vehicles','Bank'],['Bank','Accounts Payable'],['Accounts Payable','Vehicles']],'Payables decreased → debit; bank decreased → credit. (Vehicles was recorded at purchase; now we settle the debt.)'],
+['paid electricity of 1,500 from the cash box.',['Electricity Expense','Cash'],[['Cash','Electricity Expense'],['Electricity Expense','Bank'],['Accounts Payable','Cash']],'The expense increased → debit; cash decreased → credit.'],
+['paid employees\' salaries of 90,000 by cheque.',['Salaries Expense','Bank'],[['Bank','Salaries Expense'],['Salaries Expense','Cash'],['Drawings','Bank']],'Salaries expense up → debit; bank down → credit.']
+].map(([s,c,d,w],k)=>{const opts=[c,...d];const order=[[0,1,2,3],[1,0,3,2],[2,3,0,1],[3,2,1,0],[1,2,0,3],[2,0,3,1],[0,3,1,2],[3,1,2,0],[1,3,2,0],[2,1,0,3]][k];const os=order.map(i=>opts[i]);return {u:2,q:'National Contracting Co. '+s+' The correct entry:',o:os.map(([x,y])=>x+' Dr / '+y+' Cr'),a:os.indexOf(c),w}}),
+{u:2,q:'National Contracting Co. after its ten transactions (capital 500,000 in the bank, furniture 10,000 by cheque, 5,000 withdrawn to the cash box, equipment 60,000 by cheque, Honda paid 30,000 by cheque, salaries 90,000 by cheque). Bank balance:',o:['500,000 debit','305,000 debit','195,000 credit','335,000 debit'],a:1,w:'Debits 500,000; credits 10,000 + 5,000 + 60,000 + 30,000 + 90,000 = 195,000. Balance 500,000 − 195,000 = 305,000 debit.'},
+{u:2,q:'Same company: the cash box paid rent 25,000 and electricity 1,500, and received 5,000 from the bank and 30,000 from Al-Noor. Cash balance:',o:['8,500 debit','35,000 debit','26,500 credit','61,500 debit'],a:0,w:'Debits 5,000 + 30,000 = 35,000; credits 25,000 + 1,500 = 26,500. Balance 8,500 debit.'},
+{u:2,q:'Same company: the Accounts Payable (Honda) account after paying for the car:',o:['30,000 credit balance','30,000 debit balance','Closed — does not appear in the trial balance','60,000 credit balance'],a:2,w:'Credit 30,000 at purchase and debit 30,000 at payment — equal sides, so the account is closed.'},
+{u:2,q:'Same company: total of the trial balance of balances (debit = credit) after the ten transactions:',o:['500,000','530,000','560,000','305,000'],a:1,w:'Credits: capital 500,000 + revenue 30,000 = 530,000, equal to debits: bank 305,000 + cash 8,500 + furniture 10,000 + vehicles 30,000 + equipment 60,000 + rent 25,000 + electricity 1,500 + salaries 90,000.'},
+{u:2,q:'When posting the purchase of furniture for 10,000 by cheque, the Bank account shows:',o:['On the debit side: To Furniture','On the credit side: By Furniture','On the credit side: To Furniture','On the debit side: By Bank'],a:1,w:'Bank is credited → credit side, with the other account and «By».'},
+{u:2,q:'The accountant recorded electricity 1,500 as Cash Dr / Electricity Expense Cr (sides reversed). Does the trial balance reveal it?',o:['Yes, it will not agree','No, it still agrees and the error remains','Yes, because cash becomes a credit','It is not an error'],a:1,w:'Reversing both sides with the same amount keeps debits equal to credits, so the trial balance agrees despite the error.'},
+{u:2,q:'Electricity 1,500 was posted on the debit side, but the credit in Cash was posted as 150 by mistake. The trial balance:',o:['Agrees','Does not agree; difference 1,350','Does not agree; difference 1,500','Is not affected'],a:1,w:'A wrong amount on one side → the trial balance does not agree; difference 1,500 − 150 = 1,350.'},
+{u:1,q:'Which of National Contracting Co.\'s transactions affects owner\'s equity?',o:['Buying furniture by cheque','Moving 5,000 from bank to cash','Paying employees\' salaries','Paying Honda for the car'],a:2,w:'Salaries are an expense that reduces equity. The others are asset for asset, or asset for liability.'},
+{u:1,q:'"Withdrawing 5,000 from the bank into the cash box" — effect on the accounting equation:',o:['Increases assets and liabilities','Decreases assets and equity','Does not change the totals','Increases equity'],a:2,w:'One asset (cash) up and another (bank) down by the same amount.'},
+{u:1,q:'After the ten transactions: revenue 30,000; expenses (rent 25,000 + electricity 1,500 + salaries 90,000). Result:',o:['Profit 30,000','Loss 86,500','Profit 86,500','Loss 116,500'],a:1,w:'Expenses = 116,500; revenue 30,000. 30,000 − 116,500 = loss of 86,500.'},
+{u:0,tf:1,q:'National Contracting Co.\'s furniture bought for 10,000 stays at 10,000 even if its market value rises later.',a:0,w:'True — the historical cost principle.'}
+);
+
+/* ---------- Certification practice questions ---------- */
+const CQ={
+tech:{t:'Accounting Technician',q:[
+{q:'At initial recognition, purchased fixed assets are usually measured at:',o:['Market value','Cost','Expected selling price','Insured value'],a:1,w:'Recorded at cost: purchase price + everything needed to get the asset ready for use.'},
+{q:'A machine costs 50,000, useful life 5 years, residual value 5,000. Annual straight-line depreciation:',o:['10,000','9,000','11,000','45,000'],a:1,w:'(50,000 − 5,000) ÷ 5 = 9,000.'},
+{q:'The year-end depreciation entry:',o:['Machinery Dr / Depreciation Expense Cr','Depreciation Expense Dr / Accumulated Depreciation Cr','Accumulated Depreciation Dr / Cash Cr','Depreciation Expense Dr / Cash Cr'],a:1,w:'Depreciation is a non-cash expense; the credit is a contra-asset (accumulated depreciation).'},
+{q:'The allowance for doubtful debts appears in the balance sheet:',o:['Among current liabilities','Deducted from receivables','In equity','Among revenues'],a:1,w:'A contra-receivables account, deducted to show the net amount expected to be collected.'},
+{q:'The bank balance in the books is 12,000; cheques issued but not yet presented total 2,000; no other differences. The bank statement balance:',o:['10,000','12,000','14,000','2,000'],a:2,w:'Outstanding cheques reduced the books but not yet the bank, so the statement is higher: 12,000 + 2,000 = 14,000.'},
+{q:'Closing inventory appears in the balance sheet under:',o:['Fixed assets','Current assets','Current liabilities','Expenses'],a:1,w:'Inventory is expected to be sold within a year — a current asset.'},
+{q:'Cash received in advance for a service not yet performed is:',o:['Revenue of the current year','A current asset','A current liability','Equity'],a:2,w:'The business owes the service, so it is a liability until earned.'},
+{q:'Prime cost in cost accounting equals:',o:['Direct materials + direct labour','Direct labour + overheads','Direct materials only','Fixed + variable costs'],a:0,w:'Prime cost = direct materials + direct labour. (Conversion cost = direct labour + overheads.)'},
+{q:'Current assets 60,000 and current liabilities 30,000. Current ratio:',o:['0.5','2','30,000','90,000'],a:1,w:'Current ratio = current assets ÷ current liabilities = 2 times.'},
+{q:'Under the periodic inventory system, buying goods on credit for 20,000 is recorded as:',o:['Inventory Dr / Accounts Payable Cr','Purchases Dr / Accounts Payable Cr','Accounts Payable Dr / Purchases Cr','Purchases Dr / Cash Cr'],a:1,w:'The periodic system uses the Purchases account; the credit is payables because the purchase is on credit.'}]},
+ifrs:{t:'IFRS',q:[
+{q:'The IFRS standard on leases is:',o:['IFRS 9','IFRS 15','IFRS 16','IAS 2'],a:2,w:'IFRS 16 Leases.'},
+{q:'The standard on revenue from contracts with customers:',o:['IFRS 15','IAS 16','IFRS 9','IAS 1'],a:0,w:'IFRS 15 Revenue from Contracts with Customers.'},
+{q:'The IFRS 15 revenue model has:',o:['Three steps','Four steps','Five steps','Seven steps'],a:2,w:'Identify the contract, identify performance obligations, determine the transaction price, allocate it, recognize revenue when each obligation is satisfied.'},
+{q:'Under IFRS 15, revenue is recognized when:',o:['The contract is signed','Cash is received','The entity satisfies a performance obligation by transferring control','The invoice is issued'],a:2,w:'What matters is the transfer of control of the good or service, not collection.'},
+{q:'Under IAS 2, inventory is measured at:',o:['Cost always','Market value always','The lower of cost and net realizable value','Selling price'],a:2,w:'Lower of cost and net realizable value.'},
+{q:'Which cost formula is NOT allowed under IAS 2?',o:['FIFO','Weighted average','LIFO','Specific identification'],a:2,w:'IAS 2 does not permit LIFO.'},
+{q:'Under IFRS 16, a lessee usually recognizes:',o:['Rent expense only','A right-of-use asset and a lease liability','The full leased asset without a liability','Nothing'],a:1,w:'Except short-term and low-value leases, the lessee recognizes a right-of-use asset and a lease liability.'},
+{q:'After initial recognition of property, plant and equipment (IAS 16), the entity chooses:',o:['The cost model or the revaluation model','Market value only','The cost model only','Selling value'],a:0,w:'IAS 16 allows the cost model or the revaluation model as a policy for each class of assets.'},
+{q:'Which is NOT part of a complete set of financial statements under IAS 1?',o:['Statement of financial position','Statement of cash flows','Notes','Board of directors\' report'],a:3,w:'The complete set: financial position, profit or loss and OCI, changes in equity, cash flows, and notes.'},
+{q:'The IFRS standard on financial instruments is:',o:['IFRS 9','IFRS 16','IAS 16','IFRS 15'],a:0,w:'IFRS 9 Financial Instruments.'}]},
+vat:{t:'VAT Specialist',q:[
+{q:'The standard VAT rate in Saudi Arabia:',o:['5%','10%','15%','20%'],a:2,w:'The standard rate is 15%.'},
+{q:'Mandatory registration applies when taxable supplies over 12 months exceed:',o:['SAR 187,500','SAR 375,000','SAR 1,000,000','SAR 40,000'],a:1,w:'Registration is mandatory above SAR 375,000 and voluntary above SAR 187,500.'},
+{q:'The voluntary registration threshold:',o:['SAR 187,500','SAR 375,000','SAR 100,000','None'],a:0,w:'A business may register voluntarily if its taxable supplies or expenses exceed SAR 187,500.'},
+{q:'Goods sold for 10,000 before VAT. The invoice total:',o:['10,000','11,500','8,500','10,150'],a:1,w:'VAT 10,000 × 15% = 1,500; total 11,500.'},
+{q:'An amount of 11,500 includes VAT. The VAT in it:',o:['1,725','1,500','1,150','10,000'],a:1,w:'VAT = 11,500 × 15 ÷ 115 = 1,500.'},
+{q:'Output VAT 30,000 and deductible input VAT 18,000. Net VAT payable:',o:['48,000','30,000','12,000','18,000'],a:2,w:'Net payable = output − input = 12,000.'},
+{q:'Input VAT is:',o:['VAT on sales','VAT paid on taxable purchases and expenses, deducted from output VAT','A late-payment penalty','Income tax'],a:1,w:'A registered business deducts the VAT on its purchases from the VAT on its sales.'},
+{q:'Who ultimately bears the VAT?',o:['The supplier','The wholesaler','The final consumer','The authority'],a:2,w:'VAT passes along the supply chain and is borne by the final consumer.'},
+{q:'Entry for a cash sale of 10,000 before VAT:',o:['Cash Dr 10,000 / Sales Cr 10,000','Cash Dr 11,500 / Sales Cr 10,000 and VAT Payable Cr 1,500','Sales Dr 11,500 / Cash Cr','VAT Dr 1,500 / Sales Cr'],a:1,w:'VAT collected is not revenue; it is a liability owed to the authority.'},
+{q:'The difference between a zero-rated supply and an exempt supply:',o:['None','For zero-rated supplies the supplier can recover related input VAT; for exempt supplies it cannot','Exempt supplies allow input VAT recovery','Both are taxed at 15%'],a:1,w:'In both cases no VAT is charged to the customer, but input VAT recovery is allowed only for zero-rated supplies.'}]},
+lc:{t:'Local Content',q:[
+{q:'The authority responsible for developing local content and issuing local content certificates to businesses:',o:['ZATCA','Local Content and Government Procurement Authority','Ministry of Commerce','Capital Market Authority'],a:1,w:'The Local Content and Government Procurement Authority (LCGPA).'},
+{q:'The qualifying program for local content percentage verification is offered by:',o:['SOCPA in cooperation with the Local Content Authority','The Ministry of Human Resources','Chambers of commerce','Universities only'],a:0,w:'A joint program between the two authorities.'},
+{q:'The qualifying program mainly targets:',o:['Factories','Audit firms and their staff','Banks','School students'],a:1,w:'Its aim is to qualify audit firms to verify local content percentages.'},
+{q:'A condition for sitting the qualifying program exam:',o:['10 years of experience','Attending the qualifying program','An international fellowship','No condition'],a:1,w:'You must complete the program before the exam.'},
+{q:'If a candidate fails the qualifying program exam:',o:['No retake is allowed','They may retake twice; after a third failure they must attend the program again','Unlimited retakes','Banned for a year'],a:1,w:'According to SOCPA\'s FAQ: two retakes, then treated as a new candidate.'},
+{q:'Local content is measured at the level of:',o:['The entity only','The contract only','The entity and the contract','The individual'],a:2,w:'The program covers measurement at entity level and at contract level.'},
+{q:'Which of the following is usually part of a business\'s local content?',o:['Salaries of Saudi employees','Licence fees paid to a foreign party','Ready-made imported equipment','Profits transferred abroad'],a:0,w:'Local content measures spending inside the national economy, including the wages of the Saudi workforce.'},
+{q:'Why does a business need a local content certificate?',o:['To open a commercial registration','To compete for government procurement in many cases','To pay zakat','To issue visas'],a:1,w:'The authority requires the certificate in many government tenders and gives weight to local content in evaluation.'},
+{q:'Who verifies the local content percentage before it is approved?',o:['The business itself','An audit firm qualified by the Local Content Authority','The customer','The bank'],a:1,w:'The report is prepared and verified by a qualified audit firm.'},
+{q:'The main aim of local content policies:',o:['Increase imports','Increase business spending inside the national economy and localize jobs','Cut salaries','Abolish government procurement'],a:1,w:'Maximize the impact of spending on the national economy and support national talent, in line with Vision 2030.'}]},
+fellow:{t:'SOCPA Fellowship',q:[
+{q:'The basic qualification for the fellowship exam:',o:['Accounting diploma','Bachelor\'s in accounting, or at least 21 accounting credit hours','High school','Accounting Technician certificate only'],a:1,w:'A bachelor\'s in accounting, or an academic record with at least 21 accounting credit hours.'},
+{q:'Which is NOT a fellowship exam subject?',o:['Auditing','Zakat and Tax','Commercial Laws','Digital Marketing'],a:3,w:'Subjects: financial accounting, managerial and governmental accounting, auditing, zakat and tax, commercial laws, business environment.'},
+{q:'Responsibility for preparing and fairly presenting the financial statements rests with:',o:['The external auditor','The entity\'s management','SOCPA','The bank'],a:1,w:'Management prepares the statements; the auditor expresses an opinion on them.'},
+{q:'When the statements are presented fairly in all material respects, the auditor issues:',o:['A qualified opinion','An adverse opinion','An unmodified (clean) opinion','A disclaimer of opinion'],a:2,w:'An unmodified opinion means the statements are fair in all material respects.'},
+{q:'Materiality in auditing means:',o:['Any amount above 1,000','Information whose omission or misstatement could influence users\' decisions','The largest account in the trial balance','An amount set by management'],a:1,w:'The test is the effect of the information on users\' decisions.'},
+{q:'Which is a threat to auditor independence?',o:['Attending training courses','Owning shares in the audit client','Signing the engagement letter','Holding the fellowship'],a:1,w:'A direct financial interest in the client is a clear threat to independence.'},
+{q:'The zakat rate on the zakat base (Hijri year):',o:['2.5%','5%','10%','20%'],a:0,w:'2.5% of the zakat base for a Hijri year.'},
+{q:'The corporate income tax rate (non-Saudi share) in Saudi Arabia:',o:['10%','15%','20%','25%'],a:2,w:'20% on the adjusted net profit attributable to the non-Saudi share.'},
+{q:'Fixed costs 50,000, selling price per unit 30, variable cost per unit 20. Break-even in units:',o:['2,500','5,000','1,667','10,000'],a:1,w:'Contribution margin = 10; break-even = 50,000 ÷ 10 = 5,000 units.'},
+{q:'In a limited liability company, a partner\'s liability for the company\'s debts is:',o:['Unlimited','Limited to his share of capital','Borne by the manager only','Joint with all partners'],a:1,w:'This is the key feature of a limited liability company.'}]}
+};
+
+/* ================= VIEWS ================= */
+const views=['about','course','certs','unit','final'];
+let cur=null,curTab='sum';
+function score(i){const s=store.get('acc-q-en',{});return s[i]}
+function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerHTML=VIDS.map(v=>vcard([v[0],`<span class="vu">Unit ${v[2]+1}</span>${v[1]}`])).join('');
+  $('#units').innerHTML=U.map((u,i)=>{const s=score(i),p=s?Math.round(s.best/s.of*100):0;
+    return `<button class="ucard" data-u="${i+1}"><span class="k"><b>Unit ${i+1}</b><span>${u.quiz.length} questions</span></span><h3>${u.t}</h3><p>${u.s}</p><span class="meter"><i style="width:${p}%"></i></span><span class="st">${s?`Best score: ${s.best} of ${s.of}`:'Not tested yet'}</span></button>`}).join('')+(()=>{const b=store.get('acc-final-en',null);return `<button class="ucard" data-go="final" style="border:2px solid var(--gold)"><span class="k"><b style="background:var(--gold);color:#0a3d36!important">Unit 6</b><span>${BANK().length} questions in the bank</span></span><h3>Final Exam</h3><p>Choose the units, number of questions and time, and the mode: review or exam.</p><span class="meter"><i style="width:${b?Math.round(b.ok/b.n*100):0}%"></i></span><span class="st">${b?`Best score: ${b.ok} of ${b.n}`:'Not tested yet'}</span></button>`})();
+  const st=[['Identify transactions',2],['Journal',3],['Posting & balancing',3],['Trial balance',3],['Adjustments',4],['Adjusted trial balance',4],['Financial statements',4]];
+  const cx=210,cy=200,R=140;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#ffffff40" stroke-width="2" stroke-dasharray="6 6"/>`;
+  g+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans" font-weight="800" font-size="20">The Accounting</text><text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans" font-weight="800" font-size="20">Cycle</text>`;
+  st.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/st.length,X=cx+R*Math.cos(a),Y=cy+R*Math.sin(a);
+    g+=`<g class="n" data-u="${x[1]}" tabindex="0" role="button" aria-label="${x[0]} — Unit ${x[1]}"><circle cx="${X}" cy="${Y}" r="24" fill="#fff"/><text x="${X}" y="${Y+6}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="17" fill="#0a3d36">${i+1}</text>
+    <text x="${X}" y="${Y+(Y>cy?44:-32)}" text-anchor="middle" fill="#fff" font-size="13" font-family="IBM Plex Sans">${x[0]}</text></g>`;});
+  $('#cyc').innerHTML=g;
+}
+function show(v){views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(t.dataset.go===v||((v==='unit'||v==='final')&&t.dataset.go==='course'))));
+  const lk=document.getElementById('lang');if(lk){try{lk.href='index.html#'+(location.hash.slice(1)||v)}catch(e){}}}
+function go(h){
+  try{if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}
+  route(h);
+}
+function route(force){
+  let h=typeof force==='string'?force:'';
+  if(!h){try{h=location.hash.slice(1)}catch(e){}}
+  h=h||'course';
+  if(h==='about'||h==='certs'){try{location.href='index.html#'+h}catch(e){}return}
+  const m=h.match(/^unit-([1-5])$/);
+  if(m){cur=+m[1]-1;curTab='sum';renderUnit();show('unit')}
+  else if(h==='course'){renderCourse();show('course')}
+  else if(h==='certs')show('certs');
+  else if(h==='final'||h==='unit-6'){renderFinal();show('final')}
+  else{renderCourse();show('course')}
+  try{window.scrollTo(0,0)}catch(e){}
+}
+const TABS=[['sum','Summary'],['ex','Step by step'],['tr','Practice'],['quiz','Test yourself']];
+function renderUnit(){
+  const u=U[cur];
+  $('#uMeta').innerHTML=`<span style="color:#c9d3ea">Unit ${cur+1} of 5</span><h1>${u.t}</h1><p><b>Goal:</b> ${u.goal}</p>`;
+  $('#stabs').innerHTML=TABS.map(t=>`<button class="stab" role="tab" data-t="${t[0]}" aria-selected="${t[0]===curTab}">${t[1]}</button>`).join('');
+  const p=$('#pane');
+  if(curTab==='sum'){const VH=vidsHTML(cur);const e1={d:'1/1',dr:[['Cash',300000]],cr:[['Capital',300000]],note:'Being capital introduced'},e2={d:'1/2',dr:[['Equipment',140000]],cr:[['Cash',140000]],note:'Being equipment bought for cash'};const L1=ledger([e1]),L2=ledger([e1,e2]);p.innerHTML=u.sum.split('@@J1').join(J(e1)).replace('@@T1','<div class="tacc">'+L1.map(a=>Tacc({...a,bal:0,noBal:1})).join('')+'</div>').replace('@@T2','<div class="tacc">'+Tacc(L2[0])+'</div>');if(VH)p.insertAdjacentHTML('afterbegin',VH);p.insertAdjacentHTML('beforeend',nav());}
+  else if(curTab==='ex'){p.innerHTML=u.ex.map((e,i)=>exCard(e,i)).join('')+(u.taj?tajHTML():'')+nav();}
+  else if(curTab==='tr'){p.innerHTML=(cur===1?eqHTML():'')+(cur===2?postHTML():'')+trainerHTML()+nav();if(cur===1)eqDraw();if(cur===2)newPost();newTr();}
+  else {p.innerHTML=quizHTML(u)+nav();}
+}
+function nav(){const i=TABS.findIndex(t=>t[0]===curTab);
+  let b='';if(i<3)b=`<button class="b p" data-t="${TABS[i+1][0]}">Next: ${TABS[i+1][1]} →</button>`;
+  else if(cur<4)b=`<button class="b a" data-u="${cur+2}">Next unit: ${U[cur+1].t} →</button>`;
+  else b=`<button class="b a" data-go="final">Unit 6: Final Exam →</button>`;
+  return `<div class="btns">${b}</div>`;}
+
+/* step-by-step examples */
+function exCard(e,i){
+  return `<div class="card ex" data-ex="${i}"><h3>Example ${i+1}: ${e.h}</h3><div class="story">${e.story}</div><div class="steps"></div>
+  <div class="ent" hidden>${e.entry?'<h4 style="margin-top:10px">The journal entry:</h4>'+J(e.entry):''}</div>
+  <div class="btns"><button class="b p nx">First step →</button><button class="b al">Show full solution</button><button class="b rs">Reset</button></div></div>`;}
+function exStep(card,all){
+  const e=U[cur].ex[+card.dataset.ex],box=card.querySelector('.steps');let k=box.children.length;
+  const add=()=>{box.insertAdjacentHTML('beforeend',`<div class="step"><span class="no">${k+1}</span><div>${e.steps[k]}</div></div>`);k++};
+  if(all){while(k<e.steps.length)add()}else if(k<e.steps.length)add();
+  const done=k>=e.steps.length,nx=card.querySelector('.nx');
+  if(done){card.querySelector('.ent').hidden=false;nx.disabled=true;nx.textContent='All steps shown ✓'}else nx.textContent=`Step ${k+1} →`;
+}
+
+/* Al-Taj exercise */
+function tajHTML(){
+  return `<div class="card" id="taj"><h3>Comprehensive exercise: Al-Taj Building Maintenance</h3>
+  <p>For each transaction: think first → press "Analysis" → then "Entry". When the journal is done, post to the ledger and then show the trial balance.</p>
+  <div id="tajList">${TAJ.map((t,i)=>`<div class="step" data-k="${i}"><span class="no">${i+1}</span><div><div>${t.s}</div><div class="btns" style="margin-top:6px"><button class="b tw">Analysis</button><button class="b te">Entry</button></div><div class="tA" hidden><div class="why">${t.w}</div></div><div class="tE" hidden>${J(t.e)}</div></div></div>`).join('')}</div>
+  <div class="btns"><button class="b" id="tajAll">Show all entries</button><button class="b p" id="tajPost">2. Post to the ledger and balance →</button><button class="b a" id="tajTB" disabled>3. Trial balance →</button></div>
+  <div id="tajLed"></div><div id="tajTBx"></div></div>`;}
+
+/* equation tracker */
+let eqI=0;
+function eqHTML(){return `<div class="card"><h3>Run the accounting equation</h3><p>Press "Next transaction" and watch each side change — the equation always stays balanced.</p>
+<div class="eqt"><div id="eA"><span>Assets</span><b>0</b></div><div id="eL"><span>Liabilities</span><b>0</b></div><div id="eE"><span>Owner's equity</span><b>0</b></div></div>
+<div id="eqS" class="why">Start with the first transaction.</div>
+<div class="btns"><button class="b p" id="eqN">Next transaction →</button><button class="b" id="eqR">Reset</button></div></div>`}
+function eqDraw(){let A=0,L=0,E=0;for(let i=0;i<eqI;i++){A+=EQ[i].A;L+=EQ[i].L;E+=EQ[i].E}
+  const set=(id,v,d)=>{const el=$('#'+id);el.querySelector('b').innerHTML=N(v);el.classList.toggle('chg',!!d)};
+  const x=EQ[eqI-1]||{};set('eA',A,x.A);set('eL',L,x.L);set('eE',E,x.E);
+  const sg=v=>v>0?'+'+f(v):v<0?'−'+f(-v):'no effect';
+  $('#eqS').innerHTML=eqI?`<b>Transaction ${eqI}:</b> ${x.s}<br>Assets ${sg(x.A)} | Liabilities ${sg(x.L)} | Equity ${sg(x.E)}${x.n?' — '+x.n:''}<br><b>Check:</b> ${N(A)} = ${N(L)} + ${N(E)} ✓`:'Start with the first transaction.';
+  $('#eqN').disabled=eqI>=EQ.length;}
+
+/* journal trainer */
+let trI=-1,trN=0,trOk=0;
+function trainerHTML(){const o=ACC.map(a=>`<option>${a}</option>`).join('');
+  return `<div class="card"><h3>Journal entry trainer</h3><p>Read the transaction and choose the account to debit and the account to credit. Random transactions from all units — repeat until you are fast.</p>
+  <div class="tx" id="trT"></div>
+  <div class="tr"><label><span class="dr">Debit</span><select id="trD"><option value="">— choose —</option>${o}</select></label><label><span class="cr">Credit</span><select id="trC"><option value="">— choose —</option>${o}</select></label></div>
+  <div class="res" id="trR" aria-live="polite"></div>
+  <div class="btns"><button class="b p" id="trChk">Check</button><button class="b" id="trNx">Another transaction</button><span style="align-self:center;color:var(--mut)" id="trS"></span></div></div>`}
+function newTr(){let n;do{n=Math.floor(Math.random()*TR.length)}while(n===trI&&TR.length>1);trI=n;
+  $('#trT').textContent=TR[n][0];$('#trD').value='';$('#trC').value='';$('#trR').innerHTML='';$('#trS').textContent=trN?`${trOk} of ${trN} correct`:''}
+function chkTr(){const d=$('#trD').value,c=$('#trC').value,t=TR[trI];
+  if(!d||!c){$('#trR').innerHTML='Choose both sides first.';return}
+  const ok=d===t[1]&&c===t[2];trN++;if(ok)trOk++;
+  $('#trR').innerHTML=ok?`<span style="color:var(--ok)">✓ Correct!</span> ${t[1]==='No entry'?'Not a financial transaction.':`${t[1]} Dr / ${t[2]} Cr`}`
+   :`<span class="cr">✗ Not quite.</span> Correct: ${t[1]==='No entry'?'No entry — not a measurable financial transaction.':`<span class="dr">${t[1]} Dr</span> / <span class="cr">${t[2]} Cr</span>`}`;
+  $('#trS').textContent=`${trOk} of ${trN} correct`}
+
+/* unit quiz */
+let qs={};
+function quizHTML(u){qs={n:0,ok:0};
+  return `<div class="card"><div class="score"><span>${u.quiz.length} questions — true/false and multiple choice</span><span>Score: <b id="qS">0 / 0</b></span></div>
+  ${u.quiz.map((q,i)=>{const o=q.tf?['True','False']:q.o;
+    return `<div class="q" data-q="${i}"><div class="qt">${i+1}. ${q.q} <small>${q.tf?'(true or false)':''}</small></div><div class="opts ${q.tf?'tf':''}">${o.map((x,j)=>`<button class="opt" data-o="${j}">${q.tf?x:'a b c d'.split(' ')[j]+') '+x}</button>`).join('')}</div><div class="why" hidden></div></div>`}).join('')}
+  <div class="btns"><button class="b" id="qRe">Retake the quiz</button></div></div>`}
+function answer(btn){
+  if(!btn.closest('.q'))return;
+  const qd=btn.closest('.q'),q=U[cur].quiz[+qd.dataset.q],j=+btn.dataset.o;
+  if(qd.dataset.done)return;qd.dataset.done=1;
+  const bs=qd.querySelectorAll('.opt');bs.forEach(b=>b.disabled=true);
+  bs[q.a].classList.add('good');if(j!==q.a)bs[j].classList.add('bad');
+  qs.n++;if(j===q.a)qs.ok++;
+  const w=qd.querySelector('.why');w.hidden=false;w.innerHTML=(j===q.a?'<b style="color:var(--ok)">Correct. </b>':'<b class="cr">Correct answer: '+(q.tf?(q.a?'False':'True'):bs[q.a].textContent)+'. </b>')+q.w;
+  $('#qS').textContent=`${qs.ok} / ${qs.n}`;
+  if(qs.n===U[cur].quiz.length){const s=store.get('acc-q-en',{}),old=s[cur];if(!old||qs.ok>old.best)s[cur]={best:qs.ok,of:qs.n};store.set('acc-q-en',s);
+    w.insertAdjacentHTML('afterend',`<div class="tip" style="margin-top:12px"><b>Done! Your score: ${qs.ok} of ${qs.n}.</b> ${qs.ok/qs.n>=.95?'Excellent — you reached the 95% mastery level required by the course.':'The course requires 95% mastery. Review the summary for the questions you missed and try again.'}</div>`)}
+}
+
+document.addEventListener('click',ev=>{
+  const z=ev.target.closest('.zoom');if(z){const i=document.getElementById(z.dataset.img);$('#lbi').src=i.src;$('#lbi').alt=i.alt;$('#lb').hidden=false;$('#lbx').focus();return}
+  if(ev.target.closest('#lbx')||ev.target.id==='lb'){$('#lb').hidden=true;return}
+  const s=ev.target.closest('[data-scroll]');if(s){ev.preventDefault();ev.stopImmediatePropagation();try{document.getElementById(s.dataset.scroll).scrollIntoView({behavior:'smooth'})}catch(e){}}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#lb'))$('#lb').hidden=true});
+
+/* posting trainer */
+let pst={};
+function postHTML(){return `<div class="card"><h3>Posting trainer</h3><p>Here is a journal entry. Post the requested account: choose the <b>side</b>, then the <b>description</b>.</p>
+<div id="psJ"></div><div class="tx" id="psQ" style="margin:12px 0"></div>
+<div class="tr"><div><b>1) Which side?</b><div class="opts tf" id="psS" style="margin-top:6px"><button class="opt" data-ps="d">Debit side</button><button class="opt" data-ps="c">Credit side</button></div></div>
+<div><b>2) What goes in the description?</b><div class="opts" id="psB" style="margin-top:6px"></div></div></div>
+<div class="why" id="psR" hidden></div>
+<div class="btns"><button class="b p" id="psN">Another entry</button><span style="align-self:center;color:var(--mut)" id="psC"></span></div></div>`}
+function newPost(){const e=PE[Math.floor(Math.random()*PE.length)],all=[...e.dr.map(x=>[x,'d']),...e.cr.map(x=>[x,'c'])],[acc,side]=all[Math.floor(Math.random()*all.length)];
+ const other=side==='d'?e.cr:e.dr,on=other.length>1?'Sundries':other[0][0];
+ const right=(side==='d'?'To ':'By ')+on;
+ const opts=[right,(side==='d'?'By ':'To ')+on,(side==='d'?'To ':'By ')+acc[0],(side==='d'?'By ':'To ')+acc[0]].sort(()=>Math.random()-.5);
+ pst={side,right,acc:acc[0],amt:acc[1],s:null,b:null,done:0,n:pst.n||0,ok:pst.ok||0};
+ $('#psJ').innerHTML=J({d:'',dr:e.dr,cr:e.cr,note:'Journal entry'});
+ $('#psQ').innerHTML=`Post the <b>${acc[0]} account</b> (amount ${N(acc[1])})`;
+ $('#psB').innerHTML=opts.map(o=>`<button class="opt" data-pb="${o}">${o}</button>`).join('');
+ document.querySelectorAll('#psS .opt').forEach(b=>{b.disabled=false;b.className='opt';b.style.outline=''});
+ $('#psR').hidden=true;$('#psC').textContent=pst.n?`${pst.ok} of ${pst.n} correct`:'';}
+function chkPost(){if(pst.s==null||pst.b==null||pst.done)return;pst.done=1;pst.n++;
+ const okS=pst.s===pst.side,okB=pst.b===pst.right;if(okS&&okB)pst.ok++;
+ document.querySelectorAll('#psS .opt').forEach(b=>{b.disabled=true;if(b.dataset.ps===pst.side)b.classList.add('good');else if(b.dataset.ps===pst.s)b.classList.add('bad')});
+ document.querySelectorAll('#psB .opt').forEach(b=>{b.disabled=true;if(b.dataset.pb===pst.right)b.classList.add('good');else if(b.dataset.pb===pst.b)b.classList.add('bad')});
+ const sn=pst.side==='d'?'debited':'credited',sd=pst.side==='d'?'debit':'credit';
+ $('#psR').hidden=false;$('#psR').innerHTML=(okS&&okB?'<b style="color:var(--ok)">✓ Correct posting! </b>':'<b class="cr">Check this: </b>')+`${pst.acc} was <b>${sn}</b> in the entry → it goes to the <b>${sd} side</b>, and the description is the other account with «${pst.side==='d'?'To':'By'}»: <b>${pst.right}</b>.`;
+ $('#psC').textContent=`${pst.ok} of ${pst.n} correct`;}
+document.addEventListener('click',ev=>{const s=ev.target.closest('[data-ps]'),b=ev.target.closest('[data-pb]');
+ if(s&&!pst.done){pst.s=s.dataset.ps;document.querySelectorAll('#psS .opt').forEach(x=>x.style.outline=x===s?'3px solid var(--acc)':'');chkPost();ev.stopImmediatePropagation();return}
+ if(b&&!pst.done){pst.b=b.dataset.pb;document.querySelectorAll('#psB .opt').forEach(x=>x.style.outline=x===b?'3px solid var(--acc)':'');chkPost();ev.stopImmediatePropagation();return}
+ if(ev.target.closest('#psN')){newPost();ev.stopImmediatePropagation()}},true);
+
+/* ---------- videos ---------- */
+const VD=window.VDATA||{};const VPATH=window.VPATH||'v/';const vpos=n=>VD['p'+n]?'data:image/jpeg;base64,'+VD['p'+n]:(window.VPOS||'v/')+n+'.jpg';
+const vcard=v=>`<figure class="vc"><video controls playsinline webkit-playsinline preload="metadata" poster="${vpos(v[0])}" data-v="${v[0]}"></video><figcaption>${v[1]}</figcaption></figure>`;
+const VBLOB={};
+function vurl(n){if(VBLOB[n])return VBLOB[n];const b64=VD['m'+n];if(!b64)return VPATH+n+'.mp4';
+ try{const bin=atob(b64),len=bin.length,u8=new Uint8Array(len);for(let i=0;i<len;i++)u8[i]=bin.charCodeAt(i);VBLOB[n]=URL.createObjectURL(new Blob([u8],{type:'video/mp4'}))}catch(e){VBLOB[n]=VPATH+n+'.mp4'}
+ return VBLOB[n]}
+function vfail(v){const c=v.closest('.card,.wrap');const n=c&&c.querySelector('.vnote');if(n)n.hidden=false}
+function hydrateVids(root){(root||document).querySelectorAll('video[data-v]:not([src])').forEach(v=>{v.addEventListener('error',()=>vfail(v));v.src=vurl(v.dataset.v);try{v.load()}catch(e){}})}
+new MutationObserver(()=>hydrateVids()).observe(document.body,{childList:true,subtree:true});
+function vidsHTML(u){const L=VIDS.filter(v=>v[2]===u);if(!L.length)return'';return `<div class="card"><h3>Watch the visual explanation</h3><p style="color:var(--mut)">${L.length>1?'Short silent videos':'A short silent video'} explaining this unit step by step.</p><p class="vnote" hidden>The video cannot play in a file preview. Open the site in a browser (Safari or Chrome) to watch it.</p><div class="vrow">${L.map(vcard).join('')}</div></div>`}
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+
+/* ---------- Final exam ---------- */
+const FS={units:[0,1,2,3,4],n:20,time:0,mode:'review'};
+let FX=null,FT=null;
+const BANK=()=>[...U.flatMap((u,i)=>u.quiz.map((q,j)=>({...q,u:i,id:i+'-'+j}))),...EXTRA.map((q,j)=>({...q,id:'x'+j}))];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const short=t=>t.split(':')[0];
+function poolSize(){return BANK().filter(q=>FS.units.includes(q.u)).length}
+function renderFinal(){clearInterval(FT);FX=null;
+  const max=poolSize();FS.n=Math.min(Math.max(FS.n,1),Math.max(max,1));
+  const best=store.get('acc-final-en',null);
+  $('#fx').innerHTML=`<div class="card fset">
+  <div><h3>1) Units</h3><div class="chips">${U.map((u,i)=>`<label class="chk"><input type="checkbox" data-fu="${i}" ${FS.units.includes(i)?'checked':''}>Unit ${i+1}: ${short(u.t)}</label>`).join('')}</div></div>
+  <div><h3>2) Number of questions: <span class="nq" id="fnv">${FS.n}</span> <small style="color:var(--mut);font-weight:400">of ${max} available</small></h3><input type="range" id="fn" min="${Math.min(5,max)||1}" max="${max||1}" value="${FS.n}" ${max?'':'disabled'} aria-label="Number of questions"></div>
+  <div><h3>3) Time</h3><div class="seg" id="ftime">${[[0,'No limit'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min']].map(([v,l])=>`<button data-ft="${v}" aria-pressed="${FS.time==v}">${l}</button>`).join('')}</div></div>
+  <div><h3>4) Mode</h3><div class="modes"><button class="mode" data-fm="review" aria-pressed="${FS.mode=='review'}"><b>Review</b><span>The correct answer and explanation appear after every question</span></button><button class="mode" data-fm="exam" aria-pressed="${FS.mode=='exam'}"><b>Exam</b><span>Answer everything; the score and corrections appear at the end</span></button></div></div>
+  <div class="btns" style="margin:0"><button class="b a" id="fgo" ${max?'':'disabled'}>Start the ${FS.mode=='exam'?'exam':'review'} →</button>${best?`<span style="align-self:center;color:var(--mut)">Your best: ${best.ok} of ${best.n} (${Math.round(best.ok/best.n*100)}%)</span>`:''}</div>
+  ${max?'':'<p class="cr">Choose at least one unit.</p>'}</div>`;}
+function startFinal(){const pool=BANK().filter(q=>FS.units.includes(q.u));
+  const by=FS.units.map(u=>shuf(pool.filter(q=>q.u===u)));let pick=[];let k=0;
+  while(pick.length<FS.n&&by.some(a=>a.length)){const a=by[k%by.length];if(a.length)pick.push(a.pop());k++}
+  FX={qs:shuf(pick),ans:{},i:0,mode:FS.mode,end:FS.time?Date.now()+FS.time*60000:0,done:false};
+  clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ();}
+function tick(){if(!FX||FX.done)return clearInterval(FT);const left=(FX.end-Date.now())/1000;const el=$('#ftm');if(el){el.textContent=mmss(left);el.classList.toggle('low',left<60)}if(left<=0)finishFinal(true)}
+function drawQ(){const q=FX.qs[FX.i],a=FX.ans[FX.i],rev=FX.mode==='review'&&a!=null;
+  const o=q.tf?['True','False']:q.o,L='a b c d'.split(' ');
+  const answered=Object.keys(FX.ans).length;
+  $('#fx').innerHTML=`<div class="fbar"><span>Question ${FX.i+1} of ${FX.qs.length} · answered ${answered}</span>${FX.end?`<span class="tm" id="ftm">${mmss((FX.end-Date.now())/1000)}</span>`:''}<span>${FX.mode==='review'?'Review':'Exam'}</span></div>
+  <div class="card qcard"><span class="unitag">Unit ${q.u+1}: ${short(U[q.u].t)}${q.tf?' · true or false':''}</span><div class="qq">${q.q}</div>
+  <div class="opts ${q.tf?'tf':''}">${o.map((x,j)=>{let c='';if(rev){if(j===q.a)c='good';else if(j===a)c='bad'}else if(a===j)c='sel';return `<button class="opt ${c}" data-fa="${j}" ${rev?'disabled':''}>${q.tf?x:L[j]+') '+x}</button>`}).join('')}</div>
+  ${rev?`<div class="why"><b style="color:${a===q.a?'var(--ok)':'var(--cr)'}">${a===q.a?'Correct. ':'Correct answer: '+(q.tf?(q.a?'False':'True'):o[q.a])+'. '}</b>${q.w}</div>`:''}
+  <div class="btns"><button class="b" id="fprev" ${FX.i?'':'disabled'}>← Previous</button>${FX.i<FX.qs.length-1?`<button class="b p" id="fnext">Next →</button>`:''}<button class="b a" id="fend">${FX.mode==='exam'?'Submit the exam':'Finish and see results'}</button></div></div>
+  <div class="card"><h3 style="font-size:16px">Questions</h3><div class="dots">${FX.qs.map((qq,j)=>{const aa=FX.ans[j];let c=aa!=null?'ans':'';if(FX.mode==='review'&&aa!=null)c=aa===qq.a?'ok':'no';return `<button class="${c} ${j===FX.i?'cur':''}" data-fj="${j}" aria-label="Question ${j+1}">${j+1}</button>`}).join('')}</div></div>`;}
+function finishFinal(timeout){if(!FX||FX.done)return;
+  const un=FX.qs.length-Object.keys(FX.ans).length;
+  if(!timeout&&un&&!FX.confirm){FX.confirm=1;const b=$('#fend');if(b){b.textContent=`${un} unanswered — press again to submit`;}return}
+  FX.done=true;clearInterval(FT);
+  const ok=FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,n=FX.qs.length,pc=Math.round(ok/n*100);
+  const best=store.get('acc-final-en',null);if(!best||ok/n>best.ok/best.n)store.set('acc-final-en',{ok,n});
+  const per=[...new Set(FX.qs.map(q=>q.u))].sort().map(u=>{const qs=FX.qs.map((q,j)=>[q,j]).filter(([q])=>q.u===u);const k=qs.filter(([q,j])=>FX.ans[j]===q.a).length;return [u,k,qs.length]});
+  const wrong=FX.qs.map((q,j)=>[q,j]).filter(([q,j])=>FX.ans[j]!==q.a);
+  const msg=pc>=95?'Excellent! You reached the 95% mastery level required by the course.':pc>=75?'Good result. Review the questions you missed and aim for 95%.':'You need more review. Go back to the summaries of your weakest units below, then retake the exam.';
+  $('#fx').innerHTML=`<div class="card res-top">${timeout?'<p class="cr" style="font-weight:700">Time is up ⏱</p>':''}<div class="big">${pc}%</div><p style="font-size:18px;margin:6px 0">${ok} correct out of ${n}</p><p style="color:var(--mut)">${msg}</p>
+   <div class="btns" style="justify-content:center"><button class="b a" id="fagain">New exam, same settings</button>${wrong.length?`<button class="b p" id="fwrong">Retry wrong answers (${wrong.length})</button>`:''}<button class="b" id="fset">Change settings</button></div></div>
+  <div class="card"><h3>Your result by unit</h3><div class="ubars">${per.map(([u,k,t])=>`<div><span>Unit ${u+1}: ${short(U[u].t)}</span><span class="num" style="text-align:right">${k} / ${t}</span><span class="m"><i style="width:${k/t*100}%"></i></span></div>`).join('')}</div></div>
+  <div class="card"><h3>Corrections</h3>${FX.qs.map((q,j)=>{const a=FX.ans[j],o=q.tf?['True','False']:q.o,good=a===q.a;return `<div class="rv"><div><span class="s ${good?'ok':'no'}">${good?'✓':'✗'} ${j+1}.</span> ${q.q}</div><div style="font-size:15px;margin-top:4px">${a==null?'<span class="cr">Not answered</span>':`Your answer: <b class="${good?'':'cr'}">${o[a]}</b>`}${good?'':` · Correct: <b style="color:var(--ok)">${o[q.a]}</b>`}</div>${good?'':`<div class="why">${q.w}</div>`}</div>`}).join('')}</div>`;
+  FX.wrong=wrong.map(([q])=>q);try{$('#v-final').scrollIntoView()}catch(e){}}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-fu]');if(c){const u=+c.dataset.fu;FS.units=c.checked?[...new Set([...FS.units,u])].sort():FS.units.filter(x=>x!==u);renderFinal()}});
+document.addEventListener('input',e=>{if(e.target.id==='fn'){FS.n=+e.target.value;$('#fnv').textContent=FS.n}});
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t||!t.closest('#v-final'))return;
+  if(t.dataset.ft!=null){FS.time=+t.dataset.ft;renderFinal();return}
+  if(t.dataset.fm){FS.mode=t.dataset.fm;renderFinal();return}
+  if(t.id==='fgo'||t.id==='fagain'){startFinal();try{$('#v-final').scrollIntoView()}catch(e){}return}
+  if(t.id==='fset'){renderFinal();return}
+  if(t.id==='fwrong'){const w=FX.wrong;FX={qs:shuf(w),ans:{},i:0,mode:FX.mode,end:FS.time?Date.now()+FS.time*60000:0,done:false};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ();return}
+  if(!FX||FX.done)return;
+  if(t.dataset.fa!=null){if(FX.mode==='review'&&FX.ans[FX.i]!=null)return;FX.ans[FX.i]=+t.dataset.fa;FX.confirm=0;drawQ();return}
+  if(t.dataset.fj!=null){FX.i=+t.dataset.fj;drawQ();return}
+  if(t.id==='fnext'){FX.i++;drawQ();return}
+  if(t.id==='fprev'){FX.i--;drawQ();return}
+  if(t.id==='fend'){finishFinal(false);return}
+});
+
+/* ---------- Certification practice ---------- */
+function cqStart(el){const k=el.dataset.cq,D=CQ[k];const L='a b c d'.split(' ');el.dataset.n='0';el.dataset.ok='0';
+ el.innerHTML=`<div class="sc"><span>Practice questions: ${D.t}</span><span>Score: <span class="cqs">0 / 0</span></span></div>`+D.q.map((q,i)=>`<div class="qi" data-i="${i}"><div class="qt2">${i+1}. ${q.q}</div><div class="opts">${q.o.map((x,j)=>`<button class="opt cqo" data-j="${j}">${L[j]}) ${x}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('')+`<div class="btns"><button class="b cqr">Restart</button><button class="b cqx">Hide questions</button></div>`}
+function cqIdle(el){el.innerHTML=`<button class="b p cqgo">Test yourself: 10 practice questions →</button>`}
+document.querySelectorAll('.cqz').forEach(cqIdle);
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const box=t.closest('.cqz');if(!box)return;ev.stopImmediatePropagation();
+ if(t.classList.contains('cqgo')||t.classList.contains('cqr')){cqStart(box);return}
+ if(t.classList.contains('cqx')){cqIdle(box);box.scrollIntoView({block:'nearest'});return}
+ if(t.classList.contains('cqo')){const qi=t.closest('.qi');if(qi.dataset.done)return;qi.dataset.done=1;const q=CQ[box.dataset.cq].q[+qi.dataset.i],j=+t.dataset.j;
+  const bs=qi.querySelectorAll('.cqo');bs.forEach(b=>b.disabled=true);bs[q.a].classList.add('good');if(j!==q.a)bs[j].classList.add('bad');
+  const n=+box.dataset.n+1,ok=+box.dataset.ok+(j===q.a?1:0);box.dataset.n=n;box.dataset.ok=ok;box.querySelector('.cqs').textContent=ok+' / '+n;
+  const w=qi.querySelector('.why');w.hidden=false;w.innerHTML=(j===q.a?'<b style="color:var(--ok)">Correct. </b>':'<b class="cr">Correct: '+q.o[q.a]+'. </b>')+q.w;
+  if(n===10)w.insertAdjacentHTML('afterend',`<div class="tip" style="margin-top:10px"><b>Your score: ${ok} of 10.</b> ${ok>=6?'You passed the usual 60% mark in this practice.':'SOCPA exams usually require 60% — review the questions you missed.'}</div>`)}
+},true);
+/* ---------- Dark / light ---------- */
+function isDark(){const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function syncThm(){const d=isDark();document.documentElement.classList.toggle('isdark',d);$('#thmT').textContent=d?'فاتح':'داكن'}
+$('#thm').addEventListener('click',()=>{const n=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('acc-theme',n)}catch(e){}syncThm()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncThm)}catch(e){}
+new MutationObserver(syncThm).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+syncThm();
+/* ---------- Events ---------- */
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button,a[data-go],[data-u],[data-go]');if(!t)return;
+  if(t.dataset.go){ev.preventDefault();go(t.dataset.go);return}
+  if(t.dataset.u&&!t.classList.contains('stab')){go('unit-'+t.dataset.u);return}
+  if(t.dataset.t){curTab=t.dataset.t;renderUnit();try{$('#v-unit').scrollIntoView()}catch(e){}return}
+  const ex=t.closest('.ex');
+  if(ex){if(t.classList.contains('nx'))exStep(ex);else if(t.classList.contains('al'))exStep(ex,1);else if(t.classList.contains('rs')){ex.querySelector('.steps').innerHTML='';ex.querySelector('.ent').hidden=true;const n=ex.querySelector('.nx');n.disabled=false;n.textContent='First step →'}return}
+  if(t.classList.contains('tw')){t.closest('.step').querySelector('.tA').hidden=false;return}
+  if(t.classList.contains('te')){const s=t.closest('.step');s.querySelector('.tA').hidden=false;s.querySelector('.tE').hidden=false;return}
+  if(t.id==='tajAll'){document.querySelectorAll('#tajList .tA,#tajList .tE').forEach(x=>x.hidden=false);return}
+  if(t.id==='tajPost'){const L=ledger(TAJ.map(x=>x.e));$('#tajLed').innerHTML=`<h3 style="margin-top:16px">Ledger accounts after posting and balancing</h3><p>Note: each debit in the journal was posted to the debit side with "To + the other account". The balance (highlighted) is the figure that completes the smaller side.</p><div class="tacc">${L.map(Tacc).join('')}</div>`;$('#tajTB').disabled=false;$('#tajLed').scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='tajTB'){const L=ledger(TAJ.map(x=>x.e));$('#tajTBx').innerHTML=`<h3 style="margin-top:16px">Trial balance — Al-Taj</h3>${TB(L,'Trial balance at year end')}<div class="tip">The trial balance agrees (465,000 = 465,000). Accounts Payable does not appear because it is <b>closed</b>: fully paid.</div>`;$('#tajTBx').scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='eqN'){if(eqI<EQ.length){eqI++;eqDraw()}return}
+  if(t.id==='eqR'){eqI=0;eqDraw();return}
+  if(t.id==='trChk'){chkTr();return}
+  if(t.id==='trNx'){newTr();return}
+  if(t.classList.contains('opt')){answer(t);return}
+  if(t.id==='qRe'){renderUnit();return}
+});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.n[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('unit-'+g.dataset.u)}});
+window.addEventListener('hashchange',()=>route());
+route();
+}
+
+</script>
+</body>
+</html>
