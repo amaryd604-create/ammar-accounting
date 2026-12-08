@@ -81,6 +81,7 @@ html{scroll-padding-top:76px}
     <button class="tab" data-go="about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>عني</button>
     <button class="tab" data-go="course"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>مبادئ المحاسبة</button>
     <button class="tab" data-go="certs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>الشهادات المهنية</button>
+    <button class="tab" data-go="res"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>المصادر</button>
     <button class="tab" data-go="op"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>فرص التدريب</button>
     <button class="tab" data-go="iv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h12v8H8l-5 4z"/><path d="M15 9h6v8l-4-3h-6v-1"/></svg>المقابلات</button>
     <button class="tab" data-go="eng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 13l2.5-6 2.5 6M8.8 11h3.4M15 8v5"/></svg>تعلّم إنجليزي</button>
@@ -506,6 +507,24 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 .soon{display:inline-block;background:var(--gold);color:#0a3d36;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
 </style>
 <style>
+.rsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.rs{display:grid;gap:10px;align-content:start;border-top:4px solid var(--gold)}
+.rs h3{margin:0}.rs p{margin:0;color:var(--mut);line-height:1.8}.rs .b,.rs .soon{justify-self:start}
+.rsic{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center}
+</style>
+<main id="v-res" class="view" hidden>
+<section class="pbar"><div class="wrap">
+  <h1>المصادر</h1>
+  <p>أدوات ونماذج جاهزة تساعدك في رحلتك المهنية، من أول يوم دراسة إلى أول وظيفة. كلها مجانية، وتنضاف لها مصادر جديدة باستمرار.</p>
+</div></section>
+<section class="band"><div class="wrap"><div class="rsg">
+  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg></div><h3>شهادة إتمام أساسيات المحاسبة</h3><p>اجتز الاختبار النهائي الشامل للوحدات الخمس بنسبة 80% أو أعلى، واحصل على شهادة إتمام باسمك تحملها وتشاركها في لينكدإن.</p><button class="b a" data-go="final">ابدأ الاختبار النهائي ←</button></article>
+  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></div><h3>نماذج السيرة الذاتية</h3><p>نماذج Word جاهزة تحملها وتعدلها: محاسب، مساعد مراجع، مراجع خارجي، مراجع داخلي، وأخصائي محتوى محلي.</p><span class="soon">قريباً</span></article>
+  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h12v8H8l-5 4z"/><path d="M15 9h6v8l-4-3h-6v-1"/></svg></div><h3>أسئلة المقابلات الشخصية</h3><p>100 سؤال في 5 قطاعات مع طريقة الإجابة، بالعربي والإنجليزي.</p><button class="b" data-go="iv">افتح الأسئلة ←</button></article>
+  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 13l2.5-6 2.5 6M8.8 11h3.4M15 8v5"/></svg></div><h3>تعلّم إنجليزي</h3><p>دروس قصيرة في الإنجليزي اللي يحتاجه المحاسب، مع أسئلة وشرح بالعربي.</p><button class="b" data-go="eng">ابدأ التعلّم ←</button></article>
+</div></div></section>
+</main>
+<style>
 .trs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
 .trc{display:grid;gap:12px;background:var(--pan);border:1px solid var(--ln);border-top:4px solid var(--gold);border-radius:16px;padding:16px 18px}
 .trh{display:flex;gap:12px;align-items:center}.trh b{display:block;font-size:18px}.trh small{color:var(--acc);font-weight:700}
@@ -582,6 +601,18 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </div></section>
 <section class="band"><div class="wrap" id="eb" style="scroll-margin-top:80px"></div></section>
 </main>
+<style>
+.certrule{display:grid;gap:4px;background:linear-gradient(135deg,#fff6dc,#fdf1d6);border:1px solid #ecd08a;border-radius:14px;padding:14px 16px;margin-bottom:14px;color:#5a4710}
+.certrule b{color:#0a3d36;font-size:16px}
+:root[data-theme=dark] .certrule{background:#2a2614;border-color:#5a4a1c;color:#e9dbb0}:root[data-theme=dark] .certrule b{color:#f3cd6b}
+.certbox{display:flex;gap:16px;align-items:flex-start;border:2px solid var(--gold)}
+.certic{flex:none;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--gold),#f3cd6b);color:#0a3d36;display:grid;place-items:center}
+.certbox h3{margin:0 0 4px}.certbox p{margin:0 0 10px}
+.certform{display:flex;gap:8px;flex-wrap:wrap}
+.certform input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);min-height:44px}
+.certimg{width:100%;border-radius:10px;border:1px solid var(--ln);margin:6px 0 10px;box-shadow:0 10px 30px #0002}
+@media(max-width:560px){.certbox{flex-direction:column}}
+</style>
 <style>
 .fx{display:grid;gap:16px;max-width:860px;margin:0 auto}
 .fset{display:grid;gap:18px}
@@ -735,7 +766,7 @@ select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px so
 <footer class="foot"><div class="wrap fw">
   <a class="fb" href="#about" data-go="about"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#0a3d36" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#0a3d36" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span><b>عمار بن دهيش</b><small>منصة مبادئ المحاسبة</small></span></a>
   <p class="ftag">منصة مجانية تساعد طلاب وخريجي المحاسبة على الفهم والتدريب والاستعداد لسوق العمل.</p>
-  <nav class="fl" aria-label="روابط الموقع"><a href="#course" data-go="course">مبادئ المحاسبة</a><a href="#certs" data-go="certs">الشهادات المهنية</a><a href="#iv" data-go="iv">المقابلات</a><a href="#op" data-go="op">فرص التدريب</a><a href="#eng" data-go="eng">تعلّم إنجليزي</a></nav>
+  <nav class="fl" aria-label="روابط الموقع"><a href="#course" data-go="course">مبادئ المحاسبة</a><a href="#certs" data-go="certs">الشهادات المهنية</a><a href="#iv" data-go="iv">المقابلات</a><a href="#res" data-go="res">المصادر</a><a href="#op" data-go="op">فرص التدريب</a><a href="#eng" data-go="eng">تعلّم إنجليزي</a></nav>
   <div class="soc"><a href="https://www.linkedin.com/in/ammar-bin-yasser-ifrs-lcgpa-6021a9213" target="_blank" rel="noopener" aria-label="لينكدإن"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="https://x.com/amaryd012" target="_blank" rel="noopener" aria-label="إكس"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://www.tiktok.com/@ammar_ifrs" target="_blank" rel="noopener" aria-label="تيك توك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2c.4 2.3 1.9 3.8 4.4 4v3.3c-1.6 0-3.1-.5-4.4-1.4v6.6A6.5 6.5 0 1 1 10 8v3.4a3.1 3.1 0 1 0 3.2 3.1V2z"/></svg></a><a href="mailto:amaryd604@gmail.com" aria-label="الإيميل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
   <div class="cp">© 2026 عمار بن ياسر بن دهيش — جميع الحقوق محفوظة</div>
 </div></footer>
@@ -1170,7 +1201,7 @@ const TR=[
 ];
 
 /* ================= العرض ================= */
-const views=['about','course','certs','unit','final','eng','iv','op'];
+const views=['about','course','certs','unit','final','eng','iv','op','res'];
 let cur=null,curTab='sum';
 function score(i){const s=store.get('acc-q',{});return s[i]}
 function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerHTML=VIDS.map(v=>vcard([v[0],`<span class="vu">الوحدة ${v[2]+1}</span>${v[1]}`])).join('');
@@ -1201,6 +1232,7 @@ function route(force){
   else if(h==='eng'||h==='eng-learn'){renderEng();show('eng')}
   else if(h==='iv'){renderIV();show('iv')}
   else if(h==='op')show('op');
+  else if(h==='res')show('res');
   else if(h==='course-en'){try{location.href='en.html#course'}catch(e){}}
   else if(h==='final'||h==='unit-6'){renderFinal();show('final')}
   else show('about');
@@ -1414,7 +1446,7 @@ function poolSize(){return BANK().filter(q=>FS.units.includes(q.u)).length}
 function renderFinal(){clearInterval(FT);FX=null;
   const max=poolSize();FS.n=Math.min(Math.max(FS.n,1),Math.max(max,1));
   const best=store.get('acc-final',null);
-  $('#fx').innerHTML=`<div class="card fset">
+  $('#fx').innerHTML=certRuleHTML()+`<div class="card fset">
   <div><h3>1) الوحدات</h3><div class="chips">${U.map((u,i)=>`<label class="chk"><input type="checkbox" data-fu="${i}" ${FS.units.includes(i)?'checked':''}>الوحدة ${i+1}: ${u.t.split(':')[0]}</label>`).join('')}</div></div>
   <div><h3>2) عدد الأسئلة: <span class="nq" id="fnv">${FS.n}</span> <small style="color:var(--mut);font-weight:400">من ${max} متاح</small></h3><input type="range" id="fn" min="${Math.min(5,max)||1}" max="${max||1}" value="${FS.n}" ${max?'':'disabled'} aria-label="عدد الأسئلة"></div>
   <div><h3>3) الوقت</h3><div class="seg" id="ftime">${[[0,'بدون وقت'],[5,'5 دقائق'],[10,'10 دقائق'],[15,'15 دقيقة'],[20,'20 دقيقة'],[30,'30 دقيقة']].map(([v,l])=>`<button data-ft="${v}" aria-pressed="${FS.time==v}">${l}</button>`).join('')}</div></div>
@@ -1448,6 +1480,7 @@ function finishFinal(timeout){if(!FX||FX.done)return;
   const msg=pc>=95?'ممتاز! وصلت مستوى الإتقان المطلوب في الحقيبة (95%).':pc>=75?'نتيجة جيدة. راجع الأسئلة اللي أخطأت فيها وحاول توصل 95%.':'تحتاج مراجعة. ارجع لملخص الوحدات الأضعف تحت ثم أعد الاختبار.';
   $('#fx').innerHTML=`<div class="card res-top">${timeout?'<p class="cr" style="font-weight:700">انتهى الوقت ⏱</p>':''}<div class="big">${pc}%</div><p style="font-size:18px;margin:6px 0">${ok} إجابة صحيحة من ${n}</p><p style="color:var(--mut)">${msg}</p>
    <div class="btns" style="justify-content:center"><button class="b a" id="fagain">اختبار جديد بنفس الإعدادات</button>${wrong.length?`<button class="b p" id="fwrong">أعد الأسئلة الخاطئة (${wrong.length})</button>`:''}<button class="b" id="fset">تغيير الإعدادات</button></div></div>
+  ${certEligible()&&pc>=CERT_PASS?certBoxHTML(pc):(certEligible()?`<div class="card certrule"><b>باقي لك شوي على الشهادة</b><span>تحتاج ${CERT_PASS}% أو أعلى. راجع الأسئلة الخاطئة وأعد الاختبار.</span></div>`:'')}
   <div class="card"><h3>نتيجتك في كل وحدة</h3><div class="ubars">${per.map(([u,k,t])=>`<div><span>الوحدة ${u+1}: ${U[u].t.split(':')[0]}</span><span class="num" style="text-align:left">${k} / ${t}</span><span class="m"><i style="width:${k/t*100}%"></i></span></div>`).join('')}</div></div>
   <div class="card"><h3>التصحيح</h3>${FX.qs.map((q,j)=>{const a=FX.ans[j],o=q.tf?['صح','خطأ']:q.o,good=a===q.a;return `<div class="rv"><div><span class="s ${good?'ok':'no'}">${good?'✓':'✗'} ${j+1}.</span> ${q.q}</div><div style="font-size:15px;margin-top:4px">${a==null?'<span class="cr">ما جاوبت</span>':`إجابتك: <b class="${good?'':'cr'}">${o[a]}</b>`}${good?'':` · الصحيحة: <b style="color:var(--ok)">${o[q.a]}</b>`}</div>${good?'':`<div class="why">${q.w}</div>`}</div>`}).join('')}</div>`;
   FX.wrong=wrong.map(([q])=>q);try{$('#v-final').scrollIntoView()}catch(e){}}
@@ -1732,6 +1765,64 @@ const TRAINEES=[
  const LI='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>';
  const LK=t=>/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(t.u)?`<a class="trli" href="${escH(t.u)}" target="_blank" rel="noopener" aria-label="لينكدإن — ${escH(t.n)}" title="لينكدإن">${LI}</a>`:'';
  el.innerHTML=TRAINEES.map((t,i)=>`<article class="trc"><div class="trh"><span class="av">${i+1}</span><div><b>${escH(t.n)}</b>${t.r?`<small>${escH(t.r)}</small>`:''}</div></div>${t.k&&t.k.length?`<div class="trk"><span class="trl">محاور التدريب:</span>${t.k.map(x=>`<span>${escH(x)}</span>`).join('')}</div>`:''}${LK(t)}</article>`).join('')})();
+/* ================= شهادة الإتمام ================= */
+const CERT_MIN_Q=30,CERT_PASS=80;
+function certEligible(){return FX&&FX.mode==='exam'&&FS.units.length===5&&FX.qs.length>=CERT_MIN_Q}
+function certRuleHTML(){return `<div class="certrule"><b>شهادة إتمام أساسيات المحاسبة</b><span>اختر الوحدات الخمس، و${CERT_MIN_Q} سؤالاً أو أكثر، ونوع «اختبار»، واحصل على ${CERT_PASS}% أو أعلى، وتطلع لك شهادة إتمام باسمك تحملها وتشاركها.</span></div>`}
+function certBoxHTML(pc){const c=store.get('acc-cert',null);
+  return `<div class="card certbox"><div class="certic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg></div><div>
+  <h3>مبروك! تستحق شهادة إتمام أساسيات المحاسبة</h3><p>اكتب اسمك كما تحب يظهر في الشهادة، ثم حمّلها وشاركها في لينكدإن.</p>
+  <div class="certform"><input id="certName" maxlength="40" placeholder="الاسم الكامل" value="${c?escH(c.name):''}" aria-label="الاسم في الشهادة"><button class="b a" id="certMake" data-pc="${pc}">أصدر الشهادة</button></div>
+  <p class="qp" id="certMsg" role="status"></p><div id="certOut"></div></div></div>`}
+async function certDraw(name,pc,dateStr,id){
+  try{await Promise.all(['800 64px Tajawal','700 40px Tajawal','500 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f,'عربي')))}catch(e){}
+  const W=2000,H=1414,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#fbf8f0';g.fillRect(0,0,W,H);
+  // إطار
+  g.fillStyle='#0a3d36';g.fillRect(0,0,W,40);g.fillRect(0,H-40,W,40);g.fillRect(0,0,40,H);g.fillRect(W-40,0,40,H);
+  g.strokeStyle='#d9a52c';g.lineWidth=6;g.strokeRect(70,70,W-140,H-140);g.lineWidth=2;g.strokeRect(88,88,W-176,H-176);
+  // زخرفة الزوايا
+  g.fillStyle='#d9a52c';[[88,88],[W-88,88],[88,H-88],[W-88,H-88]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,12,0,Math.PI*2);g.fill()});
+  // الشعار
+  const logo=new Image();logo.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#g)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#0a3d36" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#0a3d36" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg>');
+  await new Promise(r=>{logo.onload=r;logo.onerror=r});try{g.drawImage(logo,W/2-70,150,140,140)}catch(e){}
+  g.direction='rtl';g.textAlign='center';g.textBaseline='alphabetic';
+  g.fillStyle='#0a3d36';g.font='800 44px Tajawal, sans-serif';g.fillText('منصة عمار بن دهيش لمبادئ المحاسبة',W/2,350);
+  g.fillStyle='#b8860b';g.font='800 104px Tajawal, sans-serif';g.fillText('شهادة إتمام',W/2,500);
+  g.fillStyle='#3d4f4b';g.font='500 38px "IBM Plex Sans Arabic", Tajawal, sans-serif';g.fillText('تشهد المنصة بإتمام',W/2,610);
+  let fs=96;g.font=`800 ${fs}px Tajawal, sans-serif`;while(g.measureText(name).width>W-500&&fs>50){fs-=4;g.font=`800 ${fs}px Tajawal, sans-serif`}
+  g.fillStyle='#0a3d36';g.fillText(name,W/2,740);
+  g.strokeStyle='#d9a52c';g.lineWidth=3;g.beginPath();g.moveTo(W/2-420,780);g.lineTo(W/2+420,780);g.stroke();
+  g.fillStyle='#3d4f4b';g.font='500 40px "IBM Plex Sans Arabic", Tajawal, sans-serif';
+  g.fillText('برنامج أساسيات المحاسبة المالية بوحداته الخمس',W/2,870);
+  g.fillText(`واجتياز الاختبار النهائي الشامل بنسبة \u2066${pc}%\u2069`,W/2,935);
+  // التوقيع والتاريخ
+  g.font='700 34px Tajawal, sans-serif';g.fillStyle='#0a3d36';
+  g.fillText('عمار بن ياسر بن دهيش',W-560,1130);g.fillText(dateStr,560,1130);
+  g.strokeStyle='#9fb5af';g.lineWidth=2;[[W-560],[560]].forEach(([x])=>{g.beginPath();g.moveTo(x-220,1160);g.lineTo(x+220,1160);g.stroke()});
+  g.font='500 28px "IBM Plex Sans Arabic", Tajawal, sans-serif';g.fillStyle='#6b7c78';
+  g.fillText('مؤسس المنصة',W-560,1205);g.fillText('تاريخ الإصدار',560,1205);
+  // ختم
+  g.save();g.translate(W/2,1150);g.fillStyle='#0a3d36';g.beginPath();g.arc(0,0,92,0,Math.PI*2);g.fill();
+  g.strokeStyle='#d9a52c';g.lineWidth=5;g.beginPath();g.arc(0,0,78,0,Math.PI*2);g.stroke();
+  g.fillStyle='#f3cd6b';g.font='800 30px Tajawal, sans-serif';g.fillText('اجتياز',0,-6);g.font='800 40px Tajawal, sans-serif';g.direction='ltr';g.fillText(pc+'%',0,40);g.restore();
+  g.direction='ltr';g.textAlign='center';g.font='500 24px "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif';g.fillStyle='#8a9a96';
+  g.fillText('Certificate No. '+id+'  ·  ammar-accounting.amaryd604.workers.dev',W/2,H-118);
+  g.direction='rtl';g.font='500 22px "IBM Plex Sans Arabic", sans-serif';g.fillText('شهادة إتمام تعليمية من المنصة، وليست شهادة مهنية معتمدة',W/2,H-150);
+  return c}
+async function certMake(btn){const nm=($('#certName').value||'').replace(/\s+/g,' ').trim(),m=$('#certMsg');
+  if(nm.length<3){m.textContent='اكتب اسمك الكامل (3 أحرف على الأقل).';return}
+  btn.disabled=true;m.textContent='جاري تجهيز الشهادة…';
+  const pc=+btn.dataset.pc,old=store.get('acc-cert',null);
+  const id=old&&old.id?old.id:('AA-'+Date.now().toString(36).toUpperCase().slice(-6));
+  const d=new Date(),dateStr=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
+  store.set('acc-cert',{name:nm,pc:Math.max(pc,old&&old.pc||0),id,date:dateStr});
+  try{const cv=await certDraw(nm,Math.max(pc,old&&old.pc||0),dateStr,id);const url=cv.toDataURL('image/png');
+    $('#certOut').innerHTML=`<img class="certimg" src="${url}" alt="شهادة إتمام أساسيات المحاسبة باسم ${escH(nm)}"><div class="btns"><a class="b a" href="${url}" download="شهادة إتمام أساسيات المحاسبة.png" style="text-decoration:none">تحميل الشهادة</a><a class="b" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" style="text-decoration:none">انشرها في لينكدإن</a></div>`;
+    m.textContent='شهادتك جاهزة. حمّلها، ثم ارفعها كصورة في منشور على لينكدإن.'}
+  catch(e){m.textContent='تعذر تجهيز الشهادة على هذا الجهاز. جرّب متصفحاً آخر.'}
+  btn.disabled=false}
+document.addEventListener('click',ev=>{const b=ev.target.closest('#certMake');if(b)certMake(b)});
 /* ---------- الأحداث ---------- */
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('button,a[data-go],[data-u],[data-go]');if(!t)return;
