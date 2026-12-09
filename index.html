@@ -773,7 +773,8 @@ td.n,th.n{text-align:left}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.p{background:#14594f}}
 .b.a{background:var(--acc);border-color:var(--acc);color:#fff}
 .chbox{text-align:center;border:2px solid var(--acc)}
-.sentr{border-top:1px solid var(--ln);padding:12px 0}.sentr:first-of-type{border-top:0}.sh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.sh span,.mut{color:var(--mut);font-size:14px}.sl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp{border:1px solid var(--ln);border-radius:99px;padding:4px 12px;font-size:14px}.sp.w{border-color:var(--cr);color:var(--cr)}.sp.l{border-color:var(--ok);color:var(--ok)}
+.sentr{border-top:1px solid var(--ln);padding:12px 0}.sentr:first-of-type{border-top:0}.sh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.sh span,.mut{color:var(--mut);font-size:14px}.sl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp{border:1px solid var(--ln);border-radius:99px;padding:4px 12px;font-size:14px}.sdel{background:none;border:1px solid var(--ln);color:var(--cr);border-radius:8px;padding:2px 10px;font:inherit;font-size:13px;margin-inline-start:6px;cursor:pointer}button.sp{background:var(--pan);font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.sp.w{border-color:var(--cr);color:var(--cr)}.sp.l{border-color:var(--ok);color:var(--ok)}
 .fendw{display:flex;justify-content:center;margin-top:28px}.fendb{border:2px solid var(--acc);color:var(--acc);font-weight:700;padding:10px 34px}
 .chbox h3{font-size:21px;margin:0 0 4px}.chbox>p{color:var(--mut);margin:0 0 12px}
 .chname{width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;margin-bottom:12px}
@@ -1556,6 +1557,8 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   if(t.dataset.qlv){QK=t.dataset.qlv;document.querySelectorAll('[data-qlv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.qlv===QK)));return}
   if(t.id==='qkgo'){startQuick();return}
   if(t.id==='sentRe'){loadSent();return}
+  if(t.dataset.sdel){store.set('acc-sent',store.get('acc-sent',[]).filter(x=>x.k!==t.dataset.sdel));renderQuick();return}
+  if(t.dataset.on!=null){sentCard(t);return}
   if((t.id==='fagain'||t.id==='fset')&&FX&&FX.kind){renderQuick();try{$('#v-final').scrollIntoView()}catch(e){}return}
   if(t.id==='fgo'||t.id==='fagain'){startFinal();try{$('#v-final').scrollIntoView()}catch(e){}return}
   if(t.id==='fset'){renderFinal();return}
@@ -1681,9 +1684,17 @@ function renderQuick(){clearInterval(FT);FX=null;CHP=null;setFH(1);
   <p class="cr" id="qkErr" style="min-height:22px;margin:4px 0 8px"></p><button class="b a" id="qkgo" style="font-size:18px;padding:12px 28px">ابدأ الاختبار ←</button></div>${sentHTML()}`;loadSent()}
 function sentHTML(){const L=store.get('acc-sent',[]);if(!L.length)return '';
   return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">نتائج تحدياتك</h3><button class="b" id="sentRe">تحديث</button></div>
-  ${L.slice(0,10).map(x=>{const d=new Date(x.at);return `<div class="sentr"><div class="sh"><b>تحديك${x.lv?' · '+LV[x.lv]:''}</b><span>درجتك ${x.s} من ${x.c} · ${d.getDate()}/${d.getMonth()+1}</span></div><div class="sl" data-sk="${x.k}" data-ss="${x.s}"><span class="mut">جاري التحميل…</span></div></div>`}).join('')}${location.hostname===new URL(SITE).hostname?'':`<a class="b a" target="_blank" rel="noopener" style="margin-top:10px" href="${SITE}#imp=${b64e(JSON.stringify(L.slice(0,10)))}">افتح النتائج في الموقع الرسمي ←</a>`}</div>`}
+  ${L.slice(0,10).map(x=>{const d=new Date(x.at);return `<div class="sentr"><div class="sh"><b>تحديك${x.lv?' · '+LV[x.lv]:''}</b><span>درجتك ${x.s} من ${x.c} · ${d.getDate()}/${d.getMonth()+1} <button class="sdel" data-sdel="${x.k}" aria-label="حذف التحدي">حذف</button></span></div><div class="sl" data-sk="${x.k}" data-ss="${x.s}" data-sc="${x.c}" data-slv="${x.lv||''}"><span class="mut">جاري التحميل…</span></div></div>`}).join('')}<p class="mut" style="margin:10px 0 0">اضغط على اسم صديقك وتطلع لك بطاقة التحدي</p><div id="sentOut"></div>${location.hostname===new URL(SITE).hostname?'':`<a class="b a" target="_blank" rel="noopener" style="margin-top:10px" href="${SITE}#imp=${b64e(JSON.stringify(L.slice(0,10)))}">افتح النتائج في الموقع الرسمي ←</a>`}</div>`}
+async function sentCard(t){const sl=t.closest('[data-sk]'),out=$('#sentOut'),me=store.get('acc-name','')||'أنا';
+  const ms=+sl.dataset.ss,os=+t.dataset.os,n=+sl.dataset.sc||10,lv=sl.dataset.slv||'',op=t.dataset.on;
+  out.innerHTML='<p class="mut">جاري تجهيز البطاقة…</p>';
+  try{const cv=await winDraw(me,ms,op,os,n,lv),url=cv.toDataURL('image/png'),fn=(ms>os?'بطاقة انتصار':'بطاقة تحدي')+' - '+me+'.png';
+    let file=null,canFile=false;try{const bl=await new Promise(r=>cv.toBlob(r,'image/png'));file=new File([bl],fn,{type:'image/png'});canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+    out.innerHTML=`<img class="certimg" style="margin-top:12px" src="${url}" alt="بطاقة التحدي"><div class="chsh" style="margin-top:10px"><a class="b a" href="${url}" download="${escH(fn)}" style="text-decoration:none">تحميل البطاقة</a>${canFile?'<button class="b p" id="sentShare">شارك الصورة</button>':''}</div>`;
+    if(canFile)$('#sentShare').onclick=()=>{navigator.share({files:[file]}).catch(()=>{})};
+    try{out.scrollIntoView({block:'center'})}catch(e){}}catch(e){out.innerHTML='<p class="mut">تعذر تجهيز البطاقة على هذا الجهاز</p>'}}
 async function loadSent(){document.querySelectorAll('[data-sk]').forEach(async el=>{try{const r=await fetch(SITE+'api/r/'+el.dataset.sk,{cache:'no-store'});const l=await r.json(),me=+el.dataset.ss;
-  el.innerHTML=l.length?l.sort((a,b)=>b.s-a.s).map(o=>`<span class="sp ${o.s>me?'w':o.s<me?'l':''}">${escH(o.n)} <b>${o.s}</b> ${o.s>me?'· غلبك':o.s<me?'· غلبته 🏆':'· تعادل'}</span>`).join(''):'<span class="mut">ما أحد حلّه للحين</span>'}catch(e){el.innerHTML=location.hostname===new URL(SITE).hostname?'<span class="mut">تعذر التحميل، جرّب تحديث</span>':'<span class="mut">النتائج تظهر في الموقع الرسمي، اضغط الزر تحت</span>'}})}
+  el.innerHTML=l.length?l.sort((a,b)=>b.s-a.s).map(o=>`<button class="sp ${o.s>me?'w':o.s<me?'l':''}" data-on="${escH(o.n)}" data-os="${o.s}">${escH(o.n)} <b>${o.s}</b> ${o.s>me?'· غلبك':o.s<me?'· غلبته 🏆':'· تعادل'}</button>`).join(''):'<span class="mut">ما أحد حلّه للحين</span>'}catch(e){el.innerHTML=location.hostname===new URL(SITE).hostname?'<span class="mut">تعذر التحميل، جرّب تحديث</span>':'<span class="mut">النتائج تظهر في الموقع الرسمي، اضغط الزر تحت</span>'}})}
 function startQuick(){const me=(($('#qkName')||{}).value||'').trim();if(me.length<2){$('#qkErr').textContent='اكتب اسمك أول عشان يطلع في التحدي';try{$('#qkName').focus()}catch(e){}return}
   store.set('acc-name',me.slice(0,30));FX={qs:shuf(CHB[QK]).slice(0,10).map(prepQ),ans:{},i:0,mode:'exam',tm:4,end:Date.now()+240000,done:false,kind:'q'};clearInterval(FT);FT=setInterval(tick,500);drawQ();try{$('#v-final').scrollIntoView()}catch(e){}}
 function saveSent(){if(!FX)return;chLink();const L=store.get('acc-sent',[]);if(!L.some(x=>x.k===FX.k)){L.unshift({k:FX.k,s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,lv:(FX.qs[0]&&FX.qs[0].lv)||'',at:Date.now()});store.set('acc-sent',L.slice(0,20))}}
@@ -1705,7 +1716,7 @@ function chBoxHTML(ok,n){const c=FX.ch;let vs='';
   return `<div class="card chbox">${c?'<h3>نتيجة التحدي</h3>'+vs+'<p>رد عليه بنتيجتك، أو تحدّى غيره بنفس الأسئلة</p>':'<h3>تحدّى صديقك 🔥</h3><p>أرسل له نفس الأسئلة بالضبط، وتوصلك نتيجته لما يخلص في صفحة «اختبار محاسبة» تحت «نتائج تحدياتك»</p>'}
   <input class="chname" id="chName" maxlength="30" placeholder="اكتب اسمك عشان يعرف مين تحدّاه" value="${escH(store.get('acc-name',''))}">
   <div class="chsh"><a class="b wa" id="chWa" target="_blank" rel="noopener" href="#">واتساب</a><a class="b xx" id="chX" target="_blank" rel="noopener" href="#">𝕏</a><button class="b" id="chcopy">نسخ الرابط</button>${share?'<button class="b" id="chshare">مشاركة…</button>':''}</div><div class="chok" id="chMsg"></div>${c?`<div style="margin-top:14px"><button class="b a" id="chCard">${ok>c.s?'أصدر بطاقة الانتصار 🏆':'أصدر بطاقة التحدي'}</button><div id="chCardOut"></div></div>`:''}</div>`}
-async function winDraw(me,ms,op,os,n){
+async function winDraw(me,ms,op,os,n,lvA){
   try{await Promise.all(['800 64px Tajawal','500 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f,'عربي')))}catch(e){}
   const W=1600,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const NV='#1e3a5f',INK='#1b2733',MU='#6b7785',GD='#c9962b',TF='Tajawal, "IBM Plex Sans Arabic", sans-serif',AF='"IBM Plex Sans Arabic", Tajawal, sans-serif';
@@ -1713,7 +1724,7 @@ async function winDraw(me,ms,op,os,n){
   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle=NV;g.lineWidth=3;g.strokeRect(40,40,W-80,H-80);g.fillStyle=NV;g.fillRect(40,40,W-80,12);
   g.textAlign='center';g.direction='ltr';g.fillStyle=MU;g.font='600 24px "IBM Plex Sans", sans-serif';try{g.letterSpacing='10px'}catch(e){}g.fillText('CHALLENGE',W/2,130);try{g.letterSpacing='0px'}catch(e){}
   g.direction='rtl';g.fillStyle=NV;g.font=`800 82px ${TF}`;g.fillText(win?'بطاقة انتصار 🏆':tie?'تعادل 🤝':'نتيجة التحدي',W/2,235);
-  g.fillStyle=MU;g.font=`500 30px ${AF}`;const lv=FX&&FX.qs[0]&&FX.qs[0].lv;g.fillText('اختبار محاسبة · '+(lv?'مستوى '+LV[lv]+' · ':'')+n+' أسئلة · نفس الأسئلة للطرفين',W/2,295);
+  g.fillStyle=MU;g.font=`500 30px ${AF}`;const lv=lvA!==undefined?lvA:(FX&&FX.qs[0]&&FX.qs[0].lv);g.fillText('اختبار محاسبة · '+(lv?'مستوى '+LV[lv]+' · ':'')+n+' أسئلة · نفس الأسئلة للطرفين',W/2,295);
   const col=(x,name,sc,w)=>{g.fillStyle=w?'#f4f7fb':'#fafafa';g.strokeStyle=w?NV:'#d9dee5';g.lineWidth=w?4:2;
     g.beginPath();g.roundRect?g.roundRect(x-300,350,600,330,24):g.rect(x-300,350,600,330);g.fill();g.stroke();
     if(w){g.fillStyle=GD;g.font=`800 30px ${TF}`;g.direction='rtl';g.fillText('الفائز',x,400)}
