@@ -50,8 +50,9 @@ html{scroll-padding-top:76px}
 .foot .soc a{width:42px;height:42px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;color:#fff;transition:background .2s}
 .foot .soc a:hover{background:var(--gold);color:#0a3d36}
 .foot .cp{width:100%;border-top:1px solid #ffffff1a;padding-top:16px;font-size:13px;color:#8fb3aa}
-@media(max-width:700px){.foot{padding-bottom:84px}}
+@media(max-width:960px){.foot{padding-bottom:84px}}
 </style>
+<style>@media(min-width:961px){.tab{white-space:nowrap}.brand .bt b{white-space:nowrap}}@media(min-width:961px) and (max-width:1240px){.tabs .tab{padding:8px 9px;font-size:13.5px;gap:4px}.tabs .tab svg{display:none}.top .wrap{gap:8px}}</style>
 </head>
 <body>
 
@@ -66,7 +67,7 @@ html{scroll-padding-top:76px}
 .tab{background:transparent;border:0;color:var(--mut);border-radius:11px;padding:8px 16px;min-height:44px;font-weight:700;display:flex;align-items:center;gap:6px}
 .tab[aria-current=true]{background:var(--pan);color:var(--acc);box-shadow:0 1px 4px #0001}
 .tab svg{display:none}
-@media(max-width:700px){
+@media(max-width:960px){
  body{padding-bottom:76px}
  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--pan)}
  .tabs{position:fixed;inset:auto 0 0 0;z-index:30;border-radius:0;background:var(--pan);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
@@ -1859,9 +1860,13 @@ function renderCV(){const g=$('#cvg');if(!g)return;document.querySelectorAll('[d
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cvl]');if(!b)return;cvL=b.dataset.cvl;renderCV()});
 renderCV();
 const FREE=[
- {t:'مقاعد مجانية بمناسبة اليوم العالمي للمحاسبة: IFRS و SOCPA و CPA',u:'https://x.com/amaryd012/status/2120215185436594437',cat:'الشهادات المهنية',d:'2026-11-10',end:'2026-11-10',done:true},
- {t:'مقاعد مجانية لأي مادة من مواد زمالة سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',cat:'الشهادات المهنية',d:'2026-11-01',done:true}
-];
+ {t:'مقعد للاستعداد لاختبار IFRS',u:'https://x.com/amaryd012/status/2120215185436594437',d:'2026-11-10',n:3,done:true},
+ {t:'اشتراك في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2120215185436594437',d:'2026-11-10',n:3,done:true},
+ {t:'مقعد في دورة الاستعداد لاختبار فني المحاسبة',u:'https://x.com/amaryd012/status/2120215185436594437',d:'2026-11-10',n:2,done:true},
+ {t:'مقعد في مادة الزكاة والضريبة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',d:'2026-11-01',n:3,done:true},
+ {t:'مقعد في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',d:'2026-11-01',n:4,done:true},
+ {t:'مقعد في مادة المراجعة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',d:'2026-11-01',n:3,done:true}
+].flatMap(f=>Array.from({length:f.n||1},()=>f));
 (function(){const A=$('#fcAct'),O=$('#fcOld');if(!A)return;
  const today=new Date().toISOString().slice(0,10),isOld=f=>f.done||(f.end&&f.end<today);
  const X='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
