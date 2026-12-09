@@ -1662,14 +1662,14 @@ const LV={e:'سهل',m:'متوسط',h:'صعب'};
 const prepQ=q=>{if(q.tf)return {...q};const ix=shuf(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
 
 let QK='e';const FHD0=$('#fhd').innerHTML;
-function setFH(q){$('#fhd').innerHTML=q?'<button class="back" data-go="res">→ أخرى</button><span style="color:#cfe3dd;display:block">تحدّى صديقك</span><h1>اختبار محاسبة</h1><p>10 أسئلة عشوائية تتغير كل مرة. اختر المستوى، وبعد ما تخلص أرسل نفس الأسئلة لصديقك وشوفوا مين أعلى.</p>':FHD0}
+function setFH(q){$('#fhd').innerHTML=q?'<button class="back" data-go="res">→ أخرى</button><span style="color:#cfe3dd;display:block">تحدّى صديقك</span><h1>اختبار محاسبة</h1><p>10 أسئلة عشوائية تتغير كل مرة، ووقتها 4 دقائق. اختر المستوى، وبعد ما تخلص أرسل نفس الأسئلة لصديقك وشوفوا مين أعلى.</p>':FHD0}
 function renderQuick(){clearInterval(FT);FX=null;CHP=null;setFH(1);
-  $('#fx').innerHTML=`<div class="card chin"><span class="tg">⚔️ 10 أسئلة</span><h2>اختبار محاسبة</h2><p class="mt">اكتب اسمك واختر المستوى</p>
+  $('#fx').innerHTML=`<div class="card chin"><span class="tg">⚔️ 10 أسئلة · 4 دقائق</span><h2>اختبار محاسبة</h2><p class="mt">اكتب اسمك واختر المستوى</p>
   <input class="chname" id="qkName" maxlength="30" placeholder="اكتب اسمك" value="${escH(store.get('acc-name',''))}">
   <div class="seg" style="justify-content:center;margin-bottom:6px">${['e','m','h'].map(k=>`<button data-qlv="${k}" aria-pressed="${QK===k}">${LV[k]}</button>`).join('')}</div>
   <p class="cr" id="qkErr" style="min-height:22px;margin:4px 0 8px"></p><button class="b a" id="qkgo" style="font-size:18px;padding:12px 28px">ابدأ الاختبار ←</button></div>`}
 function startQuick(){const me=(($('#qkName')||{}).value||'').trim();if(me.length<2){$('#qkErr').textContent='اكتب اسمك أول عشان يطلع في التحدي';try{$('#qkName').focus()}catch(e){}return}
-  store.set('acc-name',me.slice(0,30));FX={qs:shuf(CHB[QK]).slice(0,10).map(prepQ),ans:{},i:0,mode:'exam',tm:0,end:0,done:false,kind:'q'};clearInterval(FT);drawQ();try{$('#v-final').scrollIntoView()}catch(e){}}
+  store.set('acc-name',me.slice(0,30));FX={qs:shuf(CHB[QK]).slice(0,10).map(prepQ),ans:{},i:0,mode:'exam',tm:4,end:Date.now()+240000,done:false,kind:'q'};clearInterval(FT);FT=setInterval(tick,500);drawQ();try{$('#v-final').scrollIntoView()}catch(e){}}
 document.addEventListener('click',ev=>{const t=ev.target.closest('#chWa,#chX,#chcopy,#chshare');if(!t)return;if(chName().length<2){ev.preventDefault();ev.stopImmediatePropagation();const m=$('#chMsg');if(m)m.innerHTML='<span class="cr">اكتب اسمك أول عشان يعرف صديقك مين تحدّاه</span>';try{$('#chName').focus()}catch(e){}}},true);
 const SITE='https://ammar-accounting.amaryd604.workers.dev/';
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1722,7 +1722,7 @@ function renderChallenge(code){clearInterval(FT);FX=null;CHP=null;
   try{const d=JSON.parse(b64d(code));const B=[...BANK(),...CHB.e,...CHB.m,...CHB.h],M={};B.forEach(q=>M[q.id]=q);const qs=(d.q||[]).map(id=>M[id]).filter(Boolean).map(q=>q.lv?prepQ(q):q);
     if(qs.length)CHP={n:String(d.n||'').slice(0,30),s:+d.s||0,c:qs.length,t:+d.t||0,qs}}catch(e){}
   if(!CHP){renderFinal();return}
-  setFH(1);const lv=CHP.qs[0].lv;
+  setFH(1);const lv=CHP.qs[0].lv;if(lv)CHP.t=4;
   const nm=CHP.n?escH(CHP.n):'صديقك';
   $('#fx').innerHTML=`<div class="card chin"><span class="tg">⚔️ تحدّي</span><h2>${nm} تحدّاك!</h2><p class="sc">جاب <b>${CHP.s} من ${CHP.c}</b> في اختبار مبادئ المحاسبة. تقدر تغلبه؟</p><p class="mt">${CHP.c} أسئلة${lv?' · مستوى '+LV[lv]:''} · ${CHP.t?CHP.t+' دقائق':'بدون وقت'} · نفس الأسئلة اللي حلّها</p><input class="chname" id="chMe" maxlength="30" placeholder="اكتب اسمك" value="${escH(store.get('acc-name',''))}"><p class="cr" id="chErr" style="min-height:22px;margin:0 0 8px"></p><button class="b a" id="chgo" style="font-size:18px;padding:12px 28px">ابدأ التحدي ←</button></div>`}
 function startChallenge(){if(!CHP)return;const me=(($('#chMe')||{}).value||'').trim();if(me.length<2){$('#chErr').textContent='اكتب اسمك أول عشان يطلع في النتيجة';try{$('#chMe').focus()}catch(e){}return}store.set('acc-name',me.slice(0,30));const c=CHP;FX={qs:[...c.qs],ans:{},i:0,mode:'exam',tm:c.t,end:c.t?Date.now()+c.t*60000:0,done:false,kind:'c',ch:{n:c.n,s:c.s}};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ()}
