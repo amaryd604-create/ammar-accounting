@@ -1677,7 +1677,7 @@ const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
 let CHP=null;
 function chName(){const el=$('#chName');const v=el?el.value.trim().slice(0,30):store.get('acc-name','');return v}
-function chLink(){if(!FX)return SITE;return SITE+'c?d='+b64e(JSON.stringify({n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
+function chLink(){if(!FX)return SITE;return SITE+'c/'+b64e(JSON.stringify({n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
 function chText(){const ok=FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,nm=chName();return `${nm?nm+' جاب':'جبت'} ${ok} من ${FX.qs.length} في اختبار مبادئ المحاسبة 🔥 تقدر تغلب${nm?'ه':'ني'}؟ نفس الأسئلة بالضبط 👇`}
 function chUpd(){const a=$('#chWa'),x=$('#chX');if(!a)return;const L=chLink(),T=chText();a.href='https://wa.me/?text='+encodeURIComponent(T+'\n'+L);x.href='https://x.com/intent/post?text='+encodeURIComponent(T)+'&url='+encodeURIComponent(L)}
 function chCopy(){const L=chLink(),m=$('#chMsg');const done=()=>{if(m)m.textContent='تم نسخ الرابط ✓ أرسله لصديقك'};
@@ -2106,7 +2106,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.n[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('unit-'+g.dataset.u)}});
 window.addEventListener('hashchange',()=>route());
-try{const qd=new URLSearchParams(location.search).get('d');if(/\/c\/?$/.test(location.pathname)&&qd)history.replaceState(null,'','./#ch='+qd)}catch(e){}
+try{const pm=/\/c\/([A-Za-z0-9_-]+)\/?$/.exec(location.pathname),qd=pm?pm[1]:(/\/c\/?$/.test(location.pathname)?new URLSearchParams(location.search).get('d'):'');if(qd)history.replaceState(null,'','/#ch='+qd)}catch(e){}
 route();
 }
 </script>
