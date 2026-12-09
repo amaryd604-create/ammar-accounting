@@ -2011,7 +2011,7 @@ function renderIV(){document.querySelectorAll('[data-il]').forEach(b=>b.setAttri
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-il],[data-is],#ivAll');if(!t||!t.closest('#v-iv'))return;
   if(t.dataset.il)ivL=t.dataset.il;else if(t.dataset.is!==undefined)ivS=+t.dataset.is;else ivOpen=!ivOpen;
   renderIV()});
-$('#shareSite').addEventListener('click',async()=>{const url=location.href.split('#')[0],m=$('#shareMsg');
+$('#shareSite').addEventListener('click',async()=>{const url='https://ammar-accounting.amaryd604.workers.dev/',m=$('#shareMsg');
   try{if(navigator.share){await navigator.share({title:'منصة عمار بن دهيش — مبادئ المحاسبة',url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);m.textContent='تم نسخ الرابط، شاركه مع زملائك.'}catch(e){m.textContent=url}});
 const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
