@@ -1,8 +1,22 @@
+import {DurableObject} from 'cloudflare:workers';
 const LV={e:'السهل',m:'المتوسط',h:'الصعب'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function dec(d){d=d.replace(/-/g,'+').replace(/_/g,'/');while(d.length%4)d+='=';const b=atob(d);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
+export class Results extends DurableObject{
+  async fetch(req){let l=(await this.ctx.storage.get('l'))||[];
+    if(req.method==='POST'){let b={};try{b=await req.json()}catch(e){}
+      const n=String(b.n||'').replace(/\s+/g,' ').trim().slice(0,30),sc=Math.floor(+b.s);
+      if(n.length<2||!(sc>=0&&sc<=100))return new Response('bad',{status:400});
+      l=l.filter(x=>x.n!==n);if(l.length<100){l.push({n,s:sc,t:Date.now()});await this.ctx.storage.put('l',l)}return new Response('ok')}
+    return new Response(JSON.stringify(l),{headers:{'content-type':'application/json'}})}}
+const CORS={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'content-type'};
 export default{async fetch(req,env){
   const u=new URL(req.url);
+  const am=/^\/api\/r\/([a-z0-9]{6,16})$/.exec(u.pathname);
+  if(am){if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
+    if(req.method!=='GET'&&req.method!=='POST')return new Response('no',{status:405,headers:CORS});
+    const r=await env.R.get(env.R.idFromName(am[1])).fetch(new Request('https://do/',{method:req.method,body:req.method==='POST'?await req.text():undefined}));
+    return new Response(r.body,{status:r.status,headers:{...CORS,'content-type':'application/json','cache-control':'no-store'}})}
   const pm=/^\/c\/([A-Za-z0-9_-]+)\/?$/.exec(u.pathname);
   if(!pm&&u.pathname!=='/c'&&u.pathname!=='/c/')return env.ASSETS.fetch(req);
   const d=pm?pm[1]:(u.searchParams.get('d')||'');let x=null;try{x=JSON.parse(dec(d))}catch(e){}

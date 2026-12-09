@@ -768,6 +768,7 @@ td.n,th.n{text-align:left}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.p{background:#14594f}}
 .b.a{background:var(--acc);border-color:var(--acc);color:#fff}
 .chbox{text-align:center;border:2px solid var(--acc)}
+.sentr{border-top:1px solid var(--ln);padding:12px 0}.sentr:first-of-type{border-top:0}.sh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.sh span,.mut{color:var(--mut);font-size:14px}.sl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp{border:1px solid var(--ln);border-radius:99px;padding:4px 12px;font-size:14px}.sp.w{border-color:var(--cr);color:var(--cr)}.sp.l{border-color:var(--ok);color:var(--ok)}
 .fendw{display:flex;justify-content:center;margin-top:28px}.fendb{border:2px solid var(--acc);color:var(--acc);font-weight:700;padding:10px 34px}
 .chbox h3{font-size:21px;margin:0 0 4px}.chbox>p{color:var(--mut);margin:0 0 12px}
 .chname{width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;margin-bottom:12px}
@@ -1548,6 +1549,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   if(t.dataset.fm){FS.mode=t.dataset.fm;renderFinal();return}
   if(t.dataset.qlv){QK=t.dataset.qlv;document.querySelectorAll('[data-qlv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.qlv===QK)));return}
   if(t.id==='qkgo'){startQuick();return}
+  if(t.id==='sentRe'){loadSent();return}
   if((t.id==='fagain'||t.id==='fset')&&FX&&FX.kind){renderQuick();try{$('#v-final').scrollIntoView()}catch(e){}return}
   if(t.id==='fgo'||t.id==='fagain'){startFinal();try{$('#v-final').scrollIntoView()}catch(e){}return}
   if(t.id==='fset'){renderFinal();return}
@@ -1670,24 +1672,31 @@ function renderQuick(){clearInterval(FT);FX=null;CHP=null;setFH(1);
   $('#fx').innerHTML=`<div class="card chin"><span class="tg">⚔️ 10 أسئلة · 4 دقائق</span><h2>اختبار محاسبة</h2><p class="mt">اكتب اسمك واختر المستوى</p>
   <input class="chname" id="qkName" maxlength="30" placeholder="اكتب اسمك" value="${escH(store.get('acc-name',''))}">
   <div class="seg" style="justify-content:center;margin-bottom:6px">${['e','m','h'].map(k=>`<button data-qlv="${k}" aria-pressed="${QK===k}">${LV[k]}</button>`).join('')}</div>
-  <p class="cr" id="qkErr" style="min-height:22px;margin:4px 0 8px"></p><button class="b a" id="qkgo" style="font-size:18px;padding:12px 28px">ابدأ الاختبار ←</button></div>`}
+  <p class="cr" id="qkErr" style="min-height:22px;margin:4px 0 8px"></p><button class="b a" id="qkgo" style="font-size:18px;padding:12px 28px">ابدأ الاختبار ←</button></div>${sentHTML()}`;loadSent()}
+function sentHTML(){const L=store.get('acc-sent',[]);if(!L.length)return '';
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">نتائج تحدياتك</h3><button class="b" id="sentRe">تحديث</button></div>
+  ${L.slice(0,10).map(x=>{const d=new Date(x.at);return `<div class="sentr"><div class="sh"><b>تحديك${x.lv?' · '+LV[x.lv]:''}</b><span>درجتك ${x.s} من ${x.c} · ${d.getDate()}/${d.getMonth()+1}</span></div><div class="sl" data-sk="${x.k}" data-ss="${x.s}"><span class="mut">جاري التحميل…</span></div></div>`}).join('')}</div>`}
+async function loadSent(){document.querySelectorAll('[data-sk]').forEach(async el=>{try{const r=await fetch(SITE+'api/r/'+el.dataset.sk,{cache:'no-store'});const l=await r.json(),me=+el.dataset.ss;
+  el.innerHTML=l.length?l.sort((a,b)=>b.s-a.s).map(o=>`<span class="sp ${o.s>me?'w':o.s<me?'l':''}">${escH(o.n)} <b>${o.s}</b> ${o.s>me?'· غلبك':o.s<me?'· غلبته 🏆':'· تعادل'}</span>`).join(''):'<span class="mut">ما أحد حلّه للحين</span>'}catch(e){el.innerHTML='<span class="mut">تعذر التحميل، جرّب تحديث</span>'}})}
 function startQuick(){const me=(($('#qkName')||{}).value||'').trim();if(me.length<2){$('#qkErr').textContent='اكتب اسمك أول عشان يطلع في التحدي';try{$('#qkName').focus()}catch(e){}return}
   store.set('acc-name',me.slice(0,30));FX={qs:shuf(CHB[QK]).slice(0,10).map(prepQ),ans:{},i:0,mode:'exam',tm:4,end:Date.now()+240000,done:false,kind:'q'};clearInterval(FT);FT=setInterval(tick,500);drawQ();try{$('#v-final').scrollIntoView()}catch(e){}}
-document.addEventListener('click',ev=>{const t=ev.target.closest('#chWa,#chX,#chcopy,#chshare');if(!t)return;if(chName().length<2){ev.preventDefault();ev.stopImmediatePropagation();const m=$('#chMsg');if(m)m.innerHTML='<span class="cr">اكتب اسمك أول عشان يعرف صديقك مين تحدّاه</span>';try{$('#chName').focus()}catch(e){}}},true);
+function saveSent(){if(!FX)return;chLink();const L=store.get('acc-sent',[]);if(!L.some(x=>x.k===FX.k)){L.unshift({k:FX.k,s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,lv:(FX.qs[0]&&FX.qs[0].lv)||'',at:Date.now()});store.set('acc-sent',L.slice(0,20))}}
+document.addEventListener('click',ev=>{if(ev.target.closest('#certPost,#certOut .chsh a')){saveSent();return}const t=ev.target.closest('#chWa,#chX,#chcopy,#chshare');if(!t)return;if(chName().length>=2)saveSent();if(chName().length<2){ev.preventDefault();ev.stopImmediatePropagation();const m=$('#chMsg');if(m)m.innerHTML='<span class="cr">اكتب اسمك أول عشان يعرف صديقك مين تحدّاه</span>';try{$('#chName').focus()}catch(e){}}},true);
 const SITE='https://ammar-accounting.amaryd604.workers.dev/';
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
 let CHP=null;
 function chName(){const el=$('#chName');const v=el?el.value.trim().slice(0,30):store.get('acc-name','');return v}
-function chLink(){if(!FX)return SITE;return SITE+'c/'+b64e(JSON.stringify({n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
+function chLink(){if(!FX)return SITE;if(!FX.k)FX.k=Math.random().toString(36).slice(2,10).padEnd(8,'0');return SITE+'c/'+b64e(JSON.stringify({k:FX.k,n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
 function chText(){const ok=FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,nm=chName();return `${nm?nm+' جاب':'جبت'} ${ok} من ${FX.qs.length} في اختبار مبادئ المحاسبة 🔥 تقدر تغلب${nm?'ه':'ني'}؟ نفس الأسئلة بالضبط 👇`}
 function chUpd(){const a=$('#chWa'),x=$('#chX');if(!a)return;const L=chLink(),T=chText();a.href='https://wa.me/?text='+encodeURIComponent(T+'\n'+L);x.href='https://x.com/intent/post?text='+encodeURIComponent(T)+'&url='+encodeURIComponent(L)}
 function chCopy(){const L=chLink(),m=$('#chMsg');const done=()=>{if(m)m.textContent='تم نسخ الرابط ✓ أرسله لصديقك'};
   try{navigator.clipboard.writeText(chText()+'\n'+L).then(done,()=>{prompt('انسخ الرابط:',L)})}catch(e){try{prompt('انسخ الرابط:',L)}catch(_){}}}
 function chBoxHTML(ok,n){const c=FX.ch;let vs='';
+  if(c&&c.k&&!FX.posted){FX.posted=1;try{fetch(SITE+'api/r/'+c.k,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({n:store.get('acc-name',''),s:ok})}).catch(()=>{})}catch(e){}}
   if(c){const w=ok>c.s?1:ok<c.s?-1:0;vs=`<div class="vs"><div class="${w>0?'win':''}"><b>${ok}</b><span>أنت</span></div><i>ضد</i><div class="${w<0?'win':''}"><b>${c.s}</b><span>${escH(c.n||'صديقك')}</span></div></div><p style="font-size:19px;font-weight:700;color:var(--ink)">${w>0?'فزت عليه 🎉':w<0?'غلبك هالمرة، جرّب مرة ثانية 💪':'تعادل 🤝'}</p>`}
   const share=(()=>{try{return !!navigator.share}catch(e){return false}})();
-  return `<div class="card chbox">${c?'<h3>نتيجة التحدي</h3>'+vs+'<p>رد عليه بنتيجتك، أو تحدّى غيره بنفس الأسئلة</p>':'<h3>تحدّى صديقك 🔥</h3><p>أرسل له نفس الأسئلة بالضبط، ويشوف نتيجتك ونتيجته بعد ما يخلص</p>'}
+  return `<div class="card chbox">${c?'<h3>نتيجة التحدي</h3>'+vs+'<p>رد عليه بنتيجتك، أو تحدّى غيره بنفس الأسئلة</p>':'<h3>تحدّى صديقك 🔥</h3><p>أرسل له نفس الأسئلة بالضبط، وتوصلك نتيجته لما يخلص في صفحة «اختبار محاسبة» تحت «نتائج تحدياتك»</p>'}
   <input class="chname" id="chName" maxlength="30" placeholder="اكتب اسمك عشان يعرف مين تحدّاه" value="${escH(store.get('acc-name',''))}">
   <div class="chsh"><a class="b wa" id="chWa" target="_blank" rel="noopener" href="#">واتساب</a><a class="b xx" id="chX" target="_blank" rel="noopener" href="#">𝕏</a><button class="b" id="chcopy">نسخ الرابط</button>${share?'<button class="b" id="chshare">مشاركة…</button>':''}</div><div class="chok" id="chMsg"></div>${c?`<div style="margin-top:14px"><button class="b a" id="chCard">${ok>c.s?'أصدر بطاقة الانتصار 🏆':'أصدر بطاقة التحدي'}</button><div id="chCardOut"></div></div>`:''}</div>`}
 async function winDraw(me,ms,op,os,n){
@@ -1723,12 +1732,12 @@ async function chCardMake(btn){const m=$('#chMsg'),out=$('#chCardOut'),me=chName
   btn.disabled=false}
 function renderChallenge(code){clearInterval(FT);FX=null;CHP=null;
   try{const d=JSON.parse(b64d(code));const B=[...BANK(),...CHB.e,...CHB.m,...CHB.h],M={};B.forEach(q=>M[q.id]=q);const qs=(d.q||[]).map(id=>M[id]).filter(Boolean).map(q=>q.lv?prepQ(q):q);
-    if(qs.length)CHP={n:String(d.n||'').slice(0,30),s:+d.s||0,c:qs.length,t:+d.t||0,qs}}catch(e){}
+    if(qs.length)CHP={k:/^[a-z0-9]{6,16}$/.test(d.k||'')?d.k:'',n:String(d.n||'').slice(0,30),s:+d.s||0,c:qs.length,t:+d.t||0,qs}}catch(e){}
   if(!CHP){renderFinal();return}
   setFH(1);const lv=CHP.qs[0].lv;if(lv)CHP.t=4;
   const nm=CHP.n?escH(CHP.n):'صديقك';
   $('#fx').innerHTML=`<div class="card chin"><span class="tg">⚔️ تحدّي</span><h2>${nm} تحدّاك!</h2><p class="sc">جاب <b>${CHP.s} من ${CHP.c}</b> في اختبار مبادئ المحاسبة. تقدر تغلبه؟</p><p class="mt">${CHP.c} أسئلة${lv?' · مستوى '+LV[lv]:''} · ${CHP.t?CHP.t+' دقائق':'بدون وقت'} · نفس الأسئلة اللي حلّها</p><input class="chname" id="chMe" maxlength="30" placeholder="اكتب اسمك" value="${escH(store.get('acc-name',''))}"><p class="cr" id="chErr" style="min-height:22px;margin:0 0 8px"></p><button class="b a" id="chgo" style="font-size:18px;padding:12px 28px">ابدأ التحدي ←</button></div>`}
-function startChallenge(){if(!CHP)return;const me=(($('#chMe')||{}).value||'').trim();if(me.length<2){$('#chErr').textContent='اكتب اسمك أول عشان يطلع في النتيجة';try{$('#chMe').focus()}catch(e){}return}store.set('acc-name',me.slice(0,30));const c=CHP;FX={qs:[...c.qs],ans:{},i:0,mode:'exam',tm:c.t,end:c.t?Date.now()+c.t*60000:0,done:false,kind:'c',ch:{n:c.n,s:c.s}};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ()}
+function startChallenge(){if(!CHP)return;const me=(($('#chMe')||{}).value||'').trim();if(me.length<2){$('#chErr').textContent='اكتب اسمك أول عشان يطلع في النتيجة';try{$('#chMe').focus()}catch(e){}return}store.set('acc-name',me.slice(0,30));const c=CHP;FX={qs:[...c.qs],ans:{},i:0,mode:'exam',tm:c.t,end:c.t?Date.now()+c.t*60000:0,done:false,kind:'c',ch:{n:c.n,s:c.s,k:c.k}};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ()}
 document.addEventListener('input',e=>{if(e.target.id==='chName'){store.set('acc-name',e.target.value.trim().slice(0,30));chUpd()}});
 new MutationObserver(()=>{if($('#chWa')&&!$('#chWa').dataset.k){$('#chWa').dataset.k=1;chUpd()}}).observe(document.body,{childList:true,subtree:true});
 
