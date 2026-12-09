@@ -306,6 +306,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <main id="v-certs" class="view" hidden>
 <section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
   <h1>الشهادات المهنية</h1>
   <p>أهم الشهادات المهنية للمحاسب في المملكة: شروطها، واختبارها، ووش تستفيد منها. ومع كل شهادة <b>أسئلة تجريبية</b> تختبر فيها نفسك. اضغط على أي شهادة توصلك لتفاصيلها:</p>
   <div class="path"><span class="pg">المحاسبة والمراجعة</span><a href="#c-tech" data-scroll="c-tech">فني المحاسبة</a><a href="#c-ifrs" data-scroll="c-ifrs">المعايير الدولية IFRS</a><a href="#c-vat" data-scroll="c-vat">أخصائي ضريبة القيمة المضافة</a><a href="#c-lc" data-scroll="c-lc">المحتوى المحلي</a><a href="#c-fellow" data-scroll="c-fellow">زمالة سوكبا</a></div>
@@ -477,7 +478,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <main id="v-course" class="view" hidden>
 <section class="cbar"><div class="wrap">
-  <div>
+  <div><button class="back" data-back>→ رجوع</button>
     <h1>مبادئ المحاسبة المالية</h1>
     <p>خمس وحدات مرتبة بنفس ترتيب الحقيبة التدريبية للكليات التقنية، وفي آخرها الوحدة السادسة: اختبار نهائي شامل. كل وحدة فيها أربع محطات، امشِ عليها بالترتيب:</p>
     <ul class="how"><li>١. الملخص</li><li>٢. أمثلة محلولة خطوة بخطوة</li><li>٣. تدرّب على القيود</li><li>٤. اختبر نفسك</li></ul>
@@ -549,6 +550,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <main id="v-res" class="view" hidden>
 <section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
   <h1>أخرى</h1>
   <p>اختبار محاسبة تتحدى فيه صديقك، ونماذج سيرة ذاتية جاهزة تساعدك في أول وظيفة. كلها مجانية.</p>
 </div></section>
@@ -576,6 +578,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <main id="v-op" class="view" hidden>
 <section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
   <h1>فرص التدريب</h1>
   <p>هنا أنشر الفرص التدريبية اللي أقدمها لطلاب وخريجي المحاسبة: تدريب عملي على المحاسبة والمراجعة، تكتسب فيه خبرة حقيقية تضيفها لسيرتك الذاتية قبل دخول سوق العمل. تابع الصفحة وحساباتي عشان توصلك الفرص أول ما تنزل.</p>
 </div></section>
@@ -604,6 +607,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <main id="v-iv" class="view" hidden>
 <section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
   <h1>أسئلة المقابلات الشخصية</h1>
   <p>أكثر الأسئلة تكراراً في مقابلات وظائف المحاسبة: 20 سؤال لكل قطاع، ومع كل سؤال طريقة الإجابة. اختر اللغة: كثير من الشركات والبنوك تسوي المقابلة بالإنجليزي.</p>
   <div class="eseg"><button data-il="ar" aria-pressed="true"><b>بالعربي</b><small>الأسئلة والإجابات بالعربي</small></button><button data-il="en" aria-pressed="false"><b dir="ltr">In English</b><small>نفس الأسئلة بالإنجليزي</small></button></div>
@@ -636,6 +640,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <main id="v-eng" class="view" hidden>
 <section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
   <h1>تعلّم إنجليزي</h1>
   <p>دروس قصيرة في الإنجليزي اللي يحتاجه طالب المحاسبة. كل درس فيه شرح بسيط، وبعده أسئلة اختيارات، وإذا أخطأت يطلع لك الشرح بالعربي.</p>
 </div></section>
@@ -1271,7 +1276,7 @@ function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerH
 }
 function show(v){views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(t.dataset.go===v||((v==='unit'||v==='final')&&t.dataset.go==='course')||(v==='free'&&t.dataset.go==='res'))));}
 function go(h){
-  try{if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}
+  try{if(location.hash.slice(1)!==h)history.pushState({d:((history.state&&history.state.d)||0)+1},'','#'+h)}catch(e){}
   route(h);
 }
 function route(force){
@@ -2117,6 +2122,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.n[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('unit-'+g.dataset.u)}});
 window.addEventListener('hashchange',()=>route());
+document.addEventListener('click',ev=>{if(!ev.target.closest('[data-back]'))return;if(history.state&&history.state.d>0)history.back();else go('about')});
 try{const pm=/\/c\/([A-Za-z0-9_-]+)\/?$/.exec(location.pathname),qd=pm?pm[1]:(/\/c\/?$/.test(location.pathname)?new URLSearchParams(location.search).get('d'):'');if(qd)history.replaceState(null,'','/#ch='+qd)}catch(e){}
 route();
 }
