@@ -766,6 +766,17 @@ td.n,th.n{text-align:left}
 :root[data-theme=dark] .b.p{background:#14594f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.p{background:#14594f}}
 .b.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.chbox{text-align:center;border:2px solid var(--acc)}
+.chbox h3{font-size:21px;margin:0 0 4px}.chbox>p{color:var(--mut);margin:0 0 12px}
+.chname{width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;margin-bottom:12px}
+.chsh{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chsh .b{gap:6px;font-weight:700}.chsh .wa{background:#1f9d55;border-color:#1f9d55;color:#fff}.chsh .xx{background:#111;border-color:#111;color:#fff}
+.chok{color:var(--ok);font-weight:700;min-height:22px;margin-top:8px}
+.chin{text-align:center;padding:34px 20px}.chin .tg{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.chin h2{font-size:28px;margin:12px 0 6px}.chin .sc{font-size:19px}.chin .sc b{color:var(--acc)}.chin .mt{color:var(--mut);margin:8px 0 18px}
+.vs{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0}.vs div{display:flex;flex-direction:column;align-items:center;min-width:90px}
+.vs b{font-size:40px;line-height:1.1}.vs span{color:var(--mut);font-size:15px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vs i{font-style:normal;font-weight:800;color:var(--mut)}
+.vs .win b{color:var(--ok)}
 .b:disabled{opacity:.45;cursor:default}
 .q{border-top:1px solid var(--ln);padding:16px 0}
 .q:first-of-type{border-top:0}
@@ -1275,6 +1286,7 @@ function route(force){
   else if(h==='free')show('free');
   else if(h==='course-en'){try{location.href='en.html#course'}catch(e){}}
   else if(h==='final'||h==='unit-6'){renderFinal();show('final')}
+  else if(h.slice(0,3)==='ch='){renderChallenge(h.slice(3));show('final')}
   else show('about');
   try{window.scrollTo(0,0)}catch(e){}
 }
@@ -1497,7 +1509,7 @@ function startFinal(){const pool=BANK().filter(q=>FS.units.includes(q.u));
   // توزيع متوازن بين الوحدات
   const by=FS.units.map(u=>shuf(pool.filter(q=>q.u===u)));let pick=[];let k=0;
   while(pick.length<FS.n&&by.some(a=>a.length)){const a=by[k%by.length];if(a.length)pick.push(a.pop());k++}
-  FX={qs:shuf(pick),ans:{},i:0,mode:FS.mode,end:FS.time?Date.now()+FS.time*60000:0,done:false};
+  FX={qs:shuf(pick),ans:{},i:0,mode:FS.mode,tm:FS.time,end:FS.time?Date.now()+FS.time*60000:0,done:false};
   clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ();}
 function tick(){if(!FX||FX.done)return clearInterval(FT);const left=(FX.end-Date.now())/1000;const el=$('#ftm');if(el){el.textContent=mmss(left);el.classList.toggle('low',left<60)}if(left<=0)finishFinal(true)}
 function drawQ(){const q=FX.qs[FX.i],a=FX.ans[FX.i],rev=FX.mode==='review'&&a!=null;
@@ -1520,6 +1532,7 @@ function finishFinal(timeout){if(!FX||FX.done)return;
   const msg=pc>=95?'ممتاز! وصلت مستوى الإتقان المطلوب في الحقيبة (95%).':pc>=75?'نتيجة جيدة. راجع الأسئلة اللي أخطأت فيها وحاول توصل 95%.':'تحتاج مراجعة. ارجع لملخص الوحدات الأضعف تحت ثم أعد الاختبار.';
   $('#fx').innerHTML=`<div class="card res-top">${timeout?'<p class="cr" style="font-weight:700">انتهى الوقت ⏱</p>':''}<div class="big">${pc}%</div><p style="font-size:18px;margin:6px 0">${ok} إجابة صحيحة من ${n}</p><p style="color:var(--mut)">${msg}</p>
    <div class="btns" style="justify-content:center"><button class="b a" id="fagain">اختبار جديد بنفس الإعدادات</button>${wrong.length?`<button class="b p" id="fwrong">أعد الأسئلة الخاطئة (${wrong.length})</button>`:''}<button class="b" id="fset">تغيير الإعدادات</button></div></div>
+  ${chBoxHTML(ok,n)}
   ${certEligible()&&pc>=CERT_PASS?certBoxHTML(pc):(certEligible()?`<div class="card certrule"><b>باقي لك شوي على بطاقة الإنجاز</b><span>تحتاج ${CERT_PASS}% أو أعلى. راجع الأسئلة الخاطئة وأعد الاختبار.</span></div>`:'')}
   <div class="card"><h3>نتيجتك في كل وحدة</h3><div class="ubars">${per.map(([u,k,t])=>`<div><span>الوحدة ${u+1}: ${U[u].t.split(':')[0]}</span><span class="num" style="text-align:left">${k} / ${t}</span><span class="m"><i style="width:${k/t*100}%"></i></span></div>`).join('')}</div></div>
   <div class="card"><h3>التصحيح</h3>${FX.qs.map((q,j)=>{const a=FX.ans[j],o=q.tf?['صح','خطأ']:q.o,good=a===q.a;return `<div class="rv"><div><span class="s ${good?'ok':'no'}">${good?'✓':'✗'} ${j+1}.</span> ${q.q}</div><div style="font-size:15px;margin-top:4px">${a==null?'<span class="cr">ما جاوبت</span>':`إجابتك: <b class="${good?'':'cr'}">${o[a]}</b>`}${good?'':` · الصحيحة: <b style="color:var(--ok)">${o[q.a]}</b>`}</div>${good?'':`<div class="why">${q.w}</div>`}</div>`}).join('')}</div>`;
@@ -1531,6 +1544,9 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   if(t.dataset.fm){FS.mode=t.dataset.fm;renderFinal();return}
   if(t.id==='fgo'||t.id==='fagain'){startFinal();try{$('#v-final').scrollIntoView()}catch(e){}return}
   if(t.id==='fset'){renderFinal();return}
+  if(t.id==='chgo'){startChallenge();try{$('#v-final').scrollIntoView()}catch(e){}return}
+  if(t.id==='chcopy'){chCopy();return}
+  if(t.id==='chshare'){try{navigator.share({text:chText(),url:chLink()}).catch(()=>{})}catch(e){chCopy()}return}
   if(t.id==='fwrong'){const w=FX.wrong;FX={qs:shuf(w),ans:{},i:0,mode:FX.mode,end:FS.time?Date.now()+FS.time*60000:0,done:false};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ();return}
   if(!FX||FX.done)return;
   if(t.dataset.fa!=null){if(FX.mode==='review'&&FX.ans[FX.i]!=null)return;FX.ans[FX.i]=+t.dataset.fa;FX.confirm=0;drawQ();return}
@@ -1540,6 +1556,33 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   if(t.id==='fend'){finishFinal(false);return}
 });
 
+
+/* ---------- تحدّى صديقك ---------- */
+const SITE='https://ammar-accounting.amaryd604.workers.dev/';
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
+let CHP=null;
+function chName(){const el=$('#chName');const v=el?el.value.trim().slice(0,30):store.get('acc-name','');return v}
+function chLink(){if(!FX)return SITE;return SITE+'#ch='+b64e(JSON.stringify({n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
+function chText(){const ok=FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,nm=chName();return `${nm?nm+' جاب':'جبت'} ${ok} من ${FX.qs.length} في اختبار مبادئ المحاسبة 🔥 تقدر تغلب${nm?'ه':'ني'}؟ نفس الأسئلة بالضبط 👇`}
+function chUpd(){const a=$('#chWa'),x=$('#chX');if(!a)return;const L=chLink(),T=chText();a.href='https://wa.me/?text='+encodeURIComponent(T+'\n'+L);x.href='https://x.com/intent/post?text='+encodeURIComponent(T)+'&url='+encodeURIComponent(L)}
+function chCopy(){const L=chLink(),m=$('#chMsg');const done=()=>{if(m)m.textContent='تم نسخ الرابط ✓ أرسله لصديقك'};
+  try{navigator.clipboard.writeText(chText()+'\n'+L).then(done,()=>{prompt('انسخ الرابط:',L)})}catch(e){try{prompt('انسخ الرابط:',L)}catch(_){}}}
+function chBoxHTML(ok,n){const c=FX.ch;let vs='';
+  if(c){const w=ok>c.s?1:ok<c.s?-1:0;vs=`<div class="vs"><div class="${w>0?'win':''}"><b>${ok}</b><span>أنت</span></div><i>ضد</i><div class="${w<0?'win':''}"><b>${c.s}</b><span>${escH(c.n||'صديقك')}</span></div></div><p style="font-size:19px;font-weight:700;color:var(--ink)">${w>0?'فزت عليه 🎉':w<0?'غلبك هالمرة، جرّب مرة ثانية 💪':'تعادل 🤝'}</p>`}
+  const share=(()=>{try{return !!navigator.share}catch(e){return false}})();
+  return `<div class="card chbox">${c?'<h3>نتيجة التحدي</h3>'+vs+'<p>رد عليه بنتيجتك، أو تحدّى غيره بنفس الأسئلة</p>':'<h3>تحدّى صديقك 🔥</h3><p>أرسل له نفس الأسئلة بالضبط، ويشوف نتيجتك ونتيجته بعد ما يخلص</p>'}
+  <input class="chname" id="chName" maxlength="30" placeholder="اكتب اسمك عشان يعرف مين تحدّاه" value="${escH(store.get('acc-name',''))}">
+  <div class="chsh"><a class="b wa" id="chWa" target="_blank" rel="noopener" href="#">واتساب</a><a class="b xx" id="chX" target="_blank" rel="noopener" href="#">𝕏</a><button class="b" id="chcopy">نسخ الرابط</button>${share?'<button class="b" id="chshare">مشاركة…</button>':''}</div><div class="chok" id="chMsg"></div></div>`}
+function renderChallenge(code){clearInterval(FT);FX=null;CHP=null;
+  try{const d=JSON.parse(b64d(code));const B=BANK(),M={};B.forEach(q=>M[q.id]=q);const qs=(d.q||[]).map(id=>M[id]).filter(Boolean);
+    if(qs.length)CHP={n:String(d.n||'').slice(0,30),s:+d.s||0,c:qs.length,t:+d.t||0,qs}}catch(e){}
+  if(!CHP){renderFinal();return}
+  const nm=CHP.n?escH(CHP.n):'صديقك';
+  $('#fx').innerHTML=`<div class="card chin"><span class="tg">⚔️ تحدّي</span><h2>${nm} تحدّاك!</h2><p class="sc">جاب <b>${CHP.s} من ${CHP.c}</b> في اختبار مبادئ المحاسبة. تقدر تغلبه؟</p><p class="mt">${CHP.c} سؤال · ${CHP.t?CHP.t+' دقائق':'بدون وقت'} · نفس الأسئلة اللي حلّها</p><button class="b a" id="chgo" style="font-size:18px;padding:12px 28px">ابدأ التحدي ←</button></div>`}
+function startChallenge(){if(!CHP)return;const c=CHP;FX={qs:[...c.qs],ans:{},i:0,mode:'exam',tm:c.t,end:c.t?Date.now()+c.t*60000:0,done:false,ch:{n:c.n,s:c.s}};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ()}
+document.addEventListener('input',e=>{if(e.target.id==='chName'){store.set('acc-name',e.target.value.trim().slice(0,30));chUpd()}});
+new MutationObserver(()=>{if($('#chWa')&&!$('#chWa').dataset.k){$('#chWa').dataset.k=1;chUpd()}}).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- أسئلة تجريبية للشهادات المهنية ---------- */
 const CQ={
