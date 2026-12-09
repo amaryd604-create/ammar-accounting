@@ -1859,19 +1859,33 @@ function renderCV(){const g=$('#cvg');if(!g)return;document.querySelectorAll('[d
   return `<article class="cvc"><button class="th zoom" data-img="cvi-${f}" aria-label="معاينة نموذج ${a}"><img id="cvi-${f}" src="${CVP+f}.jpg" alt="نموذج سيرة ذاتية: ${nm}" loading="lazy"></button><div class="cb"><div><h3${cvL==='en'?' dir="ltr" style="text-align:right"':''}>${nm}</h3><small>Word · صفحة واحدة</small></div><div class="cbt"><a class="b a" href="${CVP+f}.docx" download="${dl}">تحميل</a><button class="b zoom" data-img="cvi-${f}">معاينة</button></div></div></article>`}).join('')}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cvl]');if(!b)return;cvL=b.dataset.cvl;renderCV()});
 renderCV();
+// الترتيب هنا هو ترتيب الظهور
 const FREE=[
- {t:'مقعد للاستعداد لاختبار IFRS',u:'https://x.com/amaryd012/status/2120215185436594437',d:'2026-11-10',n:3,done:true},
- {t:'اشتراك في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2120215185436594437',d:'2026-11-10',n:3,done:true},
- {t:'مقعد في دورة الاستعداد لاختبار فني المحاسبة',u:'https://x.com/amaryd012/status/2120215185436594437',d:'2026-11-10',n:2,done:true},
- {t:'مقعد في مادة الزكاة والضريبة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',d:'2026-11-01',n:3,done:true},
- {t:'مقعد في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',d:'2026-11-01',n:4,done:true},
- {t:'مقعد في مادة المراجعة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',d:'2026-11-01',n:3,done:true}
-].flatMap(f=>Array.from({length:f.n||1},()=>f));
+ {t:'دورة الاستعداد لاختبار المحاسبة المالية مع وليد الدغيثر',u:'https://x.com/amaryd012/status/2004850587217904086',done:true},
+ {t:'مقعد في دورة الاستعداد لاختبار فني المحاسبة',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'مقعد في دورة الاستعداد لاختبار فني المحاسبة',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'اشتراك في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'مقعد في مادة المراجعة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد في مادة الزكاة والضريبة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد في مادة المراجعة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'اشتراك في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'اشتراك في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'مقعد في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد في مادة الزكاة والضريبة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد للاستعداد لاختبار IFRS',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'مقعد للاستعداد لاختبار IFRS',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'مقعد في مادة المراجعة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد في مادة الزكاة والضريبة – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true},
+ {t:'مقعد للاستعداد لاختبار IFRS',u:'https://x.com/amaryd012/status/2120215185436594437',done:true},
+ {t:'مقعد في مادة المحاسبة المالية – سوكبا',u:'https://x.com/amaryd012/status/2116911812381679810',done:true}
+];
 (function(){const A=$('#fcAct'),O=$('#fcOld');if(!A)return;
  const today=new Date().toISOString().slice(0,10),isOld=f=>f.done||(f.end&&f.end<today);
  const X='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
  const card=(f,i)=>`<article class="fq"><span class="no">${i+1}</span><h3>${escH(f.t)}</h3>${/^https:\/\/(x|twitter)\.com\//.test(f.u)?`<a class="xb" href="${escH(f.u)}" target="_blank" rel="noopener">${X} التغريدة</a>`:''}</article>`;
- const act=FREE.filter(f=>!isOld(f)).sort((a,b)=>b.d.localeCompare(a.d)),old=FREE.filter(isOld).sort((a,b)=>b.d.localeCompare(a.d));
+ const act=FREE.filter(f=>!isOld(f)),old=FREE.filter(isOld);
  A.innerHTML=act.length?act.map(card).join(''):'<p class="fempty">لا يوجد حالياً</p>';
  O.innerHTML=old.length?old.map(card).join(''):'<p class="fempty">لا يوجد</p>'})();
 /* ---------- الأحداث ---------- */
