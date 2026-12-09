@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer}a{color:var(--acc)}
 .b{border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .b.a{background:var(--acc);border-color:var(--acc);color:#fff}.b.o{border:2px solid var(--acc);color:var(--acc)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
-.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--accs);color:var(--acc)}
+.stds button small{font-weight:500;opacity:.75;font-size:12.5px}.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--accs);color:var(--acc)}
 .lvh{display:flex;align-items:center;gap:10px;margin:26px 0 12px}.lvh h2{margin:0;font-size:21px}.lvh span{color:var(--mut);font-size:14px}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .sc{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;text-align:right;color:var(--ink);display:flex;flex-direction:column;gap:4px}
@@ -462,7 +462,7 @@ const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=
 const COLORS=['#0b8a60','#1d6fd8','#c98a12','#b42350','#7a4cc2','#0e8fa0','#5b6b67'];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const NOSH=/ما سبق|ما ذكر|جميع|كافة|كل النقاط|لا شيء/;
-let V='home',CUR=0,EX=null,TMR=null,SETUP={lv:0,s:'',n:20};
+let V='home',CUR=0,EX=null,TMR=null,SETUP={lv:[],s:[],n:20,t:'a'};
 function hero(k,t,p,back){$('#hero').innerHTML=(back?`<button class="back" onclick="${back}">→ رجوع</button>`:'')+`<div class="kick">${k}</div><h1>${t}</h1><p>${p}</p>`;try{scrollTo(0,0)}catch(e){}}
 function home(){V='home';clearInterval(TMR);hero('الشهادات المهنية','شهادة المعايير الدولية IFRS','الشهادة المهنية في المعايير الدولية للتقرير المالي من الهيئة السعودية للمراجعين والمحاسبين. هنا المنهج كامل حسب موضوعات الاختبار، وبنك أسئلة تختبر فيه نفسك.','goSite()');
  $('#app').innerHTML=`<div class="two">
@@ -482,24 +482,27 @@ function lesson(i){V='les';CUR=i;const s=STD[i],nq=QB.filter(q=>q.s===s.c).lengt
  ${s.ex?`<div class="card ls"><h3>🧮 مثال</h3><div class="ex">${esc(s.ex)}</div></div>`:''}
  <div class="card ls"><h3>🧠 الخريطة الذهنية</h3><div class="mm"><div class="mc">${s.n}<small>${s.c}</small></div><div class="mstem"></div><div class="mb">${s.map.map((b,k)=>`<div class="br" style="--c:${COLORS[k%COLORS.length]}"><b>${b[0]}</b>${b[1].map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div></div></div>
  <div class="nav">${i>0?`<button class="b" onclick="lesson(${i-1})">→ <span dir="ltr">${STD[i-1].c}</span></button>`:'<span></span>'}${nq?`<button class="b a" onclick="startStd('${s.c}')">اختبر نفسك في هذا المعيار (${nq})</button>`:''}${i<STD.length-1?`<button class="b" onclick="lesson(${i+1})"><span dir="ltr">${STD[i+1].c}</span> ←</button>`:'<span></span>'}</div>`;scrollTo(0,0)}
-function pool(){return QB.filter(q=>(!SETUP.s||q.s===SETUP.s)&&(!SETUP.lv||(STD.find(x=>x.c===q.s)||{}).lv===SETUP.lv))}
-function setup(){V='set';clearInterval(TMR);hero('📝 بنك الأسئلة','اختبر نفسك في IFRS','اختر المستوى أو معياراً محدداً وعدد الأسئلة. الوقت محدد: دقيقة ونصف لكل سؤال.','home()');
- const P=pool(),opts=STD.filter(s=>!SETUP.lv||s.lv===SETUP.lv).filter(s=>QB.some(q=>q.s===s.c));
- $('#app').innerHTML=`<div class="card"><h3 style="margin:0 0 10px">المستوى</h3><div class="seg">${[0,1,2,3,4,5].map(l=>`<button aria-pressed="${SETUP.lv===l}" onclick="SETUP.lv=${l};SETUP.s='';setup()">${l?'المستوى '+l:'كل المستويات'}</button>`).join('')}</div>
- <h3 style="margin:18px 0 10px">المعيار</h3><select onchange="SETUP.s=this.value;setup()"><option value="">كل المعايير</option>${opts.map(s=>`<option value="${s.c}" ${SETUP.s===s.c?'selected':''}>${s.c} · ${s.n}</option>`).join('')}</select>
- <h3 style="margin:18px 0 10px">عدد الأسئلة</h3><div class="seg">${[10,20,30,0].map(n=>`<button aria-pressed="${SETUP.n===n}" onclick="SETUP.n=${n};setup()">${n||'كل الأسئلة'}</button>`).join('')}</div>
- <p class="mut" style="margin:16px 0">${P.length} سؤال متاح · الاختبار: ${Math.min(SETUP.n||P.length,P.length)} سؤال · الوقت: ${fmtT(Math.min(SETUP.n||P.length,P.length)*90)}</p>
+function pool(){return QB.filter(q=>SETUP.s.length?SETUP.s.includes(q.s):(!SETUP.lv.length||SETUP.lv.includes((STD.find(x=>x.c===q.s)||{}).lv)))}
+function tgl(a,v){const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}
+function setLv(l){if(!l)SETUP.lv=[];else tgl(SETUP.lv,l);SETUP.s=SETUP.s.filter(c=>!SETUP.lv.length||SETUP.lv.includes((STD.find(x=>x.c===c)||{}).lv));setup()}
+function setS(c){if(!c)SETUP.s=[];else tgl(SETUP.s,c);setup()}
+function qTime(n){return SETUP.t==='a'?n*90:SETUP.t*60}
+function setup(){V='set';clearInterval(TMR);hero('📝 بنك الأسئلة','اختبر نفسك في IFRS','اختر مستوى أو أكثر، أو المعايير اللي تبيها، وعدد الأسئلة والوقت.','home()');
+ const P=pool(),opts=STD.filter(s=>!SETUP.lv.length||SETUP.lv.includes(s.lv)).filter(s=>QB.some(q=>q.s===s.c)),n=Math.min(SETUP.n||P.length,P.length);
+ $('#app').innerHTML=`<div class="card"><h3 style="margin:0 0 4px">المستوى</h3><p class="mut" style="margin:0 0 10px;font-size:13.5px">تقدر تختار أكثر من مستوى</p><div class="seg">${[0,1,2,3,4,5].map(l=>`<button aria-pressed="${l?SETUP.lv.includes(l):!SETUP.lv.length}" onclick="setLv(${l})">${l?'المستوى '+l:'كل المستويات'}</button>`).join('')}</div>
+ <h3 style="margin:18px 0 4px">المعيار</h3><p class="mut" style="margin:0 0 10px;font-size:13.5px">اضغط على المعايير اللي تبي تختبر فيها${SETUP.s.length?` · مختار ${SETUP.s.length}`:''}</p><div class="seg stds"><button aria-pressed="${!SETUP.s.length}" onclick="setS('')">كل المعايير</button>${opts.map(s=>`<button aria-pressed="${SETUP.s.includes(s.c)}" onclick="setS('${s.c}')" title="${s.n}"><span dir="ltr">${s.c}</span> <small>${s.n}</small></button>`).join('')}</div>
+ <h3 style="margin:18px 0 10px">عدد الأسئلة</h3><div class="seg">${[10,20,30,50,0].map(k=>`<button aria-pressed="${SETUP.n===k}" onclick="SETUP.n=${k};setup()">${k||'كل الأسئلة'}</button>`).join('')}</div>
+ <h3 style="margin:18px 0 10px">الوقت</h3><div class="seg">${['a',10,20,30,45,60,90,0].map(t=>`<button aria-pressed="${SETUP.t===t}" onclick="SETUP.t=${typeof t==='string'?"'a'":t};setup()">${t==='a'?'تلقائي (دقيقة ونص للسؤال)':t?t+' دقيقة':'بدون وقت'}</button>`).join('')}</div>
+ <p class="mut" style="margin:16px 0">${P.length} سؤال متاح · الاختبار: ${n} سؤال · الوقت: ${SETUP.t===0?'بدون وقت':fmtT(qTime(n))}</p>
  <button class="b a" ${P.length?'':'disabled'} onclick="start()">ابدأ الاختبار ←</button></div>`;scrollTo(0,0)}
-function quitEx(){if(confirm('تبي تطلع من الاختبار؟ إجاباتك ما راح تنحفظ.')){clearInterval(TMR);EX=null;setup()}}
-function goSite(){if(/[?&]embed=1/.test(location.search)){parent.postMessage({ifrsBack:1},'*')}else location.href='/'}
 function fmtT(s){s=Math.max(0,Math.round(s));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')}
-function startStd(c){SETUP={lv:0,s:c,n:0};start()}
+function startStd(c){SETUP={lv:[],s:[c],n:0,t:'a'};start()}
 function start(){const P=shuf(pool()),n=Math.min(SETUP.n||P.length,P.length);
  const qs=P.slice(0,n).map(q=>{if(q.o.length<3||q.o.some(o=>NOSH.test(o)))return {...q};const ix=shuf(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}});
- EX={qs,ans:{},i:0,end:Date.now()+n*90000};V='ex';clearInterval(TMR);TMR=setInterval(tick,500);hero('📝 بنك الأسئلة',SETUP.s?`<span dir="ltr">${SETUP.s}</span>`:'اختبار IFRS',`${n} سؤال · ${fmtT(n*90)} دقيقة`,'quitEx()');draw()}
-function tick(){if(!EX)return;const r=(EX.end-Date.now())/1000,e=$('#tm');if(e){e.textContent=fmtT(r);e.classList.toggle('lo',r<60)}if(r<=0){clearInterval(TMR);finish()}}
+ const TT=qTime(n);EX={qs,ans:{},i:0,end:SETUP.t===0?null:Date.now()+TT*1000};V='ex';clearInterval(TMR);TMR=setInterval(tick,500);hero('📝 بنك الأسئلة',SETUP.s.length&&SETUP.s.length<4?`<span dir="ltr">${SETUP.s.join(' · ')}</span>`:'اختبار IFRS',`${n} سؤال · ${SETUP.t===0?'بدون وقت':fmtT(TT)+' دقيقة'}`,'quitEx()');draw()}
+function tick(){if(!EX||!EX.end)return;const r=(EX.end-Date.now())/1000,e=$('#tm');if(e){e.textContent=fmtT(r);e.classList.toggle('lo',r<60)}if(r<=0){clearInterval(TMR);finish()}}
 function draw(){const q=EX.qs[EX.i],n=EX.qs.length,done=Object.keys(EX.ans).length;
- $('#app').innerHTML=`<div class="qbar"><span>سؤال ${EX.i+1} من ${n} · أجبت ${done}</span><span class="tm" id="tm">${fmtT((EX.end-Date.now())/1000)}</span></div>
+ $('#app').innerHTML=`<div class="qbar"><span>سؤال ${EX.i+1} من ${n} · أجبت ${done}</span><span class="tm" id="tm">${EX.end?fmtT((EX.end-Date.now())/1000):'بدون وقت'}</span></div>
  <div class="card"><div class="qt">${q.s}</div><p class="qq">${q.q}</p>${q.o.map((o,k)=>`<button class="op" aria-pressed="${EX.ans[EX.i]===k}" onclick="pick(${k})">${o}</button>`).join('')}
  <div class="nav" style="margin-top:14px">${EX.i>0?'<button class="b" onclick="mv(-1)">→ السابق</button>':'<span></span>'}${EX.i<n-1?'<button class="b a" onclick="mv(1)">التالي ←</button>':''}</div></div>
  <div class="card"><div class="dots">${EX.qs.map((_,k)=>`<button class="${EX.ans[k]!=null?'d':''} ${k===EX.i?'c':''}" onclick="EX.i=${k};draw()">${k+1}</button>`).join('')}</div></div>
