@@ -1548,7 +1548,8 @@ function finishFinal(timeout){if(!FX||FX.done)return;
   ${certEligible()&&pc>=CERT_PASS?certBoxHTML(pc):(certEligible()?`<div class="card certrule"><b>باقي لك شوي على بطاقة الإنجاز</b><span>تحتاج ${CERT_PASS}% أو أعلى. راجع الأسئلة الخاطئة وأعد الاختبار.</span></div>`:'')}
   ${per.length?'':'<!--'}<div class="card"><h3>نتيجتك في كل وحدة</h3><div class="ubars">${per.map(([u,k,t])=>`<div><span>الوحدة ${u+1}: ${U[u].t.split(':')[0]}</span><span class="num" style="text-align:left">${k} / ${t}</span><span class="m"><i style="width:${k/t*100}%"></i></span></div>`).join('')}</div></div>${per.length?'':'-->'}
   <div class="card"><h3>التصحيح</h3>${FX.qs.map((q,j)=>{const a=FX.ans[j],o=q.tf?['صح','خطأ']:q.o,good=a===q.a;return `<div class="rv"><div><span class="s ${good?'ok':'no'}">${good?'✓':'✗'} ${j+1}.</span> ${q.q}</div><div style="font-size:15px;margin-top:4px">${a==null?'<span class="cr">ما جاوبت</span>':`إجابتك: <b class="${good?'':'cr'}">${o[a]}</b>`}${good?'':` · الصحيحة: <b style="color:var(--ok)">${o[q.a]}</b>`}</div>${good?'':`<div class="why">${q.w}</div>`}</div>`}).join('')}</div>`;
-  FX.wrong=wrong.map(([q])=>q);try{$('#v-final').scrollIntoView()}catch(e){}}
+  FX.wrong=wrong.map(([q])=>q);try{$('#v-final').scrollIntoView()}catch(e){}
+  if(FX.ch)setTimeout(()=>{const b=$('#chCard');if(b&&chName().length>=2)chCardMake(b)},60)}
 document.addEventListener('change',e=>{const c=e.target.closest('[data-fu]');if(c){const u=+c.dataset.fu;FS.units=c.checked?[...new Set([...FS.units,u])].sort():FS.units.filter(x=>x!==u);renderFinal()}});
 document.addEventListener('input',e=>{if(e.target.id==='fn'){FS.n=+e.target.value;$('#fnv').textContent=FS.n}});
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t||!t.closest('#v-final'))return;
