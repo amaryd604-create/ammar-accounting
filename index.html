@@ -1295,6 +1295,7 @@ function route(force){
   else if(h==='course-en'){try{location.href='en.html#course'}catch(e){}}
   else if(h==='final'||h==='unit-6'){renderFinal();show('final')}
   else if(h==='quiz10'){renderQuick();show('final')}
+  else if(h.slice(0,4)==='imp='){try{const a=JSON.parse(b64d(h.slice(4))),L=store.get('acc-sent',[]);(Array.isArray(a)?a:[]).forEach(x=>{if(x&&/^[a-z0-9]{6,16}$/.test(x.k)&&!L.some(y=>y.k===x.k))L.push({k:x.k,s:+x.s||0,c:+x.c||10,lv:/^[emh]$/.test(x.lv)?x.lv:'',at:+x.at||Date.now()})});L.sort((a,b)=>b.at-a.at);store.set('acc-sent',L.slice(0,20))}catch(e){}try{history.replaceState(null,'','#quiz10')}catch(e){}renderQuick();show('final')}
   else if(h.slice(0,3)==='ch='){renderChallenge(h.slice(3));show('final')}
   else show('about');
   try{window.scrollTo(0,0)}catch(e){}
@@ -1680,9 +1681,9 @@ function renderQuick(){clearInterval(FT);FX=null;CHP=null;setFH(1);
   <p class="cr" id="qkErr" style="min-height:22px;margin:4px 0 8px"></p><button class="b a" id="qkgo" style="font-size:18px;padding:12px 28px">ابدأ الاختبار ←</button></div>${sentHTML()}`;loadSent()}
 function sentHTML(){const L=store.get('acc-sent',[]);if(!L.length)return '';
   return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">نتائج تحدياتك</h3><button class="b" id="sentRe">تحديث</button></div>
-  ${L.slice(0,10).map(x=>{const d=new Date(x.at);return `<div class="sentr"><div class="sh"><b>تحديك${x.lv?' · '+LV[x.lv]:''}</b><span>درجتك ${x.s} من ${x.c} · ${d.getDate()}/${d.getMonth()+1}</span></div><div class="sl" data-sk="${x.k}" data-ss="${x.s}"><span class="mut">جاري التحميل…</span></div></div>`}).join('')}</div>`}
+  ${L.slice(0,10).map(x=>{const d=new Date(x.at);return `<div class="sentr"><div class="sh"><b>تحديك${x.lv?' · '+LV[x.lv]:''}</b><span>درجتك ${x.s} من ${x.c} · ${d.getDate()}/${d.getMonth()+1}</span></div><div class="sl" data-sk="${x.k}" data-ss="${x.s}"><span class="mut">جاري التحميل…</span></div></div>`}).join('')}${location.hostname===new URL(SITE).hostname?'':`<a class="b a" target="_blank" rel="noopener" style="margin-top:10px" href="${SITE}#imp=${b64e(JSON.stringify(L.slice(0,10)))}">افتح النتائج في الموقع الرسمي ←</a>`}</div>`}
 async function loadSent(){document.querySelectorAll('[data-sk]').forEach(async el=>{try{const r=await fetch(SITE+'api/r/'+el.dataset.sk,{cache:'no-store'});const l=await r.json(),me=+el.dataset.ss;
-  el.innerHTML=l.length?l.sort((a,b)=>b.s-a.s).map(o=>`<span class="sp ${o.s>me?'w':o.s<me?'l':''}">${escH(o.n)} <b>${o.s}</b> ${o.s>me?'· غلبك':o.s<me?'· غلبته 🏆':'· تعادل'}</span>`).join(''):'<span class="mut">ما أحد حلّه للحين</span>'}catch(e){el.innerHTML='<span class="mut">تعذر التحميل، جرّب تحديث</span>'}})}
+  el.innerHTML=l.length?l.sort((a,b)=>b.s-a.s).map(o=>`<span class="sp ${o.s>me?'w':o.s<me?'l':''}">${escH(o.n)} <b>${o.s}</b> ${o.s>me?'· غلبك':o.s<me?'· غلبته 🏆':'· تعادل'}</span>`).join(''):'<span class="mut">ما أحد حلّه للحين</span>'}catch(e){el.innerHTML=location.hostname===new URL(SITE).hostname?'<span class="mut">تعذر التحميل، جرّب تحديث</span>':'<span class="mut">النتائج تظهر في الموقع الرسمي، اضغط الزر تحت</span>'}})}
 function startQuick(){const me=(($('#qkName')||{}).value||'').trim();if(me.length<2){$('#qkErr').textContent='اكتب اسمك أول عشان يطلع في التحدي';try{$('#qkName').focus()}catch(e){}return}
   store.set('acc-name',me.slice(0,30));FX={qs:shuf(CHB[QK]).slice(0,10).map(prepQ),ans:{},i:0,mode:'exam',tm:4,end:Date.now()+240000,done:false,kind:'q'};clearInterval(FT);FT=setInterval(tick,500);drawQ();try{$('#v-final').scrollIntoView()}catch(e){}}
 function saveSent(){if(!FX)return;chLink();const L=store.get('acc-sent',[]);if(!L.some(x=>x.k===FX.k)){L.unshift({k:FX.k,s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,lv:(FX.qs[0]&&FX.qs[0].lv)||'',at:Date.now()});store.set('acc-sent',L.slice(0,20))}}
