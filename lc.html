@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحتوى المحلي | منصة عمار بن ياسر</title>
+<meta name="claude:search" content="صفحة مذاكرة تفاعلية بالعربية عن درسين في برنامج تأهيل التحقق من نسبة المحتوى المحلي: قواعد سلوك وآداب المهنة الدولية، ومعيار الخدمات ذات العلاقة 4400 المحدّث. فيها شرح مختصر، وأسئلة صح وخطأ، وأسئلة اختيار من متعدد مع التصحيح، وخريطة ذهنية تفاعلية. تشبه بطاقات المراجعة قبل الاختبار.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* اللون: حبر أزرق داكن مع أخضر مزرق للتأكيد. التخطيط: عمود واحد بعرض مريح وتبويبات ثابتة. */
+:root{
+  --bg:#f2f5f9; --card:#ffffff; --ink:#14213d; --muted:#51607a; --line:#d9e0ea;
+  --accent:#0f766e; --accent-soft:#d9f0ed; --good:#15803d; --good-soft:#dcf3e3;
+  --bad:#b91c1c; --bad-soft:#fbe3e3; --warn:#9a5b00; --warn-soft:#fdf0d5;
+  --font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1522; --card:#162033; --ink:#e8edf6; --muted:#9fb0c9; --line:#2a3a55;
+  --accent:#4fd1c5; --accent-soft:#12383a; --good:#6ee7a0; --good-soft:#123222;
+  --bad:#fca5a5; --bad-soft:#3b1717; --warn:#fbbf6a; --warn-soft:#3a2a0c; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1522; --card:#162033; --ink:#e8edf6; --muted:#9fb0c9; --line:#2a3a55;
+  --accent:#4fd1c5; --accent-soft:#12383a; --good:#6ee7a0; --good-soft:#123222;
+  --bad:#fca5a5; --bad-soft:#3b1717; --warn:#fbbf6a; --warn-soft:#3a2a0c; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.85}
+h1,h2,h3{text-wrap:balance;line-height:1.4;margin:0}
+p{margin:0 0 .6em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="home">
+
+<style>
+.top{padding:28px 20px 18px;max-width:980px;margin:0 auto}
+.top .eyebrow{color:var(--accent);font-weight:600;font-size:14px}
+.top h1{font-size:clamp(26px,5vw,38px);font-weight:700;margin:4px 0 8px}
+.top p{color:var(--muted);max-width:62ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+.tab{flex:1 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:500;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#06201f}}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#06201f}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+.panel[hidden]{display:none}
+</style>
+<style>
+.lnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lnav [hidden]{display:none}
+.home-list{display:grid;gap:10px}
+.part-h{font-weight:700;color:var(--accent);margin:18px 0 8px;font-size:16px}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.lrow:hover{border-color:var(--accent)}
+.lrow .num{width:38px;height:38px;font-size:18px}
+.lrow b{display:block;font-size:17px}
+.lrow small{color:var(--muted);font-size:14.5px}
+.lrow .ck{margin-inline-start:auto;color:var(--good);font-weight:700}
+.fx{display:grid;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fx .tp,.fx .bt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.fx .tp span,.fx .bt span{background:var(--accent-soft);border-radius:8px;padding:2px 10px;font-weight:600;font-size:15px}
+.fx .bt span{background:var(--bg)}
+.fx hr{border:0;border-top:3px solid var(--ink);margin:4px 0;width:100%}
+.fx .plus{color:var(--muted);align-self:center}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+body.home .tabs,body.home main.wrap{display:none}
+body:not(.home) #home{display:none}
+</style>
+<header class="top">
+  <div class="lnav"><a class="btn" href="/" style="text-decoration:none;color:var(--ink)">→ الموقع</a><button class="btn" id="go-home" hidden>☰ المنهج</button></div>
+  <div class="eyebrow" id="h-eye">برنامج التحقق من نسبة المحتوى المحلي</div>
+  <h1 id="h-t">منهج المحتوى المحلي</h1>
+  <p id="h-p">10 دروس مرتبة حسب الدليل التأهيلي. كل درس: شرح مختصر، ثم صح أو خطأ، ثم أسئلة اختيار، ثم خريطة تربط كل شيء.</p>
+</header>
+<section class="wrap" id="home" style="padding-top:0"><div class="home-list" id="home-list"></div></section>
+<nav class="tabs" aria-label="أقسام الصفحة"><div class="tabs-in" role="tablist">
+  <button class="tab" role="tab" id="t-learn" aria-selected="true" aria-controls="p-learn">1. الشرح</button>
+  <button class="tab" role="tab" id="t-tf" aria-selected="false" aria-controls="p-tf">2. صح أم خطأ</button>
+  <button class="tab" role="tab" id="t-mcq" aria-selected="false" aria-controls="p-mcq">3. اختر الإجابة</button>
+  <button class="tab" role="tab" id="t-map" aria-selected="false" aria-controls="p-map">4. الخريطة</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ===================== 1. الشرح ===================== -->
+<section class="panel" id="p-learn" role="tabpanel" aria-labelledby="t-learn">
+<style>
+.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.hint{color:var(--muted);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:26px}
+.nums div{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;text-align:center;line-height:1.4}
+.nums b{display:block;font-size:26px}
+.nums span{font-size:14px;opacity:.85}
+.lesson{margin-bottom:38px}
+.lesson-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.num{background:var(--accent);color:#fff;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .num{color:#06201f}}
+:root[data-theme="dark"] .num{color:#06201f}
+.lesson-h h2{font-size:24px}
+.sec{margin-bottom:22px}
+.sec>h3{font-size:19px;margin-bottom:4px}
+.sec>.sub{color:var(--muted);font-size:15px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
+.fc{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;line-height:1.7;cursor:default}
+.fc .term{display:block;font-weight:700;font-size:18px;color:var(--accent)}
+.fc .key{display:inline-block;margin:4px 0 2px;padding:0 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
+.fc .mean{display:block;color:var(--ink);font-size:15.5px;margin-top:4px}
+.fc .mean i{display:block;margin-top:4px;color:var(--muted);font-style:normal;font-size:14.5px}
+.fc .mean i::before{content:"مثال: ";font-weight:600}
+.memo .fc{cursor:pointer}
+.memo .fc:not(.open) .mean{display:none}
+.memo .fc:not(.open) .term::after{content:"  اضغط لترى";color:var(--muted);font-weight:400;font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow .st{flex:1 1 150px;background:var(--accent-soft);border-radius:12px;padding:10px 14px;text-align:center;font-weight:600}
+.flow .st small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.flow .ar{align-self:center;color:var(--muted)}
+.trap{background:var(--warn-soft);border-inline-start:5px solid var(--warn);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px}
+.trap b{color:var(--warn)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.vs>div{border-radius:12px;padding:12px 16px;border:1px solid var(--line);background:var(--card)}
+.vs h4{margin:0 0 6px;font-size:17px}
+.vs .y h4{color:var(--good)}.vs .n h4{color:var(--bad)}
+.vs ul{margin:0;padding:0;list-style:none}
+.vs li{padding:3px 0 3px 0}
+.vs .y li::before{content:"✓  ";color:var(--good);font-weight:700}
+.vs .n li::before{content:"✕  ";color:var(--bad);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:99px;padding:2px 14px;font-weight:500;border:1px solid var(--line);background:var(--card)}
+.chip.n{background:var(--bad-soft);border-color:var(--bad)}
+.chip.y{background:var(--good-soft);border-color:var(--good)}
+.chip-h{font-weight:700;margin:12px 0 6px}
+ol.rep{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;gap:8px}
+ol.rep li{counter-increment:r;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 52px 9px 14px}
+ol.rep li::before{content:counter(r);position:absolute;inset-inline-start:auto;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ol.rep li::before{color:#06201f}}
+:root[data-theme="dark"] ol.rep li::before{color:#06201f}
+ol.rep b{color:var(--accent)}
+</style>
+
+<div class="tools">
+  <div class="hint">كل نقطة لها كلمة مفتاحية. جرّب وضع الحفظ: تختفي المعاني وتضغط على البطاقة لتتأكد.</div>
+  <button class="btn" id="memo-btn" aria-pressed="false">وضع الحفظ: أخفِ المعاني</button>
+</div>
+
+<div id="learn-body"></div>
+<div class="pn" id="pn"></div>
+
+<script>
+(function(){
+  var sec=document.getElementById('p-learn'), btn=document.getElementById('memo-btn');
+  btn.addEventListener('click',function(){
+    var on=!sec.classList.contains('memo');
+    sec.classList.toggle('memo',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.textContent=on?'إظهار كل المعاني':'وضع الحفظ: أخفِ المعاني';
+    sec.querySelectorAll('.fc').forEach(function(c){c.classList.remove('open')});
+  });
+  sec.addEventListener('click',function(e){
+    var c=e.target.closest('.fc');
+    if(c&&sec.classList.contains('memo')) c.classList.toggle('open');
+  });
+})();
+</script>
+</section>
+
+<!-- ===================== 2. صح أم خطأ ===================== -->
+<section class="panel" id="p-tf" role="tabpanel" aria-labelledby="t-tf" hidden>
+<style>
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.score{font-weight:600}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 16px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#06201f}}
+:root[data-theme="dark"] .btn.primary{color:#06201f}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q .t{font-weight:500;margin-bottom:10px}
+.q .n{color:var(--muted);font-size:14px;font-weight:600}
+.tfbtns{display:flex;gap:10px}
+.tfbtns button{flex:1;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;font-weight:600}
+.tfbtns button:disabled{cursor:default}
+.tfbtns button.pick{border-color:var(--accent)}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:16px}
+.fb.right{background:var(--good-soft);color:var(--ink);border-inline-start:5px solid var(--good)}
+.fb.wrong{background:var(--bad-soft);color:var(--ink);border-inline-start:5px solid var(--bad)}
+.fb b.r{color:var(--good)}.fb b.w{color:var(--bad)}
+</style>
+<div class="bar"><div class="score" id="tf-score" aria-live="polite"></div><button class="btn" id="tf-reset">إعادة المحاولة</button></div>
+<div id="tf-list"></div>
+</section>
+
+<!-- ===================== 3. اختيار من متعدد ===================== -->
+<section class="panel" id="p-mcq" role="tabpanel" aria-labelledby="t-mcq" hidden>
+<style>
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:start;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;line-height:1.7}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.mq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mq h3{font-size:19px;font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;background:var(--accent-soft);color:var(--accent);padding:0 10px;margin-bottom:8px}
+.res{text-align:center;padding:20px}
+.res .big{font-size:44px;font-weight:700;color:var(--accent)}
+.rev{text-align:start;margin-top:14px}
+.rev li{margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+</style>
+<div id="mcq-root"></div>
+</section>
+
+<!-- ===================== 4. الخريطة ===================== -->
+<section class="panel" id="p-map" role="tabpanel" aria-labelledby="t-map" hidden>
+<style>
+.bar2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.hint{color:var(--muted);font-size:15px}
+.map{position:relative;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-bottom:16px;padding:6px 0}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map svg path{fill:none;stroke:var(--line);stroke-width:2.5}
+.node{position:relative;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;text-align:center;font-weight:600;line-height:1.5}
+.root{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:16px 18px;max-width:170px}
+.branches{display:grid;gap:26px}
+.branch{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.lnode{background:var(--accent);border-color:var(--accent);color:#fff;max-width:190px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lnode{color:#06201f}}
+:root[data-theme="dark"] .lnode{color:#06201f}
+.lnode::after{content:"▾";margin-inline-start:6px;display:inline-block;transition:transform .2s}
+.lnode[aria-expanded="false"]::after{transform:rotate(90deg)}
+.leaves{display:grid;gap:8px}
+.leaves[hidden]{display:none}
+.leaf{cursor:pointer;text-align:start;font-weight:500;position:relative;padding-inline-end:34px}
+.leaf:hover{border-color:var(--accent)}
+.leaf.sel{border-color:var(--accent);background:var(--accent-soft)}
+.leaf .ck{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:var(--good);font-weight:700;display:none}
+.leaf.seen .ck{display:block}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:120px}
+.detail h3{font-size:20px;color:var(--accent);margin-bottom:8px}
+.detail ul{margin:0 0 8px;padding-inline-start:20px}
+.detail li{margin-bottom:4px}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;gap:16px}
+  .map svg{display:none}
+  .root{max-width:none}
+  .branch{grid-template-columns:1fr;gap:10px}
+  .lnode{max-width:none}
+  .leaves{border-inline-start:3px solid var(--line);padding-inline-start:12px;margin-inline-start:10px}
+}
+</style>
+<div class="bar2"><div class="hint">اضغط على أي عنصر لتقرأ تفاصيله. اضغط على اسم الدرس لطي فروعه أو فتحها.</div><div class="score" id="map-prog" aria-live="polite"></div></div>
+<div class="map" id="map">
+  <svg id="lines" aria-hidden="true"></svg>
+  <div class="node root" id="m-root"></div>
+  <div class="branches" id="branches"></div>
+</div>
+<div class="detail" id="detail" aria-live="polite"><h3>ابدأ من أي عنصر</h3><p>ستظهر هنا التفاصيل مع فخ الاختبار الخاص بالعنصر.</p></div>
+<div class="row"><button class="btn" id="map-reset">مسح علامات الاطلاع</button></div>
+</section>
+
+</main>
+
+<script>
+/* ---------- التبويبات ---------- */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(id){
+    tabs.forEach(function(t){
+      var on=t.id===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(id==='t-map') requestAnimationFrame(drawLines);
+    window.scrollTo({top:0});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id)})});
+})();
+
+/* ---------- بيانات المنهج ---------- */
+/* ===== منهج التحقق من نسبة المحتوى المحلي: الدروس 1-5 ===== */
+const LC=[];
+const L12={"L1":{"tf":[["معيار 4400 يشترط الاستقلال في ارتباط الإجراءات المتفق عليها.",false,"لا يشترطه. لكن الفقرة (3) من قواعد الآلية تمنع الجمع بين الاستشارة لإعداد الخطة المستهدفة وإصدار الشهادة للمنشأة نفسها."],["المبادئ الأساسية خمسة: النزاهة، والموضوعية، والكفاءة المهنية والعناية الواجبة، والسرية، والسلوك المهني.",true,"هذه هي المبادئ الخمسة في القسم 110."],["تضارب المصالح من المبادئ الأساسية للميثاق.",false,"تضارب المصالح هو القسم 310 من الجزء الثالث. وينشأ عنه تهديد للموضوعية."],["ترتيب منهجية الإطار المفاهيمي: التعرف على التهديد، ثم تقويمه، ثم مواجهته.",true,"القسم 120: تعرف، ثم قوّم، ثم واجه بإزالة التهديد أو تخفيضه إلى مستوى مقبول."],["إذا حالت الأنظمة دون الالتزام بجزء من الميثاق، يُعفى المحاسب من الميثاق كاملاً.",false,"يلتزم بالنظام في ذلك الجزء، ويلتزم بجميع أجزاء الميثاق الأخرى (القسم 100)."],["لا يجوز استخدام المعلومات السرية ولا الإفصاح عنها حتى بعد انتهاء العلاقة المهنية.",true,"إلا بوجود واجب أو حق نظامي أو مهني، أو تصريح من العميل، مع عدم حظر ذلك نظاماً."],["إذا تعاطف المحاسب مع العميل بسبب طول العلاقة، فالتهديد هو الترهيب.",false,"هذا تهديد الألفة. أما الترهيب فهو ضغوط فعلية أو متصورة تمنع التصرف بموضوعية."],["إذا قُدمت إكرامية لفرد من أسرة المحاسب بنية التأثير على سلوكه، ينصح المحاسب ذلك الفرد بعدم عرضها أو قبولها.",true,"هذا نص القسم 340 بخصوص أفراد الأسرة المباشرين أو المقربين."],["يجوز للمحاسب الذي تولى عهدة أموال عميل نظاماً أن يستخدمها مؤقتاً لأغراض المكتب.",false,"يجب فصلها عن أصوله وأصول المكتب، وعدم استخدامها إلا للغرض المقصود منها (القسم 350)."]],"mcq":[["المبادئ","أي مما يلي هو من المبادئ الأساسية للميثاق؟",["السرية","الأتعاب والتعويضات","تضارب المصالح","الحصول على العمل المهني"],"الأتعاب (330) وتضارب المصالح (310) أقسام في الجزء الثالث، وليست مبادئ."],["المبادئ","مبدأ يقتضي ألا يسمح المحاسب للتحيز أو لتضارب المصالح أو لتأثير الآخرين بأن يطغى على حكمه المهني. ما هو؟",["الموضوعية","النزاهة","السرية","السلوك المهني"],"هذا تعريف الموضوعية. أما النزاهة فهي الاستقامة والأمانة."],["الإطار","ما الترتيب الصحيح لمنهجية الإطار المفاهيمي؟",["التعرف على التهديدات ثم تقويمها ثم مواجهتها","تقويم التهديدات ثم التعرف عليها ثم مواجهتها","مواجهة التهديدات ثم تقويمها ثم التعرف عليها","التعرف على التهديدات ثم مواجهتها ثم تقويمها"],"المنهجية: تعرف، قوّم، واجه. والمستوى المقبول يقاس باختبار الطرف الثالث العقلاني والمطلع."],["التهديدات","هدد مدير مالي المراجع بإنهاء التعاقد مع المكتب إن لم تظهر المكتشفات نسبة لا تقل عن 40%. ما التهديد الأساسي؟",["الترهيب","الألفة","الموالاة","الفحص الذاتي"],"الترهيب هو ضغط فعلي أو متصور يمنع التصرف بموضوعية."],["الأقسام","اتفق مكتب مع منشأة على أتعاب إضافية مشروطة بحصولها على نسبة محتوى محلي تتجاوز 50%. أي قسم ينطبق وما التهديد؟",["القسم 330، تهديد مصلحة شخصية","القسم 340، تهديد ألفة","القسم 320، تهديد موالاة","القسم 350، تهديد ترهيب"],"القسم 330 يتناول الأتعاب، والأتعاب المشروطة بنتيجة تخلق تهديد مصلحة شخصية."],["الاستقلال","قدم مكتب عام 2025 استشارة لشركة لإعداد خطتها المستهدفة للمحتوى المحلي، ثم طلبت منه عام 2026 تنفيذ الإجراءات المتفق عليها وإصدار نسبتها. ما الموقف الصحيح؟",["لا يقبل، لأن الفقرة (3) تمنع الجمع بين الدورين للمنشأة نفسها","يقبل لأن معيار 4400 لا يشترط الاستقلال","يقبل بشرط الإفصاح عن الاستشارة في التقرير","يقبل إذا نفذ الارتباط فريق مختلف داخل المكتب"],"معيار 4400 لا يشترط الاستقلال، لكن المنع صريح في قواعد الآلية، فلا تكفي الفرق المنفصلة ولا الإفصاح."],["الأقسام","طلبت منشأة ليست عميلاً حالياً رأياً ثانياً دون أن تزود المكتب بالحقائق التي توفرت للمكتب الحالي. أي مبدأ يتهدد مباشرة؟",["الكفاءة المهنية والعناية الواجبة","السرية","السلوك المهني","النزاهة"],"القسم 321: يمس الكفاءة والعناية إذا لم يستند الرأي إلى الحقائق نفسها أو استند إلى أدلة غير كافية."],["الأقسام","اكتشف المراجع أثناء الارتباط شبهة توظيف عمالة مخالفة لأنظمة الإقامة. ما التصرف المتسق مع القسم 360؟",["الالتزام بالنزاهة والسلوك المهني وتنبيه الإدارة أو المكلفين بالحوكمة، مع مراعاة أي متطلب نظامي للإبلاغ والتوثيق","إنهاء الارتباط فوراً دون إبلاغ أحد","الإفصاح للجمهور مباشرة","استبعاد هؤلاء من النموذج والتغاضي عن الأمر"],"أهداف القسم 360: الالتزام بالمبدأين، وتنبيه الإدارة لتتدارك أو تمنع، واتخاذ إجراءات إضافية بما يخدم المصلحة العامة."],["الأقسام","الاستفسار عن مصدر الأصول قبل تولي العهدة على أموال العميل يتبع أي قسم؟",["القسم 350: تعهد أصول العملاء","القسم 340: الإكراميات","القسم 330: الأتعاب","القسم 310: تضارب المصالح"],"القسم 350: يُستفسر عن المصدر، وتُراعى الواجبات النظامية، ثم تُفصل الأصول وتُستخدم للغرض المقصود فقط."],["السلوك المهني","نشر مكتب إعلاناً يقول: «نضمن لك أعلى نسبة في السوق، ومنافسونا يفتقرون للخبرة». أي مبدأ خالف؟",["السلوك المهني","السرية","الكفاءة المهنية","الموضوعية فقط"],"المبالغة في الخدمات والاستخفاف بعمل الآخرين والمقارنات بلا سند مخالفة للسلوك المهني. و«نضمن» لفظ تأكيد ممنوع في هذا الارتباط."]],"map":[{"t":"أجزاء الميثاق","b":["الجزء 1 (100 إلى 199): الالتزام والمبادئ والإطار المفاهيمي، لجميع المحاسبين.","الجزء 2 (200 إلى 299): المحاسبون في قطاعات الأعمال.","الجزء 3 (300 إلى 399): المحاسبون في الممارسة العامة.","الجزء 4أ (400 إلى 899): الاستقلال في المراجعة والفحص. والجزء 4ب (900 إلى 999): الاستقلال في ارتباطات التأكيد الأخرى."],"f":"الذي يعنيك في الإجراءات المتفق عليها هو الجزء 1 والجزء 3."},{"t":"المبادئ الخمسة","b":["النزاهة: الاستقامة والأمانة.","الموضوعية: لا تحيز ولا تضارب مصالح ولا تأثير غير مسوّغ.","الكفاءة المهنية والعناية الواجبة.","السرية: حتى بعد انتهاء العلاقة.","السلوك المهني: الالتزام بالأنظمة وتجنب ما يسيء للمهنة."],"f":"تضارب المصالح والأتعاب والاستقلال ليست مبادئ."},{"t":"الإطار المفاهيمي والتهديدات","b":["الخطوات: تعرف، ثم قوّم، ثم واجه.","المواجهة: إزالة التهديد أو تخفيضه بتدابير وقائية، وإلا فارفض أو أنهِ النشاط.","التقويم يتم باختبار الطرف الثالث العقلاني والمطلع.","التهديدات الخمسة: المصلحة الشخصية، الفحص الذاتي، الموالاة، الألفة، الترهيب."],"f":"الألفة تعاطف بسبب طول العلاقة. الترهيب ضغط فعلي أو متصور."},{"t":"أقسام الجزء الثالث","b":["310 تضارب المصالح. 320 التعاقدات المهنية. 321 الرأي الثاني. 325 موضوعية فاحص الجودة.","330 الأتعاب. 340 الإكراميات والهدايا. 350 تعهد أصول العملاء.","360 الاستجابة لعدم الالتزام بالأنظمة واللوائح: نزاهة وسلوك مهني، وتنبيه الإدارة، وتوثيق."],"f":"الأتعاب المشروطة بنتيجة: القسم 330، مصلحة شخصية."},{"t":"الاستقلال وقاعدة الفقرة (3)","b":["معيار 4400 لا يشترط الاستقلال.","قواعد الآلية تمنع الجمع بين الاستشارة لإعداد الخطة المستهدفة وإصدار الشهادة للمنشأة نفسها.","التهديد هنا هو الفحص الذاتي."],"f":"لا تكفي الفرق المنفصلة ولا الإفصاح، لأن المنع صريح."},{"t":"السرية والتسويق والأنظمة","b":["السرية مستمرة بعد انتهاء العلاقة، إلا بواجب أو حق نظامي أو مهني أو بتصريح العميل.","التسويق: لا مبالغة ولا استخفاف بعمل الآخرين ولا مقارنات بلا سند.","إذا حالت الأنظمة دون جزء من الميثاق: يلتزم بالنظام وبباقي الأجزاء (القسم 100).","لا تسمح لضغوط الآخرين بمخالفة المبادئ، ولا تمارس ضغوطاً عليهم."],"f":"«يعفى من الميثاق كاملاً» عبارة خاطئة."}]},"L2":{"tf":[["ارتباط الإجراءات المتفق عليها هو ارتباط تأكيد.",false,"ليس مراجعة ولا فحصاً ولا تأكيداً. فلا يبدي المحاسب رأياً ولا استنتاج تأكيد."],["المكتشفات هي النتائج الواقعية التي يمكن التحقق منها موضوعياً، ولا تشمل آراء ولا توصيات.",true,"هذا هو تعريف المكتشفات في معيار 4400."],["يجوز أن يتضمن التقرير عبارة «في رأينا، يعرض النموذج بعدل نسبة المحتوى المحلي».",false,"«رأي» و«تعرض بشكل عادل» من الألفاظ التي يجب تجنبها لأنها تعبر عن تأكيد."],["الطرف القائم بالتكليف يقر بأن الإجراءات المتفق عليها مناسبة للغرض من الارتباط.",true,"وهذا شرط لقبول الارتباط، ويرد أيضاً في عبارات التقرير."],["إذا علم الشريك بعد القبول بمعلومات كانت ستجعل المكتب يرفض الارتباط، يبلغ المكتب فوراً.",true,"ليتخذ هو والمكتب التصرف اللازم."],["الاستعانة بخبير تنقل مسؤولية المكتشفات إلى الخبير.",false,"مسؤولية المحاسب لا تنتقل ولا تنقص، ولا يجوز أن توحي صيغة التقرير بالحد منها."],["«المصادقة» و«المقارنة» و«إعادة الاحتساب» ألفاظ مقبولة في وصف الإجراءات، أما «جوهري» و«مهم» فيجب تجنبهما.",true,"الأولى تصف إجراءات محددة. والثانية تقبل تفسيرات مختلفة."],["يُوزع تقرير الإجراءات المتفق عليها على أي جهة تطلبه.",false,"التقرير مقدم للطرف القائم بالتكليف وللهيئة فقط، ولا ينبغي توزيعه على أطراف أخرى."],["يجب أن يؤرخ التقرير بتاريخ لا يسبق استكمال الإجراءات وتحديد المكتشفات.",true,"لا يجوز تقديم تاريخ التقرير لتسريع تقديمه."]],"mcq":[["4400","أي العبارات التالية لا يجوز أن ترد في تقرير الإجراءات المتفق عليها؟",["«في رأينا، يعرض النموذج بعدل نسبة المحتوى المحلي»","«المكتشفات هي النتائج الواقعية للإجراءات المنفذة»","«لا نقدم أي إفادة بشأن مناسبة الإجراءات»","«لو نفذنا إجراءات إضافية لربما تنامت إلى علمنا أمور أخرى»"],"التقرير لا يتضمن رأياً ولا استنتاج تأكيد، والعبارات الأخرى عناصر مطلوبة فيه."],["4400","في ارتباط قياس المحتوى المحلي على مستوى المنشأة، من الطرف القائم بالتكليف عادة ومن المستخدم المستهدف الآخر؟",["المنشأة، والهيئة","الهيئة، والمنشأة","مكتب المراجعة، والهيئة","الجهة الحكومية المالكة للمشروع، والمنشأة"],"المنشأة تكلّف المكتب وتقر بمناسبة الإجراءات الصادرة عن الهيئة، والتقرير موجه لها وللهيئة."],["4400","طلبت المنشأة أثناء التنفيذ استبدال أحد إجراءات العينة بإجراء آخر. ما المطلوب وفق المعيار؟",["الاتفاق مع الطرف القائم بالتكليف على شروط معدلة وتوثيق موافقته","ينفذ المراجع التعديل شفهياً","يرفض أي تعديل مطلقاً","يكفي ذكر التعديل في خطاب الإفصاح"],"تُعدل شروط الارتباط وتُوثق الموافقة. وإجراءات الهيئة تبقى إلزامية ولا يُحذف منها شيء."],["4400","أي مما يلي يعد مؤشراً على عدم مناسبة الإجراءات لغرض الارتباط؟",["اختيار الإجراءات بطريقة تهدف للتأثير المتحيز على قرارات المستخدمين المستهدفين","أن الإجراءات صادرة عن الهيئة","أن المنشأة لديها أكثر من 40 مورداً","أن القوائم المالية مراجعة"],"من المؤشرات (الفقرة أ28): التأثير المتحيز، أو عدم إمكان الاعتماد على الموضوع، أو أن ارتباط تأكيد أو استشارة أنسب."],["4400","استعان المراجع بخبير ولم يستطع المشاركة في عمله بما يكفي لتحمل المسؤولية عن المكتشفات. ما المناسب؟",["يتفق مع الطرف القائم بالتكليف على حد النطاق، ويتعاقد الأخير مع الخبير منفصلاً","ينسب المسؤولية للخبير في التقرير","يوقع الخبير التقرير معه","يبدي استنتاج تأكيد محدود"],"وفق الفقرة 20 والفقرة أ27: يُحد النطاق للإجراءات التي يستطيع المحاسب تولي مسؤوليتها."],["4400","أنهى المراجع الإجراءات في 15 مارس، ووقّع التقرير مؤرخاً في 10 مارس لتسريع تقديمه للهيئة. ما الحكم؟",["غير صحيح، فالتقرير لا يؤرخ بتاريخ يسبق استكمال الإجراءات وتحديد المكتشفات","صحيح لأن العمل الميداني بدأ قبله","صحيح بموافقة المنشأة","صحيح إذا لم تتغير المكتشفات"],"التاريخ لا يسبق استكمال الإجراءات وتحديد المكتشفات."],["4400","قدم المراجع «ملخصاً بالمكتشفات» في بداية التقرير. ما الذي يجب أن يتضمنه التقرير بشأنه؟",["عبارة أن قراءة الملخص لا تغني عن قراءة التقرير الكامل، مع عرضه بموضوعية","عبارة أن الملخص يغني عن قراءة التفاصيل","رأي المراجع العام","توصيات للتحسين"],"الملخص يُعرض بألفاظ واضحة لا تقبل تفسيرات مختلفة، مع تلك العبارة."],["4400","من أي تاريخ يسري معيار الإجراءات المتفق عليها 4400 المحدّث؟",["1 يناير 2022","1 يناير 2021","1 يناير 2023","1 يناير 2026"],"يسري المعيار اعتباراً من 1 يناير 2022 أو بعد ذلك التاريخ."]],"map":[{"t":"طبيعة الارتباط","b":["إطار تقديم خدمات تنفيذ الإجراءات المتفق عليها، ويسري من 1 يناير 2022.","ينفذ المحاسب إجراءات اتفق عليها مع الطرف القائم بالتكليف.","ليس مراجعة ولا فحصاً ولا تأكيداً، فلا رأي ولا استنتاج تأكيد.","قيمته من الالتزام بالمعايير المهنية والمتطلبات المسلكية، ومن الإبلاغ الواضح بالإجراءات والمكتشفات."],"f":"الاستنتاجات يستخلصها المستخدمون المستهدفون، لا المحاسب."},{"t":"الأهداف والمكتشفات","b":["الأهداف: الاتفاق على الإجراءات، وتنفيذها، وإبلاغ الإجراءات والمكتشفات.","المكتشفات: نتائج واقعية قابلة للتحقق بموضوعية.","الحكم المهني محدود لأن الإجراءات والمكتشفات موضوعية ويتوقع أن يصل محاسبون مختلفون إلى نتائج متعادلة."],"f":"المكتشفات لا تشمل آراء ولا استنتاجات ولا توصيات."},{"t":"قبول الارتباط والاستمرار","b":["إقرار الطرف القائم بالتكليف بمناسبة الإجراءات.","توقع الحصول على المعلومات اللازمة.","إمكان وصف الإجراءات والمكتشفات بألفاظ واضحة غير مضللة.","لا سبب للاعتقاد بأن المتطلبات المسلكية لن تتحقق.","مؤشرات عدم المناسبة: اختيار متحيز، أو موضوع لا يُعتمد عليه، أو أن التأكيد أو الاستشارة أنسب."],"f":"علم الشريك بما كان سيمنع القبول يوجب إبلاغ المكتب فوراً."},{"t":"شروط الارتباط والألفاظ","b":["تُسجل في خطاب الارتباط: الموضوع، والغرض، والمستخدمون، والمتطلبات المسلكية، والاستقلال، وطبيعة الارتباط، والإجراءات وتوقيتها ومداها، وشكل التقرير.","أي تعديل أثناء التنفيذ يتطلب اتفاقاً على شروط معدلة وتوثيقاً.","تجنب: تعرض بعدل، المراجعة، الفحص، رأي، نشهد، نضمن، جوهري، مهم، يناقش، يقوّم، يحلل.","المقبول: المصادقة، المقارنة، إعادة الاحتساب، الملاحظة، الاستفسار، الفحص المادي."],"f":"«جوهري» و«مهم» تقبلان تفسيرات مختلفة، لذلك تُتجنبان."},{"t":"الخبير والتوثيق والجودة","b":["الخبير: تقييم كفاءته وقدراته وموضوعيته، والاتفاق على نطاق عمله.","المسؤولية عن المكتشفات لا تنتقل للخبير.","إن تعذرت المشاركة الكافية: حد النطاق، ويتعاقد الطرف القائم بالتكليف مع الخبير منفصلاً.","التوثيق: الشروط الكتابية، والإجراءات وتوقيتها ومداها، والمكتشفات.","المكتب مسؤول عن معيار إدارة الجودة 1، والشريك عن الجودة على مستوى الارتباط."],"f":"لا توحي صيغة التقرير بأن مسؤولية المحاسب خُففت بسبب الخبير."},{"t":"تقرير الإجراءات المتفق عليها","b":["مكتوب وبعنوان واضح، ويحدد المخاطب والموضوع والغرض.","موجه للطرف القائم بالتكليف وللهيئة، ولا يوزع على غيرهما.","يتضمن: وصف الارتباط، وإقرار مناسبة الإجراءات، وأنه ليس تأكيداً، والالتزام بالميثاق، والاستقلال، ومعيار إدارة الجودة 1.","وصف كل إجراء والمكتشفات مع الاستثناءات، ثم التوقيع والتاريخ والمكان.","التاريخ لا يسبق استكمال الإجراءات."],"f":"قراءة الملخص لا تغني عن قراءة التقرير الكامل، والتوصيات في موضع منفصل."}]}};
+
+/* ---------- الدرس 1 ---------- */
+LC.push({id:'ethics',part:'الجوانب المهنية',t:'قواعد سلوك وآداب المهنة',sub:'5 مبادئ، و5 تهديدات، وإطار من 3 خطوات',
+nums:[['5','مبادئ أساسية'],['5','تهديدات'],['3','خطوات للإطار'],['300','بداية الجزء الثالث']],
+secs:[
+ {k:'flow',h:'الفكرة في ثلاث خطوات',items:[['5 مبادئ تلتزم بها','القسم 110'],['أي شيء يهددها','5 أنواع تهديد'],['تعرّف، قوّم، واجه','الإطار المفاهيمي، القسم 120']],note:'المواجهة: أزل التهديد أو خفّضه لمستوى مقبول، والمقبول يُقاس باختبار الطرف الثالث العقلاني والمطلع. وإن ما نفع، ارفض النشاط أو أنهِه.'},
+ {k:'cards',h:'المبادئ الخمسة',items:[['النزاهة','أمانة','الاستقامة والأمانة في كل علاقة مهنية.'],['الموضوعية','حياد','لا تحيز، ولا تضارب مصالح، ولا تأثير غير مسوّغ.'],['الكفاءة والعناية الواجبة','مهارة','معرفة ومهارة كافيتان، والعمل بجد وفق المعايير.'],['السرية','كتمان','لا تستخدم المعلومات ولا تفصح عنها، حتى بعد انتهاء العلاقة.'],['السلوك المهني','سمعة','التزم بالأنظمة، وتجنب كل ما يسيء للمهنة.']]},
+ {k:'trap',items:[['فخ:','تضارب المصالح والأتعاب والاستقلال موضوعات وليست مبادئ.']]},
+ {k:'cards',h:'التهديدات الخمسة',sub:'اربط كل تهديد بجملة على لسان المحاسب.',items:[['المصلحة الشخصية','«مصلحتي»','مال أو منفعة تؤثر على حكمي.','أتعاب إضافية مشروطة بتجاوز نسبة معينة.'],['الفحص الذاتي','«أراجع شغلي»','أقوّم عملاً نفذته أنا أو مكتبي.','أستشير في إعداد الخطة ثم أصدر الشهادة لنفس المنشأة.'],['الموالاة','«أدافع عنه»','أدعم موقف العميل لدرجة تضعف حيادي.'],['الألفة','«صديق قديم»','تعاطف زائد بسبب طول العلاقة أو قوتها.'],['الترهيب','«يضغط عليّ»','ضغط فعلي أو متصور يمنعني من الموضوعية.','تهديد بإنهاء التعاقد إن لم تظهر نسبة معينة.']]},
+ {k:'cards',h:'أقسام الجزء الثالث (الممارسة العامة)',items:[['310 · تضارب المصالح','','يهدد الموضوعية. الحلول: فرق منفصلة، وفاحص مستقل، وإفصاح وموافقة.'],['320 · التعاقدات المهنية','','قبل الحلول محل محاسب آخر تواصل معه.'],['321 · الرأي الثاني','','اطلب الحقائق نفسها، وإلا يتهدد مبدأ الكفاءة والعناية.'],['330 · الأتعاب','','المشروطة بنتيجة: تهديد مصلحة شخصية.'],['340 · الهدايا والضيافة','','لا تعرض ولا تقبل ما نيته التأثير، وانصح أسرتك بالمثل.'],['350 · أموال العميل','','بإذن النظام فقط، اسأل عن المصدر، وافصلها عن أصولك.'],['360 · مخالفة الأنظمة','','نبّه الإدارة أو المكلفين بالحوكمة، ووثّق، وأبلغ إن أوجب النظام.']]},
+ {k:'trap',items:[['الاستقلال:','معيار 4400 لا يشترطه، لكن قواعد الآلية تمنع الجمع بين استشارة إعداد الخطة المستهدفة وإصدار الشهادة لنفس المنشأة (فحص ذاتي).'],['السرية:','تستمر بعد انتهاء العلاقة، إلا بواجب أو حق نظامي أو مهني، أو تصريح العميل.'],['تعارض الأنظمة مع الميثاق:','تلتزم بالنظام في ذلك الجزء فقط، وبباقي الميثاق.']]}
+],tf:L12.L1.tf,mcq:L12.L1.mcq,map:L12.L1.map});
+
+/* ---------- الدرس 2 ---------- */
+LC.push({id:'isrs4400',part:'الجوانب المهنية',t:'معيار الخدمات ذات العلاقة 4400',sub:'الإجراءات المتفق عليها: تنفّذ وتبلغ بدون رأي',
+nums:[['3','أهداف'],['4','شروط للقبول'],['6','محطات في التقرير'],['2022','سريان المعيار']],
+secs:[
+ {k:'p',h:'الفكرة بجملة',text:'تنفذ إجراءات اتفقت عليها مع الطرف القائم بالتكليف، وتنقل ما وجدت كما هو، دون رأي. والاستنتاج يستخلصه القارئ.'},
+ {k:'vs',y:['ما تفعله',['تنفذ الإجراءات المتفق عليها','تبلغ بالإجراءات والمكتشفات','تلتزم بالمتطلبات المسلكية','تعرض مكتشفات واقعية يمكن التحقق منها']],n:['ما لا تفعله',['رأي أو استنتاج تأكيد','توصيات داخل المكتشفات','إفادة عن مناسبة الإجراءات','مراجعة أو فحص أو تأكيد']]},
+ {k:'flow',h:'الأهداف الثلاثة',items:[['اتفق','على الإجراءات مع الطرف القائم بالتكليف'],['نفّذ','الإجراءات كما اتُّفق عليها'],['أبلغ','بالإجراءات والمكتشفات']]},
+ {k:'cards',h:'متى تقبل الارتباط؟ أربعة شروط',items:[['إقرار','','الطرف القائم بالتكليف أقر بأن الإجراءات مناسبة للغرض.'],['معلومات','','تتوقع الحصول على ما يلزم لتنفيذ الإجراءات.'],['وضوح','','الإجراءات والمكتشفات توصف بألفاظ واضحة.'],['أخلاقيات','','لا سبب للاعتقاد بأن المتطلبات المسلكية لن تتحقق.']]},
+ {k:'chips',h:'الألفاظ',n:['تعرض بعدل','المراجعة','الفحص','رأي','نشهد','نضمن','جوهري','مهم','يحلل'],y:['المصادقة','المقارنة','إعادة الاحتساب','الملاحظة','الاستفسار','الفحص المادي']},
+ {k:'steps',h:'التقرير: ست محطات',items:[['عنوان واضح:','تقرير إجراءات متفق عليها.'],['المخاطَب:','الطرف القائم بالتكليف والهيئة فقط.'],['الموضوع والغرض،','وأنه قد لا يناسب غرضاً آخر.'],['عبارات لازمة:','مكتشفات واقعية، وليس تأكيداً ولا رأياً، والتزام بالميثاق، وعبارة الاستقلال.'],['كل إجراء ومكتشفاته','مع تفاصيل الاستثناءات.'],['التوقيع والتاريخ والمكان،','والتاريخ لا يسبق استكمال الإجراءات.']]},
+ {k:'trap',items:[['الخبير:','المسؤولية لا تنتقل إليه. وإن تعذرت المشاركة الكافية، يُحد النطاق ويتعاقد الطرف القائم بالتكليف مع الخبير منفصلاً.']]}
+],tf:L12.L2.tf,mcq:L12.L2.mcq,map:L12.L2.map});
+
+/* ---------- الدرس 3 ---------- */
+LC.push({id:'ias38',part:'الجوانب المهنية',t:'معيار المحاسبة الدولي 38: الأصول غير الملموسة',sub:'البحث مصروف، والتطوير أصل بشروط ستة',
+nums:[['6','شروط لرسملة التطوير'],['2%','من الإيرادات للبحث والتطوير'],['10%','نسبة تحفيزية تصل لها'],['6.3','قسمها في النموذج']],
+secs:[
+ {k:'p',h:'ليش المعيار في المحتوى المحلي؟',text:'نفقات البحث والتطوير داخل المملكة تُعبأ في القسم 6.3 من النموذج، وتُحدد حسب IAS 38. وتُحتسب نسبة تحفيزية تصل إلى 10% إذا كان الإنفاق على البحث والتطوير 2% من إيرادات المنشأة.'},
+ {k:'cards',h:'تعريفات لازم تعرفها',items:[['الأصل غير الملموس','','أصل غير نقدي قابل للتحديد، وليس له كيان مادي.'],['البحث','','دراسة مبتكرة مخططة لاكتساب معرفة علمية أو فنية جديدة.'],['التطوير','','تطبيق نتائج البحث على خطة أو تصميم لمنتج جديد أو محسن، قبل الإنتاج التجاري.'],['الاستنفاد (الإطفاء)','','توزيع المبلغ القابل للإهلاك على العمر الإنتاجي.']]},
+ {k:'trap',items:[['المعيار الأخص يُقدم:','الشهرة من تجميع الأعمال تتبع IFRS 3، والبرامج المحتفظ بها للبيع ضمن النشاط مخزون حسب IAS 2. والفيصل هو الغرض من الأصل لا طبيعته.']]},
+ {k:'vs',y:['مرحلة التطوير: أصل إذا تحققت الشروط',['نماذج أولية وما قبل الإنتاج','أدوات وقوالب بتقنية جديدة','مصنع تجريبي غير مجدٍ تجارياً','اختبار البديل المختار']],n:['مرحلة البحث: مصروف دائماً',['اكتساب معرفة جديدة','البحث عن تطبيقات النتائج وتقويمها','البحث عن بدائل للمواد أو العمليات','تصميم البدائل والاختيار بينها']]},
+ {k:'cards',h:'شروط رسملة التطوير الستة',sub:'لازم تتحقق كلها مع بعض.',items:[['الجدوى الفنية','','إمكان استكمال الأصل ليكون متاحاً للاستخدام أو البيع.'],['النية','','نية استكماله واستخدامه أو بيعه.'],['القدرة','','القدرة على استخدامه أو بيعه.'],['المنافع','','كيف سيولد منافع: سوق لمخرجاته أو فائدة داخلية.'],['الموارد','','موارد فنية ومالية كافية للاستكمال.'],['القياس','','قياس نفقات التطوير بموثوقية.']]},
+ {k:'trap',items:[['ما قدرت تفصل البحث عن التطوير؟','تُعامل النفقات كلها كبحث، يعني مصروف.'],['صرفت مصروف قبل تحقق الشروط؟','ما يُعاد رسملته لاحقاً حتى لو نجح المشروع.'],['التكلفة المرسملة:','التكاليف المباشرة اللازمة فقط. الإدارية العامة والتدريب والخسائر التشغيلية الأولية مصروف.']]}
+],
+tf:[
+ ['نفقات مرحلة البحث يجوز رسملتها إذا كان المشروع واعداً.',false,'البحث مصروف دائماً، مهما كان المشروع واعداً.'],
+ ['إذا تعذر الفصل بين مرحلتي البحث والتطوير، تُعامل النفقات كلها كأنها بحث.',true,'هذه القاعدة الاحترازية في المعيار، فتثبت مصروفاً.'],
+ ['يكفي تحقق خمسة من شروط رسملة التطوير الستة.',false,'لازم تتحقق الشروط الستة كلها مع بعض.'],
+ ['نفقات بحث أُثبتت مصروفاً في سنة سابقة يُعاد إثباتها أصلاً إذا نجح المشروع لاحقاً.',false,'ما يُعاد رسملة ما سبق إثباته مصروفاً.'],
+ ['برامج تطورها شركة بغرض بيع نسخها ضمن نشاطها العادي تُعالج كمخزون.',true,'المحتفظ به للبيع ضمن النشاط العادي يتبع IAS 2.'],
+ ['تكاليف تدريب الموظفين على نظام جديد تُضاف لتكلفة الأصل غير الملموس.',false,'التدريب والمصاريف الإدارية العامة مصروف.'],
+ ['تُحتسب نسبة تحفيزية تصل إلى 10% إذا كان الإنفاق على البحث والتطوير 2% من إيرادات المنشأة.',true,'هذا ما يربط المعيار بنسبة المحتوى المحلي.']
+],
+mcq:[
+ ['البحث','شركة صرفت 700,000 على تجارب مخبرية لاكتساب معرفة جديدة عن مركبات كيميائية. المعالجة:',['مصروف عند تحمله','أصل غير ملموس','أصل يُطفأ على 5 سنوات','مخزون'],'هذه مرحلة بحث، والبحث مصروف دائماً.'],
+ ['التطوير','أي مما يلي يُعد من أنشطة مرحلة التطوير؟',['تصميم وإنشاء واختبار نموذج أولي','البحث عن بدائل للمواد','اكتساب معرفة علمية جديدة','تقويم تطبيقات نتائج البحث'],'النماذج الأولية وما قبل الإنتاج من أمثلة التطوير.'],
+ ['الشروط','حققت شركة كل شروط رسملة التطوير ما عدا توفر التمويل، إذ رفض البنك تمويل استكمال المشروع. المعالجة:',['تثبت النفقات مصروفاً','تُرسمل النفقات','يُرسمل نصفها','تُؤجل حتى يتوفر التمويل'],'توفر الموارد شرط، والشروط الستة لازم تتحقق كلها.'],
+ ['التكلفة','من 1 يوليو تحققت الشروط، وصُرف بعدها: رواتب مبرمجين مباشرين 500,000، ورسوم تسجيل حقوق 60,000، ومصاريف إدارية عامة 90,000، وتدريب موظفي الدعم 40,000. المبلغ المرسمل:',['560,000','690,000','650,000','500,000'],'المباشر اللازم فقط: 500,000 + 60,000. والإدارية والتدريب مصروف.'],
+ ['النطاق','شهرة نشأت من استحواذ شركة على أخرى. أي معيار يعالجها؟',['IFRS 3 تجميع الأعمال','IAS 38','IAS 2','IAS 16'],'المعيار الأخص يُقدم على IAS 38.'],
+ ['المحتوى المحلي','إيرادات منشأة 120 مليون، وصرفت على البحث والتطوير في المملكة 2.4 مليون. ما الأثر؟',['تستحق النسبة التحفيزية لأن الإنفاق 2% من الإيرادات','لا أثر لأن البحث مصروف','يُخصم من نسبة المحتوى المحلي','يُفصح عنه في القسم 5 فقط'],'2.4 ÷ 120 = 2%، وهذا يحقق شرط النسبة التحفيزية التي تصل إلى 10%.']
+],
+map:[
+ {t:'التعريفات والنطاق',b:['أصل غير نقدي قابل للتحديد بلا كيان مادي.','المعيار الأخص يُقدم: IFRS 3 للشهرة، وIAS 2 لما يُحتفظ به للبيع.','الفيصل هو الغرض من الأصل.'],f:'«غير ملموس» ما يعني تلقائياً تطبيق IAS 38.'},
+ {t:'البحث والتطوير',b:['البحث: مصروف دائماً.','التطوير: أصل إذا تحققت الشروط الستة كلها.','تعذر الفصل بين المرحلتين: الكل بحث.'],f:'المصروف السابق ما يُعاد رسملته.'},
+ {t:'الشروط الستة',b:['الجدوى الفنية، والنية، والقدرة.','كيفية توليد المنافع، وتوفر الموارد، وقياس النفقات بموثوقية.'],f:'نقص التمويل وحده يمنع الرسملة.'},
+ {t:'الربط بالنموذج',b:['القسم 6.3: نفقات البحث والتطوير داخل المملكة.','نسبة تحفيزية تصل إلى 10% إذا بلغ الإنفاق 2% من الإيرادات.'],f:'البحث والتطوير خارج المملكة ما يدخل.'}
+]});
+
+/* ---------- الدرس 4 ---------- */
+LC.push({id:'lcgpa',part:'الجوانب العملية',t:'هيئة المحتوى المحلي ودورة الشهادة',sub:'مين يسوي إيش، ومن التسجيل لين الشهادة',
+nums:[['2018','سنة إنشاء الهيئة'],['5','أهداف استراتيجية'],['3','أطراف في القياس'],['3','أغراض للقياس']],
+secs:[
+ {k:'p',h:'تعريف المحتوى المحلي',text:'إجمالي الإنفاق في المملكة من خلال مشاركة العناصر السعودية في القوى العاملة، والسلع، والخدمات، والأصول، والتقنية، ونحوها. (المادة الأولى من تنظيم الهيئة)'},
+ {k:'cards',h:'الأطراف الثلاثة وأدوارها',items:[['المنشأة','تعبّي','تعبئة نموذج القياس حسب الدليل، وتزويد المكتب بالمستندات الداعمة.'],['مكتب المراجعة','يتحقق','ينفذ الإجراءات المتفق عليها الصادرة عن الهيئة وفق ISRS 4400، ويصدر التقرير.'],['الهيئة','تعتمد','تصدر الشهادة بعد مراجعة التقرير، وتؤهل المكاتب، وتصدر الإجراءات وتحدثها، وتدعم المكاتب.']]},
+ {k:'steps',h:'رحلة الشهادة',items:[['تسجيل المنشأة','في بوابة الهيئة وإكمال النموذج.'],['تنفيذ المكتب','للإجراءات المتفق عليها.'],['خطاب التمثيل','من إدارة المنشأة.'],['التقرير الأولي ثم النهائي','إلى المنشأة.'],['إرسال التقرير للهيئة','ومراجعته، والرد على ملاحظاتها إن وجدت.'],['اعتماد النسبة','وإصدار الشهادة.']]},
+ {k:'cards',h:'ليش تقيس المنشأة نسبتها؟',items:[['أفضلية','','أفضلية في التقييم المالي في المشتريات الحكومية.'],['متطلب','','متطلب لبعض منشآت القطاع الخاص والجهات الحكومية.'],['تنمية','','تطوير المحتوى المحلي للمنشآت الوطنية.']]},
+ {k:'chips',h:'الأهداف الاستراتيجية الخمسة',y:['التمكين','التنمية','ذكاء الأعمال','الالتزام','التميز']},
+ {k:'trap',items:[['فخ:','الهيئة ما تنفذ الإجراءات بنفسها، والمكتب ما يصدر الشهادة. المكتب يصدر تقريراً، والهيئة تصدر الشهادة.']]}
+],
+tf:[
+ ['مكتب المراجعة هو من يصدر شهادة المحتوى المحلي للمنشأة.',false,'المكتب يصدر تقرير الإجراءات المتفق عليها، والهيئة تصدر الشهادة.'],
+ ['المنشأة هي من تعبئ نموذج قياس نسبة المحتوى المحلي.',true,'وتزود المكتب بالمستندات الداعمة.'],
+ ['ينفذ المكتب الإجراءات المتفق عليها الصادرة عن الهيئة وفق ISRS 4400.',true,'هذا دور مكتب المراجعة.'],
+ ['من أغراض القياس منح أفضلية في التقييم المالي في المشتريات الحكومية.',true,'وهو أشهر الأغراض الثلاثة.'],
+ ['خطاب التمثيل يقدمه مكتب المراجعة للمنشأة.',false,'خطاب التمثيل تقدمه إدارة المنشأة للمكتب.'],
+ ['تأهيل مكاتب المراجعة من أدوار الهيئة.',true,'تضع معايير وتأخذ التزاماً رسمياً من المكاتب.']
+],
+mcq:[
+ ['الأدوار','من الجهة التي تعتمد نسبة المحتوى المحلي وتصدر الشهادة؟',['هيئة المحتوى المحلي والمشتريات الحكومية','مكتب المراجعة','المنشأة نفسها','وزارة التجارة'],'المكتب يصدر التقرير، والهيئة تراجعه وتعتمد النسبة.'],
+ ['الرحلة','أي ترتيب صحيح لرحلة الشهادة؟',['تسجيل وتعبئة النموذج ← إجراءات المكتب ← التقرير ← مراجعة الهيئة ← الشهادة','إجراءات المكتب ← التسجيل ← الشهادة ← التقرير','الشهادة ← التقرير ← التسجيل','التقرير ← التسجيل ← إجراءات المكتب'],'تبدأ المنشأة بالتسجيل وتعبئة النموذج، وتنتهي بالشهادة من الهيئة.'],
+ ['التعريف','المحتوى المحلي حسب تنظيم الهيئة هو:',['إجمالي الإنفاق في المملكة من خلال مشاركة العناصر السعودية','إجمالي إيرادات المنشآت السعودية','نسبة السعوديين من الموظفين','قيمة الصادرات السعودية'],'يشمل القوى العاملة والسلع والخدمات والأصول والتقنية.'],
+ ['الأدوار','أي مما يلي ليس من أدوار الهيئة في القياس؟',['تنفيذ الإجراءات المتفق عليها لدى المنشأة','تأهيل مكاتب المراجعة','إصدار الإجراءات وتحديثها','دعم المكاتب في الحالات المعقدة'],'التنفيذ دور مكتب المراجعة.'],
+ ['الأغراض','أي مما يلي من أغراض قياس النسبة؟',['استيفاء متطلب لبعض منشآت القطاع الخاص والجهات الحكومية','تحديد الزكاة المستحقة','احتساب ضريبة القيمة المضافة','تقييم أداء الموظفين'],'الأغراض: الأفضلية في المشتريات، واستيفاء المتطلبات، وتنمية المحتوى المحلي.']
+],
+map:[
+ {t:'الهيئة والتعريف',b:['أُنشئت بأمر ملكي في ديسمبر 2018.','المحتوى المحلي: إجمالي الإنفاق في المملكة عبر العناصر السعودية.','5 أهداف: التمكين، التنمية، ذكاء الأعمال، الالتزام، التميز.'],f:'التعريف عن الإنفاق، مو عن الإيرادات.'},
+ {t:'الأدوار',b:['المنشأة تعبئ النموذج وتقدم المستندات.','المكتب ينفذ الإجراءات ويصدر التقرير.','الهيئة تعتمد وتصدر الشهادة وتؤهل المكاتب.'],f:'المكتب ما يصدر الشهادة.'},
+ {t:'الرحلة والأغراض',b:['التسجيل ← الإجراءات ← خطاب التمثيل ← التقرير ← الهيئة ← الشهادة.','الأغراض: أفضلية في المشتريات، ومتطلب، وتنمية.'],f:'خطاب التمثيل من إدارة المنشأة.'}
+]});
+
+/* ---------- الدرس 5 ---------- */
+LC.push({id:'formula',part:'الجوانب العملية',t:'معادلة القياس وأنواعه',sub:'4 عناصر في البسط والمقام، و4 أنواع للقياس',
+nums:[['4','عناصر في المعادلة'],['4','أنواع للقياس'],['8','أقسام في النموذج'],['2','أقسام للإفصاح فقط']],
+secs:[
+ {k:'formula',h:'المعادلة',top:['المحتوى المحلي في القوى العاملة','في السلع والخدمات','في بناء القدرات','في الإهلاك والإطفاء'],bot:['إجمالي تعويضات العاملين','إجمالي السلع والخدمات','إجمالي بناء القدرات','إجمالي الإهلاك والإطفاء'],note:'البسط: القيمة الفعلية المساهم بها في المملكة. والمقام: القيمة الإجمالية.'},
+ {k:'cards',h:'أقسام النموذج الثمانية',items:[['القسم 1','','معلومات عامة.'],['القسم 3','يدخل','القوى العاملة.'],['القسم 4','يدخل','السلع والخدمات.'],['القسم 4.1','إفصاح','الإفصاح الإضافي للسلع.'],['القسم 5','إفصاح','الإنفاق الرأسمالي.'],['القسم 6','يدخل','تطوير القدرات: التدريب والموردين والبحث.'],['القسم 7','يدخل','الإهلاك والإطفاء.'],['القسم 8','','الملحق (أ).']]},
+ {k:'trap',items:[['فخ:','القسم 4.1 والقسم 5 للإفصاح فقط، وما يؤثران على النسبة.']]},
+ {k:'cards',h:'المنشأة مقابل العقد',items:[['على مستوى المنشأة','القوائم المدققة','السنة المالية، وكل المصاريف التشغيلية للمنشأة.'],['على مستوى العقد','الحسابات الإدارية','فترة العقد، وتكاليف العقد فقط، ومستندات معتمدة من طرف ثالث.']]},
+ {k:'cards',h:'الأنواع الأربعة',items:[['مستوى المنشأة','الأشهر','تحليل القوائم المالية للمنشأة ككل.'],['العقد: آلية الحد الأدنى','','نفس عناصر المعادلة، بمبالغ العقد فقط.'],['العقد: آلية الوزن في التقييم المالي','','عناصر إضافية: إنفاق على المنشآت الصغيرة والمتوسطة، والصادرات، والاستثمار في الأصول، وأعداد السعوديين والإناث والشباب.'],['المنشآت الخليجية','','مصانع خليجية استوفت قواعد المنشأة الوطنية، بنفس نهج المنشأة لكن بدون نقاط الصادرات.']]}
+],
+tf:[
+ ['القسم 5 (الإنفاق الرأسمالي) يرفع نسبة المحتوى المحلي للمنشأة.',false,'القسم 5 للإفصاح فقط، وما يدخل في حساب النسبة.'],
+ ['عناصر المعادلة الأربعة: القوى العاملة، والسلع والخدمات، وبناء القدرات، والإهلاك والإطفاء.',true,'هذه العناصر في البسط والمقام.'],
+ ['في القياس على مستوى العقد يُدرج كل مصاريف المنشأة للسنة.',false,'تُدرج المبالغ المرتبطة بالعقد فقط.'],
+ ['القياس على مستوى العقد يعتمد على الحسابات الإدارية للعقد.',true,'بينما مستوى المنشأة يعتمد على القوائم المالية المدققة.'],
+ ['المصانع الخليجية تقيس بنفس نهج المنشأة مع احتساب صادراتها كنقاط إضافية.',false,'نفس النهج، لكن بدون احتساب الصادرات كنقاط إضافية.'],
+ ['آلية الوزن في التقييم المالي تضيف عناصر مثل الإنفاق على المنشآت الصغيرة والمتوسطة.',true,'ومعها الصادرات، والاستثمار في الأصول، وأعداد السعوديين والإناث والشباب.']
+],
+mcq:[
+ ['المعادلة','أي مما يلي ليس من عناصر معادلة نسبة المحتوى المحلي؟',['الإنفاق الرأسمالي','القوى العاملة','السلع والخدمات','الإهلاك والإطفاء'],'الإنفاق الرأسمالي يُفصح عنه في القسم 5 فقط.'],
+ ['العقد','شركة مقاولات مصاريفها في السنة 80 مليون، منها 52 مليون لعقد مشروع مستشفى. عند قياس نسبة هذا العقد، كم تُدرج؟',['52 مليون','80 مليون','28 مليون','نصف المصاريف'],'على مستوى العقد تُدرج مبالغ العقد فقط.'],
+ ['الأقسام','أي قسمين للإفصاح فقط ولا يؤثران على النسبة؟',['4.1 الإفصاح الإضافي للسلع، و5 الإنفاق الرأسمالي','3 القوى العاملة، و4 السلع والخدمات','6 تطوير القدرات، و7 الإهلاك','1 المعلومات العامة، و3 القوى العاملة'],'القسمان 4.1 و5 للإفصاح فقط.'],
+ ['الأنواع','ما المرجع في القياس على مستوى المنشأة؟',['القوائم المالية المدققة من محاسب قانوني','الحسابات الإدارية للعقد','الميزانية التقديرية','إقرار الزكاة'],'مستوى المنشأة يعتمد على القوائم المالية المدققة.'],
+ ['الأنواع','أي عنصر يُضاف في آلية وزن المحتوى المحلي في التقييم المالي ولا يوجد في المعادلة الأساسية؟',['عائدات التصدير','القوى العاملة','الإهلاك والإطفاء','السلع والخدمات'],'آلية الوزن تضيف عناصر مثل الصادرات والإنفاق على المنشآت الصغيرة والمتوسطة.']
+],
+map:[
+ {t:'المعادلة',b:['البسط: القيمة الفعلية المساهم بها في المملكة.','المقام: الإجمالي.','العناصر: القوى العاملة، السلع والخدمات، بناء القدرات، الإهلاك والإطفاء.'],f:'الإنفاق الرأسمالي خارج المعادلة.'},
+ {t:'أقسام النموذج',b:['8 أقسام: 1، 3، 4، 4.1، 5، 6، 7، والملحق أ.','4.1 و5 للإفصاح فقط.'],f:'لا تحسب المبلغ في قسمين.'},
+ {t:'أنواع القياس',b:['المنشأة: القوائم المدققة.','العقد: الحسابات الإدارية ومبالغ العقد فقط.','الخليجية: نهج المنشأة بدون نقاط الصادرات.'],f:'العقد يحتاج مستندات معتمدة من طرف ثالث.'}
+]});
+
+/* ===== الدروس 6-10 ===== */
+
+/* ---------- الدرس 6 ---------- */
+LC.push({id:'entity',part:'الجوانب العملية',t:'التعليمات العامة والقسم 1',sub:'قبل ما تعبي أي رقم: قواعد عامة، ثم المعلومات العامة',
+nums:[['6-18','شهر فترة القياس'],['20','أكبر معاملة مستبعدة للفروع الأجنبية'],['5','أكبر معاملات لكل قطاع'],['ريال','عملة النموذج']],
+secs:[
+ {k:'flow',h:'الفكرة في ثلاث خطوات',items:[['القوائم المدققة','نقطة البداية'],['قواعد عامة','تنطبق على كل الأقسام'],['القسم 1','بيانات المنشأة والفترة']],note:'كل رقم في النموذج لازم يرجع للقوائم المالية المدققة، أو تكون له تسوية واضحة معها.'},
+ {k:'cards',h:'قواعد عامة',items:[['العملة','ريال','المبالغ بالريال السعودي ومطابقة للقوائم المالية المدققة.'],['لا ازدواج','مرة وحدة','المبلغ ما يُحسب في أكثر من قسم من 3 إلى 7.'],['الخلايا البيضاء','فقط','تُعبأ الخلايا البيضاء، والباقي يحسبه النموذج.'],['المشروع المشترك','الحصة','بدون سجل تجاري مستقل: تُدرج حصة المنشأة.']]},
+ {k:'cards',h:'حالات تحتاج موافقة الهيئة',items:[['رأي متحفظ','موافقة','إذا كان التحفظ يؤثر على المحتوى المحلي.'],['القياس على مستوى نشاط','موافقة مسبقة','بدل مستوى المنشأة كاملة.'],['منشأة بلا مصاريف أعمال','موافقة مسبقة','لازم تحصل الموافقة قبل القياس.']]},
+ {k:'steps',h:'أجزاء القسم 1',items:[['1.1 المنافسة:','اختيارية، إذا كان القياس مرتبطاً بمنافسة.'],['1.2 بيانات المنشأة:','الاسم والسجل والرقم الوطني الموحد.'],['1.3 التواصل:','بيانات مسؤول التواصل.'],['1.4 الوصف:','وصف النشاط.'],['1.5 القوائم الموحدة:','الشركات التابعة المشمولة.']]},
+ {k:'trap',items:[['فترة القياس:','أكثر من 6 أشهر ولا تتجاوز 18 شهراً.'],['فروع أجنبية في القوائم؟','تُستبعد تكاليفها، ويُختبر أكبر 20 معاملة مستبعدة.'],['حسابات إدارية حسب القطاع؟','يُختبر أكبر 5 معاملات سلع وخدمات لكل قطاع.']]}
+],
+tf:[
+ ['تُعبأ مبالغ النموذج بالريال السعودي ومطابقة للقوائم المالية المدققة.',true,'هذه قاعدة عامة لكل الأقسام.'],
+ ['يجوز إدراج نفس المصروف في القوى العاملة وفي السلع والخدمات إذا كان يخص الاثنين.',false,'ممنوع الازدواج بين الأقسام من 3 إلى 7.'],
+ ['فترة القياس 4 أشهر مقبولة إذا كانت أول سنة للمنشأة.',false,'الفترة لازم تكون أكثر من 6 أشهر ولا تتجاوز 18 شهراً.'],
+ ['القياس على مستوى نشاط واحد من المنشأة يحتاج موافقة مسبقة من الهيئة.',true,'الأصل القياس على مستوى المنشأة كاملة.'],
+ ['القسم 1.1 (بيانات المنافسة) إلزامي في كل قياس.',false,'اختياري، ويُعبأ إذا كان القياس مرتبطاً بمنافسة.'],
+ ['مشروع مشترك بدون سجل تجاري مستقل: تُدرج حصة المنشأة منه.',true,'لأنه ما يقيس نسبته بشكل مستقل.']
+],
+mcq:[
+ ['الفترة','أي فترة قياس مقبولة؟',['14 شهراً','5 أشهر','20 شهراً','6 أشهر بالضبط'],'المقبول أكثر من 6 أشهر ولا يتجاوز 18 شهراً.'],
+ ['الموافقة','صدر رأي متحفظ على القوائم المالية، والتحفظ يؤثر على بنود المحتوى المحلي. ما المطلوب؟',['الحصول على موافقة الهيئة','الاستمرار بدون أي إجراء','استبعاد كل البنود المتحفظ عليها','انتظار القوائم القادمة'],'التحفظ المؤثر على المحتوى المحلي يحتاج موافقة الهيئة.'],
+ ['الفروع','منشأة لها فرع في دبي ضمن قوائمها المالية. كيف تُعامل تكاليفه؟',['تُستبعد، ويُختبر أكبر 20 معاملة مستبعدة','تُدرج كاملة','تُدرج بنسبة 50%','تُدرج في القسم 5'],'القياس داخل المملكة، فتُستبعد تكاليف الفرع الأجنبي مع اختبار المستبعد.'],
+ ['القطاعات','المنشأة تعد حسابات إدارية حسب القطاع. كم معاملة سلع وخدمات تُختبر لكل قطاع؟',['أكبر 5 معاملات','أكبر 20 معاملة','معاملة واحدة','40 معاملة'],'أكبر 5 معاملات لكل قطاع.'],
+ ['القواعد','أي الخلايا تعبئها المنشأة في النموذج؟',['الخلايا البيضاء فقط','كل الخلايا','الخلايا الملونة','خلايا الإجماليات'],'الباقي يحسبه النموذج تلقائياً.']
+],
+map:[
+ {t:'قواعد عامة',b:['ريال سعودي ومطابقة للقوائم المدققة.','لا ازدواج بين الأقسام 3 إلى 7.','الخلايا البيضاء فقط.','المشروع المشترك بلا سجل مستقل: الحصة.'],f:'المبلغ في قسمين يرفع النسبة بالخطأ.'},
+ {t:'موافقة الهيئة',b:['رأي متحفظ يؤثر على المحتوى المحلي.','القياس على مستوى نشاط.','منشأة بلا مصاريف أعمال.'],f:'بعضها موافقة مسبقة قبل القياس.'},
+ {t:'القسم 1',b:['1.1 منافسة (اختياري)، 1.2 المنشأة، 1.3 التواصل، 1.4 الوصف، 1.5 الموحدة.','الفترة: أكثر من 6 أشهر وحتى 18 شهراً.','الفروع الأجنبية: أكبر 20 معاملة مستبعدة.','حسابات القطاعات: أكبر 5 لكل قطاع.'],f:'6 أشهر بالضبط غير مقبولة.'}
+]});
+
+/* ---------- الدرس 7 ---------- */
+LC.push({id:'workforce',part:'الجوانب العملية',t:'القسم 3: القوى العاملة',sub:'السعودي 100%، وغير السعودي 53.40%',
+nums:[['100%','تعويضات السعوديين'],['53.40%','رواتب غير السعوديين'],['7','بنود تدخل'],['5','بنود تطلع لأقسام ثانية']],
+secs:[
+ {k:'formula',h:'طريقة الحساب',top:['تعويضات السعوديين × 100%','تعويضات غير السعوديين × 53.40%'],bot:['إجمالي تعويضات القوى العاملة'],note:'الـ53.40% تمثل الجزء الذي ينفقه غير السعودي داخل المملكة.'},
+ {k:'vs',y:['يدخل في القوى العاملة',['الرواتب والمكافآت','العمولات والعمل الإضافي','البدلات','حصة المنشأة في التأمينات الاجتماعية','مصروف مكافأة نهاية الخدمة']],n:['يطلع لقسم ثاني',['التأمين الطبي ← القسم 4','فائدة نهاية الخدمة ← القسم 4','العمالة من شركات خارجية ← القسم 4','مكافآت المتدربين وتدريب السعوديين ← 6.1','تطوير الموردين ← 6.2، والبحث ← 6.3']]},
+ {k:'trap',items:[['التأمين الطبي:','مصروف موظفين، لكنه يروح للسلع والخدمات لا للقوى العاملة.'],['العمالة المخالفة:','تُستبعد.'],['العمالة من شركة توظيف:','خدمة مشتراة، مكانها القسم 4.']]},
+ {k:'steps',h:'مثال سريع',items:[['التكاليف:','رواتب 15 مليون، وتأمينات 1.5، ونهاية خدمة 1.5، وتأمين طبي 2.'],['المستبعد:','التأمين الطبي 2، فالقوى العاملة = 18 مليون.'],['السعوديون 50%:','9 × 100% = 9 مليون.'],['غير السعوديين:','9 × 53.40% = 4.806 مليون.'],['المساهمة:','9 + 4.806 = 13.806 مليون من 18 مليون.']]}
+],
+tf:[
+ ['تُحتسب تعويضات الموظفين السعوديين بنسبة 100%.',true,'كاملة.'],
+ ['تُحتسب رواتب غير السعوديين بنسبة 50%.',false,'النسبة 53.40%.'],
+ ['التأمين الطبي للموظفين يُدرج في قسم القوى العاملة.',false,'يُدرج في قسم السلع والخدمات.'],
+ ['حصة المنشأة في التأمينات الاجتماعية تدخل في القوى العاملة.',true,'من ضمن التعويضات.'],
+ ['تكلفة عمالة مستأجرة من شركة خدمات توظيف تدخل في القوى العاملة.',false,'خدمة مشتراة، مكانها السلع والخدمات.'],
+ ['مكافآت المتدربين السعوديين تُدرج في القسم 6.1 لا في القوى العاملة.',true,'تُدرج ضمن تدريب السعوديين.'],
+ ['تكلفة الفائدة على مكافأة نهاية الخدمة تدخل في القوى العاملة.',false,'تُدرج في السلع والخدمات (خدمات مالية).']
+],
+mcq:[
+ ['الحساب','قوى عاملة 10 مليون، والسعوديون 40% منها. كم المساهمة؟',['4 + (6 × 53.40%) = 7.204 مليون','10 مليون','4 مليون','5.34 مليون'],'السعودي 4 × 100%، وغير السعودي 6 × 53.40% = 3.204.'],
+ ['التصنيف','أين يُدرج مصروف التأمين الطبي للموظفين؟',['القسم 4: السلع والخدمات','القسم 3: القوى العاملة','القسم 6.1','لا يُدرج'],'خدمة تأمينية مشتراة.'],
+ ['التصنيف','أي مما يلي يدخل في القوى العاملة؟',['بدل السكن للموظفين','التأمين الطبي','عمالة من شركة خارجية','مكافآت المتدربين'],'البدلات من التعويضات.'],
+ ['الحساب','رواتب 20 مليون، وتأمينات 2، ونهاية خدمة 1، وتأمين طبي 3. كم إجمالي القوى العاملة؟',['23 مليون','26 مليون','20 مليون','25 مليون'],'20 + 2 + 1، والتأمين الطبي يُستبعد.'],
+ ['النسبة','ما نسبة احتساب رواتب غير السعوديين؟',['53.40%','100%','0%','30%'],'تمثل الجزء المنفق داخل المملكة.']
+],
+map:[
+ {t:'النسب',b:['السعودي: 100%.','غير السعودي: 53.40%.'],f:'53.40% وليست 50%.'},
+ {t:'ما يدخل',b:['الرواتب، والمكافآت، والعمولات، والعمل الإضافي، والبدلات.','حصة التأمينات الاجتماعية، ومصروف نهاية الخدمة.'],f:'فائدة نهاية الخدمة ما تدخل.'},
+ {t:'ما يطلع',b:['التأمين الطبي وفائدة نهاية الخدمة والعمالة الخارجية ← 4.','التدريب ومكافآت المتدربين ← 6.1.','تطوير الموردين ← 6.2، والبحث ← 6.3.','العمالة المخالفة تُستبعد.'],f:'العمالة الخارجية تُعامل كخدمة.'}
+]});
+
+/* ---------- الدرس 8 ---------- */
+LC.push({id:'goods',part:'الجوانب العملية',t:'القسم 4: السلع والخدمات',sub:'كل مورد بنسبة قطاعه، وغير المحدد صفر',
+nums:[['70%','تغطية أو 40 مورداً'],['500M','حد المتبقي للتوسع'],['80','مورداً كحد أعلى'],['1%','حد مراسلة المورد']],
+secs:[
+ {k:'vs',y:['يدخل',['تكلفة الإيرادات','المصاريف العمومية والإدارية','مصاريف البيع والتسويق','تكاليف التمويل','التأمين الطبي والعمالة الخارجية']],n:['يُستبعد',['الرسوم الجمركية والحكومية','الغرامات','الزكاة والضرائب','الانخفاض والشطب وخسائر الصرف','ما له قسم آخر: الرواتب، والتدريب، والإهلاك، والبحث، والرأسمالي']]},
+ {k:'cards',h:'نسب قطاعات للحفظ',sub:'المساهمة = المبلغ × نسبة القطاع.',items:[['حديد التسليح المحلي','60%',''],['الأسمنت المحلي','50%',''],['خدمات مهنية محلية','50%',''],['خدمات مالية وتأمينية','75%',''],['وكيل أو موزع لسلع غير مصنعة محلياً','5%',''],['مورد أجنبي أو تكلفة غير محددة','0%','']]},
+ {k:'cards',h:'حالات خاصة',items:[['الاستشارات العالمية','','تُعامل كممثل محلي لمورد أجنبي، إلا المراجعة والزكاة والضريبة فتُعامل كخدمات مهنية محلية.'],['تحميل المركز الرئيسي','','خدمات مهنية محلية.'],['التبرعات للجهات المعتمدة','100%','تُحتسب كاملة.'],['مورد بقطاعات متعددة','','تُقسم مشترياته على القطاعات.'],['المشتريات والاستهلاك','','تُعدل المشتريات للاستهلاك الفعلي في الفترة.']]},
+ {k:'steps',h:'إجراءات المكتب',items:[['التغطية:','70% من السلع والخدمات أو أكبر 40 مورداً.'],['المتبقي 500 مليون أو أكثر:','يكمل حتى 80 مورداً أو ينزل المتبقي تحت 500 مليون.'],['لكل مورد محلي:','أكبر معاملة ومعاملة عشوائية.'],['المصاريف النثرية المجمعة:','أكبر 10 و10 عشوائية لكل قطاع.'],['مساهمة المورد فوق 1% من إجمالي التكاليف:','استفسار كتابي من المورد.']]},
+ {k:'trap',items:[['سلعة محلية الصنع من مورد غير مصنع:','يُفصح عن المصنع ورقمه الوطني الموحد.'],['تكلفة ما عُرف مصدرها؟','غير مسموح بها، يعني 0%.']]}
+],
+tf:[
+ ['الرسوم الجمركية تدخل في السلع والخدمات بنسبة 0%.',false,'تُستبعد من القسم بالكامل، لا تدخل بصفر.'],
+ ['التكاليف غير المحددة تُحتسب بنسبة 0%.',true,'تُصنف غير مسموح بها.'],
+ ['شراء سلع أجنبية الصنع من موزع محلي يُحتسب بنسبة 5%.',true,'نسبة الوكيل أو الموزع.'],
+ ['أتعاب مكتب المراجعة الخارجية تُعامل كممثل محلي لمورد أجنبي.',false,'المراجعة والزكاة والضريبة تُعامل كخدمات مهنية محلية.'],
+ ['يختبر المكتب لكل مورد محلي أكبر معاملة ومعاملة عشوائية.',true,'معاملتان لكل مورد.'],
+ ['الغرامات تُدرج في السلع والخدمات.',false,'الغرامات تُستبعد.'],
+ ['إذا تجاوزت مساهمة مورد 1% من إجمالي التكاليف يُرسل له استفسار كتابي.',true,'للتأكد من المعلومات.']
+],
+mcq:[
+ ['الحساب','حديد تسليح محلي 10 مليون، وأسمنت محلي 4 مليون. كم المساهمة؟',['8 مليون','14 مليون','7 مليون','6 مليون'],'10 × 60% + 4 × 50% = 6 + 2.'],
+ ['الحساب','سلع أجنبية الصنع من موزع محلي 6 مليون، وتكاليف غير محددة 2 مليون. كم المساهمة؟',['0.3 مليون','8 مليون','0 مليون','3.3 مليون'],'6 × 5% = 0.3، وغير المحدد 0%.'],
+ ['الاستبعاد','أي مما يلي يُستبعد من السلع والخدمات؟',['الزكاة','التأمين الطبي','تكاليف التمويل','مصاريف التسويق'],'الزكاة والضرائب تُستبعد.'],
+ ['العينة','سلع وخدمات بـ 2 مليار، وبعد 40 مورداً بقي 700 مليون. ما الإجراء؟',['يكمل حتى 80 مورداً أو حتى ينزل المتبقي تحت 500 مليون','يكتفي بـ 40 مورداً','يختبر كل الموردين','يطلب موافقة الهيئة'],'المتبقي 500 مليون أو أكثر يوجب التوسع.'],
+ ['الحالات','أتعاب شركة استشارات عالمية لاستشارات إدارية. أي قطاع؟',['ممثل محلي لمورد أجنبي','خدمات مهنية محلية','خدمات مالية','مورد أجنبي بصفر'],'الاستثناء للمراجعة والزكاة والضريبة فقط.'],
+ ['النثرية','مصاريف نثرية مجمعة في بند واحد. كم يُختبر؟',['أكبر 10 و10 عشوائية لكل قطاع','أكبر 5 فقط','كل المعاملات','معاملة واحدة'],'للمصاريف النثرية المجمعة.']
+],
+map:[
+ {t:'النطاق',b:['يدخل: تكلفة الإيرادات، والعمومية، والبيع، والتمويل.','يُستبعد: الجمارك، والرسوم، والغرامات، والزكاة والضرائب، والشطب، وخسائر الصرف.'],f:'المستبعد يطلع من الإجمالي، ما يدخل بصفر.'},
+ {t:'النسب',b:['تسليح 60%، أسمنت 50%، مهنية محلية 50%.','مالية وتأمينية 75%، وكيل 5%.','أجنبي وغير محدد 0%.'],f:'الموزع المحلي لسلعة أجنبية 5% لا 100%.'},
+ {t:'العينة',b:['70% أو 40 مورداً.','متبقي 500 مليون أو أكثر: حتى 80.','أكبر معاملة وعشوائية لكل مورد.','النثرية: 10 أكبر و10 عشوائية لكل قطاع.'],f:'مساهمة فوق 1%: استفسار كتابي.'},
+ {t:'حالات خاصة',b:['استشارات عالمية: ممثل محلي لمورد أجنبي.','المراجعة والزكاة والضريبة: مهنية محلية.','تبرعات معتمدة: 100%.','تحميل المركز الرئيسي: مهنية محلية.'],f:'قسّم المورد متعدد القطاعات.'}
+]});
+
+/* ---------- الدرس 9 ---------- */
+LC.push({id:'others',part:'الجوانب العملية',t:'الأقسام 4.1 و5 و6 و7 والملحق أ',sub:'إفصاحات، وتطوير القدرات، والإهلاك',
+nums:[['100M','حد الإفصاح الرأسمالي'],['30%','غير محدد يحتاج موافقة'],['100% / 30%','إهلاك محلي / مستورد'],['1%','حد الصادرات']],
+secs:[
+ {k:'cards',h:'قسمان للإفصاح فقط',items:[['4.1 الإفصاح الإضافي للسلع','إفصاح','إذا كانت السلع أقل من 50% من السلع والخدمات. 40 مورداً أو حتى 300 أو المتبقي صفر.'],['5 الإنفاق الرأسمالي','إفصاح','إذا كانت الإضافات 100 مليون أو أكثر. يستبعد المخزون والأراضي والمدفوع مقدماً. 80 مورداً أو المتبقي صفر.']]},
+ {k:'trap',items:[['الرأسمالي غير المحدد فوق 30%:','لازم موافقة الهيئة وتدوين تاريخها.']]},
+ {k:'cards',h:'القسم 6: تطوير القدرات',items:[['6.1 تدريب السعوديين','','للسعوديين فقط، ويشمل التذاكر والسكن والمنح ومكافآت المتدربين.'],['6.2 تطوير الموردين','','تدريب الموردين المحليين، أو تزويدهم بمعدات، أو خبرة فنية لتحسين منتجاتهم.'],['6.3 البحث والتطوير','','داخل المملكة ووفق IAS 38. نسبة تحفيزية حتى 10% عند 2% من الإيرادات.']]},
+ {k:'trap',items:[['يُستبعد من 6.1 و6.2:','الأنشطة الاعتيادية، وما هو التزام تعاقدي.'],['التدريب الداخلي:','يُحتسب على أساس الساعات الفعلية.'],['عينة تطوير الموردين:','40 عينة أو 20% من الإجمالي، أيهما أقل.']]},
+ {k:'cards',h:'القسم 7: الإهلاك والإطفاء',items:[['مصنوع وموجود في المملكة','100%','يُحتسب إهلاكه كاملاً.'],['مصنوع خارج المملكة وموجود فيها','30%','يُحتسب 30% من إهلاكه.'],['موجود خارج المملكة','0%','ما يدخل.']]},
+ {k:'steps',h:'الملحق (أ)',items:[['التسوية:','إجمالي التكاليف ناقص المستبعدات = إجمالي القسم 4.'],['أكبر 10 عملاء:','إلزامي للمنشآت الصناعية.'],['صادرات 1% أو أكثر من الإيرادات:','عينة تغطي 30% على الأقل، من 20 إلى 60 معاملة.']]}
+],
+tf:[
+ ['القسم 5 يرفع نسبة المحتوى المحلي إذا كان الإنفاق محلياً.',false,'إفصاح فقط.'],
+ ['الأراضي تُستبعد من الإنفاق الرأسمالي.',true,'ومعها المخزون والمدفوع مقدماً.'],
+ ['تدريب الموظفين غير السعوديين يُدرج في القسم 6.1.',false,'للسعوديين فقط.'],
+ ['تزويد مورد محلي بمعدات لتحسين إنتاجه من أمثلة تطوير الموردين.',true,'بشرط ألا يكون التزاماً تعاقدياً.'],
+ ['إهلاك أصل مستورد وموجود في المملكة يُحتسب بنسبة 30%.',true,'والمصنوع محلياً 100%.'],
+ ['تقديم أكبر 10 عملاء في الملحق أ إلزامي لكل المنشآت.',false,'إلزامي للمنشآت الصناعية.'],
+ ['القسم 4.1 يُعبأ إذا كانت السلع أقل من 50% من السلع والخدمات.',true,'للإفصاح الإضافي.']
+],
+mcq:[
+ ['الإهلاك','إهلاك 6 مليون: 2 لأصول مصنوعة محلياً، و4 لأصول مستوردة موجودة في المملكة. كم المساهمة؟',['3.2 مليون','6 مليون','2 مليون','4.2 مليون'],'2 × 100% + 4 × 30% = 2 + 1.2.'],
+ ['الرأسمالي','متى يُفصح عن الإنفاق الرأسمالي في القسم 5؟',['إذا كانت الإضافات 100 مليون أو أكثر','دائماً','إذا تجاوزت 50 مليون','إذا طلبت الهيئة'],'الحد 100 مليون.'],
+ ['التدريب','أي مصروف يُدرج في 6.1؟',['تذاكر وسكن موظف سعودي في دورة خارجية','تدريب موظف غير سعودي','تدريب إلزامي في عقد مع عميل','رواتب المدربين الدائمين'],'مصاريف التدريب المصاحبة تدخل، للسعوديين فقط.'],
+ ['العينة','تكاليف تطوير الموردين 80 عملية بمبلغ إجمالي. كم العينة؟',['40 عينة أو 20% من الإجمالي، أيهما أقل','كل العمليات','10 عينات','أكبر معاملة فقط'],'40 عينة أو 20%، أيهما أقل.'],
+ ['الصادرات','صادرات المنشأة 3% من الإيرادات. ما المطلوب في الملحق أ؟',['عينة تغطي 30% على الأقل، من 20 إلى 60 معاملة','لا شيء','كل المعاملات','أكبر 10 عملاء فقط'],'لأن الصادرات 1% أو أكثر.']
+],
+map:[
+ {t:'4.1 و5',b:['4.1: السلع أقل من 50%، 40 مورداً أو حتى 300 أو صفر.','5: من 100 مليون، 80 مورداً أو المتبقي صفر.','5 يستبعد المخزون والأراضي والمدفوع مقدماً.'],f:'غير المحدد فوق 30%: موافقة الهيئة.'},
+ {t:'6 تطوير القدرات',b:['6.1 تدريب السعوديين.','6.2 تطوير الموردين المحليين.','6.3 بحث وتطوير داخل المملكة وفق IAS 38.'],f:'الالتزام التعاقدي ما يدخل.'},
+ {t:'7 والملحق أ',b:['محلي الصنع 100%، مستورد داخل المملكة 30%.','التسوية مع إجمالي التكاليف.','أكبر 10 عملاء للصناعية.','صادرات 1% فأكثر: عينة 30%، من 20 إلى 60.'],f:'الأصل خارج المملكة ما يدخل.'}
+]});
+
+/* ---------- الدرس 10 ---------- */
+LC.push({id:'case',part:'الإطار التطبيقي',t:'حالة محلولة: شركة الواحة للصناعات',sub:'كل الأقسام في مثال واحد من البداية للنسبة',
+nums:[['4','أقسام تدخل'],['57.8M','المقام'],['32.36M','البسط'],['55.98%','النسبة']],
+secs:[
+ {k:'p',h:'المعطيات (بالمليون ريال)',text:'رواتب 15، وتأمينات 1.5، ونهاية خدمة 1.5، وتأمين طبي 2، والسعوديون 50% من القوى العاملة. السلع والخدمات: تسليح محلي 12، وأسمنت محلي 6، وسلع أجنبية من موزع محلي 8، واستشارات محلية 4، وتأمين 1 (ومعه الطبي 2)، وغير محدد 1، وجمارك 2، وزكاة 4. تدريب سعوديين 0.5، وتطوير موردين 0.3. إهلاك أصول محلية 2، ومستوردة داخل المملكة 3.'},
+ {k:'steps',h:'الحل خطوة بخطوة',items:[['القوى العاملة:','15 + 1.5 + 1.5 = 18. المساهمة 9 + 9 × 53.40% = 13.806.'],['السلع والخدمات:','نستبعد الجمارك والزكاة. الإجمالي 12 + 6 + 8 + 4 + 3 + 1 = 34.'],['مساهمتها:','7.2 + 3 + 0.4 + 2 + 3 × 75% + 0 = 14.85.'],['تطوير القدرات:','0.5 + 0.3 = 0.8 بالكامل.'],['الإهلاك:','2 + 3 × 30% = 2.9 من 5.'],['النسبة:','(13.806 + 14.85 + 0.8 + 2.9) ÷ (18 + 34 + 0.8 + 5) = 32.356 ÷ 57.8 = 55.98%.']]},
+ {k:'trap',items:[['التأمين الطبي:','طلع من القوى العاملة ودخل السلع والخدمات بنسبة 75%.'],['الجمارك والزكاة:','ما تدخل حتى بصفر، تطلع من المقام.'],['غير المحدد:','يبقى في المقام بصفر، فينزّل النسبة.']]}
+],
+tf:[
+ ['في الحالة، إجمالي القوى العاملة 20 مليون.',false,'18 مليون، لأن التأمين الطبي يطلع للسلع والخدمات.'],
+ ['الجمارك تبقى في المقام بنسبة 0%.',false,'تُستبعد من السلع والخدمات بالكامل.'],
+ ['التكلفة غير المحددة تبقى في المقام وتُحتسب في البسط بصفر.',true,'ولهذا تنزّل النسبة.'],
+ ['مساهمة الإهلاك في الحالة 2.9 مليون.',true,'2 + 3 × 30%.'],
+ ['لو صار التأمين الطبي ضمن القوى العاملة، تبقى النسبة كما هي.',false,'تتغير، لأن نسبته في السلع والخدمات 75%.']
+],
+mcq:[
+ ['السلع','في الحالة، كم إجمالي السلع والخدمات؟',['34 مليون','40 مليون','38 مليون','32 مليون'],'نستبعد الجمارك 2 والزكاة 4 من 40.'],
+ ['القوى','كم مساهمة القوى العاملة؟',['13.806 مليون','18 مليون','9 مليون','10.68 مليون'],'9 + 9 × 53.40%.'],
+ ['النسبة','لو كانت التكلفة غير المحددة 0 بدل 1 (والباقي كما هو)، النسبة:',['ترتفع','تنخفض','ما تتغير','تصير 100%'],'المقام ينقص والبسط ثابت.'],
+ ['التأمين','كم مساهمة التأمين (الطبي وغيره) في الحالة؟',['2.25 مليون','3 مليون','1.5 مليون','0.75 مليون'],'3 × 75%.'],
+ ['النسبة','النسبة النهائية لشركة الواحة تقريباً:',['56%','62%','48%','71%'],'32.356 ÷ 57.8 = 55.98%.']
+],
+map:[
+ {t:'خطوات الحل',b:['صنّف كل مصروف لقسمه.','استبعد ما لا يدخل من المقام.','طبّق نسبة كل بند.','اجمع البسط والمقام ثم اقسم.'],f:'الاستبعاد يختلف عن الصفر.'},
+ {t:'أرقام الحالة',b:['القوى العاملة 13.806 من 18.','السلع والخدمات 14.85 من 34.','القدرات 0.8 من 0.8، والإهلاك 2.9 من 5.','النسبة 55.98%.'],f:'تحقق من مكان التأمين الطبي.'}
+]});
+
+LC[0].html="  <div class=\"sec\">\n    <h3>الفكرة في ثلاث خطوات</h3>\n    <div class=\"flow\">\n      <div class=\"st\">5 مبادئ تلتزم بها<small>القسم 110</small></div><div class=\"ar\">←</div>\n      <div class=\"st\">أي شيء يهددها<small>5 أنواع تهديد</small></div><div class=\"ar\">←</div>\n      <div class=\"st\">تعرف، قوّم، واجه<small>الإطار المفاهيمي، القسم 120</small></div>\n    </div>\n    <p class=\"hint\" style=\"margin-top:8px\">المواجهة: أزل التهديد أو خفضه لمستوى مقبول. والمقبول يُقاس باختبار الطرف الثالث العقلاني والمطلع. وإن لم ينفع، ارفض النشاط أو أنهِه.</p>\n  </div>\n\n  <div class=\"sec\">\n    <h3>المبادئ الخمسة</h3>\n    <div class=\"cards\">\n      <button class=\"fc\"><span class=\"term\">النزاهة</span><span class=\"key\">أمانة</span><span class=\"mean\">الاستقامة والأمانة في كل علاقة مهنية.</span></button>\n      <button class=\"fc\"><span class=\"term\">الموضوعية</span><span class=\"key\">حياد</span><span class=\"mean\">لا تحيز، ولا تضارب مصالح، ولا تأثير غير مسوّغ من أحد.</span></button>\n      <button class=\"fc\"><span class=\"term\">الكفاءة والعناية الواجبة</span><span class=\"key\">مهارة</span><span class=\"mean\">معرفة ومهارة كافيتان، والعمل بجد وفق المعايير.</span></button>\n      <button class=\"fc\"><span class=\"term\">السرية</span><span class=\"key\">كتمان</span><span class=\"mean\">لا تستخدم المعلومات ولا تفصح عنها، حتى بعد انتهاء العلاقة.</span></button>\n      <button class=\"fc\"><span class=\"term\">السلوك المهني</span><span class=\"key\">سمعة</span><span class=\"mean\">التزم بالأنظمة، وتجنب كل ما يسيء للمهنة.</span></button>\n    </div>\n    <div class=\"trap\"><b>فخ:</b> تضارب المصالح والأتعاب والاستقلال ليست مبادئ. هي موضوعات. وكذلك «تطبيق الإطار المفاهيمي» متطلب وليس مبدأ.</div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>التهديدات الخمسة</h3>\n    <p class=\"sub\">اربط كل تهديد بجملة قصيرة على لسان المحاسب.</p>\n    <div class=\"cards\">\n      <button class=\"fc\"><span class=\"term\">المصلحة الشخصية</span><span class=\"key\">«مصلحتي»</span><span class=\"mean\">مال أو منفعة تؤثر على حكمي.<i>أتعاب إضافية مشروطة بتجاوز نسبة معينة.</i></span></button>\n      <button class=\"fc\"><span class=\"term\">الفحص الذاتي</span><span class=\"key\">«أراجع شغلي»</span><span class=\"mean\">أقوّم عملاً نفذته أنا أو مكتبي.<i>أستشير لإعداد الخطة ثم أصدر الشهادة لنفس المنشأة.</i></span></button>\n      <button class=\"fc\"><span class=\"term\">الموالاة</span><span class=\"key\">«أدافع عنه»</span><span class=\"mean\">أدعم موقف العميل لدرجة تضعف حيادي.</span></button>\n      <button class=\"fc\"><span class=\"term\">الألفة</span><span class=\"key\">«صديق قديم»</span><span class=\"mean\">تعاطف زائد بسبب طول العلاقة أو قوتها.</span></button>\n      <button class=\"fc\"><span class=\"term\">الترهيب</span><span class=\"key\">«يضغط عليّ»</span><span class=\"mean\">ضغط فعلي أو متصور يمنعني من الموضوعية.<i>مدير مالي يهدد بإنهاء التعاقد إن لم تظهر نسبة معينة.</i></span></button>\n    </div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>أقسام الجزء الثالث: رقم، موضوع، قاعدة</h3>\n    <p class=\"sub\">الجزء الثالث (300 إلى 399) هو الخاص بالممارسة العامة، وهو الذي ينطبق على مكتب المراجعة.</p>\n    <div class=\"cards\">\n      <button class=\"fc\"><span class=\"term\">310 · تضارب المصالح</span><span class=\"mean\">يهدد الموضوعية. من الحلول: فرق منفصلة وفاحص مستقل، وإفصاح وموافقة عند اللزوم.</span></button>\n      <button class=\"fc\"><span class=\"term\">320 · التعاقدات المهنية</span><span class=\"mean\">قبل الحلول محل محاسب آخر، تواصل معه، وهو يرد بأمانة وضمن الأنظمة.</span></button>\n      <button class=\"fc\"><span class=\"term\">321 · الرأي الثاني</span><span class=\"mean\">اطلب الحقائق نفسها. بدونها يتهدد مبدأ الكفاءة والعناية.</span></button>\n      <button class=\"fc\"><span class=\"term\">325 · فاحص جودة الارتباط</span><span class=\"mean\">صلته بالعمل أو علاقته الوثيقة بالفريق تهدد موضوعيته.</span></button>\n      <button class=\"fc\"><span class=\"term\">330 · الأتعاب</span><span class=\"mean\">الأتعاب المشروطة بنتيجة تهديد مصلحة شخصية.</span></button>\n      <button class=\"fc\"><span class=\"term\">340 · الهدايا والضيافة</span><span class=\"mean\">لا تعرض ولا تقبل ما نيته التأثير. وانصح أفراد أسرتك بالمثل.</span></button>\n      <button class=\"fc\"><span class=\"term\">350 · عهدة أموال العميل</span><span class=\"mean\">لا تتولاها إلا بإذن النظام. اسأل عن المصدر، وافصلها عن أصولك، واستخدمها لغرضها فقط.</span></button>\n      <button class=\"fc\"><span class=\"term\">360 · مخالفة الأنظمة</span><span class=\"mean\">نزاهة وسلوك مهني، ونبّه الإدارة أو المكلفين بالحوكمة، ووثّق، وأبلغ إن أوجب النظام.</span></button>\n    </div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>ثلاث نقاط تتكرر في الاختبار</h3>\n    <div class=\"trap\"><b>1. الاستقلال:</b> معيار 4400 لا يشترطه. لكن قواعد الآلية تمنع الجمع بين استشارة إعداد الخطة المستهدفة وإصدار الشهادة لنفس المنشأة. السبب: الفحص الذاتي.</div>\n    <div class=\"trap\"><b>2. السرية:</b> تستمر بعد انتهاء العلاقة. الاستثناء: واجب أو حق نظامي أو مهني، أو تصريح العميل.</div>\n    <div class=\"trap\"><b>3. تعارض الأنظمة مع الميثاق:</b> تلتزم بالنظام في ذلك الجزء فقط، وتلتزم بباقي الميثاق.</div>\n  </div>";
+LC[1].html="  <div class=\"sec\">\n    <h3>الفكرة بجملة</h3>\n    <p>تنفذ إجراءات اتفقت عليها مع الطرف القائم بالتكليف، وتنقل ما وجدت كما هو، دون رأي. الاستنتاج يستخلصه القارئ.</p>\n    <div class=\"vs\">\n      <div class=\"y\"><h4>ما تفعله</h4><ul>\n        <li>تنفذ الإجراءات المتفق عليها</li>\n        <li>تبلغ بالإجراءات والمكتشفات</li>\n        <li>تلتزم بالمتطلبات المسلكية</li>\n        <li>تعرض مكتشفات واقعية يمكن التحقق منها</li></ul></div>\n      <div class=\"n\"><h4>ما لا تفعله</h4><ul>\n        <li>رأي أو استنتاج تأكيد</li>\n        <li>توصيات داخل المكتشفات</li>\n        <li>إفادة عن مناسبة الإجراءات</li>\n        <li>مراجعة أو فحص أو تأكيد</li></ul></div>\n    </div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>الأهداف الثلاثة</h3>\n    <div class=\"flow\">\n      <div class=\"st\">اتفق<small>على الإجراءات مع الطرف القائم بالتكليف</small></div><div class=\"ar\">←</div>\n      <div class=\"st\">نفّذ<small>الإجراءات كما اتُّفق عليها</small></div><div class=\"ar\">←</div>\n      <div class=\"st\">أبلغ<small>بالإجراءات والمكتشفات</small></div>\n    </div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>متى تقبل الارتباط؟ أربعة شروط</h3>\n    <div class=\"cards\">\n      <button class=\"fc\"><span class=\"term\">إقرار</span><span class=\"mean\">الطرف القائم بالتكليف أقر بأن الإجراءات مناسبة للغرض.</span></button>\n      <button class=\"fc\"><span class=\"term\">معلومات</span><span class=\"mean\">أتوقع الحصول على ما يلزم لتنفيذ الإجراءات.</span></button>\n      <button class=\"fc\"><span class=\"term\">وضوح</span><span class=\"mean\">يمكن وصف الإجراءات والمكتشفات بألفاظ واضحة لا تقبل تفسيرات مختلفة.</span></button>\n      <button class=\"fc\"><span class=\"term\">أخلاقيات</span><span class=\"mean\">لا سبب للاعتقاد بأن المتطلبات المسلكية لن تتحقق.</span></button>\n    </div>\n    <div class=\"trap\"><b>علمت بعد القبول بما كان سيمنعه؟</b> الشريك يبلغ المكتب فوراً. ومن علامات عدم مناسبة الإجراءات: أن تُختار لتؤثر بتحيز على قرارات المستخدمين.</div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>الألفاظ: ما يُكتب وما يُتجنب</h3>\n    <p class=\"sub\">القاعدة: تجنب ألفاظ التأكيد، وألفاظ الرأي، والألفاظ الغامضة.</p>\n    <div class=\"chip-h\" style=\"color:var(--bad)\">تجنّبها</div>\n    <div class=\"chips\"><span class=\"chip n\">تعرض بعدل</span><span class=\"chip n\">المراجعة</span><span class=\"chip n\">الفحص</span><span class=\"chip n\">رأي</span><span class=\"chip n\">نشهد</span><span class=\"chip n\">نضمن</span><span class=\"chip n\">جوهري</span><span class=\"chip n\">مهم</span><span class=\"chip n\">يناقش</span><span class=\"chip n\">يقوّم</span><span class=\"chip n\">يحلل</span></div>\n    <div class=\"chip-h\" style=\"color:var(--good)\">مقبولة</div>\n    <div class=\"chips\"><span class=\"chip y\">المصادقة</span><span class=\"chip y\">المقارنة</span><span class=\"chip y\">إعادة الاحتساب</span><span class=\"chip y\">الملاحظة</span><span class=\"chip y\">الاستفسار</span><span class=\"chip y\">الفحص المادي</span></div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>التقرير: ست محطات</h3>\n    <ol class=\"rep\">\n      <li><b>عنوان واضح:</b> تقرير إجراءات متفق عليها.</li>\n      <li><b>المخاطَب:</b> الطرف القائم بالتكليف والهيئة فقط، ولا يوزع على غيرهما.</li>\n      <li><b>الموضوع والغرض،</b> مع عبارة أنه قد لا يناسب غرضاً آخر.</li>\n      <li><b>عبارات لازمة:</b> المكتشفات واقعية، والإجراءات أُقر بمناسبتها، وليس تأكيداً ولا رأياً، والتزام بالميثاق ومعيار إدارة الجودة 1، وعبارة الاستقلال.</li>\n      <li><b>كل إجراء ومداه</b> ثم مكتشفاته، مع تفاصيل الاستثناءات.</li>\n      <li><b>التوقيع والتاريخ والمكان.</b> والتاريخ لا يسبق استكمال الإجراءات.</li>\n    </ol>\n    <div class=\"trap\"><b>الملخص والتوصيات:</b> الملخص يُعرض بموضوعية مع عبارة أن قراءته لا تغني عن التقرير الكامل. والتوصيات في وثيقة أو قسم منفصل.</div>\n  </div>\n\n  <div class=\"sec\">\n    <h3>الاستعانة بخبير</h3>\n    <div class=\"trap\"><b>المسؤولية لا تنتقل إليه.</b> وإن لم تستطع المشاركة في عمله بما يكفي، تحدّ النطاق مع الطرف القائم بالتكليف، ويتعاقد الأخير مع الخبير منفصلاً.</div>\n  </div>";
+var TF=[],MCQ=[],MAP=[];
+var tfInit=(function(){
+  var list=document.getElementById('tf-list'), scoreEl=document.getElementById('tf-score');
+  var state, right;
+  function render(){
+    state=new Array(TF.length).fill(null); right=0; list.innerHTML='';
+    TF.forEach(function(it,i){
+      var d=document.createElement('div'); d.className='q';
+      d.innerHTML='<div class="n">العبارة '+(i+1)+'</div><div class="t">'+it[0]+'</div>'+
+        '<div class="tfbtns"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div class="out"></div>';
+      d.querySelectorAll('button').forEach(function(b){
+        b.addEventListener('click',function(){
+          var v=b.getAttribute('data-v')==='1';
+          state[i]=v; var ok=(v===it[1]); if(ok) right++;
+          d.querySelectorAll('button').forEach(function(x){x.disabled=true});
+          b.classList.add('pick');
+          d.querySelector('.out').innerHTML='<div class="fb '+(ok?'right':'wrong')+'"><b class="'+(ok?'r':'w')+'">'+
+            (ok?'إجابتك صحيحة. ':'إجابتك خاطئة. ')+'</b>العبارة '+(it[1]?'صحيحة':'خاطئة')+'. '+it[2]+'</div>';
+          update();
+        });
+      });
+      list.appendChild(d);
+    });
+    update();
+  }
+  function update(){
+    var done=state.filter(function(x){return x!==null}).length;
+    scoreEl.textContent='أجبت '+done+' من '+TF.length+' · الصحيح '+right;
+  }
+  document.getElementById('tf-reset').addEventListener('click',function(){render();window.scrollTo({top:0})});
+  return render;
+})();
+
+var mcqInit=(function(){
+  var root=document.getElementById('mcq-root');
+  var order, idx, score, wrong;
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function start(ids){
+    order=ids||MCQ.map(function(_,i){return i});
+    idx=0; score=0; wrong=[]; ask();
+  }
+  function ask(){
+    if(idx>=order.length){return finish()}
+    var q=MCQ[order[idx]];
+    var opts=shuffle(q[2].map(function(t,k){return {t:t,c:k===0}}));
+    var pct=Math.round(idx/order.length*100);
+    root.innerHTML='<div class="score">السؤال '+(idx+1)+' من '+order.length+' · النتيجة '+score+'</div>'+
+      '<div class="prog"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="mq"><span class="tag">'+q[0]+'</span><h3>'+q[1]+'</h3><div class="opts"></div><div class="out"></div></div>';
+    var box=root.querySelector('.opts');
+    opts.forEach(function(o){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=o.t;
+      b.addEventListener('click',function(){
+        var ok=o.c; if(ok) score++; else wrong.push(order[idx]);
+        box.querySelectorAll('button').forEach(function(x,k){
+          x.disabled=true; if(opts[k].c) x.classList.add('right');
+        });
+        if(!ok) b.classList.add('wrong');
+        var last=idx===order.length-1;
+        root.querySelector('.out').innerHTML='<div class="fb '+(ok?'right':'wrong')+'"><b class="'+(ok?'r':'w')+'">'+(ok?'صحيح. ':'ليست هذه الإجابة. ')+'</b>'+q[3]+'</div>'+
+          '<div class="row"><button class="btn primary" id="nx">'+(last?'عرض النتيجة':'السؤال التالي')+'</button></div>';
+        root.querySelector('#nx').addEventListener('click',function(){idx++;ask();window.scrollTo({top:0})});
+        root.querySelector('#nx').focus();
+      });
+      box.appendChild(b);
+    });
+  }
+  function finish(){
+    var tot=order.length, pct=Math.round(score/tot*100);
+    var msg=pct>=85?'ممتاز. المعلومة ثابتة عندك.':pct>=60?'جيد. راجع الأسئلة الخاطئة ثم أعد المحاولة.':'ارجع لتبويب الشرح ثم أعد المحاولة.';
+    var rev=wrong.length?'<div class="rev"><b>للمراجعة:</b><ul>'+wrong.map(function(i){return '<li>['+MCQ[i][0]+'] '+MCQ[i][1]+'</li>'}).join('')+'</ul></div>':'';
+    root.innerHTML='<div class="mq res"><div class="big">'+score+' / '+tot+'</div><p>'+msg+'</p>'+rev+
+      '<div class="row" style="justify-content:center">'+(wrong.length?'<button class="btn primary" id="rw">أعد الأسئلة الخاطئة فقط</button>':'')+'<button class="btn" id="ra">ابدأ من جديد</button></div></div>';
+    var rw=root.querySelector('#rw'); if(rw) rw.addEventListener('click',function(){start(shuffle(wrong))});
+    root.querySelector('#ra').addEventListener('click',function(){start(shuffle(MCQ.map(function(_,i){return i})))});
+  }
+  return function(){start(shuffle(MCQ.map(function(_,i){return i})))};
+})();
+
+var seen={};
+var mapInit=(function(){
+  var branches=document.getElementById('branches'), detail=document.getElementById('detail'), prog=document.getElementById('map-prog');
+  var total=0;
+  function upd(){prog.textContent='اطلعت على '+Object.keys(seen).length+' من '+total}
+  function build(){
+  branches.innerHTML=''; seen={}; total=0; MAP.forEach(function(m){total+=m.leaves.length});
+  detail.innerHTML='<h3>ابدأ من أي عنصر</h3><p>ستظهر هنا التفاصيل مع فخ الاختبار الخاص بالعنصر.</p>';
+  MAP.forEach(function(m,bi){
+    var br=document.createElement('div'); br.className='branch';
+    var ln=document.createElement('button'); ln.className='node lnode'; ln.textContent=m.t; ln.setAttribute('aria-expanded','true');
+    var lv=document.createElement('div'); lv.className='leaves'; lv.id='lv'+bi;
+    ln.setAttribute('aria-controls',lv.id);
+    ln.addEventListener('click',function(){
+      var open=ln.getAttribute('aria-expanded')==='true';
+      ln.setAttribute('aria-expanded',open?'false':'true'); lv.hidden=open;
+      requestAnimationFrame(drawLines);
+    });
+    m.leaves.forEach(function(l,li){
+      var key=bi+'-'+li;
+      var lf=document.createElement('button'); lf.className='node leaf'; lf.dataset.key=key;
+      lf.innerHTML=l.t+'<span class="ck" aria-hidden="true">✓</span>';
+      lf.addEventListener('click',function(){
+        document.querySelectorAll('.leaf.sel').forEach(function(x){x.classList.remove('sel')});
+        lf.classList.add('sel'); lf.classList.add('seen'); seen[key]=1; upd();
+        detail.innerHTML='<h3>'+l.t+'</h3><ul>'+l.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="trap"><b>فخ الاختبار:</b> '+l.f+'</div>';
+        if(window.matchMedia('(max-width:760px)').matches) detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+      lv.appendChild(lf);
+    });
+    br.appendChild(ln); br.appendChild(lv); branches.appendChild(br);
+  });
+  upd();
+  }
+  document.getElementById('map-reset').addEventListener('click',function(){
+    seen={}; document.querySelectorAll('.leaf').forEach(function(x){x.classList.remove('seen','sel')});
+    detail.innerHTML='<h3>ابدأ من أي عنصر</h3><p>ستظهر هنا التفاصيل مع فخ الاختبار الخاص بالعنصر.</p>'; upd();
+  });
+  return build;
+})();
+
+function drawLines(){
+  var map=document.getElementById('map'), svg=document.getElementById('lines');
+  if(!map||!svg) return;
+  svg.innerHTML='';
+  if(window.matchMedia('(max-width:760px)').matches) return;
+  var mr=map.getBoundingClientRect();
+  function pt(el,side){
+    var r=el.getBoundingClientRect();
+    return {x:(side==='r'?r.right:r.left)-mr.left, y:r.top+r.height/2-mr.top};
+  }
+  function curve(a,b){
+    var mx=(a.x+b.x)/2;
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M'+a.x+','+a.y+' C'+mx+','+a.y+' '+mx+','+b.y+' '+b.x+','+b.y);
+    svg.appendChild(p);
+  }
+  var root=document.getElementById('m-root');
+  document.querySelectorAll('.branch').forEach(function(br){
+    var ln=br.querySelector('.lnode');
+    curve(pt(root,'l'),pt(ln,'r'));
+    var lv=br.querySelector('.leaves');
+    if(!lv.hidden) lv.querySelectorAll('.leaf').forEach(function(lf){curve(pt(ln,'l'),pt(lf,'r'))});
+  });
+}
+window.addEventListener('resize',drawLines);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawLines);
+/* ---------- المنهج: الصفحة الرئيسية والتنقل بين الدروس ---------- */
+var CUR=-1;
+function esc(x){return String(x)}
+function secHTML(s){
+  var h=s.h?'<h3>'+s.h+'</h3>':'', sub=s.sub?'<p class="sub">'+s.sub+'</p>':'';
+  if(s.k==='trap') return s.items.map(function(t){return '<div class="trap"><b>'+t[0]+'</b> '+t[1]+'</div>'}).join('');
+  if(s.k==='p') return '<div class="sec">'+h+'<p>'+s.text+'</p></div>';
+  if(s.k==='flow') return '<div class="sec">'+h+'<div class="flow">'+s.items.map(function(t){return '<div class="st">'+t[0]+'<small>'+t[1]+'</small></div>'}).join('<div class="ar">←</div>')+'</div>'+(s.note?'<p class="hint" style="margin-top:8px">'+s.note+'</p>':'')+'</div>';
+  if(s.k==='cards') return '<div class="sec">'+h+sub+'<div class="cards">'+s.items.map(function(c){
+      return '<button class="fc"><span class="term">'+c[0]+'</span>'+(c[1]?'<span class="key">'+c[1]+'</span>':'')+(c[2]||c[3]?'<span class="mean">'+(c[2]||'')+(c[3]?'<i>'+c[3]+'</i>':'')+'</span>':'')+'</button>'}).join('')+'</div></div>';
+  if(s.k==='vs') return '<div class="sec">'+h+'<div class="vs"><div class="y"><h4>'+s.y[0]+'</h4><ul>'+s.y[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="n"><h4>'+s.n[0]+'</h4><ul>'+s.n[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div></div>';
+  if(s.k==='chips') return '<div class="sec">'+h+(s.n?'<div class="chip-h" style="color:var(--bad)">تجنّبها</div><div class="chips">'+s.n.map(function(x){return '<span class="chip n">'+x+'</span>'}).join('')+'</div><div class="chip-h" style="color:var(--good)">مقبولة</div>':'')+'<div class="chips">'+s.y.map(function(x){return '<span class="chip y">'+x+'</span>'}).join('')+'</div></div>';
+  if(s.k==='steps') return '<div class="sec">'+h+'<ol class="rep">'+s.items.map(function(t){return '<li><b>'+t[0]+'</b> '+t[1]+'</li>'}).join('')+'</ol></div>';
+  if(s.k==='formula') return '<div class="sec">'+h+'<div class="fx"><div class="tp">'+s.top.map(function(x){return '<span>'+x+'</span>'}).join('<b class="plus">+</b>')+'</div><hr><div class="bt">'+s.bot.map(function(x){return '<span>'+x+'</span>'}).join('<b class="plus">+</b>')+'</div></div>'+(s.note?'<p class="hint" style="margin-top:8px">'+s.note+'</p>':'')+'</div>';
+  return '';
+}
+function done(){try{return JSON.parse(localStorage.getItem('lc_seen')||'{}')}catch(e){return {}}}
+function markDone(id){try{var d=done();d[id]=1;localStorage.setItem('lc_seen',JSON.stringify(d))}catch(e){}}
+function renderHome(){
+  var d=done(), part='', h='';
+  LC.forEach(function(l,i){
+    if(l.part!==part){part=l.part;h+='<div class="part-h">'+part+'</div>'}
+    h+='<button class="lrow" data-i="'+i+'"><div class="num">'+(i+1)+'</div><div><b>'+l.t+'</b><small>'+l.sub+'</small></div>'+(d[l.id]?'<span class="ck">✓</span>':'')+'</button>';
+  });
+  var el=document.getElementById('home-list'); el.innerHTML=h;
+  el.querySelectorAll('.lrow').forEach(function(b){b.addEventListener('click',function(){openLesson(+b.dataset.i)})});
+}
+function goHome(){
+  CUR=-1; document.body.classList.add('home');
+  document.getElementById('go-home').hidden=true;
+  document.getElementById('h-eye').textContent='برنامج التحقق من نسبة المحتوى المحلي';
+  document.getElementById('h-t').textContent='منهج المحتوى المحلي';
+  document.getElementById('h-p').textContent=LC.length+' دروس مرتبة حسب الدليل التأهيلي. كل درس: شرح مختصر، ثم صح أو خطأ، ثم أسئلة اختيار، ثم خريطة تربط كل شيء.';
+  renderHome(); window.scrollTo({top:0});
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+}
+function openLesson(i){
+  var l=LC[i]; CUR=i; markDone(l.id);
+  document.body.classList.remove('home');
+  document.getElementById('go-home').hidden=false;
+  document.getElementById('h-eye').textContent='المحتوى المحلي · الدرس '+(i+1)+' من '+LC.length;
+  document.getElementById('h-t').textContent=l.t;
+  document.getElementById('h-p').textContent=l.sub;
+  var nums='<div class="nums" aria-label="أرقام للحفظ">'+l.nums.map(function(n){return '<div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'}).join('')+'</div>';
+  var body=l.html?l.html:l.secs.map(secHTML).join('');
+  document.getElementById('learn-body').innerHTML=nums+'<div class="lesson"><div class="lesson-h"><div class="num">'+(i+1)+'</div><h2>'+l.t+'</h2></div>'+body+'</div>';
+  var pn=document.getElementById('pn'), h='';
+  h+=i>0?'<button class="btn" data-go="'+(i-1)+'">→ الدرس السابق</button>':'<span></span>';
+  h+='<button class="btn primary" data-tab="t-tf">ابدأ صح أم خطأ</button>';
+  h+=i<LC.length-1?'<button class="btn" data-go="'+(i+1)+'">الدرس التالي ←</button>':'<span></span>';
+  pn.innerHTML=h;
+  var learn=document.getElementById('p-learn'); learn.classList.remove('memo');
+  var mb=document.getElementById('memo-btn'); mb.setAttribute('aria-pressed','false'); mb.textContent='وضع الحفظ: أخفِ المعاني';
+  TF=l.tf; MCQ=l.mcq; MAP=[{t:'الدرس '+(i+1),leaves:l.map}];
+  document.getElementById('m-root').textContent=l.t;
+  tfInit(); mcqInit(); mapInit();
+  document.getElementById('t-learn').click();
+  try{history.replaceState(null,'','#'+l.id)}catch(e){}
+}
+document.getElementById('go-home').addEventListener('click',goHome);
+document.getElementById('pn').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.go) openLesson(+b.dataset.go);
+  if(b.dataset.tab) document.getElementById(b.dataset.tab).click();
+});
+(function(){
+  var id=location.hash.slice(1), k=-1;
+  LC.forEach(function(l,i){if(l.id===id)k=i});
+  if(k>=0) openLesson(k); else goHome();
+})();
+
+</script>
+</body>
+</html>
