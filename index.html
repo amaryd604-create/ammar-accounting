@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة عمار بن دهيش | مبادئ المحاسبة</title>
+<meta name="description" content="منصة مجانية لتعلّم مبادئ المحاسبة: شروحات ومقاطع واختبارات، وتحدَّ أصدقاءك في المحاسبة، ونماذج سيرة ذاتية وأسئلة مقابلات."><meta property="og:type" content="website"><meta property="og:site_name" content="منصة عمار بن دهيش"><meta property="og:title" content="منصة عمار بن دهيش | مبادئ المحاسبة"><meta property="og:description" content="شروحات ومقاطع واختبارات مجانية، وتحدَّ أصدقاءك في المحاسبة."><meta property="og:image" content="https://ammar-accounting.amaryd604.workers.dev/og/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ammar-accounting.amaryd604.workers.dev/og/site.jpg">
 <meta name="claude:search" content="منصة تعليمية عربية لمادة مبادئ المحاسبة المالية: ملخص لكل وحدة، أمثلة محلولة خطوة بخطوة للقيود اليومية والترحيل والترصيد وميزان المراجعة والتسويات والعمليات التجارية، واختبارات تفاعلية مع شرح الإجابة، ومقاطع فيديو قصيرة بالرسومات لكل درس. فيها صفحة تعريفية بصاحب المنصة وحساباته، وصفحة عن الشهادات المهنية لخريج دبلوم المحاسبة مثل فني المحاسبة وأخصائي ضريبة القيمة المضافة والمحتوى المحلي، بتصميم أخضر داكن وذهبي.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
@@ -1676,7 +1677,7 @@ const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
 let CHP=null;
 function chName(){const el=$('#chName');const v=el?el.value.trim().slice(0,30):store.get('acc-name','');return v}
-function chLink(){if(!FX)return SITE;return SITE+'#ch='+b64e(JSON.stringify({n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
+function chLink(){if(!FX)return SITE;return SITE+'c?d='+b64e(JSON.stringify({n:chName(),s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,t:FX.tm||0,q:FX.qs.map(q=>q.id)}))}
 function chText(){const ok=FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,nm=chName();return `${nm?nm+' جاب':'جبت'} ${ok} من ${FX.qs.length} في اختبار مبادئ المحاسبة 🔥 تقدر تغلب${nm?'ه':'ني'}؟ نفس الأسئلة بالضبط 👇`}
 function chUpd(){const a=$('#chWa'),x=$('#chX');if(!a)return;const L=chLink(),T=chText();a.href='https://wa.me/?text='+encodeURIComponent(T+'\n'+L);x.href='https://x.com/intent/post?text='+encodeURIComponent(T)+'&url='+encodeURIComponent(L)}
 function chCopy(){const L=chLink(),m=$('#chMsg');const done=()=>{if(m)m.textContent='تم نسخ الرابط ✓ أرسله لصديقك'};
@@ -2105,6 +2106,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.n[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('unit-'+g.dataset.u)}});
 window.addEventListener('hashchange',()=>route());
+try{const qd=new URLSearchParams(location.search).get('d');if(/\/c\/?$/.test(location.pathname)&&qd)history.replaceState(null,'','./#ch='+qd)}catch(e){}
 route();
 }
 </script>

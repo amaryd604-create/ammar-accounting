@@ -1,6 +1,7 @@
 {
   "name": "ammar-accounting",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./", "binding": "ASSETS" }
 }

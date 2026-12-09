@@ -1,0 +1,17 @@
+const LV={e:'السهل',m:'المتوسط',h:'الصعب'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dec(d){d=d.replace(/-/g,'+').replace(/_/g,'/');while(d.length%4)d+='=';const b=atob(d);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
+export default{async fetch(req,env){
+  const u=new URL(req.url);
+  if(u.pathname!=='/c'&&u.pathname!=='/c/')return env.ASSETS.fetch(req);
+  const d=u.searchParams.get('d')||'';let x=null;try{x=JSON.parse(dec(d))}catch(e){}
+  const res=await env.ASSETS.fetch(new Request(new URL('/',u)));let html=await res.text();
+  const base=u.origin+'/';
+  let title='صديقك تحدّاك في المحاسبة ⚔️',desc='تقدر تغلبه؟ نفس الأسئلة بالضبط على منصة عمار بن دهيش.',img=base+'og/ch.jpg';
+  if(x&&Array.isArray(x.q)){const nm=String(x.n||'').slice(0,30).trim(),s=Math.max(0,Math.min(+x.s||0,999)),c=x.q.length,m=/^c([emh])\d+$/.exec(x.q[0]||''),lv=m&&m[1];
+    if(nm)title=nm+' تحدّاك في المحاسبة ⚔️';
+    desc=(nm?'جاب':'صديقك جاب')+' '+s+' من '+c+(lv?' في المستوى '+LV[lv]:'')+'. تقدر تغلبه؟ نفس الأسئلة بالضبط.';
+    if(lv&&c===10&&s<=10)img=base+'og/ch-'+lv+'-'+s+'.jpg'}
+  const meta=`<meta property="og:type" content="website"><meta property="og:site_name" content="منصة عمار بن دهيش"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${esc(u.href)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="description" content="${esc(desc)}">`;
+  html=html.replace(/<meta (property="og:[^"]*"|name="twitter:[^"]*"|name="description")[^>]*>/g,'').replace(/<title>[^<]*<\/title>/,'<title>'+esc(title)+'</title>'+meta);
+  return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}})}};
