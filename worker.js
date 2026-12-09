@@ -22,7 +22,7 @@ export default{async fetch(req,env){
     return new Response(r.body,{status:r.status,headers:{...CORS,'content-type':'application/json','cache-control':'no-store'}})}
   const pm=/^\/c\/([A-Za-z0-9_-]+)\/?$/.exec(u.pathname);
   const bot=/WhatsApp|facebookexternalhit|Facebot|meta-externalagent|Twitterbot|TelegramBot|Slackbot|LinkedInBot|Discordbot|SkypeUriPreview|Snapchat|Pinterest|redditbot|Iframely|Embedly/i.test(req.headers.get('user-agent')||'');
-  if(bot&&!pm&&(u.pathname==='/'||u.pathname==='/index.html'))return small(u,'منصة عمار بن ياسر | بوابتك لمهنة المحاسبة','شروحات ومقاطع واختبارات مجانية في المحاسبة، وتحدَّ أصدقاءك في المحاسبة.',u.origin+'/og/site5.jpg');
+  if(bot&&!pm&&(u.pathname==='/'||u.pathname==='/index.html'))return small(u,'منصة عمار بن ياسر','شروحات ومقاطع واختبارات مجانية في المحاسبة، وتحدَّ أصدقاءك في المحاسبة.',u.origin+'/og/site6.jpg');
   if(!pm&&u.pathname!=='/c'&&u.pathname!=='/c/')return env.ASSETS.fetch(req);
   const d=pm?pm[1]:(u.searchParams.get('d')||'');let x=null;try{x=JSON.parse(dec(d))}catch(e){}
   const base=u.origin+'/';
