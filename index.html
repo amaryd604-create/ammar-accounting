@@ -1547,6 +1547,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   if(t.id==='fset'){renderFinal();return}
   if(t.id==='chgo'){startChallenge();try{$('#v-final').scrollIntoView()}catch(e){}return}
   if(t.id==='chcopy'){chCopy();return}
+  if(t.id==='chCard'){chCardMake(t);return}
   if(t.id==='chshare'){try{navigator.share({text:chText(),url:chLink()}).catch(()=>{})}catch(e){chCopy()}return}
   if(t.id==='fwrong'){const w=FX.wrong;FX={qs:shuf(w),ans:{},i:0,mode:FX.mode,end:FS.time?Date.now()+FS.time*60000:0,done:false};clearInterval(FT);if(FX.end)FT=setInterval(tick,500);drawQ();return}
   if(!FX||FX.done)return;
@@ -1574,7 +1575,38 @@ function chBoxHTML(ok,n){const c=FX.ch;let vs='';
   const share=(()=>{try{return !!navigator.share}catch(e){return false}})();
   return `<div class="card chbox">${c?'<h3>نتيجة التحدي</h3>'+vs+'<p>رد عليه بنتيجتك، أو تحدّى غيره بنفس الأسئلة</p>':'<h3>تحدّى صديقك 🔥</h3><p>أرسل له نفس الأسئلة بالضبط، ويشوف نتيجتك ونتيجته بعد ما يخلص</p>'}
   <input class="chname" id="chName" maxlength="30" placeholder="اكتب اسمك عشان يعرف مين تحدّاه" value="${escH(store.get('acc-name',''))}">
-  <div class="chsh"><a class="b wa" id="chWa" target="_blank" rel="noopener" href="#">واتساب</a><a class="b xx" id="chX" target="_blank" rel="noopener" href="#">𝕏</a><button class="b" id="chcopy">نسخ الرابط</button>${share?'<button class="b" id="chshare">مشاركة…</button>':''}</div><div class="chok" id="chMsg"></div></div>`}
+  <div class="chsh"><a class="b wa" id="chWa" target="_blank" rel="noopener" href="#">واتساب</a><a class="b xx" id="chX" target="_blank" rel="noopener" href="#">𝕏</a><button class="b" id="chcopy">نسخ الرابط</button>${share?'<button class="b" id="chshare">مشاركة…</button>':''}</div><div class="chok" id="chMsg"></div>${c?`<div style="margin-top:14px"><button class="b a" id="chCard">${ok>c.s?'أصدر بطاقة الانتصار 🏆':'أصدر بطاقة التحدي'}</button><div id="chCardOut"></div></div>`:''}</div>`}
+async function winDraw(me,ms,op,os,n){
+  try{await Promise.all(['800 64px Tajawal','500 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f,'عربي')))}catch(e){}
+  const W=1600,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const NV='#1e3a5f',INK='#1b2733',MU='#6b7785',GD='#c9962b',TF='Tajawal, "IBM Plex Sans Arabic", sans-serif',AF='"IBM Plex Sans Arabic", Tajawal, sans-serif';
+  const win=ms>os,tie=ms===os;
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle=NV;g.lineWidth=3;g.strokeRect(40,40,W-80,H-80);g.fillStyle=NV;g.fillRect(40,40,W-80,12);
+  g.textAlign='center';g.direction='ltr';g.fillStyle=MU;g.font='600 24px "IBM Plex Sans", sans-serif';try{g.letterSpacing='10px'}catch(e){}g.fillText('CHALLENGE',W/2,130);try{g.letterSpacing='0px'}catch(e){}
+  g.direction='rtl';g.fillStyle=NV;g.font=`800 82px ${TF}`;g.fillText(win?'بطاقة انتصار 🏆':tie?'تعادل 🤝':'نتيجة التحدي',W/2,235);
+  g.fillStyle=MU;g.font=`500 30px ${AF}`;g.fillText('اختبار محاسبة · '+n+' أسئلة · نفس الأسئلة للطرفين',W/2,295);
+  const col=(x,name,sc,w)=>{g.fillStyle=w?'#f4f7fb':'#fafafa';g.strokeStyle=w?NV:'#d9dee5';g.lineWidth=w?4:2;
+    g.beginPath();g.roundRect?g.roundRect(x-300,350,600,330,24):g.rect(x-300,350,600,330);g.fill();g.stroke();
+    if(w){g.fillStyle=GD;g.font=`800 30px ${TF}`;g.direction='rtl';g.fillText('الفائز',x,400)}
+    let fs=56;g.direction='rtl';g.font=`800 ${fs}px ${TF}`;while(g.measureText(name).width>540&&fs>28){fs-=2;g.font=`800 ${fs}px ${TF}`}
+    g.fillStyle=INK;g.fillText(name,x,470);
+    g.direction='ltr';g.fillStyle=w?NV:'#9aa3ad';g.font=`800 150px ${TF}`;g.fillText(String(sc),x,630);
+    g.font=`600 34px ${AF}`;g.fillStyle=MU;g.fillText('/ '+n,x+(String(sc).length>1?110:80),630)};
+  col(W-430,me,ms,win);col(430,op,os,!win&&!tie);
+  g.direction='rtl';g.fillStyle=MU;g.font=`800 40px ${TF}`;g.fillText('ضد',W/2,530);
+  g.fillStyle=NV;g.font=`700 32px ${AF}`;g.fillText('تقدر تغلبني؟ جرّب الاختبار:',W/2,750);
+  g.direction='ltr';g.font='600 28px "IBM Plex Sans", sans-serif';g.fillText('ammar-accounting.amaryd604.workers.dev',W/2,792);
+  g.direction='rtl';g.textAlign='right';g.fillStyle=MU;g.font=`500 24px ${AF}`;g.fillText('منصة عمار بن ياسر',W-90,840);
+  return c}
+async function chCardMake(btn){const m=$('#chMsg'),out=$('#chCardOut'),me=chName();
+  if(me.length<2){m.textContent='اكتب اسمك فوق أول، عشان يطلع في البطاقة';try{$('#chName').focus()}catch(e){}return}
+  btn.disabled=true;const ok=FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,n=FX.qs.length,c=FX.ch;
+  try{const cv=await winDraw(me,ok,c.n||'صديقي',c.s,n),url=cv.toDataURL('image/png'),fn=(ok>c.s?'بطاقة انتصار':'بطاقة تحدي')+' - '+me+'.png';
+    let canFile=false,file=null;try{const bl=await new Promise(r=>cv.toBlob(r,'image/png'));file=new File([bl],fn,{type:'image/png'});canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+    out.innerHTML=`<img class="certimg" style="margin-top:12px" src="${url}" alt="بطاقة التحدي"><div class="chsh" style="margin-top:10px"><a class="b a" href="${url}" download="${escH(fn)}" style="text-decoration:none">تحميل البطاقة</a>${canFile?'<button class="b p" id="chImgShare">شارك الصورة</button>':''}</div>`;
+    if(canFile)$('#chImgShare').onclick=()=>{navigator.share({files:[file],text:chText()+'\n'+chLink()}).catch(()=>{})};
+    m.textContent='بطاقتك جاهزة، حمّلها وانشرها مع رابط التحدي'}catch(e){m.textContent='تعذر تجهيز البطاقة على هذا الجهاز'}
+  btn.disabled=false}
 function renderChallenge(code){clearInterval(FT);FX=null;CHP=null;
   try{const d=JSON.parse(b64d(code));const B=BANK(),M={};B.forEach(q=>M[q.id]=q);const qs=(d.q||[]).map(id=>M[id]).filter(Boolean);
     if(qs.length)CHP={n:String(d.n||'').slice(0,30),s:+d.s||0,c:qs.length,t:+d.t||0,qs}}catch(e){}
