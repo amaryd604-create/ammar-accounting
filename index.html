@@ -1877,6 +1877,8 @@ async function certDraw(name,pc,dateStr,id){
   g.fillStyle=NV;g.fillRect(W/2-90,780,180,5);
   g.fillStyle='#3a4655';g.font=`500 48px ${AF}`;g.fillText('لإنهاء الاختبار التجريبي لأساسيات المحاسبة',W/2,875);
   g.fillText('على منصة عمار بن ياسر',W/2,950);
+  g.fillStyle=NV;g.font=`700 36px ${AF}`;g.fillText('تقدر تغلبني؟ جرّب الاختبار:',W/2,1018);
+  g.direction='ltr';g.font='600 30px "IBM Plex Sans", sans-serif';g.fillText('ammar-accounting.amaryd604.workers.dev',W/2,1062);g.direction='rtl';
   g.fillStyle=MU;g.font=`500 30px ${AF}`;g.textAlign='right';g.fillText('منصة عمار بن ياسر',W-150,H-140);
   g.textAlign='left';g.direction='ltr';g.fillText(dateStr,150,H-140);
   g.textAlign='center';g.direction='rtl';g.fillStyle='#9aa3ad';g.font=`500 24px ${AF}`;
@@ -1890,11 +1892,16 @@ async function certMake(btn){const nm=($('#certName').value||'').replace(/\s+/g,
   const d=new Date(),dateStr=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
   store.set('acc-cert',{name:nm,pc:Math.max(pc,old&&old.pc||0),id,date:dateStr});
   try{const cv=await certDraw(nm,Math.max(pc,old&&old.pc||0),dateStr,id);const url=cv.toDataURL('image/png');
-    $('#certOut').innerHTML=`<img class="certimg" src="${url}" alt="بطاقة إنجاز باسم ${escH(nm)}"><div class="btns"><a class="b a" href="${url}" download="بطاقة إنجاز - منصة عمار بن ياسر.png" style="text-decoration:none">تحميل البطاقة</a><a class="b" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" style="text-decoration:none">انشرها في لينكدإن</a></div>`;
-    m.textContent='بطاقتك جاهزة. حمّلها، ثم ارفعها كصورة في منشور على لينكدإن.'}
+    const ci=$('#chName');if(ci&&!ci.value.trim()){ci.value=nm.slice(0,30);store.set('acc-name',ci.value);chUpd()}
+    const T=certPostText(),L=chLink();
+    $('#certOut').innerHTML=`<img class="certimg" src="${url}" alt="بطاقة إنجاز باسم ${escH(nm)}"><div class="btns"><a class="b a" href="${url}" download="بطاقة إنجاز - منصة عمار بن ياسر.png" style="text-decoration:none">تحميل البطاقة</a><button class="b p" id="certPost">انسخ نص المنشور مع رابط التحدي</button><a class="b" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" style="text-decoration:none">افتح لينكدإن</a></div>
+    <div class="chsh" style="justify-content:flex-start;margin-top:8px"><a class="b wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(T+'\n'+L)}">تحدّى في واتساب</a><a class="b xx" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(T)}&url=${encodeURIComponent(L)}">تحدّى في 𝕏</a></div>`;
+    m.textContent='بطاقتك جاهزة: حمّلها، وانسخ نص المنشور (فيه رابط التحدي)، وارفعها كصورة في لينكدإن مع النص.'}
   catch(e){m.textContent='تعذر تجهيز البطاقة على هذا الجهاز. جرّب متصفحاً آخر.'}
   btn.disabled=false}
-document.addEventListener('click',ev=>{const b=ev.target.closest('#certMake');if(b)certMake(b)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('#certMake');if(b)certMake(b);
+  const cp=ev.target.closest('#certPost');if(cp){const t=certPostText()+'\n'+chLink(),m=$('#certMsg');try{navigator.clipboard.writeText(t).then(()=>{m.textContent='تم نسخ نص المنشور ✓ الصقه في لينكدإن مع صورة البطاقة'},()=>prompt('انسخ النص:',t))}catch(e){try{prompt('انسخ النص:',t)}catch(_){}}}});
+function certPostText(){const ok=FX?FX.qs.filter((q,j)=>FX.ans[j]===q.a).length:0,n=FX?FX.qs.length:0;return `أنهيت الاختبار التجريبي لأساسيات المحاسبة على منصة عمار بن ياسر وحصلت على بطاقة إنجاز 🎓\nجبت ${ok} من ${n}، تقدر تغلبني؟ نفس الأسئلة بالضبط 👇`}
 const CVS=[['accountant','محاسب','Accountant'],['audit-assistant','مساعد مراجع','Audit Assistant'],['external-auditor','مراجع خارجي','External Auditor'],['internal-auditor','مراجع داخلي','Internal Auditor'],['local-content','أخصائي محتوى محلي','Local Content Specialist']];
 const CVP=window.CVPATH||'cv/';let cvL='ar';
 function renderCV(){const g=$('#cvg');if(!g)return;document.querySelectorAll('[data-cvl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cvl===cvL)));
