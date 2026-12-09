@@ -14,6 +14,7 @@ function small(u,title,desc,img){const h=`<!DOCTYPE html><html lang="ar" dir="rt
   return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}})}
 export default{async fetch(req,env){
   const u=new URL(req.url);
+  if(u.hostname==='www.ammaracc.com'){u.hostname='ammaracc.com';return Response.redirect(u.href,301)}
   const am=/^\/api\/r\/([a-z0-9]{6,16})$/.exec(u.pathname);
   if(am){if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
     if(req.method!=='GET'&&req.method!=='POST')return new Response('no',{status:405,headers:CORS});

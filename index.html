@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة عمار بن دهيش | مبادئ المحاسبة</title>
-<meta name="description" content="منصة مجانية لتعلّم مبادئ المحاسبة: شروحات ومقاطع واختبارات، وتحدَّ أصدقاءك في المحاسبة، ونماذج سيرة ذاتية وأسئلة مقابلات."><meta property="og:type" content="website"><meta property="og:site_name" content="منصة عمار بن دهيش"><meta property="og:title" content="منصة عمار بن دهيش | مبادئ المحاسبة"><meta property="og:description" content="شروحات ومقاطع واختبارات مجانية، وتحدَّ أصدقاءك في المحاسبة."><meta property="og:image" content="https://ammar-accounting.amaryd604.workers.dev/og/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ammar-accounting.amaryd604.workers.dev/og/site.jpg">
+<meta name="description" content="منصة مجانية لتعلّم مبادئ المحاسبة: شروحات ومقاطع واختبارات، وتحدَّ أصدقاءك في المحاسبة، ونماذج سيرة ذاتية وأسئلة مقابلات."><meta property="og:type" content="website"><meta property="og:site_name" content="منصة عمار بن دهيش"><meta property="og:title" content="منصة عمار بن دهيش | مبادئ المحاسبة"><meta property="og:description" content="شروحات ومقاطع واختبارات مجانية، وتحدَّ أصدقاءك في المحاسبة."><meta property="og:image" content="https://ammaracc.com/og/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ammaracc.com/og/site.jpg">
 <meta name="claude:search" content="منصة تعليمية عربية لمادة مبادئ المحاسبة المالية: ملخص لكل وحدة، أمثلة محلولة خطوة بخطوة للقيود اليومية والترحيل والترصيد وميزان المراجعة والتسويات والعمليات التجارية، واختبارات تفاعلية مع شرح الإجابة، ومقاطع فيديو قصيرة بالرسومات لكل درس. فيها صفحة تعريفية بصاحب المنصة وحساباته، وصفحة عن الشهادات المهنية لخريج دبلوم المحاسبة مثل فني المحاسبة وأخصائي ضريبة القيمة المضافة والمحتوى المحلي، بتصميم أخضر داكن وذهبي.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
@@ -1700,7 +1700,7 @@ function startQuick(){const me=(($('#qkName')||{}).value||'').trim();if(me.lengt
   store.set('acc-name',me.slice(0,30));FX={qs:shuf(CHB[QK]).slice(0,10).map(prepQ),ans:{},i:0,mode:'exam',tm:4,end:Date.now()+240000,done:false,kind:'q'};clearInterval(FT);FT=setInterval(tick,500);drawQ();try{$('#v-final').scrollIntoView()}catch(e){}}
 function saveSent(){if(!FX)return;chLink();const L=store.get('acc-sent',[]);if(!L.some(x=>x.k===FX.k)){L.unshift({k:FX.k,s:FX.qs.filter((q,j)=>FX.ans[j]===q.a).length,c:FX.qs.length,lv:(FX.qs[0]&&FX.qs[0].lv)||'',at:Date.now()});store.set('acc-sent',L.slice(0,20))}}
 document.addEventListener('click',ev=>{if(ev.target.closest('#certPost,#certOut .chsh a')){saveSent();return}const t=ev.target.closest('#chWa,#chX,#chcopy,#chshare');if(!t)return;if(chName().length>=2)saveSent();if(chName().length<2){ev.preventDefault();ev.stopImmediatePropagation();const m=$('#chMsg');if(m)m.innerHTML='<span class="cr">اكتب اسمك أول عشان يعرف صديقك مين تحدّاه</span>';try{$('#chName').focus()}catch(e){}}},true);
-const SITE='https://ammar-accounting.amaryd604.workers.dev/';
+const SITE='https://ammaracc.com/';
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
 let CHP=null;
@@ -1736,7 +1736,7 @@ async function winDraw(me,ms,op,os,n,lvA){
   col(W-430,me,ms,win);col(430,op,os,!win&&!tie);
   g.direction='rtl';g.fillStyle=MU;g.font=`800 40px ${TF}`;g.fillText('ضد',W/2,530);
   g.fillStyle=NV;g.font=`700 32px ${AF}`;g.fillText('تحدَّ أصدقاءك في المحاسبة على:',W/2,750);
-  g.direction='ltr';g.font='600 28px "IBM Plex Sans", sans-serif';g.fillText('ammar-accounting.amaryd604.workers.dev',W/2,792);
+  g.direction='ltr';g.font='600 28px "IBM Plex Sans", sans-serif';g.fillText('ammaracc.com',W/2,792);
   g.direction='rtl';g.textAlign='right';g.fillStyle=MU;g.font=`500 24px ${AF}`;g.fillText('منصة عمار بن ياسر',W-90,840);
   return c}
 async function chCardMake(btn){const m=$('#chMsg'),out=$('#chCardOut'),me=chName();
@@ -2012,7 +2012,7 @@ function renderIV(){document.querySelectorAll('[data-il]').forEach(b=>b.setAttri
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-il],[data-is],#ivAll');if(!t||!t.closest('#v-iv'))return;
   if(t.dataset.il)ivL=t.dataset.il;else if(t.dataset.is!==undefined)ivS=+t.dataset.is;else ivOpen=!ivOpen;
   renderIV()});
-$('#shareSite').addEventListener('click',async()=>{const url='https://ammar-accounting.amaryd604.workers.dev/',m=$('#shareMsg');
+$('#shareSite').addEventListener('click',async()=>{const url='https://ammaracc.com/',m=$('#shareMsg');
   try{if(navigator.share){await navigator.share({title:'منصة عمار بن دهيش — مبادئ المحاسبة',url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);m.textContent='تم نسخ الرابط، شاركه مع زملائك.'}catch(e){m.textContent=url}});
 const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2053,7 +2053,7 @@ async function certDraw(name,pc,dateStr,id){
   g.fillStyle='#3a4655';g.font=`500 48px ${AF}`;g.fillText('لإنهاء الاختبار التجريبي لأساسيات المحاسبة',W/2,875);
   g.fillText('على منصة عمار بن ياسر',W/2,950);
   g.fillStyle=NV;g.font=`700 36px ${AF}`;g.fillText('تحدَّ أصدقاءك في المحاسبة على:',W/2,1018);
-  g.direction='ltr';g.font='600 30px "IBM Plex Sans", sans-serif';g.fillText('ammar-accounting.amaryd604.workers.dev',W/2,1062);g.direction='rtl';
+  g.direction='ltr';g.font='600 30px "IBM Plex Sans", sans-serif';g.fillText('ammaracc.com',W/2,1062);g.direction='rtl';
   g.fillStyle=MU;g.font=`500 30px ${AF}`;g.textAlign='right';g.fillText('منصة عمار بن ياسر',W-150,H-140);
   g.textAlign='left';g.direction='ltr';g.fillText(dateStr,150,H-140);
   g.textAlign='center';g.direction='rtl';g.fillStyle='#9aa3ad';g.font=`500 24px ${AF}`;
