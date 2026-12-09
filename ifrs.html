@@ -62,7 +62,7 @@ button{font:inherit;cursor:pointer}a{color:var(--acc)}
 .bars .t{flex:1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--acc)}
 .cr{border-bottom:1px dashed var(--ln);padding:12px 0}.cr:last-child{border:0}.cr .no{color:var(--cr);font-weight:700}.cr .yes{color:var(--ok);font-weight:700}
 .mut{color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);min-height:46px}
+select{width:100%;max-width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);min-height:46px}
 .note{font-size:13.5px;color:var(--mut)}
 </style>
 </head>
@@ -464,7 +464,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const NOSH=/ما سبق|ما ذكر|جميع|كافة|كل النقاط|لا شيء/;
 let V='home',CUR=0,EX=null,TMR=null,SETUP={lv:0,s:'',n:20};
 function hero(k,t,p,back){$('#hero').innerHTML=(back?`<button class="back" onclick="${back}">→ رجوع</button>`:'')+`<div class="kick">${k}</div><h1>${t}</h1><p>${p}</p>`;try{scrollTo(0,0)}catch(e){}}
-function home(){V='home';clearInterval(TMR);hero('الشهادات المهنية','شهادة المعايير الدولية IFRS','الشهادة المهنية في المعايير الدولية للتقرير المالي من الهيئة السعودية للمراجعين والمحاسبين. هنا المنهج كامل حسب موضوعات الاختبار، وبنك أسئلة تختبر فيه نفسك.');
+function home(){V='home';clearInterval(TMR);hero('الشهادات المهنية','شهادة المعايير الدولية IFRS','الشهادة المهنية في المعايير الدولية للتقرير المالي من الهيئة السعودية للمراجعين والمحاسبين. هنا المنهج كامل حسب موضوعات الاختبار، وبنك أسئلة تختبر فيه نفسك.','goSite()');
  $('#app').innerHTML=`<div class="two">
  <button class="big" onclick="syl()"><span class="ic">📘</span><h2>المنهج</h2><p>${STD.length} معياراً حسب موضوعات اختبار سوكبا، موزعة على 5 مستويات. لكل معيار درس مختصر وخريطة ذهنية.</p><span class="go">افتح المنهج ←</span></button>
  <button class="big" onclick="setup()"><span class="ic">📝</span><h2>بنك الأسئلة</h2><p>${QB.length} سؤالاً مع الحل والشرح. اختر المستوى أو المعيار وعدد الأسئلة، والوقت محدد تلقائياً.</p><span class="go">ابدأ الاختبار ←</span></button></div>
@@ -490,11 +490,13 @@ function setup(){V='set';clearInterval(TMR);hero('📝 بنك الأسئلة','�
  <h3 style="margin:18px 0 10px">عدد الأسئلة</h3><div class="seg">${[10,20,30,0].map(n=>`<button aria-pressed="${SETUP.n===n}" onclick="SETUP.n=${n};setup()">${n||'كل الأسئلة'}</button>`).join('')}</div>
  <p class="mut" style="margin:16px 0">${P.length} سؤال متاح · الاختبار: ${Math.min(SETUP.n||P.length,P.length)} سؤال · الوقت: ${fmtT(Math.min(SETUP.n||P.length,P.length)*90)}</p>
  <button class="b a" ${P.length?'':'disabled'} onclick="start()">ابدأ الاختبار ←</button></div>`;scrollTo(0,0)}
+function quitEx(){if(confirm('تبي تطلع من الاختبار؟ إجاباتك ما راح تنحفظ.')){clearInterval(TMR);EX=null;setup()}}
+function goSite(){if(/[?&]embed=1/.test(location.search)){parent.postMessage({ifrsBack:1},'*')}else location.href='/'}
 function fmtT(s){s=Math.max(0,Math.round(s));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')}
 function startStd(c){SETUP={lv:0,s:c,n:0};start()}
 function start(){const P=shuf(pool()),n=Math.min(SETUP.n||P.length,P.length);
  const qs=P.slice(0,n).map(q=>{if(q.o.length<3||q.o.some(o=>NOSH.test(o)))return {...q};const ix=shuf(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}});
- EX={qs,ans:{},i:0,end:Date.now()+n*90000};V='ex';clearInterval(TMR);TMR=setInterval(tick,500);hero('📝 بنك الأسئلة',SETUP.s?`<span dir="ltr">${SETUP.s}</span>`:'اختبار IFRS',`${n} سؤال · ${fmtT(n*90)} دقيقة`);draw()}
+ EX={qs,ans:{},i:0,end:Date.now()+n*90000};V='ex';clearInterval(TMR);TMR=setInterval(tick,500);hero('📝 بنك الأسئلة',SETUP.s?`<span dir="ltr">${SETUP.s}</span>`:'اختبار IFRS',`${n} سؤال · ${fmtT(n*90)} دقيقة`,'quitEx()');draw()}
 function tick(){if(!EX)return;const r=(EX.end-Date.now())/1000,e=$('#tm');if(e){e.textContent=fmtT(r);e.classList.toggle('lo',r<60)}if(r<=0){clearInterval(TMR);finish()}}
 function draw(){const q=EX.qs[EX.i],n=EX.qs.length,done=Object.keys(EX.ans).length;
  $('#app').innerHTML=`<div class="qbar"><span>سؤال ${EX.i+1} من ${n} · أجبت ${done}</span><span class="tm" id="tm">${fmtT((EX.end-Date.now())/1000)}</span></div>
@@ -515,7 +517,7 @@ home();
 </script>
 <script>
 (function(){if(!/[?&]embed=1/.test(location.search))return;document.documentElement.classList.add('emb');
- var st=document.createElement('style');st.textContent='.emb header.top{display:none}.emb body{overflow:hidden}';document.head.appendChild(st);
+ var st=document.createElement('style');st.textContent='.emb header.top{display:none}html,body{max-width:100%;overflow-x:hidden}.emb body{overflow:hidden}';document.head.appendChild(st);
  var last=0;function post(){var h=Math.ceil(document.body.getBoundingClientRect().height)+2;if(h!==last){last=h;parent.postMessage({ifrsH:h},'*')}}
  window.scrollTo=function(){parent.postMessage({ifrsTop:1},'*')};
  addEventListener('load',function(){post();try{new ResizeObserver(post).observe(document.body)}catch(e){setInterval(post,700)}});setInterval(post,1500);
