@@ -463,7 +463,7 @@ const COLORS=['#0b8a60','#1d6fd8','#c98a12','#b42350','#7a4cc2','#0e8fa0','#5b6b
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const NOSH=/ما سبق|ما ذكر|جميع|كافة|كل النقاط|لا شيء/;
 let V='home',CUR=0,EX=null,TMR=null,SETUP={lv:0,s:'',n:20};
-function hero(k,t,p,back){$('#hero').innerHTML=(back?`<button class="back" onclick="${back}">→ رجوع</button>`:'')+`<div class="kick">${k}</div><h1>${t}</h1><p>${p}</p>`}
+function hero(k,t,p,back){$('#hero').innerHTML=(back?`<button class="back" onclick="${back}">→ رجوع</button>`:'')+`<div class="kick">${k}</div><h1>${t}</h1><p>${p}</p>`;try{scrollTo(0,0)}catch(e){}}
 function home(){V='home';clearInterval(TMR);hero('الشهادات المهنية','شهادة المعايير الدولية IFRS','الشهادة المهنية في المعايير الدولية للتقرير المالي من الهيئة السعودية للمراجعين والمحاسبين. هنا المنهج كامل حسب موضوعات الاختبار، وبنك أسئلة تختبر فيه نفسك.');
  $('#app').innerHTML=`<div class="two">
  <button class="big" onclick="syl()"><span class="ic">📘</span><h2>المنهج</h2><p>${STD.length} معياراً حسب موضوعات اختبار سوكبا، موزعة على 5 مستويات. لكل معيار درس مختصر وخريطة ذهنية.</p><span class="go">افتح المنهج ←</span></button>
@@ -512,6 +512,14 @@ function finish(){clearInterval(TMR);const qs=EX.qs,ok=qs.filter((q,k)=>EX.ans[k
  <div class="card"><h3 style="margin:0 0 8px">نتيجتك في كل معيار</h3><div class="bars">${Object.entries(by).map(([s,[a,b]])=>`<div class="r"><span>${s}</span><div class="t"><i style="width:${a/b*100}%"></i></div><b>${a}/${b}</b></div>`).join('')}</div></div>
  <div class="card"><h3 style="margin:0 0 8px">التصحيح</h3>${qs.map((q,k)=>{const r=EX.ans[k]===q.a;return `<div class="cr"><div class="qt">${q.s}</div><b>${k+1}. ${q.q}</b><div class="${r?'yes':'no'}">${r?'✓ إجابتك صحيحة':'✗ '+(EX.ans[k]==null?'لم تجب':'إجابتك: '+q.o[EX.ans[k]])}</div>${r?'':`<div class="yes">الصحيح: ${q.o[q.a]}</div>`}<div class="mut">${q.w}</div></div>`}).join('')}</div>`;EX=null;scrollTo(0,0)}
 home();
+</script>
+<script>
+(function(){if(!/[?&]embed=1/.test(location.search))return;document.documentElement.classList.add('emb');
+ var st=document.createElement('style');st.textContent='.emb header.top{display:none}.emb body{overflow:hidden}';document.head.appendChild(st);
+ var last=0;function post(){var h=Math.ceil(document.body.getBoundingClientRect().height)+2;if(h!==last){last=h;parent.postMessage({ifrsH:h},'*')}}
+ window.scrollTo=function(){parent.postMessage({ifrsTop:1},'*')};
+ addEventListener('load',function(){post();try{new ResizeObserver(post).observe(document.body)}catch(e){setInterval(post,700)}});setInterval(post,1500);
+})();
 </script>
 </body>
 </html>

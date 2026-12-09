@@ -83,6 +83,7 @@ html{scroll-padding-top:76px}
   <nav class="tabs" aria-label="الصفحات">
     <button class="tab" data-go="about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>عني</button>
     <button class="tab" data-go="course"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>مبادئ المحاسبة</button>
+    <button class="tab" data-go="ifrs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>شهادة IFRS</button>
     <button class="tab" data-go="certs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>الشهادات المهنية</button>
     <button class="tab" data-go="op"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>فرص التدريب</button>
     <button class="tab" data-go="iv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h12v8H8l-5 4z"/><path d="M15 9h6v8l-4-3h-6v-1"/></svg>المقابلات</button>
@@ -350,7 +351,7 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
     <ul><li>تقدر تعيد الاختبار مرتين. وإذا ما نجحت في المحاولة الثالثة، يلزمك حضور دورات المستويين الأول والثاني.</li></ul>
     <p class="note">عمار حاصل على هذي الشهادة (الدورة الأولى 2025م)، تقدر تشوفها في صفحة "عني".</p>
     <a class="src" href="https://socpa.org.sa/Socpa/Technical-Resources/Professional-Tests/Professional-Examinations/935.aspx" target="_blank" rel="noopener">صفحة الشهادة في موقع الهيئة ←</a>
-    <a class="ifrsgo" href="https://ammaracc.com/ifrs" style="display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0a3d36,#0f5a4f);color:#fff;text-decoration:none"><span style="font-size:30px">📘</span><span style="flex:1"><b style="display:block;font-size:17px">ذاكر شهادة IFRS هنا مجاناً</b><span style="font-size:13.5px;opacity:.85">المنهج كامل: 37 معياراً بدروس وخرائط ذهنية ومقطعين لكل معيار، وبنك أسئلة بمستوى الاختبار</span></span><span style="background:#e3b23c;color:#0a3d36;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;white-space:nowrap">ابدأ ←</span></a>
+    <a class="ifrsgo" href="#ifrs" data-go="ifrs" style="display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0a3d36,#0f5a4f);color:#fff;text-decoration:none"><span style="font-size:30px">📘</span><span style="flex:1"><b style="display:block;font-size:17px">ذاكر شهادة IFRS هنا مجاناً</b><span style="font-size:13.5px;opacity:.85">المنهج كامل: 37 معياراً بدروس وخرائط ذهنية ومقطعين لكل معيار، وبنك أسئلة بمستوى الاختبار</span></span><span style="background:#e3b23c;color:#0a3d36;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;white-space:nowrap">ابدأ ←</span></a>
     <div class="cqz" data-cq="ifrs"></div>
   </div>
 </article>
@@ -459,6 +460,10 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 </div>
 <p class="note">الأسئلة التجريبية من إعداد المنصة للتدريب، وليست من الاختبارات الرسمية. جمعت المعلومات من موقعي الهيئة السعودية للمراجعين والمحاسبين والأكاديمية المالية، وآخر تحقق كان في ديسمبر 2026. الشروط والمواعيد ممكن تتغير، فراجع موقع الهيئة قبل التسجيل.</p>
 </div></section>
+</main>
+
+<main id="v-ifrs" class="view" hidden>
+<iframe id="ifrsF" title="شهادة IFRS: المنهج وبنك الأسئلة" style="display:block;width:100%;border:0;min-height:80vh;background:transparent" loading="lazy"></iframe>
 </main>
 
 <!-- ===== صفحة مبادئ المحاسبة ===== -->
@@ -860,7 +865,7 @@ select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px so
   <a class="fb" href="#about" data-go="about"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#0a3d36" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#0a3d36" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span><b>منصة عمار بن ياسر</b></span></a>
   <p class="ftag">منصة مجانية تساعد طلاب وخريجي المحاسبة على الفهم والتدريب والاستعداد لسوق العمل.</p>
   <p class="ftag" style="font-size:13px;opacity:.75">في المنصة: شرح مبادئ المحاسبة والقيود اليومية وميزان المراجعة والقوائم المالية، أسئلة اختبار فني المحاسبة وزمالة سوكبا SOCPA والمعايير الدولية IFRS، أسئلة مقابلات المحاسب والمراجع الداخلي والخارجي، نماذج سيرة ذاتية للمحاسب والمراجع، حاسبة مكافأة نهاية الخدمة وضريبة القيمة المضافة والاستهلاك والزكاة، فرص تدريب، ودورات ومقاعد مجانية.</p>
-  <nav class="fl" aria-label="روابط الموقع"><a href="#course" data-go="course">مبادئ المحاسبة</a><a href="#certs" data-go="certs">الشهادات المهنية</a><a href="#iv" data-go="iv">المقابلات</a><a href="#res" data-go="res">أخرى</a><a href="#op" data-go="op">فرص التدريب</a><a href="#eng" data-go="eng">تعلّم إنجليزي</a></nav>
+  <nav class="fl" aria-label="روابط الموقع"><a href="#course" data-go="course">مبادئ المحاسبة</a><a href="#ifrs" data-go="ifrs">شهادة IFRS</a><a href="#certs" data-go="certs">الشهادات المهنية</a><a href="#iv" data-go="iv">المقابلات</a><a href="#res" data-go="res">أخرى</a><a href="#op" data-go="op">فرص التدريب</a><a href="#eng" data-go="eng">تعلّم إنجليزي</a></nav>
   <div class="soc"><a href="https://www.linkedin.com/in/ammar-bin-yasser-ifrs-lcgpa-6021a9213" target="_blank" rel="noopener" aria-label="لينكدإن"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="https://x.com/amaryd012" target="_blank" rel="noopener" aria-label="إكس"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://www.tiktok.com/@ammar_ifrs" target="_blank" rel="noopener" aria-label="تيك توك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2c.4 2.3 1.9 3.8 4.4 4v3.3c-1.6 0-3.1-.5-4.4-1.4v6.6A6.5 6.5 0 1 1 10 8v3.4a3.1 3.1 0 1 0 3.2 3.1V2z"/></svg></a><a href="mailto:amaryd604@gmail.com" aria-label="الإيميل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div>
   <div class="cp">© 2026 عمار بن ياسر بن دهيش — جميع الحقوق محفوظة</div>
 </div></footer>
@@ -1295,7 +1300,7 @@ const TR=[
 ];
 
 /* ================= العرض ================= */
-const views=['about','course','certs','unit','final','eng','iv','op','res','free','calc'];
+const views=['about','course','ifrs','certs','unit','final','eng','iv','op','res','free','calc'];
 let cur=null,curTab='sum';
 function score(i){const s=store.get('acc-q',{});return s[i]}
 function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerHTML=VIDS.map(v=>vcard([v[0],`<span class="vu">الوحدة ${v[2]+1}</span>${v[1]}`])).join('');
@@ -1311,6 +1316,10 @@ function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerH
   $('#cyc').innerHTML=g;
 }
 function show(v){views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(t.dataset.go===v||((v==='unit'||v==='final')&&t.dataset.go==='course')||((v==='free'||v==='calc')&&t.dataset.go==='res'))));}
+function openIfrs(){const f=$('#ifrsF');if(!f.src){const h=location.hostname;f.src=(/ammaracc\.com$|workers\.dev$/.test(h)?'/ifrs':'https://ammaracc.com/ifrs')+'?embed=1'}}
+addEventListener('message',e=>{const f=document.getElementById('ifrsF');if(!f||e.source!==f.contentWindow)return;const d=e.data;if(!d||typeof d!=='object')return;
+  if(d.ifrsH)f.style.height=Math.max(400,+d.ifrsH||0)+'px';
+  if(d.ifrsTop){try{const y=f.getBoundingClientRect().top+window.scrollY-70;if(window.scrollY>y)window.scrollTo(0,Math.max(0,y))}catch(x){}}});
 function go(h){
   try{if(location.hash.slice(1)!==h)history.pushState({d:((history.state&&history.state.d)||0)+1},'','#'+h)}catch(e){}
   route(h);
@@ -1322,6 +1331,7 @@ function route(force){
   const m=h.match(/^unit-([1-5])$/);
   if(m){cur=+m[1]-1;curTab='sum';renderUnit();show('unit')}
   else if(h==='course'){renderCourse();setCl('ar');show('course')}
+  else if(h==='ifrs'){openIfrs();show('ifrs')}
   else if(h==='certs')show('certs');
   else if(h==='eng'||h==='eng-learn'){renderEng();show('eng')}
   else if(h==='iv'){renderIV();show('iv')}
