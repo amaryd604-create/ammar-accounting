@@ -549,10 +549,10 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 <main id="v-res" class="view" hidden>
 <section class="pbar"><div class="wrap">
   <h1>أخرى</h1>
-  <p>بطاقة إنجاز تشاركها بعد الاختبار النهائي، ونماذج سيرة ذاتية جاهزة تساعدك في أول وظيفة. كلها مجانية.</p>
+  <p>اختبار محاسبة تتحدى فيه صديقك، ونماذج سيرة ذاتية جاهزة تساعدك في أول وظيفة. كلها مجانية.</p>
 </div></section>
 <section class="band"><div class="wrap"><div class="rsg">
-  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg></div><h3>بطاقة إنجاز</h3><p>أنهِ الاختبار النهائي الشامل للوحدات الخمس بنسبة 80% أو أعلى، واحصل على بطاقة إنجاز باسمك تحملها وتشاركها في لينكدإن.</p><button class="b a" data-go="final">ابدأ الاختبار النهائي ←</button></article>
+  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/></svg></div><h3>اختبار محاسبة</h3><p>اختبار سريع من 10 أسئلة في أساسيات المحاسبة. وبعد ما تخلص، تقدر تتحدى صديقك في المحاسبة بنفس الأسئلة وتشوفون مين أعلى.</p><button class="b a" data-go="quiz10">ابدأ الاختبار ←</button></article>
   <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></div><h3>نماذج السيرة الذاتية</h3><p>نماذج Word جاهزة تحملها وتعدلها: محاسب، مساعد مراجع، مراجع خارجي، مراجع داخلي، وأخصائي محتوى محلي. النسخة العربية تناسب الشركات الصغيرة والمتوسطة، والإنجليزية تناسب الشركات المتوسطة والكبيرة.</p><a class="b a" href="#cvs" data-scroll="cvs" style="text-decoration:none">اعرض النماذج ↓</a></article>
 
   <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>دورات ومقاعد مجانية</h3><p>دورات ومقاعد مجانية أنشرها لكم باستمرار، مع الرابط لكل منشور فيه التفاصيل وطريقة التسجيل.</p><button class="b a" data-go="free">اعرض الدورات ←</button></article></div></div></section>
@@ -1286,6 +1286,7 @@ function route(force){
   else if(h==='free')show('free');
   else if(h==='course-en'){try{location.href='en.html#course'}catch(e){}}
   else if(h==='final'||h==='unit-6'){renderFinal();show('final')}
+  else if(h==='quiz10'){FS.units=[0,1,2,3,4];FS.n=10;FS.mode='exam';FS.time=0;renderFinal();startFinal();show('final')}
   else if(h.slice(0,3)==='ch='){renderChallenge(h.slice(3));show('final')}
   else show('about');
   try{window.scrollTo(0,0)}catch(e){}
