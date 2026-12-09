@@ -524,16 +524,26 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 .cvc h3{margin:0;font-size:17px}.cvc small{color:var(--mut)}
 .cvc .cbt{display:flex;gap:8px}.cvc .cbt>*{flex:1;justify-content:center;text-align:center;text-decoration:none}
 </style>
+<main id="v-free" class="view" hidden>
+<section class="pbar"><div class="wrap">
+  <button class="back" data-go="res">→ أخرى</button>
+  <h1>دورات ومقاعد مجانية</h1>
+  <p>دورات ومقاعد مجانية أنشرها لكم في حسابي على إكس. اضغط على أي دورة وتفتح لك التغريدة فيها التفاصيل وطريقة التسجيل.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 class="sec-h">الحالية</h2>
+  <div class="fsq" id="fcAct"></div>
+  <h2 class="sec-h" style="margin-top:30px">الأرشيف</h2>
+  <div class="fsq" id="fcOld"></div>
+</div></section>
+</main>
 <style>
-.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.fc{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
-.fc h3{margin:0;font-size:17px;line-height:1.6}
-.fc .tg{display:flex;flex-wrap:wrap;gap:6px}.fc .tg span{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
-.fc .tg .new{background:var(--gold);color:#0a3d36}.fc .tg .end{background:#e9eceb;color:#6b7785}
-.fc .xb{display:inline-flex;gap:8px;align-items:center;justify-self:start;background:#000;color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;text-decoration:none}
-.fc.old{opacity:.8}.fc.old .xb{background:var(--soft);color:var(--ink)}
-.fempty{background:var(--soft);border-radius:14px;padding:16px;color:var(--mut);margin:0}
-.farch{margin-top:18px}.farch summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--acc);list-style:none}.farch summary::-webkit-details-marker{display:none}
+.fsq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:14px}
+.fq{aspect-ratio:1/1;background:var(--pan);border:1px solid var(--ln);border-top:4px solid var(--gold);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:8px}
+.fq .no{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#f3cd6b);color:#0a3d36;display:grid;place-items:center;font-family:"Tajawal";font-weight:800;font-size:20px;flex:none}
+.fq h3{margin:0;font-size:15.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fq .xb{display:inline-flex;gap:6px;align-items:center;background:#000;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;flex:none}
+.fempty{grid-column:1/-1;background:var(--soft);border-radius:14px;padding:18px;color:var(--mut);margin:0;text-align:center;font-weight:700}
 </style>
 <main id="v-res" class="view" hidden>
 <section class="pbar"><div class="wrap">
@@ -544,18 +554,12 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
   <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg></div><h3>بطاقة إنجاز</h3><p>أنهِ الاختبار النهائي الشامل للوحدات الخمس بنسبة 80% أو أعلى، واحصل على بطاقة إنجاز باسمك تحملها وتشاركها في لينكدإن.</p><button class="b a" data-go="final">ابدأ الاختبار النهائي ←</button></article>
   <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></div><h3>نماذج السيرة الذاتية</h3><p>نماذج Word جاهزة تحملها وتعدلها: محاسب، مساعد مراجع، مراجع خارجي، مراجع داخلي، وأخصائي محتوى محلي. النسخة العربية تناسب الشركات الصغيرة والمتوسطة، والإنجليزية تناسب الشركات المتوسطة والكبيرة.</p><a class="b a" href="#cvs" data-scroll="cvs" style="text-decoration:none">اعرض النماذج ↓</a></article>
 
-  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>دورات ومقاعد مجانية</h3><p>دورات ومقاعد مجانية أنشرها لكم باستمرار، مع الرابط لكل منشور فيه التفاصيل وطريقة التسجيل.</p><a class="b a" href="#frees" data-scroll="frees" style="text-decoration:none">اعرض الدورات ↓</a></article></div></div></section>
+  <article class="card rs"><div class="rsic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>دورات ومقاعد مجانية</h3><p>دورات ومقاعد مجانية أنشرها لكم باستمرار، مع الرابط لكل منشور فيه التفاصيل وطريقة التسجيل.</p><button class="b a" data-go="free">اعرض الدورات ←</button></article></div></div></section>
 <section class="band" id="cvs" style="padding-top:0;scroll-margin-top:70px"><div class="wrap">
   <h2 class="sec-h">نماذج السيرة الذاتية</h2>
   <p class="lead">حمّل النموذج المناسب لوظيفتك، وعدّل الأشياء اللي بين الأقواس [ ] ببياناتك. النسخة العربية تناسب الشركات الصغيرة والمتوسطة، والإنجليزية تناسب الشركات المتوسطة والكبيرة.</p>
   <div class="cvseg" role="group" aria-label="لغة النموذج"><button data-cvl="ar" aria-pressed="true">العربي</button><button data-cvl="en" aria-pressed="false">English</button></div>
   <div class="cvg" id="cvg"></div>
-</div></section>
-<section class="band" id="frees" style="padding-top:0;scroll-margin-top:70px"><div class="wrap">
-  <h2 class="sec-h">دورات ومقاعد مجانية أنشرها لكم</h2>
-  <p class="lead">كل دورة مرتبطة بمنشوري في إكس، وفيه التفاصيل وطريقة التسجيل. تابع حسابي عشان توصلك الجديدة أول بأول.</p>
-  <div class="fcs" id="fcAct"></div>
-  <details class="farch" id="fcArch"><summary></summary><div class="fcs" id="fcOld"></div></details>
 </div></section>
 </main>
 <style>
@@ -1235,7 +1239,7 @@ const TR=[
 ];
 
 /* ================= العرض ================= */
-const views=['about','course','certs','unit','final','eng','iv','op','res'];
+const views=['about','course','certs','unit','final','eng','iv','op','res','free'];
 let cur=null,curTab='sum';
 function score(i){const s=store.get('acc-q',{});return s[i]}
 function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerHTML=VIDS.map(v=>vcard([v[0],`<span class="vu">الوحدة ${v[2]+1}</span>${v[1]}`])).join('');
@@ -1250,7 +1254,7 @@ function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerH
     <text x="${X}" y="${Y+(Y>cy?44:-32)}" text-anchor="middle" fill="#fff" font-size="14" font-family="IBM Plex Sans Arabic">${x[0]}</text></g>`;});
   $('#cyc').innerHTML=g;
 }
-function show(v){views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(t.dataset.go===v||((v==='unit'||v==='final')&&t.dataset.go==='course'))));}
+function show(v){views.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',String(t.dataset.go===v||((v==='unit'||v==='final')&&t.dataset.go==='course')||(v==='free'&&t.dataset.go==='res'))));}
 function go(h){
   try{if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}
   route(h);
@@ -1267,6 +1271,7 @@ function route(force){
   else if(h==='iv'){renderIV();show('iv')}
   else if(h==='op')show('op');
   else if(h==='res')show('res');
+  else if(h==='free')show('free');
   else if(h==='course-en'){try{location.href='en.html#course'}catch(e){}}
   else if(h==='final'||h==='unit-6'){renderFinal();show('final')}
   else show('about');
@@ -1854,18 +1859,15 @@ function renderCV(){const g=$('#cvg');if(!g)return;document.querySelectorAll('[d
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cvl]');if(!b)return;cvL=b.dataset.cvl;renderCV()});
 renderCV();
 const FREE=[
- {t:'سحب المقاعد المجانية بمناسبة اليوم العالمي للمحاسبة: اشتراكات للاستعداد لاختبار IFRS ومواد SOCPA، ومقاعد لاختبارات المحاسبة',u:'https://x.com/amaryd012/status/2120215185436594437',cat:'الشهادات المهنية',d:'2026-11-10',end:'2026-11-10',done:true}
+ {t:'مقاعد مجانية بمناسبة اليوم العالمي للمحاسبة: IFRS و SOCPA و CPA',u:'https://x.com/amaryd012/status/2120215185436594437',cat:'الشهادات المهنية',d:'2026-11-10',end:'2026-11-10',done:true}
 ];
-(function(){const A=$('#fcAct'),O=$('#fcOld'),S=document.querySelector('#fcArch summary');if(!A)return;
+(function(){const A=$('#fcAct'),O=$('#fcOld');if(!A)return;
  const today=new Date().toISOString().slice(0,10),isOld=f=>f.done||(f.end&&f.end<today);
- const X='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
- const fmt=d=>{try{const[y,m,dd]=d.split('-');return `${+dd}/${+m}/${y}`}catch(e){return d}};
- const card=(f,old)=>{const isNew=!old&&(Date.now()-new Date(f.d))<7*864e5;const ok=/^https:\/\/(x|twitter)\.com\//.test(f.u);
-  return `<article class="fc${old?' old':''}"><div class="tg">${isNew?'<span class="new">جديد</span>':''}${old?'<span class="end">منتهية</span>':''}<span>${escH(f.cat)}</span>${f.cert?`<span>${escH(f.cert)}</span>`:''}</div><h3>${escH(f.t)}</h3><small style="color:var(--mut)">${old?'نُشرت في ':'آخر موعد: '}${escH(fmt(old?f.d:(f.end||f.d)))}</small>${ok?`<a class="xb" href="${escH(f.u)}" target="_blank" rel="noopener">${X} ${old?'عرض المنشور':'التفاصيل والتسجيل'}</a>`:''}</article>`};
+ const X='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
+ const card=(f,i)=>`<article class="fq"><span class="no">${i+1}</span><h3>${escH(f.t)}</h3>${/^https:\/\/(x|twitter)\.com\//.test(f.u)?`<a class="xb" href="${escH(f.u)}" target="_blank" rel="noopener">${X} التغريدة</a>`:''}</article>`;
  const act=FREE.filter(f=>!isOld(f)).sort((a,b)=>b.d.localeCompare(a.d)),old=FREE.filter(isOld).sort((a,b)=>b.d.localeCompare(a.d));
- A.innerHTML=act.length?act.map(f=>card(f,false)).join(''):'<p class="fempty">ما فيه دورات مفتوحة للتسجيل حالياً. تابع حسابي في إكس <a href="https://x.com/amaryd012" target="_blank" rel="noopener" dir="ltr">@amaryd012</a> عشان توصلك الجديدة أول بأول.</p>';
- O.innerHTML=old.map(f=>card(f,true)).join('');S.textContent=`أرشيف الدورات السابقة (${old.length}) — وزّعت ${FREE.length} ${FREE.length>10||FREE.length<3?'دورة':'دورات'} مجانية حتى الآن`;
- $('#fcArch').hidden=!old.length})();
+ A.innerHTML=act.length?act.map(card).join(''):'<p class="fempty">لا يوجد حالياً</p>';
+ O.innerHTML=old.length?old.map(card).join(''):'<p class="fempty">لا يوجد</p>'})();
 /* ---------- الأحداث ---------- */
 document.addEventListener('click',ev=>{
   const t=ev.target.closest('button,a[data-go],[data-u],[data-go]');if(!t)return;
