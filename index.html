@@ -768,6 +768,7 @@ td.n,th.n{text-align:left}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.p{background:#14594f}}
 .b.a{background:var(--acc);border-color:var(--acc);color:#fff}
 .chbox{text-align:center;border:2px solid var(--acc)}
+.fendw{display:flex;justify-content:center;margin-top:28px}.fendb{border:2px solid var(--acc);color:var(--acc);font-weight:700;padding:10px 34px}
 .chbox h3{font-size:21px;margin:0 0 4px}.chbox>p{color:var(--mut);margin:0 0 12px}
 .chname{width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;margin-bottom:12px}
 .chsh{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -1521,8 +1522,9 @@ function drawQ(){const q=FX.qs[FX.i],a=FX.ans[FX.i],rev=FX.mode==='review'&&a!=n
   <div class="card qcard"><span class="unitag">${q.lv?'اختبار محاسبة · مستوى '+LV[q.lv]:'الوحدة '+(q.u+1)+': '+U[q.u].t.split(':')[0]}${q.tf?' · صح أو خطأ':''}</span><div class="qq">${q.q}</div>
   <div class="opts ${q.tf?'tf':''}">${o.map((x,j)=>{let c='';if(rev){if(j===q.a)c='good';else if(j===a)c='bad'}else if(a===j)c='sel';return `<button class="opt ${c}" data-fa="${j}" ${rev?'disabled':''}>${q.tf?x:L[j]+') '+x}</button>`}).join('')}</div>
   ${rev?`<div class="why"><b style="color:${a===q.a?'var(--ok)':'var(--cr)'}">${a===q.a?'إجابة صحيحة. ':'الإجابة الصحيحة: '+(q.tf?(q.a?'خطأ':'صح'):o[q.a])+'. '}</b>${q.w}</div>`:''}
-  <div class="btns"><button class="b" id="fprev" ${FX.i?'':'disabled'}>→ السابق</button>${FX.i<FX.qs.length-1?`<button class="b p" id="fnext">التالي ←</button>`:''}<button class="b a" id="fend">${FX.mode==='exam'?'سلّم الاختبار':'إنهاء وعرض النتيجة'}</button></div></div>
-  <div class="card"><h3 style="font-size:16px">الأسئلة</h3><div class="dots">${FX.qs.map((qq,j)=>{const aa=FX.ans[j];let c=aa!=null?'ans':'';if(FX.mode==='review'&&aa!=null)c=aa===qq.a?'ok':'no';return `<button class="${c} ${j===FX.i?'cur':''}" data-fj="${j}" aria-label="سؤال ${j+1}">${j+1}</button>`}).join('')}</div></div>`;}
+  <div class="btns"><button class="b" id="fprev" ${FX.i?'':'disabled'}>→ السابق</button>${FX.i<FX.qs.length-1?`<button class="b p" id="fnext">التالي ←</button>`:''}</div></div>
+  <div class="card"><h3 style="font-size:16px">الأسئلة</h3><div class="dots">${FX.qs.map((qq,j)=>{const aa=FX.ans[j];let c=aa!=null?'ans':'';if(FX.mode==='review'&&aa!=null)c=aa===qq.a?'ok':'no';return `<button class="${c} ${j===FX.i?'cur':''}" data-fj="${j}" aria-label="سؤال ${j+1}">${j+1}</button>`}).join('')}</div></div>
+  <div class="fendw"><button class="b fendb" id="fend">${FX.mode==='exam'?'سلّم الاختبار':'إنهاء وعرض النتيجة'}</button></div>`;}
 function finishFinal(timeout){if(!FX||FX.done)return;
   const un=FX.qs.length-Object.keys(FX.ans).length;
   if(!timeout&&un&&!FX.confirm){FX.confirm=1;const b=$('#fend');if(b){b.textContent=`باقي ${un} بدون إجابة، اضغط مرة ثانية للتسليم`;}return}
