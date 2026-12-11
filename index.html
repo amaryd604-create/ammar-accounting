@@ -121,6 +121,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
     <button class="tab" data-go="about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>عني</button>
     <button class="tab" data-go="journey"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>رحلة المحاسب</button>
     <button class="tab" data-go="fields"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>مجالات المحاسبة</button>
+    <button class="tab" data-go="excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>الإكسل المحاسبي</button>
     <button class="tab" data-go="course"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>مبادئ المحاسبة</button>
     <button class="tab" data-go="ifrs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>شهادة IFRS</button>
     <button class="tab" data-go="certs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>الشهادات المهنية</button>
@@ -774,6 +775,178 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 <dialog class="jr-dlg" id="jr-dlg" aria-label="مستند مكبّر"><button class="x" id="jr-x" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-pv"></div><div class="nt" id="jr-nt"></div></div></dialog>
 <dialog class="jr-dlg jr-tdlg" id="jr-tdlg" aria-label="مهمة افتراضية"><button class="x" data-tclose="1" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-tpv"></div><div class="nt" id="jr-tnt"></div></div></dialog>
 <!--JR-END-->
+<!--XL-START--><style>#v-excel .xl-mut{color:var(--mut);font-size:14px}
+.xl-co{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:18px 20px;margin-bottom:16px}
+.xl-logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e3b23c,#b07a1c);color:#2e2412;flex:none}
+.xl-coi{display:grid;gap:2px;flex:1;min-width:220px}.xl-coi small{color:var(--mut);font-size:12px}.xl-coi b{font-size:17px}.xl-coi span{color:var(--mut);font-size:13px}
+.xl-prog{min-width:200px;display:grid;gap:6px;font-size:13px;color:var(--mut)}.xl-prog b{color:var(--ink)}
+.xl-pb{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.xl-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e3b23c,#b07a1c);border-radius:9px;transition:width .4s}
+.xl-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.xl-pk{all:unset;cursor:pointer;display:grid;gap:6px;padding:22px;border-radius:20px;border:1px solid var(--ln);background:var(--pan);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.xl-pk:hover,.xl-pk:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px light-dark(#8a5a1022,#0006)}
+.xl-pk.boss{background:light-dark(linear-gradient(135deg,#2e2412,#4a3618),linear-gradient(135deg,#0d2f29,#0a3d36));color:#fff8e6;border-color:transparent}
+.xl-pk.boss small{color:#e9dcc0}.xl-pk.boss em{color:#ffd36a}
+.xl-pe{font-size:30px}.xl-pk b{font-size:19px}.xl-pk small{color:var(--mut);font-size:14px;line-height:1.7}.xl-pk em{font-style:normal;font-weight:800;color:var(--acc);margin-top:4px}
+.xl-filt{display:grid;gap:10px;margin-bottom:14px}.xl-filt h2,.xl-h2{margin:6px 0 0;font-size:22px}.xl-h2{margin-top:34px}
+#xlQ{font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);max-width:420px}
+.xl-chs{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.xl-sep{width:1px;height:22px;background:var(--ln);margin:0 4px}
+.xl-ch{font:inherit;font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer}
+.xl-ch.on{background:#2e2412;color:#ffd36a;border-color:#2e2412}
+.xl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.xl-card{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start;cursor:pointer;transition:transform .15s,border-color .15s}
+.xl-card:hover,.xl-card:focus-visible{transform:translateY(-2px);border-color:#e3b23c;outline:none}
+.xl-card.is-done{border-color:light-dark(#d8c08a,#2c6b5c)}
+.xl-card h3{margin:0;font-size:16px;line-height:1.6}.xl-from{margin:0;color:var(--mut);font-size:12.5px}
+.xl-ct{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.xl-ty{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft)}.xl-ty.boss{background:#2e2412;color:#ffd36a}
+.xl-st{font-size:12px;font-weight:700}.xl-st.ok{color:var(--acc)}.xl-st.go{color:var(--mut)}
+.xl-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut)}.xl-meta span{background:var(--soft);padding:3px 8px;border-radius:8px}
+.xl-lv{font-weight:700}.xl-lv.l1{color:light-dark(#7a5a12,#8fe0c0)!important}.xl-lv.l2{color:light-dark(#a0620a,#ffd36a)!important}.xl-lv.l3{color:light-dark(#9b2c2c,#ff9e9e)!important}
+.xl-sk{display:flex;flex-wrap:wrap;gap:5px}.xl-sk i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:7px;border:1px dashed var(--ln);color:var(--mut)}
+.xl-empty,.xl-err{color:var(--mut);padding:20px}.xl-err{color:var(--cr)}
+.xl-fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.xl-fxc{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:14px;display:grid;gap:7px;align-content:start}
+.xl-fxc h4{margin:0;font-size:16px;font-family:ui-monospace,Consolas,monospace;color:var(--acc);text-align:right}.xl-fxc p{margin:0;font-size:13.5px;line-height:1.7}
+.xl-fxc code,.xl-steps code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--soft);padding:5px 8px;border-radius:8px;display:block;text-align:left;overflow-x:auto;white-space:nowrap}
+.xl-ex{font-size:12px;color:var(--mut);display:grid;gap:4px}.xl-fxt{display:flex;flex-wrap:wrap;gap:5px;font-size:12px;color:var(--mut);align-items:center}
+.xl-fxt button{font:inherit;font-size:12px;border:0;background:var(--accs);color:var(--ink);padding:3px 8px;border-radius:7px;cursor:pointer}
+.xl-foot{margin-top:28px;font-size:13px;color:var(--mut);border-top:1px solid var(--ln);padding-top:14px}.xl-foot p{margin:6px 0}
+.xl-lnk{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0}
+/* dialog */
+.xl-dlg{border:0;border-radius:22px;padding:0;width:min(1180px,97vw);max-height:94vh;background:var(--bg);color:var(--ink);overflow:auto}
+.xl-dlg::backdrop{background:light-dark(#140d02b3,#021412b3)}
+.xl-dh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--pan);border-bottom:1px solid var(--ln);font-size:13.5px;color:var(--mut)}
+.xl-x{font:inherit;width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer;font-size:16px}
+.xl-db{padding:18px clamp(14px,2.5vw,28px) 30px;display:grid;gap:16px}
+.xl-mail{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.xl-mail.boss{border-inline-start:5px solid #e3b23c}
+.xl-mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.xl-mh div:not(.xl-av){display:grid}.xl-mh small{color:var(--mut);font-size:12.5px}
+.xl-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#2e2412;color:#ffd36a;font-weight:800;font-size:14px;flex:none}
+.xl-tag{margin-inline-start:auto;font-size:12px;font-weight:700;background:var(--soft);padding:4px 10px;border-radius:99px}
+.xl-mail h2{margin:14px 0 6px;font-size:19px}.xl-mail p{margin:0;line-height:1.95;font-size:15px}
+.xl-req{background:var(--soft);border-radius:16px;padding:14px 18px}.xl-req h3,.xl-h3,.xl-sub h3,#xlSol h3{margin:0 0 8px;font-size:16.5px}
+.xl-req ul{margin:0 0 10px;padding-inline-start:20px;line-height:1.9;font-size:14.5px}.xl-note2{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.xl-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xl-mode{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px 16px;border-radius:16px;border:2px solid var(--ln);background:var(--pan)}
+.xl-mode b{font-size:15.5px}.xl-mode span{font-size:13px;color:var(--mut);line-height:1.7}.xl-mode.on{border-color:#e3b23c;background:var(--accs)}
+.xl-file{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:10px;justify-items:start}.xl-file p{margin:0;font-size:13.5px;line-height:1.8}
+.xl-up{display:inline-flex;cursor:pointer}.xl-up input{position:absolute;opacity:0;width:1px;height:1px}.xl-up span{padding:10px 16px;border-radius:12px;border:2px dashed #e3b23c;font-weight:700}
+.xl-okm{color:var(--acc);font-weight:700}
+.xl-sub{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.xl-ans{display:grid;gap:10px}.xl-ans label{display:grid;grid-template-columns:1fr 210px 28px;gap:10px;align-items:center;font-size:14px}
+.xl-ans input,.xl-ans select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);min-width:0}
+.xl-mk{font-style:normal;font-weight:900;font-size:18px}.xl-mk.ok{color:light-dark(#855610,#4fd1a0)}.xl-mk.no{color:var(--cr)}
+.xl-btns{display:flex;flex-wrap:wrap;gap:8px}.xl-btns .b,.xl-solw>.b,.xl-file .b,#xlSol .b,.xl-cv .b,.xl-next{cursor:pointer}
+.xl-hint{margin:4px 0;padding:9px 12px;border-radius:10px;background:var(--accs);font-size:14px;line-height:1.8}
+.xl-rep{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--soft);margin-top:4px}
+.xl-rep p{margin:2px 0;line-height:1.8}.xl-rep ul{margin:4px 0;padding-inline-start:18px;line-height:1.85;font-size:14px}.xl-rep.ok{background:var(--accs)}.xl-rep.no{border:1px solid light-dark(#f0c4c4,#5a2a33)}
+.xl-cv{margin-top:10px;padding:12px;border-radius:14px;border:1px dashed #e3b23c;display:grid;gap:6px;justify-items:start}.xl-cv p{margin:0}
+.xl-next{margin-top:10px}
+.xl-solw{display:grid;gap:12px;justify-items:start}#xlSol{width:100%;display:grid;gap:10px}#xlSol:empty{display:none}
+.xl-steps{margin:0;padding-inline-start:22px;display:grid;gap:12px}.xl-steps li{display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;align-items:center}
+.xl-steps li p,.xl-steps li em{grid-column:1/-1;margin:0;font-size:13.5px;line-height:1.75}.xl-steps li em{font-style:normal;color:var(--acc);font-size:12.5px}
+.xl-cell{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#2e2412;color:#ffd36a;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.xl-cp{border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:8px;cursor:pointer;padding:4px 8px}
+.xl-alt{font-size:13px;background:var(--soft);padding:10px 12px;border-radius:10px;direction:rtl;margin:0}.xl-mis{margin:0;padding-inline-start:20px;line-height:1.9;font-size:14px}
+.xl-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#2e2412;color:#ffd36a;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9999}
+.xl-toast.on{opacity:1;transform:translate(-50%,0)}
+/* grid */
+.xl-gw{width:100%}
+.xg-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.xg-tabs{display:flex;gap:3px;flex-wrap:wrap}.xg-tabs button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--ln);border-bottom:0;border-radius:10px 10px 0 0;background:var(--soft);color:var(--mut);cursor:pointer}
+.xg-tabs button.on{background:light-dark(#fff,#0a201c);color:var(--ink);font-weight:800;box-shadow:inset 0 3px 0 #e3b23c}
+.xg-tools{display:flex;gap:5px;padding-bottom:5px}.xg-tools button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer}
+.xg-fx{display:flex;align-items:stretch;border:1px solid var(--ln);background:light-dark(#fff,#0a201c);border-radius:0 10px 0 0}
+.xg-nm{min-width:84px;padding:8px;border-inline-end:1px solid var(--ln);font-family:ui-monospace,Consolas,monospace;font-size:13px;text-align:center;color:var(--mut)}
+.xg-fi{padding:8px 10px;font-style:italic;color:var(--acc);font-weight:700;border-inline-end:1px solid var(--ln);font-family:Georgia,serif}
+.xg-in{flex:1;border:0;outline:0;font:14px ui-monospace,Consolas,monospace;padding:8px 10px;background:transparent;color:var(--ink);min-width:0}
+.xg-sc{overflow:auto;max-height:430px;border:1px solid var(--ln);border-top:0;background:light-dark(#fff,#0a201c);outline:0;position:relative}
+.xg-big .xg-sc{max-height:72vh}
+.xg{border-collapse:separate;border-spacing:0;font-size:13px;table-layout:fixed;direction:rtl}
+.xg th{position:sticky;top:0;background:light-dark(#f1ece2,#12302b);color:var(--mut);font-weight:600;font-size:11.5px;padding:3px;border-bottom:1px solid light-dark(#d9cfbd,#24463f);border-inline-end:1px solid light-dark(#e6ded0,#1d3a35);z-index:2}
+.xg tbody th.xg-c0{position:sticky;right:0;z-index:1;min-width:38px;width:38px}.xg thead th.xg-c0{right:0;z-index:3;width:38px}
+.xg td{height:26px;padding:2px 6px;border-bottom:1px solid light-dark(#ece6da,#183531);border-inline-end:1px solid light-dark(#ece6da,#183531);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;user-select:none;max-width:0}
+.xg td.n{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}.xg td.hd{font-weight:800;background:light-dark(#f7efdc,#143a33);white-space:normal;line-height:1.3;font-size:12px}
+.xg td.f{color:light-dark(#1d3f8a,#9cc3ff)}.xg td.er{color:var(--cr);font-weight:700;text-align:center}
+.xg td.todo{background:light-dark(#fffaf0,#0e2a25);box-shadow:inset 0 0 0 1px light-dark(#f0dfb4,#1f4a40)}
+.xg td.sl{background:light-dark(#eef4fd,#10324a)}
+.xg td.sel{background:light-dark(#fdf0cf,#1c4a40)!important}.xg td.cur{outline:2px solid #c48a1c;outline-offset:-2px}
+.xg td.ref{outline:2px dashed #2f6fdb;outline-offset:-2px}
+.xg-st{font-size:12.5px;color:var(--mut);padding:6px 4px;min-height:18px}.xg-tip{font-size:12px;color:var(--mut);margin:2px 0 0;line-height:1.7}
+@media (max-width:760px){.xl-pick,.xl-modes{grid-template-columns:1fr}.xl-ans label{grid-template-columns:1fr 26px}.xl-ans label span{grid-column:1/-1}
+ .xl-dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.xg-sc{max-height:56vh}.xl-tag{margin-inline-start:0}}
+@media (min-width:961px){.tab{flex-shrink:0;padding-inline:7px!important;font-size:13.5px!important}}
+@media (min-width:961px) and (max-width:1240px){.tab{padding-inline:6px!important;font-size:13px!important}.tab:has(+.tab)~.tab{}nav:has(>.tab),.tabs:has(>.tab){flex-wrap:wrap!important;justify-content:center;row-gap:4px}}
+.xl-how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.xl-how div{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:14px;display:grid;gap:4px;align-content:start}
+.xl-how span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2e2412;color:#ffd36a;font-weight:800}
+.xl-how b{font-size:15px}.xl-how small{color:var(--mut);font-size:13px;line-height:1.7}
+.xl-first{margin-top:22px}
+.xl-ft{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 18px}
+.xl-ftile{all:unset;cursor:pointer;position:relative;display:grid;gap:4px;justify-items:start;padding:16px;border-radius:18px;border:2px solid var(--ln);background:var(--pan);transition:transform .15s,border-color .15s}
+.xl-ftile:hover,.xl-ftile:focus-visible{transform:translateY(-2px);border-color:#e3b23c}
+.xl-ftile span{font-size:26px}.xl-ftile b{font-size:15.5px}.xl-ftile small{color:var(--mut);font-size:12.5px}
+.xl-ftile.on{border-color:#e3b23c;background:var(--accs);box-shadow:0 8px 22px light-dark(#8a5a1022,#0006)}
+.xl-ftile i{position:absolute;top:10px;left:12px;font-style:normal;font-weight:900;color:var(--acc)}
+.xl-fh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 12px}.xl-fh h2{margin:0;font-size:22px}.xl-fh span{color:var(--mut);font-size:13.5px}
+#xlFieldBox{scroll-margin-top:130px}#xlFieldBox .xl-chs{margin-bottom:14px}
+.xl-try{margin-top:4px;cursor:pointer;font-size:13.5px}.xl-fxc.is-done{border-color:light-dark(#d8c08a,#2c6b5c)}
+.xl-mail.fx{border-inline-start:5px solid #e3b23c}.xl-mail.fx .xl-tag{margin:0}
+.xl-syn{display:block;margin:10px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--soft);padding:8px 10px;border-radius:8px;text-align:left;overflow-x:auto;white-space:nowrap}
+.xl-task{margin-top:8px!important;padding:10px 12px;border-radius:10px;background:var(--accs)}
+.xl-share{margin-top:12px;padding:14px;border-radius:16px;background:light-dark(linear-gradient(135deg,#2e2412,#4a3618),linear-gradient(135deg,#0d2f29,#0a3d36));color:#fff8e6;display:grid;gap:6px}
+.xl-share b{font-size:16px;color:#ffd36a}.xl-share p{margin:0;font-size:14px;color:#e9dcc0;line-height:1.8}
+.xl-shb{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.xl-shb .b{text-decoration:none;cursor:pointer;background:#fff8e6;color:#2e2412;border-color:#fff8e6}.xl-shb .b.a{background:#ffd36a;color:#2e2412;border-color:#ffd36a}
+@media (max-width:760px){.xl-how{grid-template-columns:1fr 1fr}.xl-ft{grid-template-columns:1fr 1fr}}
+.xl-db>.xl-mail,.xl-db>.xl-req,.xl-db>.xl-sub,.xl-db>#xlWork{width:100%;box-sizing:border-box}
+.xl-mail.fx .xl-tag{display:inline-block}
+.xl-syn,.xl-fxc code.xl-sy{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:normal}
+.xl-syn{display:flex!important;flex-wrap:wrap;gap:6px 14px;background:var(--soft);padding:8px 10px;border-radius:10px;white-space:normal!important;direction:rtl;text-align:right;font-family:inherit!important}
+.xl-sg{display:grid;gap:2px}.xl-sg code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--acc);font-weight:700;background:none!important;padding:0!important;display:inline!important;text-align:left}
+.xl-sg small{font-size:12.5px;color:var(--mut)}
+.xl-db>.xl-mail{max-width:none!important}
+.xl-sg code,.xl-exf{direction:ltr!important;unicode-bidi:isolate!important;justify-self:end}
+.xl-ex code.xl-exf{display:block;white-space:nowrap;overflow-x:auto;text-align:left}
+.xl-ex small{color:var(--mut);font-size:12.5px}
+</style><main id="v-excel" class="view" hidden>
+<section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
+  <h1>الإكسل المحاسبي</h1>
+  <p><b>هنا ما نشرح الإكسل نظري، هنا نطبّق.</b> تتوظف في شركة افتراضية، وتستلم مهام من شغلك اليومي ورسائل من مديرك، بملفات Excel شكلها مثل ملفات الشركات الحقيقية. تشتغل عليها بنفسك، تسلّم النتيجة، يرد عليك مديرك، وبعدها تشوف الحل وشرح كل معادلة.</p>
+</div></section>
+<section class="band"><div class="wrap" id="xlApp">
+  <div class="xl-how">
+    <div><span>1</span><b>اختر مجالك</b><small>محاسبة، مراجعة، زكاة وضريبة… كل مجال له مهامه.</small></div>
+    <div><span>2</span><b>استلم المهمة</b><small>مهمة يومية أو رسالة من المدير، معها ملف الشركة.</small></div>
+    <div><span>3</span><b>اشتغل بطريقتك</b><small>في إكسل داخل الموقع، أو حمّل الملف واشتغل على جهازك.</small></div>
+    <div><span>4</span><b>سلّم وتعلّم</b><small>يرد عليك المدير، وبعدها تشوف الحل خطوة بخطوة.</small></div>
+  </div>
+  <div class="xl-co">
+    <div class="xl-logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
+    <div class="xl-coi"><small>شركتك الافتراضية</small><b>شركة الركن المتين للمقاولات والتطوير العقاري</b><span>الرياض · فترة العمل: يناير 2026</span></div>
+    <div class="xl-prog"><span>أنجزت <b id="xlDone">0</b> من <b id="xlTot">0</b> مهمة · <b id="xlFxDone">0</b> من <b id="xlFxTot">0</b> تمرين</span><div class="xl-pb"><i id="xlBar"></i></div></div>
+  </div>
+  <h2 class="xl-h2 xl-first">اختر مجالك</h2>
+  <p class="xl-mut">لازم تختار مجال عشان تطلع لك مهامه.</p>
+  <div class="xl-ft" id="xlFields"><p class="xl-empty">نجهّز المجالات…</p></div>
+  <div id="xlFieldBox" hidden>
+    <div class="xl-fh"><h2 id="xlFieldName"></h2><span id="xlFieldCount"></span></div>
+    <div class="xl-pick">
+      <button class="xl-pk work" data-xpick="work"><span class="xl-pe">📋</span><b>مهمة من شغلك اليومي</b><small>شغلك المعتاد في هالمجال، بالترتيب من الأسهل.</small><em>ابدأ ←</em></button>
+      <button class="xl-pk boss" data-xpick="boss"><span class="xl-pe">✉️</span><b>رسالة من المدير</b><small>طلب عاجل مثل «ابحث لي عن…» أو «قارن لي…»، معه ملف ووقت محدد.</small><em>افتح الرسالة ←</em></button>
+    </div>
+    <div class="xl-list" id="xlList"></div>
+  </div>
+  <h2 class="xl-h2">📚 مكتبة المعادلات</h2>
+  <p class="xl-mut">لكل معادلة تمرين قصير من خمس دقائق، تحله في إكسل الموقع أو على جهازك. بعدها طبّقها في مهام الشركة.</p>
+  <div class="xl-fx" id="xlFx"></div>
+  <div class="xl-foot"><p>💡 <b>نسخة Excel:</b> دالة XLOOKUP تحتاج Excel 2021 أو 365 أو Google Sheets، ومع كل مهمة فيها XLOOKUP بديل INDEX/MATCH للنسخ القديمة.</p>
+  <p>كل الشركات والأسماء والأرقام افتراضية للتدريب، وأي تشابه مع الواقع غير مقصود. تقدّمك محفوظ في متصفحك. <button class="xl-lnk" data-xreset>امسح تقدّمي</button></p></div>
+</div></section>
+</main>
+<dialog id="xl-dlg" class="xl-dlg" aria-label="مهمة إكسل"></dialog>
+<div id="xlToast" class="xl-toast" role="status" aria-live="polite"></div>
+<!--XL-END-->
 <main id="v-about" class="view">
 <section class="hero"><div class="wrap">
   <div>
@@ -2246,7 +2419,7 @@ const TR=[
 ];
 
 /* ================= العرض ================= */
-const views=['about','journey','fields','course','ifrs','certs','unit','final','eng','iv','op','res','free','calc'];
+const views=['about','journey','fields','excel','course','ifrs','certs','unit','final','eng','iv','op','res','free','calc'];
 let cur=null,curTab='sum';
 function score(i){const s=store.get('acc-q',{});return s[i]}
 function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerHTML=VIDS.map(v=>vcard([v[0],`<span class="vu">الوحدة ${v[2]+1}</span>${v[1]}`])).join('');
@@ -2282,6 +2455,8 @@ function route(force){
   else if(h==='certs')show('certs');
   else if(h==='journey'){if(window.jrOpen)jrOpen();show('journey')}
   else if(h==='fields'){show('fields');if(window.jrOpen)jrOpen()}
+  else if(h==='excel'){show('excel');if(window.xlOpen)xlOpen()}
+  else if(/^excel-[a-z0-9]+$/.test(h)){show('excel');if(window.xlOpen)xlOpen(h.slice(6))}
   else if(/^(journey|fields)-[a-z]+$/.test(h)){show('fields');if(window.jrOpen)jrOpen(h.slice(h.indexOf('-')+1))}
   else if(h==='eng'||h==='eng-learn'){renderEng();show('eng')}
   else if(h==='iv'){renderIV();show('iv')}
@@ -4214,6 +4389,472 @@ window.jrOpen=function(pid){build();if(pid){var i=-1;JR_PATHS.forEach(function(p
 if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(journey|fields)-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(location.hash.indexOf('-')+1));
 })();
 </script><!--JRJS-END-->
+<!--XLJS-START--><script>/* XL mini spreadsheet engine — Excel-compatible subset for accounting tasks */
+(function(G){
+'use strict';
+var ERR=function(c){return {e:c}};var isE=function(v){return v&&typeof v==='object'&&'e' in v};
+var NA=ERR('#N/A'),VAL=ERR('#VALUE!'),DIV=ERR('#DIV/0!'),NAME=ERR('#NAME?'),REF=ERR('#REF!'),CIRC=ERR('#CIRC!');
+function colN(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n-1}
+function colL(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26}return s}
+function addr(r,c){return colL(c)+(r+1)}
+function parseAddr(a){var m=/^\$?([A-Z]{1,3})\$?(\d+)$/.exec(a);return m?{r:+m[2]-1,c:colN(m[1])}:null}
+/* ---------- tokenizer ---------- */
+var SH="(?:'(?:[^']|'')+'|[A-Za-z_\\u0600-\\u06FF][\\w\\u0600-\\u06FF.]*)!";
+var reTok=new RegExp('^(?:'+
+ '(\\s+)|'+                                                    //1 ws
+ '("(?:[^"]|"")*")|'+                                          //2 str
+ '((?:'+SH+')?\\$?[A-Z]{1,3}\\$?\\d+(?::\\$?[A-Z]{1,3}\\$?\\d+)?)(?![\\w(])|'+ //3 ref
+ '((?:'+SH+')?\\$?[A-Z]{1,3}:\\$?[A-Z]{1,3})(?![\\w(])|'+       //4 colrange
+ '((?:_xlfn\\.|_xlws\\.)?[A-Za-z][A-Za-z0-9.]*)\\s*\\(|'+       //5 func
+ '(TRUE|FALSE)(?![\\w(])|'+                                    //6 bool
+ '(\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?|\\.\\d+)|'+               //7 num
+ '(<=|>=|<>|[-+*/^&=<>%(),;\\u060C])'+                         //8 op
+ ')','i');
+function tokenize(s){var t=[],m;while(s.length){m=reTok.exec(s);if(!m)throw 'tok';s=s.slice(m[0].length);
+ if(m[1])continue;if(m[2])t.push({t:'s',v:m[2].slice(1,-1).replace(/""/g,'"')});
+ else if(m[3])t.push({t:'r',v:m[3]});else if(m[4])t.push({t:'cr',v:m[4]});
+ else if(m[5])t.push({t:'f',v:m[5].toUpperCase().replace(/^_XLFN\.|^_XLWS\./,'')});
+ else if(m[6])t.push({t:'b',v:m[6].toUpperCase()==='TRUE'});
+ else if(m[7])t.push({t:'n',v:+m[7]});else{var o=m[8];if(o===';'||o==='،')o=',';t.push({t:'o',v:o})}}
+ return t}
+/* ---------- parser ---------- */
+function parse(src){var T=tokenize(src),i=0;
+ function pk(){return T[i]}function nx(){return T[i++]}
+ function isOp(v){var k=pk();return k&&k.t==='o'&&k.v===v}
+ function cmp(){var a=cat();while(pk()&&pk().t==='o'&&/^(=|<>|<|>|<=|>=)$/.test(pk().v)){var o=nx().v;a={k:'bin',o:o,a:a,b:cat()}}return a}
+ function cat(){var a=add();while(isOp('&')){nx();a={k:'bin',o:'&',a:a,b:add()}}return a}
+ function add(){var a=mul();while(isOp('+')||isOp('-')){var o=nx().v;a={k:'bin',o:o,a:a,b:mul()}}return a}
+ function mul(){var a=pw();while(isOp('*')||isOp('/')){var o=nx().v;a={k:'bin',o:o,a:a,b:pw()}}return a}
+ function pw(){var a=un();while(isOp('^')){nx();a={k:'bin',o:'^',a:a,b:un()}}return a}
+ function un(){if(isOp('-')){nx();return {k:'neg',a:un()}}if(isOp('+')){nx();return un()}return pct()}
+ function pct(){var a=prim();while(isOp('%')){nx();a={k:'bin',o:'/',a:a,b:{k:'n',v:100}}}return a}
+ function prim(){var k=nx();if(!k)throw 'end';
+  if(k.t==='n')return {k:'n',v:k.v};if(k.t==='s')return {k:'s',v:k.v};if(k.t==='b')return {k:'b',v:k.v};
+  if(k.t==='r'||k.t==='cr')return {k:'ref',v:k.v};
+  if(k.t==='f'){var args=[];if(isOp(')')){nx();return {k:'fn',n:k.v,a:args}}
+   while(true){if(isOp(',')){args.push({k:'blank'});nx();continue}args.push(cmp());if(isOp(',')){nx();if(isOp(')'))args.push({k:'blank'});continue}if(isOp(')')){nx();break}throw 'args'}
+   return {k:'fn',n:k.v,a:args}}
+  if(k.t==='o'&&k.v==='('){var e=cmp();if(!isOp(')'))throw 'paren';nx();return e}
+  throw 'prim'}
+ var e=cmp();if(i<T.length)throw 'extra';return e}
+/* ---------- workbook ---------- */
+function Book(sheets){this.S={};this.order=[];var me=this;(sheets||[]).forEach(function(s){me.add(s.name,s.cells||{},s)})}
+Book.prototype.add=function(name,cells,meta){this.S[name]={name:name,cells:cells,meta:meta||{}};this.order.push(name)};
+Book.prototype.get=function(sh,r,c){var S=this.S[sh];if(!S)return REF;var a=addr(r,c),x=S.cells[a];
+ if(x==null||x==='')return null;
+ if(typeof x==='string'&&x.charAt(0)==='='){return this.calc(sh,a,x)}
+ if(typeof x==='object'&&x!==null&&'v' in x)return x.v;return x};
+Book.prototype.dims=function(sh){var S=this.S[sh],R=0,C=0;for(var a in S.cells){var p=parseAddr(a);if(p){if(p.r+1>R)R=p.r+1;if(p.c+1>C)C=p.c+1}}return {r:R,c:C}};
+Book.prototype.reset=function(){this.cache={};this.stack={}};
+Book.prototype.calc=function(sh,a,f){var key=sh+'!'+a;this.cache=this.cache||{};this.stack=this.stack||{};
+ if(key in this.cache)return this.cache[key];if(this.stack[key])return CIRC;this.stack[key]=1;var v;
+ try{var ast=parse(f.slice(1));v=this.ev(ast,sh);if(v&&v.rg)v=this.rv(v)[0][0];if(Array.isArray(v))v=v[0][0];if(v==null)v=0}
+ catch(e){v=typeof e==='object'&&e&&e.e?e:NAME}
+ delete this.stack[key];this.cache[key]=v;return v};
+function unq(s){return s.charAt(0)==="'"?s.slice(1,-1).replace(/''/g,"'"):s}
+Book.prototype.ref=function(txt,sh){var b=txt.lastIndexOf('!');var s=sh;if(b>=0){s=unq(txt.slice(0,b));txt=txt.slice(b+1)}
+ if(!this.S[s])return REF;txt=txt.replace(/\$/g,'');var p=txt.split(':');
+ if(/^[A-Z]+$/.test(p[0])){var d=this.dims(s);return {rg:1,s:s,r1:0,c1:colN(p[0]),r2:Math.max(d.r-1,0),c2:colN(p[1])}}
+ var a=parseAddr(p[0]),b2=p[1]?parseAddr(p[1]):a;
+ return {rg:1,s:s,r1:Math.min(a.r,b2.r),c1:Math.min(a.c,b2.c),r2:Math.max(a.r,b2.r),c2:Math.max(a.c,b2.c)}};
+Book.prototype.rv=function(g){var o=[];for(var r=g.r1;r<=g.r2;r++){var row=[];for(var c=g.c1;c<=g.c2;c++)row.push(this.get(g.s,r,c));o.push(row)}return o};
+/* coercions */
+function num(v){if(isE(v))return v;if(v==null||v==='')return 0;if(typeof v==='boolean')return v?1:0;if(typeof v==='number')return v;
+ var t=String(v).trim().replace(/,/g,'');if(t!==''&&!isNaN(+t))return +t;if(/^-?[\d.]+%$/.test(t))return parseFloat(t)/100;return VAL}
+function str(v){if(v==null)return '';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number'){return String(+v.toPrecision(15))}return String(v)}
+function bool(v){if(isE(v))return v;if(typeof v==='boolean')return v;if(v==null)return false;if(typeof v==='number')return v!==0;var t=String(v).toUpperCase();if(t==='TRUE')return true;if(t==='FALSE')return false;return VAL}
+function cmpV(a,b){ // excel compare: returns -1/0/1
+ if(a==null||a==='')a=(typeof b==='number')?0:(typeof b==='boolean'?false:'');if(b==null||b==='')b=(typeof a==='number')?0:(typeof a==='boolean'?false:'');
+ var ta=typeof a,tb=typeof b,rk=function(t){return t==='number'?0:t==='string'?1:2};
+ if(ta!==tb)return rk(ta)<rk(tb)?-1:1;if(ta==='string'){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0}
+Book.prototype.ev=function(n,sh){var me=this;
+ switch(n.k){case 'n':return n.v;case 's':return n.v;case 'b':return n.v;case 'blank':return null;
+ case 'ref':var g=this.ref(n.v,sh);if(isE(g))return g;if(g.r1===g.r2&&g.c1===g.c2)return this.get(g.s,g.r1,g.c1);return g;
+ case 'neg':var x=this.ev(n.a,sh);return this.map1(x,function(v){v=num(v);return isE(v)?v:-v});
+ case 'bin':var A=this.ev(n.a,sh),B=this.ev(n.b,sh);return this.map2(A,B,function(a,b){return binop(n.o,a,b)});
+ case 'fn':var F=FN[n.n];if(!F)return NAME;if(F.lazy)return F(n.a,sh,me);return F.apply(me,n.a.map(function(x){return me.ev(x,sh)}))}};
+function binop(o,a,b){
+ if(isE(a))return a;if(isE(b))return b;
+ if(o==='&')return str(a)+str(b);
+ if(/^(=|<>|<|>|<=|>=)$/.test(o)){var c=cmpV(a,b);return o==='='?c===0:o==='<>'?c!==0:o==='<'?c<0:o==='>'?c>0:o==='<='?c<=0:c>=0}
+ a=num(a);b=num(b);if(isE(a))return a;if(isE(b))return b;
+ switch(o){case '+':return a+b;case '-':return a-b;case '*':return a*b;case '/':return b===0?DIV:a/b;case '^':return Math.pow(a,b)}}
+Book.prototype.arr=function(x){if(x&&x.rg)return this.rv(x);if(Array.isArray(x))return x;return [[x]]};
+Book.prototype.map1=function(x,f){if(x&&x.rg||Array.isArray(x)){return this.arr(x).map(function(r){return r.map(f)})}return f(x)};
+Book.prototype.map2=function(A,B,f){var ia=A&&A.rg||Array.isArray(A),ib=B&&B.rg||Array.isArray(B);if(!ia&&!ib)return f(A,B);
+ var a=this.arr(A),b=this.arr(B),R=Math.max(a.length,b.length),C=Math.max(a[0].length,b[0].length),o=[];
+ for(var r=0;r<R;r++){var row=[];for(var c=0;c<C;c++){var va=a[a.length===1?0:r],vb=b[b.length===1?0:r];va=va?va[a[0].length===1?0:c]:NA;vb=vb?vb[b[0].length===1?0:c]:NA;row.push(va===undefined||vb===undefined?NA:f(va,vb))}o.push(row)}return o};
+function flat(me,args,keepText){var o=[];args.forEach(function(x){if(x&&x.rg||Array.isArray(x)){me.arr(x).forEach(function(r){r.forEach(function(v){o.push({v:v,ref:1})})})}else o.push({v:x,ref:0})});return o}
+function nums(me,args){var o=[],e=null;flat(me,args).forEach(function(it){var v=it.v;if(isE(v)){e=e||v;return}
+ if(it.ref){if(typeof v==='number')o.push(v)}else{var n=num(v);if(isE(n)){e=e||n}else if(v!==null)o.push(n)}});return e||o}
+/* criteria */
+function crit(c){if(typeof c==='number'||typeof c==='boolean')return function(v){return cmpV(v,c)===0&&v!==null&&v!==''};
+ var s=str(c),m=/^(<=|>=|<>|=|<|>)?([\s\S]*)$/.exec(s),op=m[1]||'=',t=m[2];
+ var tn=t!==''&&!isNaN(+t.replace(/,/g,''))?+t.replace(/,/g,''):null;
+ if(tn===null&&(op==='='||op==='<>')&&/[*?]/.test(t)){var re=new RegExp('^'+t.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'[\\s\\S]*').replace(/\?/g,'.')+'$','i');
+  return function(v){var r=re.test(str(v));return op==='='?r:!r}}
+ return function(v){if(isE(v))return false;var x=v;
+  if(tn!==null){if(typeof v==='string'){var q=num(v);if(!isE(q)&&v.trim()!=='')x=q;else return op==='<>'}if(v==null)return op==='<>';var cc=cmpV(x,tn);return op==='='?cc===0:op==='<>'?cc!==0:op==='<'?cc<0:op==='>'?cc>0:op==='<='?cc<=0:cc>=0}
+  if(t===''){var empty=v==null||v==='';return op==='='?empty:op==='<>'?!empty:false}
+  if(typeof v!=='string')return op==='<>';var c2=cmpV(v,t);return op==='='?c2===0:op==='<>'?c2!==0:op==='<'?c2<0:op==='>'?c2>0:op==='<='?c2<=0:c2>=0}}
+function flat1(me,x){var o=[];me.arr(x).forEach(function(r){r.forEach(function(v){o.push(v)})});return o}
+/* dates */
+var EP=Date.UTC(1899,11,30);function toD(n){var d=new Date(EP+Math.round(n)*864e5);return d}
+function ser(y,m,d){return Math.round((Date.UTC(y,m-1,d)-EP)/864e5)}
+function rnd(x,d){var p=Math.pow(10,d);var y=Math.abs(x)*p;y=Math.round(+y.toFixed(9));return (x<0?-1:1)*y/p}
+var FN={
+ SUM:function(){var n=nums(this,[].slice.call(arguments));if(isE(n))return n;return n.reduce(function(a,b){return a+b},0)},
+ AVERAGE:function(){var n=nums(this,[].slice.call(arguments));if(isE(n))return n;return n.length?n.reduce(function(a,b){return a+b},0)/n.length:DIV},
+ MIN:function(){var n=nums(this,[].slice.call(arguments));if(isE(n))return n;return n.length?Math.min.apply(0,n):0},
+ MAX:function(){var n=nums(this,[].slice.call(arguments));if(isE(n))return n;return n.length?Math.max.apply(0,n):0},
+ COUNT:function(){var c=0;flat(this,[].slice.call(arguments)).forEach(function(it){if(typeof it.v==='number')c++;else if(!it.ref&&!isE(num(it.v))&&it.v!=null)c++});return c},
+ COUNTA:function(){var c=0;flat(this,[].slice.call(arguments)).forEach(function(it){if(it.v!==null&&it.v!=='')c++});return c},
+ COUNTBLANK:function(x){var c=0;flat1(this,x).forEach(function(v){if(v==null||v==='')c++});return c},
+ LARGE:function(x,k){var n=nums(this,[x]);if(isE(n))return n;n.sort(function(a,b){return b-a});return n[num(k)-1]==null?NA:n[num(k)-1]},
+ SMALL:function(x,k){var n=nums(this,[x]);if(isE(n))return n;n.sort(function(a,b){return a-b});return n[num(k)-1]==null?NA:n[num(k)-1]},
+ ROUND:function(x,d){x=num(x);if(isE(x))return x;return rnd(x,num(d||0))},
+ ROUNDUP:function(x,d){x=num(x);var p=Math.pow(10,num(d||0));return (x<0?-1:1)*Math.ceil(+(Math.abs(x)*p).toFixed(9))/p},
+ ROUNDDOWN:function(x,d){x=num(x);var p=Math.pow(10,num(d||0));return (x<0?-1:1)*Math.floor(+(Math.abs(x)*p).toFixed(9))/p},
+ INT:function(x){x=num(x);return isE(x)?x:Math.floor(x)},ABS:function(x){x=num(x);return isE(x)?x:Math.abs(x)},
+ MOD:function(a,b){a=num(a);b=num(b);if(b===0)return DIV;return a-b*Math.floor(a/b)},
+ SUMPRODUCT:function(){var me=this,A=[].slice.call(arguments).map(function(x){return flat1(me,x)}),n=A[0].length,s=0;
+  for(var k=0;k<A.length;k++)if(A[k].length!==n)return VAL;
+  for(var i=0;i<n;i++){var p=1;for(var j=0;j<A.length;j++){var v=A[j][i];if(isE(v))return v;p*=(typeof v==='number')?v:(typeof v==='boolean'?(v?1:0):0)}s+=p}return s},
+ SUMIF:function(r,c,s){var R=flat1(this,r),S=flat1(this,s&&s.rg?this.ref2(s,r):(s||r)),f=crit(c),t=0;R.forEach(function(v,i){if(f(v)&&typeof S[i]==='number')t+=S[i]});return t},
+ SUMIFS:function(s){var S=flat1(this,s),t=0,P=[];for(var i=1;i<arguments.length;i+=2)P.push([flat1(this,arguments[i]),crit(arguments[i+1])]);
+  for(var k=0;k<P.length;k++)if(P[k][0].length!==S.length)return VAL;
+  S.forEach(function(v,j){if(typeof v!=='number')return;for(var k=0;k<P.length;k++)if(!P[k][1](P[k][0][j]))return;t+=v});return t},
+ COUNTIF:function(r,c){var f=crit(c),n=0;flat1(this,r).forEach(function(v){if(f(v))n++});return n},
+ COUNTIFS:function(){var P=[];for(var i=0;i<arguments.length;i+=2)P.push([flat1(this,arguments[i]),crit(arguments[i+1])]);var n=0,L=P[0][0].length;
+  for(var j=0;j<L;j++){var ok=true;for(var k=0;k<P.length;k++)if(!P[k][1](P[k][0][j])){ok=false;break}if(ok)n++}return n},
+ AVERAGEIF:function(r,c,s){var R=flat1(this,r),S=flat1(this,s||r),f=crit(c),t=0,n=0;R.forEach(function(v,i){if(f(v)&&typeof S[i]==='number'){t+=S[i];n++}});return n?t/n:DIV},
+ IF:Object.assign(function(a,sh,me){var c=me.ev(a[0],sh);if(c&&c.rg)c=me.rv(c)[0][0];var b=bool(c);if(isE(b))return b;return b?(a[1]?me.ev(a[1],sh):true):(a.length>2?me.ev(a[2],sh):false)},{lazy:1}),
+ IFS:Object.assign(function(a,sh,me){for(var i=0;i<a.length;i+=2){var b=bool(me.ev(a[i],sh));if(isE(b))return b;if(b)return me.ev(a[i+1],sh)}return NA},{lazy:1}),
+ IFERROR:Object.assign(function(a,sh,me){var v=me.ev(a[0],sh);if(v&&v.rg&&v.r1===v.r2&&v.c1===v.c2)v=me.rv(v)[0][0];return isE(v)?me.ev(a[1],sh):v},{lazy:1}),
+ IFNA:Object.assign(function(a,sh,me){var v=me.ev(a[0],sh);return isE(v)&&v.e==='#N/A'?me.ev(a[1],sh):v},{lazy:1}),
+ AND:function(){var r=true;flat(this,[].slice.call(arguments)).forEach(function(it){var b=bool(it.v);if(b===false)r=false});return r},
+ OR:function(){var r=false;flat(this,[].slice.call(arguments)).forEach(function(it){var b=bool(it.v);if(b===true)r=true});return r},
+ NOT:function(x){var b=bool(x);return isE(b)?b:!b},TRUE:function(){return true},FALSE:function(){return false},
+ ISBLANK:function(x){return x==null},ISNUMBER:function(x){return typeof x==='number'},ISERROR:function(x){return isE(x)},ISNA:function(x){return isE(x)&&x.e==='#N/A'},ISTEXT:function(x){return typeof x==='string'},
+ XLOOKUP:function(v,la,ra,nf){var L=flat1(this,la),R=flat1(this,ra);if(isE(v))return v;for(var i=0;i<L.length;i++)if(L[i]!=null&&cmpV(L[i],v)===0)return R[i]==null?0:R[i];return nf===undefined?NA:nf},
+ VLOOKUP:function(v,t,ci,ap){var T=this.arr(t);ci=num(ci);var exact=ap!==undefined&&ap!==null&&!bool(ap);if(ap===null)exact=true;
+  if(exact){for(var i=0;i<T.length;i++)if(T[i][0]!=null&&cmpV(T[i][0],v)===0)return T[i][ci-1]==null?0:T[i][ci-1];return NA}
+  var k=-1;for(var j=0;j<T.length;j++){if(T[j][0]==null)continue;if(cmpV(T[j][0],v)<=0)k=j;else break}return k<0?NA:(T[k][ci-1]==null?0:T[k][ci-1])},
+ MATCH:function(v,a,t){var A=flat1(this,a);t=t===undefined?1:num(t);
+  if(t===0){for(var i=0;i<A.length;i++)if(A[i]!=null&&cmpV(A[i],v)===0)return i+1;return NA}
+  var k=-1;for(var j=0;j<A.length;j++){if(A[j]==null)continue;var c=cmpV(A[j],v);if(t>0?c<=0:c>=0)k=j;else break}return k<0?NA:k+1},
+ INDEX:function(a,r,c){var A=this.arr(a);r=num(r||0);c=c===undefined?1:num(c||0);if(A.length===1&&arguments.length===2){c=r;r=1}
+  var row=A[r-1];if(!row)return REF;var v=row[c-1];return v===undefined?REF:(v==null?0:v)},
+ LEFT:function(s,n){return str(s).slice(0,n===undefined?1:num(n))},RIGHT:function(s,n){s=str(s);n=n===undefined?1:num(n);return n?s.slice(-n):''},
+ MID:function(s,a,n){return str(s).substr(num(a)-1,num(n))},LEN:function(s){return str(s).length},
+ TRIM:function(s){return str(s).replace(/[  ]+/g,' ').trim()},UPPER:function(s){return str(s).toUpperCase()},LOWER:function(s){return str(s).toLowerCase()},
+ FIND:function(f,s,st){var i=str(s).indexOf(str(f),(st?num(st):1)-1);return i<0?VAL:i+1},
+ SEARCH:function(f,s,st){var i=str(s).toLowerCase().indexOf(str(f).toLowerCase(),(st?num(st):1)-1);return i<0?VAL:i+1},
+ SUBSTITUTE:function(s,a,b){return str(s).split(str(a)).join(str(b))},
+ CONCAT:function(){return flat(this,[].slice.call(arguments)).map(function(it){return str(it.v)}).join('')},
+ VALUE:function(s){if(typeof s==='number')return s;var t=str(s).trim().replace(/,/g,'');if(t===''||isNaN(+t))return VAL;return +t},
+ TEXT:function(v,f){v=num(v);f=str(f);if(isE(v))return v;if(/y|m|d/i.test(f)){var d=toD(v),y=d.getUTCFullYear(),mo=('0'+(d.getUTCMonth()+1)).slice(-2),da=('0'+d.getUTCDate()).slice(-2);return f.replace(/yyyy/i,y).replace(/mm/i,mo).replace(/dd/i,da)}
+  var dec=(f.split('.')[1]||'').replace(/[^0#]/g,'').length;var s=v.toFixed(dec);if(f.indexOf(',')>=0){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.')}return s},
+ DATE:function(y,m,d){return ser(num(y),num(m),num(d))},YEAR:function(x){return toD(num(x)).getUTCFullYear()},MONTH:function(x){return toD(num(x)).getUTCMonth()+1},DAY:function(x){return toD(num(x)).getUTCDate()},
+ EOMONTH:function(x,m){var d=toD(num(x));return ser(d.getUTCFullYear(),d.getUTCMonth()+2+num(m||0),0)},
+ EDATE:function(x,m){var d=toD(num(x));return ser(d.getUTCFullYear(),d.getUTCMonth()+1+num(m||0),d.getUTCDate())},
+ WEEKDAY:function(x,t){x=num(x);var w=((Math.floor(x)-1)%7+7)%7+1;t=t===undefined?1:num(t);if(t===2)return (w+5)%7+1;if(t===3)return (w+5)%7;return w},
+ DAYS:function(e,s){return num(e)-num(s)},
+ DATEDIF:function(s,e,u){s=num(s);e=num(e);if(s>e)return ERR('#NUM!');u=str(u).toUpperCase();if(u==='D')return e-s;var a=toD(s),b=toD(e),m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();if(b.getUTCDate()<a.getUTCDate())m--;return u==='M'?m:Math.floor(m/12)},
+ NETWORKDAYS:function(s,e){s=num(s);e=num(e);var n=0;for(var d=s;d<=e;d++){var w=FN.WEEKDAY(d);if(w!==6&&w!==7)n++}return n}
+};
+FN.CONCATENATE=FN.CONCAT;
+Book.prototype.ref2=function(s,r){return {rg:1,s:s.s,r1:s.r1,c1:s.c1,r2:s.r1+(r.r2-r.r1),c2:s.c1+(r.c2-r.c1)}};
+/* shift formula refs (copy/fill) */
+function shift(f,dr,dc){if(typeof f!=='string'||f.charAt(0)!=='=')return f;
+ return f.split(/("(?:[^"]|"")*")/).map(function(seg,i){if(i%2)return seg;
+  return seg.replace(/((?:'(?:[^']|'')+'|[A-Za-z_؀-ۿ][\w؀-ۿ.]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(])/g,function(m,sp,ac,cl,ar,rw,off,whole){
+   var pre=whole.charAt(off-1);if(pre&&/[\w.]/.test(pre)&&!sp)return m;
+   var c=colN(cl),r=+rw;if(!ac)c+=dc;if(!ar)r+=dr;if(c<0||r<1)return '#REF!';return (sp||'')+ac+colL(c)+ar+r})}).join('')}
+function fmtNum(v,f){if(typeof v!=='number')return v;
+ if(f==='d'){var d=toD(v);return ('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)+'/'+d.getUTCFullYear()}
+ if(f==='p')return (v*100).toFixed(1).replace(/\.0$/,'')+'%';
+ if(f==='t'||f==='g')return String(Math.abs(v-Math.round(v))<1e-9?Math.round(v):+v.toFixed(4));
+ var dec=f==='i'?0:(Math.abs(v-Math.round(v))<1e-9?0:2);var s=Math.abs(v).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',');return v<0?'-'+s:s}
+G.XLE={Book:Book,parse:parse,shift:shift,colL:colL,colN:colN,addr:addr,parseAddr:parseAddr,isE:isE,fmt:fmtNum,ser:ser,toD:toD,FN:FN};
+})(typeof window!=='undefined'?window:globalThis);
+
+/* ===== الإكسل المحاسبي — UI ===== */
+(function(){
+'use strict';
+var X=window.XLE,D=null,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined){var x=localStorage.getItem(k);return x?JSON.parse(x):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var LV={1:'مبتدئ',2:'متوسط',3:'متقدم'};
+var FX=[
+ {n:'SUM',s:'=SUM(من:إلى)',d:'يجمع الأرقام في نطاق.',ex:'=SUM(D3:D10) ← إجمالي فواتير الشهر'},
+ {n:'SUMIF',s:'=SUMIF(نطاق الشرط, الشرط, نطاق الجمع)',d:'يجمع بشرط واحد.',ex:'=SUMIF(C:C,"السعودية",D:D) ← إنفاق الموردين المحليين'},
+ {n:'SUMIFS',s:'=SUMIFS(نطاق الجمع, نطاق1, شرط1, نطاق2, شرط2)',d:'يجمع بأكثر من شرط. انتبه: نطاق الجمع أول.',ex:'=SUMIFS(E:E,C:C,"مشروع الملقا",D:D,"إيراد")'},
+ {n:'COUNTIF',s:'=COUNTIF(نطاق, شرط)',d:'يعد الخلايا اللي تحقق شرط. ممتاز لاكتشاف التكرار والمطابقة.',ex:'=COUNTIF(\'دفتر البنك\'!B:B,B2) ← هل المرجع موجود؟'},
+ {n:'COUNTIFS',s:'=COUNTIFS(نطاق1, شرط1, نطاق2, شرط2)',d:'يعد بأكثر من شرط.',ex:'=COUNTIFS(A:A,A2,C:C,C2) ← سندات نفس المستفيد في نفس اليوم'},
+ {n:'IF',s:'=IF(شرط, إذا صح, إذا غلط)',d:'يرجع نتيجة حسب الشرط.',ex:'=IF(E2>=$I$1,"ضمن العينة","")'},
+ {n:'IFERROR',s:'=IFERROR(معادلة, بديل الخطأ)',d:'يبدّل أي خطأ (#N/A، #DIV/0!) بقيمة تختارها.',ex:'=IFERROR(XLOOKUP(...),"محذوف")'},
+ {n:'XLOOKUP',s:'=XLOOKUP(وش تدور, وين تدور, وش ترجع, [إذا ما لقى])',d:'أقوى دالة بحث: يدور بأي عمود ويرجع من أي عمود. متوفرة في Excel 2021 و365.',ex:'=XLOOKUP(A2,\'مسير يناير\'!A:A,\'مسير يناير\'!H:H)'},
+ {n:'INDEX',s:'=INDEX(عمود النتيجة, MATCH(وش تدور, وين تدور, 0))',d:'INDEX مع MATCH: بديل XLOOKUP في كل نسخ Excel.',ex:'=INDEX(H:H,MATCH(A2,A:A,0))'},
+ {n:'VLOOKUP',s:'=VLOOKUP(وش تدور, الجدول, رقم العمود, FALSE)',d:'البحث القديم: يدور في أول عمود بس. لا تنسى FALSE للمطابقة التامة.',ex:'=VLOOKUP(A2,A:I,8,FALSE)'},
+ {n:'ROUND',s:'=ROUND(رقم, خانات)',d:'يقرّب لعدد خانات. استخدمه في الضريبة والإهلاك عشان ما تطلع فروقات هللات.',ex:'=ROUND(J2*15%,2)'},
+ {n:'MIN',s:'=MIN(أ, ب) / =MAX(أ, ب)',d:'الأصغر أو الأكبر. مفيدة للحدود القصوى والدنيا.',ex:'=MIN(F2*0.1%,10%) ← غرامة لا تتجاوز 10%'},
+ {n:'ABS',s:'=ABS(رقم)',d:'القيمة المطلقة. تفيد لما يهمك حجم الفرق بغض النظر عن إشارته.',ex:'=IF(ABS(E2)>10%,"يحتاج تفسير","")'},
+ {n:'TRIM',s:'=TRIM(نص)',d:'يشيل المسافات الزايدة. أول دواء للبيانات المنسوخة من الأنظمة.',ex:'=TRIM(B2)&"|"&TRIM(A2)'},
+ {n:'LEFT',s:'=LEFT(نص, عدد) · =MID(نص, من, عدد) · =FIND(وش, في)',d:'تقطيع النصوص: تفصل الرقم عن الوحدة أو تاخذ جزء من رقم الحساب.',ex:'=LEFT(C2,FIND(" ",C2)-1)'},
+ {n:'VALUE',s:'=VALUE(نص)',d:'يحوّل رقم مكتوب كنص إلى رقم ينجمع وينضرب.',ex:'=VALUE(LEFT(C2,3))'},
+ {n:'SUMPRODUCT',s:'=SUMPRODUCT(نطاق1, نطاق2)',d:'يضرب كل صف في مقابله ويجمع. ممتاز للمتوسط المرجّح.',ex:'=SUMPRODUCT(C2:C13,D2:D13)/SUM(C2:C13)'},
+ {n:'AND',s:'=AND(شرط1, شرط2) · =OR(...)',d:'تجمع أكثر من شرط داخل IF.',ex:'=IF(AND(D2>=4500,D2<5000),"قريب من الحد","")'},
+ {n:'DATE',s:'=DATE(سنة, شهر, يوم) · YEAR · MONTH',d:'التعامل مع التواريخ. والفرق بين تاريخين = عدد الأيام.',ex:'=MAX(0,E2-D2) ← أيام التأخير'}
+];
+var FXN={SUMIF:['SUMIF'],SUMIFS:['SUMIFS'],COUNTIF:['COUNTIF'],COUNTIFS:['COUNTIFS'],INDEX:['INDEX','MATCH'],MIN:['MIN','MAX'],LEFT:['LEFT','MID','FIND'],AND:['AND','OR'],DATE:['DATE','YEAR','MONTH']};
+function syn(s){return s.split(/\s+[·\/]\s+/).map(function(p){var m=/^=?([A-Z][A-Z.]*)\((.*)\)\s*$/.exec(p.trim());if(!m)return '<span class="xl-sg">'+esc(p)+'</span>';
+ return '<span class="xl-sg"><code dir="ltr">='+m[1]+'( … )</code>'+(m[2]?'<small>'+esc(m[2].replace(/,/g,'،'))+'</small>':'')+'</span>'}).join('')}
+function usesFn(t,n){var names=FXN[n]||[n];return t.sheets.some(function(s){return Object.keys(s.sol).some(function(k){var f=s.sol[k];return names.some(function(x){return new RegExp('(^|[^A-Z])'+x+'\\(').test(f)})})})}
+/* ---------- state ---------- */
+var done=ls('xl_done')||{},started=ls('xl_started')||{};
+function setDone(id){done[id]=Date.now();ls('xl_done',done)}
+/* ---------- load ---------- */
+var loading=null;
+function load(cb){if(D)return cb();if(loading){loading.push(cb);return}loading=[cb];
+ var s=document.createElement('script');s.src='xl/data.js?v=1';s.onload=function(){D=window.XLD;var q=loading;loading=null;q.forEach(function(f){f()})};
+ s.onerror=function(){var el=$('#xlList');if(el)el.innerHTML='<p class="xl-err">ما قدرنا نحمّل المهام. حدّث الصفحة وجرّب مرة ثانية.</p>';loading=null};document.head.appendChild(s)}
+function T(id){return D.tasks.filter(function(t){return t.id===id})[0]}
+/* ---------- section page ---------- */
+var F={f:ls('xl_field')||'',l:'',t:'',q:''};
+function isFx(t){return t.type==='fx'}
+function render(){var root=$('#xlApp');if(!root)return;
+ var TK=D.tasks.filter(function(t){return !isFx(t)}),FXT=D.tasks.filter(isFx);
+ var k=TK.filter(function(t){return done[t.id]}).length,kf=FXT.filter(function(t){return done[t.id]}).length;
+ $('#xlDone').textContent=k;$('#xlTot').textContent=TK.length;$('#xlFxDone').textContent=kf;$('#xlFxTot').textContent=FXT.length;$('#xlBar').style.width=((k+kf)/(TK.length+FXT.length)*100)+'%';
+ $('#xlFields').innerHTML=Object.keys(D.fields).filter(function(f){return f!=='fx'}).map(function(f){var fl=D.fields[f],ts=TK.filter(function(t){return t.field===f}),dn=ts.filter(function(t){return done[t.id]}).length;
+  return '<button class="xl-ftile'+(F.f===f?' on':'')+'" data-xf="'+f+'"><span>'+fl[0]+'</span><b>'+esc(fl[1])+'</b><small>'+ts.length+' مهام'+(dn?' · أنجزت '+dn:'')+'</small>'+(dn===ts.length&&ts.length?'<i>✓</i>':'')+'</button>'}).join('');
+ var box=$('#xlFieldBox');box.hidden=!F.f;
+ if(F.f){$('#xlFieldName').textContent=D.fields[F.f][0]+' '+D.fields[F.f][1];
+  var all=TK.filter(function(t){return t.field===F.f});$('#xlFieldCount').textContent=all.length+' مهام · أنجزت '+all.filter(function(t){return done[t.id]}).length;
+  var list=all.filter(function(t){if(F.l&&String(t.lvl)!==F.l)return false;if(F.t&&t.type!==F.t)return false;return true});
+  $('#xlList').innerHTML=list.length?list.map(card).join(''):'<p class="xl-empty">ما فيه مهام بهالفلتر في هالمجال.</p>'}
+ $('#xlFx').innerHTML=FX.map(function(x){var dr=FXT.filter(function(t){return t.fx===x.n})[0],ts=TK.filter(function(t){return usesFn(t,x.n)});
+  return '<article class="xl-fxc'+(dr&&done[dr.id]?' is-done':'')+'"><h4 dir="ltr">'+esc(x.n==='INDEX'?'INDEX + MATCH':x.n==='MIN'?'MIN / MAX':x.n==='LEFT'?'LEFT · MID · FIND':x.n==='AND'?'AND / OR':x.n==='DATE'?'DATE · YEAR · MONTH':x.n)+'</h4><p>'+esc(x.d)+'</p><div class="xl-syn">'+syn(x.s)+'</div>'+(function(){var q=x.ex.split(' ← ');return '<div class="xl-ex"><span>مثال:</span><code dir="ltr" class="xl-exf">'+esc(q[0])+'</code>'+(q[1]?'<small>'+esc(q[1])+'</small>':'')+'</div>'})()+
+  (dr?'<button class="b a xl-try" data-xopen="'+dr.id+'">'+(done[dr.id]?'✓ حلّيت التمرين، أعد المحاولة':'🧮 تمرّن عليها: '+esc(dr.title))+' ←</button>':'')+
+  (ts.length?'<div class="xl-fxt">وتطبّقها في: '+ts.slice(0,3).map(function(t){return '<button data-xopen="'+t.id+'">'+esc(t.title)+'</button>'}).join('')+'</div>':'')+'</article>'}).join('')}
+function card(t){var f=D.fields[t.field],st=done[t.id]?'<span class="xl-st ok">✓ أنجزتها</span>':started[t.id]?'<span class="xl-st go">بدأتها</span>':'';
+ return '<article class="xl-card'+(done[t.id]?' is-done':'')+'" data-xopen="'+t.id+'" tabindex="0" role="button">'+
+  '<div class="xl-ct"><span class="xl-ty '+t.type+'">'+(t.type==='boss'?'✉️ من المدير':'📋 شغلك اليومي')+'</span>'+st+'</div>'+
+  '<h3>'+esc(t.title)+'</h3><p class="xl-from">'+(t.type==='boss'?'من: ':'')+esc(t.frm.n)+' · '+esc(t.frm.r)+'</p>'+
+  '<div class="xl-meta"><span>'+f[0]+' '+esc(f[1])+'</span><span class="xl-lv l'+t.lvl+'">'+LV[t.lvl]+'</span><span>⏱ '+t.mins+' د</span></div>'+
+  '<div class="xl-sk">'+t.skills.slice(0,3).map(function(s){return '<i>'+esc(s)+'</i>'}).join('')+'</div></article>'}
+function pick(type){var c=D.tasks.filter(function(t){return t.type===type&&t.field===F.f&&!done[t.id]}).sort(function(a,b){return a.lvl-b.lvl});
+ if(!c.length){toast(type==='boss'?'خلّصت كل رسائل المدير في هالمجال. جرّب مجال ثاني!':'خلّصت كل مهامك اليومية في هالمجال. جرّب مجال ثاني!');return}
+ var s=c.filter(function(t){return started[t.id]});open((s[0]||c[0]).id)}
+function toast(m){var t=$('#xlToast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
+/* ---------- task dialog ---------- */
+var cur=null,grid=null,solGrid=null,hintN=0;
+function initials(n){return n.replace(/^(م\.|أ\.)\s*/,'').split(' ').map(function(w){return w.charAt(0)}).slice(0,2).join('')}
+function open(id){load(function(){var t=T(id);if(!t)return;cur=t;hintN=0;var dlg=$('#xl-dlg');var f=D.fields[t.field];var fxi=isFx(t)?FX.filter(function(x){return x.n===t.fx})[0]:null;
+ started[t.id]=started[t.id]||Date.now();ls('xl_started',started);
+ dlg.innerHTML='<div class="xl-dh"><button class="xl-x" data-xclose aria-label="إغلاق">✕</button><span>'+(fxi?'🧮 مكتبة المعادلات · ⏱ '+t.mins+' دقائق':f[0]+' '+esc(f[1])+' · <b class="xl-lv l'+t.lvl+'">'+LV[t.lvl]+'</b> · ⏱ '+t.mins+' دقيقة')+'</span></div>'+
+ '<div class="xl-db">'+(fxi?'<div class="xl-mail fx"><span class="xl-tag">🧮 تمرين معادلة</span><h2>'+esc(t.title)+'</h2><p>'+esc(fxi.d)+'</p><div class="xl-syn">'+syn(fxi.s)+'</div><p class="xl-task"><b>المطلوب:</b> '+esc(t.msg)+'</p></div>':
+ '<div class="xl-mail '+t.type+'"><div class="xl-mh"><div class="xl-av">'+esc(initials(t.frm.n))+'</div><div><b>'+esc(t.frm.n)+'</b><small>'+esc(t.frm.r)+' · '+esc(D.co.short)+'</small></div><span class="xl-tag">'+(t.type==='boss'?'✉️ رسالة من المدير':'📋 من مهامك اليومية')+'</span></div>'+
+ '<h2>'+esc(t.subject)+'</h2><p>'+esc(t.msg)+'</p></div>')+(fxi?'':
+ '<div class="xl-req"><h3>المطلوب منك</h3><ul>'+t.req.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>'+
+ '<div class="xl-sk">'+t.skills.map(function(s){return '<i>'+esc(s)+'</i>'}).join('')+'</div>'+(t.note?'<p class="xl-note2">ℹ️ '+esc(t.note)+'</p>':'')+'</div>')+
+ '<h3 class="xl-h3">كيف تبي تشتغل؟</h3><div class="xl-modes"><button class="xl-mode" data-xmode="web"><b>🧮 في إكسل الموقع</b><span>جدول جاهز بالبيانات تكتب فيه معادلاتك مباشرة، ويتحفظ شغلك تلقائياً.</span></button>'+
+ '<button class="xl-mode" data-xmode="file"><b>⬇️ على جهازك</b><span>حمّل ملف الشركة، اشتغل عليه في Excel أو Google Sheets، وارفعه نصحّحه لك.</span></button></div>'+
+ '<div id="xlWork"></div>'+
+ '<div class="xl-sub" id="xlSub"><h3>'+(fxi?'✅ تحقق من إجابتك':'📤 سلّم للمدير')+'</h3><p class="xl-mut">اكتب الأرقام اللي طلعت لك، أو اضغط «جيب من ورقتي» إذا اشتغلت في الموقع.</p><div class="xl-ans">'+
+ t.ans.map(function(a,i){var inp=a.k==='opt'?'<select data-xa="'+i+'"><option value="">اختر…</option>'+a.opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>':'<input data-xa="'+i+'" inputmode="decimal" dir="ltr" placeholder="'+(a.k==='p'?'مثال: 45.2%':a.k==='i'?'رقم':'0.00')+'">';
+  return '<label><span>'+esc(a.lab)+'</span>'+inp+'<em class="xl-mk" data-xm="'+i+'"></em></label>'}).join('')+'</div>'+
+ '<div class="xl-btns"><button class="b" data-xfill>↙ جيب من ورقتي</button><button class="b a" data-xcheck>سلّم ←</button><button class="b" data-xhint>💡 تلميح</button></div><div id="xlHints"></div><div id="xlReply"></div></div>'+
+ '<div class="xl-solw"><button class="b" data-xsol>👁 اعرض الحل والشرح</button><div id="xlSol"></div></div>'+
+ '</div>';
+ if(dlg.showModal&&!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ var w=ls('xl_mode_'+t.id);if(w)mode(w);
+ try{history.replaceState(null,'','#excel-'+t.id)}catch(e){}})}
+function close(){var d=$('#xl-dlg');if(d.open)d.close();cur=null;grid=null;solGrid=null;try{history.replaceState(null,'','#excel')}catch(e){}render()}
+function mode(m){var t=cur;ls('xl_mode_'+t.id,m);$$('.xl-mode').forEach(function(b){b.classList.toggle('on',b.dataset.xmode===m)});var w=$('#xlWork');
+ if(m==='web'){w.innerHTML='<div class="xl-gw" id="xlGrid"></div>';var saved=ls('xl_w_'+t.id);
+  grid=new Grid($('#xlGrid'),t,saved,function(state){ls('xl_w_'+t.id,state)});}
+ else{grid=null;w.innerHTML='<div class="xl-file"><a class="b a" href="xl/files/'+t.id+'.xlsx" download="'+esc(t.subject)+'.xlsx">⬇️ حمّل ملف الشركة (xlsx)</a>'+
+  '<p>الملف فيه ورقة «اقرأني» برسالة المدير، والأوراق بنفس الترتيب اللي في الموقع. اشتغل في نفس الخلايا المطلوبة عشان نقدر نصحّح ملفك.</p>'+
+  '<label class="xl-up"><input type="file" accept=".xlsx" id="xlUp"><span>📤 ارفع ملفك بعد ما تخلص</span></label><p class="xl-mut">ملفك يتقرا داخل جهازك بس، وما يترفع لأي مكان.</p><div id="xlUpRes"></div></div>'}}
+function parseNum(s,k){if(s==null)return null;s=String(s).trim().replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[,،\s]/g,'').replace('٫','.');if(s==='')return null;
+ var pc=/%$/.test(s);s=s.replace('%','');var v=+s;if(isNaN(v))return null;if(pc)v/=100;else if(k==='p'&&v>1.5)v/=100;return v}
+function fmtAns(a,v){if(v==null||v==='')return '';if(a.k==='opt')return v;if(typeof v!=='number')return String(v);if(a.k==='p')return (v*100).toFixed(2).replace(/\.?0+$/,'')+'%';if(a.k==='i')return String(Math.round(v));return X.fmt(v,'n')}
+function fillFrom(get){cur.ans.forEach(function(a,i){var p=a.ref.split('!'),v=get(p[0],p[1]);var el=$('[data-xa="'+i+'"]');if(v==null||X.isE(v))return;el.value=fmtAns(a,v)})}
+function check(){var t=cur,ok=0,msgs=[],empt=[];
+ t.ans.forEach(function(a,i){var el=$('[data-xa="'+i+'"]'),mk=$('[data-xm="'+i+'"]'),good=false;
+  if(a.k==='opt')good=el.value.trim()===String(a.exp);else{var v=parseNum(el.value,a.k);if(v!=null){var tol=a.k==='p'?0.0006:a.k==='i'?0:Math.max(0.011,Math.abs(a.exp)*1e-6);good=Math.abs(v-a.exp)<=tol+1e-9}}
+  var emp=el.value.trim()==='';mk.textContent=emp?'':good?'✓':'✗';mk.className='xl-mk '+(emp?'':good?'ok':'no');if(good)ok++;else if(emp)empt.push(a.lab);else msgs.push(a.miss)});
+ var r=$('#xlReply'),all=ok===t.ans.length,first=!done[t.id];
+ if(all){setDone(t.id);var nx=nextOf(t);
+  r.innerHTML=(isFx(t)?'<div class="xl-rep ok"><div class="xl-av">✓</div><div><b>إجابة صحيحة</b><p>ممتاز! الحين طبّق '+esc(t.fx)+' في مهمة من مهام الشركة.</p></div></div>':'<div class="xl-rep ok"><div class="xl-av">'+esc(initials(t.frm.n))+'</div><div><b>'+esc(t.frm.n)+'</b><p>'+praise(t)+'</p></div></div>')+
+  (t.cv?'<div class="xl-cv"><b>📝 سطر جاهز لسيرتك الذاتية</b><p>'+esc(t.cv)+'</p><button class="b" data-xcv>نسخ</button></div>':'')+share(t)+
+  (nx?'<button class="b a xl-next" data-xopen="'+nx.id+'">المهمة الجاية: '+esc(nx.title)+' ←</button>':'');
+  if(first)toast('أنجزت المهمة ✓')}
+ else if(empt.length===t.ans.length){r.innerHTML='<p class="xl-mut">عبّ الأرقام أول، أو اضغط «جيب من ورقتي».</p>'}
+ else{r.innerHTML='<div class="xl-rep no"><div class="xl-av">'+(isFx(t)?'!':esc(initials(t.frm.n)))+'</div><div><b>'+(isFx(t)?'قرّبت':esc(t.frm.n))+'</b><p>'+(ok?'فيه أرقام صح، بس ':'')+(msgs.length?'راجع شغلك قبل ما أعتمده:':'باقي أرقام ما سلّمتها:')+'</p><ul>'+msgs.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+empt.map(function(m){return '<li>ما عبّيت: '+esc(m)+'</li>'}).join('')+'</ul></div></div>'}
+ r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function share(t){var u='https://ammaracc.com/#excel',txt=(isFx(t)?'تمرّنت على معادلة '+t.fx:'خلّصت مهمة «'+t.title+'»')+' في قسم الإكسل المحاسبي على منصة عمار بن ياسر 👌\nمنصة مجانية لطلاب وخريجي المحاسبة: مهام إكسل عملية في شركة افتراضية، تشتغل عليها وتسلّمها لمديرك.\nجرّبها: '+u;
+ return '<div class="xl-share"><b>💛 المنصة مجانية وتحتاج دعمك</b><p>شارك منشور عنها عشان توصل لزملائك اللي يحتاجونها. منشورك يفرق معنا.</p><div class="xl-shb">'+
+ '<a class="b a" target="_blank" rel="noopener" href="https://x.com/intent/post?text='+encodeURIComponent(txt+'\n@Acc_A12')+'">نشر في X</a>'+
+ '<a class="b" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">واتساب</a>'+
+ '<a class="b" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(u)+'">لينكدإن</a>'+
+ '<button class="b" data-xcp="'+esc(txt)+'">نسخ المنشور</button></div></div>'}
+function praise(t){var p=['ممتاز، الأرقام مضبوطة. هذا بالضبط اللي أبيه.','شغل نظيف، اعتمدته. شكراً.','تمام، طابق. خلّ نفس الملف قالب للشهر الجاي.','كذا الشغل! أرقام دقيقة وبالمعادلات.'];return p[t.id.length%p.length]}
+function nextOf(t){var c=D.tasks.filter(function(x){return !done[x.id]&&x.id!==t.id&&isFx(x)===isFx(t)});if(isFx(t)){var ap=D.tasks.filter(function(x){return !isFx(x)&&!done[x.id]&&usesFn(x,t.fx)})[0];return ap||c[0]}return c.filter(function(x){return x.field===t.field})[0]||c.filter(function(x){return x.type===t.type})[0]||c[0]}
+function hint(){var t=cur;if(hintN>=t.hints.length)return;hintN++;$('#xlHints').innerHTML=t.hints.slice(0,hintN).map(function(h,i){return '<p class="xl-hint">💡 '+(i+1)+'/'+t.hints.length+': '+esc(h)+'</p>'}).join('');
+ $('[data-xhint]').textContent=hintN>=t.hints.length?'💡 خلصت التلميحات':'💡 تلميح ثاني'}
+function showSol(){var t=cur,el=$('#xlSol');if(el.innerHTML){el.innerHTML='';return}
+ if(!done[t.id]&&!window.confirm('متأكد؟ جرّب تحل أول، أو خذ تلميح. الحل يفيدك أكثر بعد المحاولة.'))return;
+ el.innerHTML='<h3>طريقة الحل خطوة بخطوة</h3><ol class="xl-steps">'+t.steps.map(function(s){return '<li><span class="xl-cell">'+esc(s.c)+'</span><code dir="ltr">'+esc(s.f)+'</code><button class="xl-cp" data-xcp="'+esc(s.f)+'" title="نسخ">⧉</button>'+(s.fill?'<em>↓ اسحبها لين '+esc(s.fill)+'</em>':'')+(s.w?'<p>'+esc(s.w)+'</p>':'')+'</li>'}).join('')+'</ol>'+
+ (t.alt?'<p class="xl-alt">🖥️ '+esc(t.alt)+'</p>':'')+
+ '<h3>أخطاء شائعة</h3><ul class="xl-mis">'+t.mistakes.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul>'+
+ '<h3>ملف الحل</h3><div class="xl-gw" id="xlSolGrid"></div><a class="b" href="xl/files/'+t.id+'-sol.xlsx" download="'+esc(t.subject)+' - الحل.xlsx">⬇️ حمّل ملف الحل (فيه المعادلات وورقة شرح، ويصلح قالب لشغلك)</a>';
+ solGrid=new Grid($('#xlSolGrid'),t,null,null,true)}
+/* ---------- upload (minimal xlsx reader) ---------- */
+function u16(b,o){return b[o]|b[o+1]<<8}function u32(b,o){return (b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0}
+function unzip(buf){var b=new Uint8Array(buf),e=-1;for(var i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(u32(b,i)===0x06054b50){e=i;break}if(e<0)throw 'zip';
+ var n=u16(b,e+10),o=u32(b,e+16),files={},td=new TextDecoder();
+ for(var k=0;k<n;k++){var m=u16(b,o+10),cs=u32(b,o+20),nl=u16(b,o+28),xl=u16(b,o+30),cl=u16(b,o+32),lo=u32(b,o+42),name=td.decode(b.subarray(o+46,o+46+nl));
+  var ln=u16(b,lo+26),lx=u16(b,lo+28),st=lo+30+ln+lx;files[name]={m:m,d:b.subarray(st,st+cs)};o+=46+nl+xl+cl}return files}
+function inflate(f){if(f.m===0)return Promise.resolve(new TextDecoder().decode(f.d));var ds=new DecompressionStream('deflate-raw');return new Response(new Blob([f.d]).stream().pipeThrough(ds)).text()}
+function readXlsx(buf){var z=unzip(buf);function get(n){return z[n]?inflate(z[n]):Promise.resolve('')}
+ return Promise.all([get('xl/workbook.xml'),get('xl/_rels/workbook.xml.rels'),get('xl/sharedStrings.xml')]).then(function(r){var P=new DOMParser();
+  var wb=P.parseFromString(r[0],'application/xml'),rl=P.parseFromString(r[1],'application/xml'),ss=[];
+  if(r[2]){var sd=P.parseFromString(r[2],'application/xml');[].forEach.call(sd.getElementsByTagName('si'),function(si){ss.push([].map.call(si.getElementsByTagName('t'),function(t){return t.textContent}).join(''))})}
+  var rels={};[].forEach.call(rl.getElementsByTagName('Relationship'),function(x){rels[x.getAttribute('Id')]=x.getAttribute('Target')});
+  var sheets=[].map.call(wb.getElementsByTagName('sheet'),function(s){var id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');var tg=rels[id]||'';tg=tg.replace(/^\/?xl\//,'');return {name:s.getAttribute('name'),path:'xl/'+tg}});
+  return Promise.all(sheets.map(function(s){return get(s.path)})).then(function(xs){var out={};sheets.forEach(function(s,i){var d=P.parseFromString(xs[i],'application/xml'),c={};
+   [].forEach.call(d.getElementsByTagName('c'),function(el){var t=el.getAttribute('t'),v=el.getElementsByTagName('v')[0],val=null;
+    if(t==='inlineStr'){var is=el.getElementsByTagName('t')[0];val=is?is.textContent:''}else if(v){val=v.textContent;if(t==='s')val=ss[+val];else if(t==='str'||t==='e')val=t==='e'?{e:val}:val;else if(t==='b')val=val==='1';else val=+val}
+    if(val!=null)c[el.getAttribute('r')]=val});out[s.name]=c});return out})})}
+function upload(file){var res=$('#xlUpRes');res.innerHTML='<p class="xl-mut">نقرأ ملفك…</p>';
+ file.arrayBuffer().then(readXlsx).then(function(W){var miss=[];fillFrom(function(sh,ad){if(!W[sh]){miss.push(sh);return null}var v=W[sh][ad];return v===undefined?null:v});
+  res.innerHTML=miss.length?'<p class="xl-err">ما لقينا ورقة «'+esc(miss[0])+'» في ملفك. اشتغل على ملف الشركة نفسه بدون ما تغيّر أسماء الأوراق.</p>':'<p class="xl-okm">قرينا ملفك وعبّينا خانات التسليم. اضغط «سلّم».</p>';
+  if(!miss.length)check()}).catch(function(){res.innerHTML='<p class="xl-err">ما قدرنا نقرأ الملف. تأكد إنه xlsx ومحفوظ من Excel أو Google Sheets.</p>'})}
+/* ---------- Grid (mini Excel) ---------- */
+function Grid(el,t,saved,onSave,solved){var me=this;this.el=el;this.t=t;this.onSave=onSave;this.ro=!!solved;this.solved=!!solved;
+ this.sheets=t.sheets.map(function(s){var c=Object.assign({},s.cells,solved?s.sol:{});if(saved&&saved[s.name])c=saved[s.name];return {name:s.name,cells:c,fmt:s.fmt||{},w:s.w||{},sol:s.sol}});
+ this.ov={};Object.keys(t.fmt_override||{}).forEach(function(k){me.ov[k]=t.fmt_override[k]});
+ this.si=this.firstWork();this.sel={r:1,c:0,r2:1,c2:0};this.undo=[];this.clip=null;this.build();this.draw()}
+Grid.prototype.firstWork=function(){for(var i=this.sheets.length-1;i>=0;i--)if(Object.keys(this.sheets[i].sol).length)return i;return 0};
+Grid.prototype.S=function(){return this.sheets[this.si]};
+Grid.prototype.book=function(){var b=new X.Book(this.sheets.map(function(s){return {name:s.name,cells:s.cells}}));b.reset();return b};
+Grid.prototype.build=function(){var me=this;
+ this.el.innerHTML='<div class="xg-bar"><div class="xg-tabs">'+this.sheets.map(function(s,i){return '<button data-gs="'+i+'">'+esc(s.name)+(Object.keys(s.sol).length&&!me.solved?' ✎':'')+'</button>'}).join('')+'</div>'+
+ (this.ro?'':'<div class="xg-tools"><button data-gt="fill" title="انسخ معادلة الخلية لتحت لين آخر صف">⤓ اسحب لتحت</button><button data-gt="undo" title="تراجع (Ctrl+Z)">↶</button><button data-gt="reset" title="رجّع الورقة لأصلها">⟲ من جديد</button><button data-gt="big" title="تكبير">⛶</button></div>')+'</div>'+
+ '<div class="xg-fx"><span class="xg-nm" dir="ltr"></span><span class="xg-fi">fx</span><input class="xg-in" dir="auto" '+(this.ro?'readonly':'')+' spellcheck="false" autocomplete="off" placeholder="'+(this.ro?'':'اختر خلية واكتب، والمعادلة تبدأ بـ =')+'"></div>'+
+ '<div class="xg-sc" tabindex="0"><table class="xg"></table></div><div class="xg-st"></div>'+(this.ro?'':'<p class="xg-tip">اكتب = وابدأ المعادلة، وتقدر تضغط على خلية أو تسحب على نطاق عشان ينضاف للمعادلة. Enter للحفظ، والأسهم للتنقل، وCtrl+C / Ctrl+V للنسخ.</p>');
+ this.inp=$('.xg-in',this.el);this.sc=$('.xg-sc',this.el);this.tb=$('table',this.el);
+ this.el.addEventListener('click',function(e){var b=e.target.closest('[data-gs]');if(b){var rm=me.isRefMode()||me.keepRef;me.keepRef=false;if(rm){me.si=+b.dataset.gs;me.draw();me.inp.focus();return}me.commit();me.si=+b.dataset.gs;me.sel={r:1,c:0,r2:1,c2:0};me.draw();return}
+  var g=e.target.closest('[data-gt]');if(g){var a=g.dataset.gt;if(a==='fill')me.fillDown();else if(a==='undo')me.doUndo();else if(a==='reset'){if(confirm('ترجع الورقة «'+me.S().name+'» لأصلها وتمسح شغلك فيها؟')){me.push();me.S().cells=Object.assign({},me.t.sheets[me.si].cells);me.save();me.draw()}}else if(a==='big'){me.el.classList.toggle('xg-big');}}});
+ this.el.addEventListener('mousedown',function(e){if(e.target.closest('[data-gs]')&&me.isRefMode()){e.preventDefault();me.keepRef=true}});
+ this.tb.addEventListener('mousedown',function(e){var td=e.target.closest('td[data-a]');if(!td)return;var p=X.parseAddr(td.dataset.a);
+  if(me.isRefMode()){e.preventDefault();me.refStart(p,e.shiftKey);me.dragRef=true;return}
+  if(document.activeElement===me.inp)me.commit();
+  if(e.shiftKey){me.sel.r2=p.r;me.sel.c2=p.c}else me.sel={r:p.r,c:p.c,r2:p.r,c2:p.c};me.drag=true;me.paintSel();me.sc.focus({preventScroll:true})});
+ this.tb.addEventListener('mouseover',function(e){if(!me.drag&&!me.dragRef)return;var td=e.target.closest('td[data-a]');if(!td)return;var p=X.parseAddr(td.dataset.a);
+  if(me.dragRef){me.refExtend(p);return}me.sel.r2=p.r;me.sel.c2=p.c;me.paintSel()});
+ document.addEventListener('mouseup',function(){me.drag=false;me.dragRef=false});
+ this.tb.addEventListener('dblclick',function(e){if(me.ro)return;var td=e.target.closest('td[data-a]');if(td){me.inp.focus();var v=me.inp.value;me.inp.setSelectionRange(v.length,v.length)}});
+ this.inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();me.commit();me.move(1,0);me.sc.focus({preventScroll:true})}else if(e.key==='Escape'){me.paintSel();me.sc.focus()}else if(e.key==='Tab'){e.preventDefault();me.commit();me.move(0,1);me.sc.focus()}});
+ this.inp.addEventListener('input',function(){me.refAnchor=null});
+ this.sc.addEventListener('keydown',function(e){if(e.target!==me.sc)return;var k=e.key;
+  if(k==='ArrowDown'){e.preventDefault();me.move(1,0,e.shiftKey)}else if(k==='ArrowUp'){e.preventDefault();me.move(-1,0,e.shiftKey)}
+  else if(k==='ArrowLeft'){e.preventDefault();me.move(0,1,e.shiftKey)}else if(k==='ArrowRight'){e.preventDefault();me.move(0,-1,e.shiftKey)}
+  else if(k==='Enter'){e.preventDefault();me.move(1,0)}else if(k==='Tab'){e.preventDefault();me.move(0,1)}
+  else if(me.ro)return;
+  else if(k==='Delete'||k==='Backspace'){e.preventDefault();me.clear()}else if(k==='F2'){e.preventDefault();me.inp.focus()}
+  else if((e.ctrlKey||e.metaKey)&&(k==='c'||k==='C')){me.copy()}
+  else if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){e.preventDefault();me.doUndo()}
+  else if((e.ctrlKey||e.metaKey)&&(k==='d'||k==='D')){e.preventDefault();me.fillDown()}
+  else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();me.inp.value=k;me.inp.focus();me.inp.setSelectionRange(1,1)}});
+ this.sc.addEventListener('paste',function(e){if(me.ro)return;e.preventDefault();var txt=(e.clipboardData||window.clipboardData).getData('text');me.paste(txt)});
+ this.sc.addEventListener('copy',function(e){var t=me.copy();if(t!=null){e.clipboardData.setData('text/plain',t);e.preventDefault()}})};
+Grid.prototype.isRefMode=function(){if(this.ro||document.activeElement!==this.inp)return false;var v=this.inp.value;if(v.charAt(0)!=='=')return false;
+ if(this.refAnchor)return true;var pos=this.inp.selectionStart,ch=v.slice(0,pos).replace(/\s+$/,'').slice(-1);return /[=(,;+\-*\/&<>:^،]/.test(ch)};
+Grid.prototype.refText=function(p,q){var a=X.addr(p.r,p.c);if(q&&(q.r!==p.r||q.c!==p.c)){var r1=Math.min(p.r,q.r),r2=Math.max(p.r,q.r),c1=Math.min(p.c,q.c),c2=Math.max(p.c,q.c);a=X.addr(r1,c1)+':'+X.addr(r2,c2)}
+ if(this.si!==this.editSi){var n=this.S().name;a=(/^[\w؀-ۿ]+$/.test(n)?n:"'"+n.replace(/'/g,"''")+"'")+'!'+a}return a};
+Grid.prototype.refStart=function(p){var v=this.inp.value,pos=this.inp.selectionStart;if(this.refAnchor&&this.refEnd===pos){v=v.slice(0,this.refAnchor.s)+v.slice(this.refEnd);pos=this.refAnchor.s}
+ var t=this.refText(p);this.inp.value=v.slice(0,pos)+t+v.slice(pos);this.refAnchor={s:pos,p:p};this.refEnd=pos+t.length;this.inp.setSelectionRange(this.refEnd,this.refEnd);this.hiRef(p,p)};
+Grid.prototype.refExtend=function(q){var A=this.refAnchor;if(!A)return;var v=this.inp.value,t=this.refText(A.p,q);this.inp.value=v.slice(0,A.s)+t+v.slice(this.refEnd);this.refEnd=A.s+t.length;this.inp.setSelectionRange(this.refEnd,this.refEnd);this.hiRef(A.p,q)};
+Grid.prototype.hiRef=function(p,q){$$('.xg td.ref',this.tb).forEach(function(x){x.classList.remove('ref')});var r1=Math.min(p.r,q.r),r2=Math.max(p.r,q.r),c1=Math.min(p.c,q.c),c2=Math.max(p.c,q.c);
+ for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){var td=$('td[data-a="'+X.addr(r,c)+'"]',this.tb);if(td)td.classList.add('ref')}};
+Grid.prototype.dims=function(){var S=this.S(),R=0,C=0;Object.keys(S.cells).concat(Object.keys(S.sol)).forEach(function(a){var p=X.parseAddr(a);if(p){R=Math.max(R,p.r+1);C=Math.max(C,p.c+1)}});return {r:Math.max(R+6,14),c:Math.max(C+2,8)}};
+Grid.prototype.fmtOf=function(a,p){var S=this.S(),k=S.name+'!'+a;if(this.ov[k])return this.ov[k];if(p.r===0)return null;return S.fmt[X.colL(p.c)]||null};
+Grid.prototype.draw=function(){var me=this,S=this.S(),d=this.dims(),b=this.book();this.lastBook=b;
+ $$('[data-gs]',this.el).forEach(function(x,i){x.classList.toggle('on',i===me.si)});
+ var ml={};Object.keys(S.cells).forEach(function(k){var v=S.cells[k];if(typeof v==='string'&&v.charAt(0)!=='='){var p=X.parseAddr(k);if(p&&p.r>0)ml[p.c]=Math.max(ml[p.c]||0,v.length)}});
+ var h='<thead><tr><th class="xg-c0"></th>';for(var c=0;c<d.c;c++){var w=Math.max(S.w[X.colL(c)]||12,Math.min(30,(ml[c]||0)*0.95))*7.2+18;h+='<th style="min-width:'+w+'px;width:'+w+'px">'+X.colL(c)+'</th>'}h+='</tr></thead><tbody>';
+ for(var r=0;r<d.r;r++){h+='<tr><th class="xg-c0">'+(r+1)+'</th>';for(var c2=0;c2<d.c;c2++){var a=X.addr(r,c2),raw=S.cells[a],v=raw,cls=[];
+   if(typeof raw==='string'&&raw.charAt(0)==='='){v=b.get(S.name,r,c2);cls.push('f')}
+   var tx='';if(v!=null&&v!==''){if(X.isE(v)){tx=v.e;cls.push('er')}else if(typeof v==='number'){var f=me.fmtOf(a,{r:r,c:c2});tx=X.fmt(v,f||'g');cls.push('n')}else if(typeof v==='boolean'){tx=v?'TRUE':'FALSE';cls.push('n')}else tx=String(v)}
+   if(r===0&&raw!=null&&raw!=='')cls.push('hd');if(me.solved&&S.sol[a])cls.push('sl');else if(!me.solved&&S.sol[a])cls.push('todo');
+   h+='<td data-a="'+a+'" class="'+cls.join(' ')+'">'+esc(tx)+'</td>'}h+='</tr>'}
+ this.tb.innerHTML=h+'</tbody>';this.paintSel()};
+Grid.prototype.paintSel=function(){var me=this,s=this.sel;$$('.xg td.sel,.xg td.cur,.xg td.ref',this.tb).forEach(function(x){x.classList.remove('sel','cur','ref')});
+ var r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2),sum=0,cnt=0,num=0,b=this.lastBook;
+ for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){var td=$('td[data-a="'+X.addr(r,c)+'"]',this.tb);if(td)td.classList.add('sel');var v=b.get(this.S().name,r,c);if(v!=null&&v!==''){cnt++;if(typeof v==='number'){sum+=v;num++}}}
+ var cu=$('td[data-a="'+X.addr(s.r,s.c)+'"]',this.tb);if(cu){cu.classList.add('cur');var R=cu.getBoundingClientRect(),C=this.sc.getBoundingClientRect();if(R.bottom>C.bottom||R.top<C.top+26||R.left<C.left+40||R.right>C.right)cu.scrollIntoView({block:'nearest',inline:'nearest'})}
+ var a=X.addr(s.r,s.c),raw=this.S().cells[a];$('.xg-nm',this.el).textContent=(r1!==r2||c1!==c2)?X.addr(r1,c1)+':'+X.addr(r2,c2):a;
+ if(document.activeElement!==this.inp){this.inp.value=raw==null?'':(typeof raw==='number'&&this.fmtOf(a,s)==='d'?X.fmt(raw,'d'):String(raw));this.editSi=this.si;this.editA=a;this.refAnchor=null}
+ $('.xg-st',this.el).innerHTML=num>1?'المجموع: <b>'+X.fmt(sum,'auto')+'</b> · العدد: '+cnt+' · المتوسط: '+X.fmt(sum/num,'auto'):cnt>1?'العدد: '+cnt:'&nbsp;'};
+Grid.prototype.push=function(){this.undo.push(JSON.stringify(this.sheets.map(function(s){return s.cells})));if(this.undo.length>60)this.undo.shift()};
+Grid.prototype.doUndo=function(){var u=this.undo.pop();if(!u)return;var c=JSON.parse(u),me=this;c.forEach(function(x,i){me.sheets[i].cells=x});this.save();this.draw()};
+Grid.prototype.save=function(){if(!this.onSave)return;var o={};this.sheets.forEach(function(s){o[s.name]=s.cells});this.onSave(o)};
+Grid.prototype.setRaw=function(si,a,txt){var S=this.sheets[si];txt=txt==null?'':String(txt);var v;if(txt.trim()==='')v=undefined;else if(txt.charAt(0)==='=')v=txt.replace(/[،؛]/g,function(c){return c==='؛'?';':','});
+ else{var dm=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(txt.trim());var nn=txt.trim().replace(/,/g,'');if(dm)v=X.ser(+dm[3],+dm[2],+dm[1]);else if(nn!==''&&!isNaN(+nn))v=+nn;else if(/^-?[\d.]+%$/.test(nn))v=parseFloat(nn)/100;else v=txt}
+ if(v===undefined)delete S.cells[a];else S.cells[a]=v};
+Grid.prototype.commit=function(){if(this.ro||this.editA==null)return;var S=this.sheets[this.editSi],a=this.editA,old=S.cells[a],nv=this.inp.value;
+ var oldTxt=old==null?'':(typeof old==='number'&&this.fmtOfSheet(this.editSi,a)==='d'?X.fmt(old,'d'):String(old));if(nv===oldTxt){if(this.si!==this.editSi){this.si=this.editSi;this.draw()}return}
+ if(nv.charAt(0)==='='){try{X.parse(nv.slice(1))}catch(e){}}
+ this.push();this.setRaw(this.editSi,a,nv);this.save();if(this.si!==this.editSi){this.si=this.editSi;this.sel={r:X.parseAddr(a).r,c:X.parseAddr(a).c,r2:X.parseAddr(a).r,c2:X.parseAddr(a).c}}this.draw()};
+Grid.prototype.fmtOfSheet=function(si,a){var S=this.sheets[si],p=X.parseAddr(a);if(this.ov[S.name+'!'+a])return this.ov[S.name+'!'+a];return p.r===0?null:S.fmt[X.colL(p.c)]};
+Grid.prototype.move=function(dr,dc,ext){var d=this.dims(),s=this.sel;if(ext){s.r2=Math.max(0,Math.min(d.r-1,s.r2+dr));s.c2=Math.max(0,Math.min(d.c-1,s.c2+dc))}else{s.r=Math.max(0,Math.min(d.r-1,s.r+dr));s.c=Math.max(0,Math.min(d.c-1,s.c+dc));s.r2=s.r;s.c2=s.c}this.paintSel()};
+Grid.prototype.clear=function(){var s=this.sel,S=this.S();this.push();for(var r=Math.min(s.r,s.r2);r<=Math.max(s.r,s.r2);r++)for(var c=Math.min(s.c,s.c2);c<=Math.max(s.c,s.c2);c++)delete S.cells[X.addr(r,c)];this.save();this.draw()};
+Grid.prototype.copy=function(){var s=this.sel,S=this.S(),r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2),rows=[];
+ for(var r=r1;r<=r2;r++){var row=[];for(var c=c1;c<=c2;c++){var v=S.cells[X.addr(r,c)];row.push(v==null?'':v)}rows.push(row)}this.clip={r:r1,c:c1,rows:rows};return rows.map(function(x){return x.join('\t')}).join('\n')};
+Grid.prototype.paste=function(txt){var s=this.sel,S=this.S(),me=this,cl=this.clip,mine=cl&&cl.rows.map(function(x){return x.join('\t')}).join('\n')===txt.replace(/\r/g,'').replace(/\n$/,'');
+ this.push();var r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2);
+ var rows=mine?cl.rows:txt.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(function(l){return l.split('\t')});
+ var single=rows.length===1&&rows[0].length===1;
+ var R2=single?r2:r1+rows.length-1,C2=single?c2:c1+rows[0].length-1;
+ for(var r=r1;r<=R2;r++)for(var c=c1;c<=C2;c++){var src=single?rows[0][0]:(rows[r-r1]||[])[c-c1];if(src===undefined)continue;
+  var v=src;if(mine&&typeof v==='string'&&v.charAt(0)==='='){var sr=single?cl.r:cl.r+(r-r1),sc=single?cl.c:cl.c+(c-c1);v=X.shift(v,r-sr,c-sc)}
+  if(mine){if(v===''||v==null)delete S.cells[X.addr(r,c)];else S.cells[X.addr(r,c)]=v}else me.setRaw(this.si,X.addr(r,c),v)}
+ this.save();this.draw()};
+Grid.prototype.fillDown=function(){if(this.ro)return;this.commit();var s=this.sel,S=this.S(),r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2);
+ if(r1===r2){var last=0;Object.keys(S.cells).forEach(function(a){var p=X.parseAddr(a);if(p&&(p.c===c1-1||p.c===c1+1||p.c===0)&&S.cells[a]!==''&&p.r>last)last=p.r});r2=last}
+ if(r2<=r1){toast('اكتب المعادلة في أول خلية، وبعدها اضغط «اسحب لتحت».');return}
+ this.push();for(var c=c1;c<=c2;c++){var src=S.cells[X.addr(r1,c)];if(src==null)continue;for(var r=r1+1;r<=r2;r++)S.cells[X.addr(r,c)]=typeof src==='string'&&src.charAt(0)==='='?X.shift(src,r-r1,0):src}
+ this.sel={r:r1,c:c1,r2:r2,c2:c2};this.save();this.draw();toast('نسخت المعادلة لين الصف '+(r2+1))};
+/* ---------- events ---------- */
+function bind(){document.addEventListener('click',function(e){var x;
+ if((x=e.target.closest('[data-xopen]'))){e.preventDefault();open(x.dataset.xopen);return}
+ if(e.target.closest('[data-xclose]')){close();return}
+ if((x=e.target.closest('[data-xpick]'))){load(function(){pick(x.dataset.xpick)});return}
+ if((x=e.target.closest('[data-xf]'))){F.f=x.dataset.xf;ls('xl_field',F.f);render();var fb=$('#xlFieldBox');if(fb)fb.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if((x=e.target.closest('[data-xl]'))){F.l=x.dataset.xl;$$('[data-xl]').forEach(function(b){b.classList.toggle('on',b===x)});render();return}
+ if((x=e.target.closest('[data-xt]'))){F.t=x.dataset.xt;$$('[data-xt]').forEach(function(b){b.classList.toggle('on',b===x)});render();return}
+ if((x=e.target.closest('[data-xmode]'))){mode(x.dataset.xmode);return}
+ if(e.target.closest('[data-xcheck]')){check();return}
+ if(e.target.closest('[data-xhint]')){hint();return}
+ if(e.target.closest('[data-xsol]')){showSol();return}
+ if(e.target.closest('[data-xfill]')){if(!grid){toast('هذي للي يشتغل في إكسل الموقع. اكتب أرقامك بيدك أو ارفع ملفك.');return}grid.commit();var b=grid.book();fillFrom(function(sh,ad){var p=X.parseAddr(ad);return b.get(sh,p.r,p.c)});toast('جبت الأرقام من ورقتك');return}
+ if((x=e.target.closest('[data-xcp]'))){cp(x.dataset.xcp);return}
+ if(e.target.closest('[data-xcv]')){cp(cur.cv);return}
+ if(e.target.closest('[data-xreset]')){if(confirm('تمسح تقدّمك في كل المهام؟')){done={};started={};ls('xl_done',done);ls('xl_started',started);render()}return}});
+ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('xl-card'))open(e.target.dataset.xopen)});
+ document.addEventListener('change',function(e){if(e.target.id==='xlUp'&&e.target.files[0])upload(e.target.files[0])});
+ document.addEventListener('input',function(e){if(e.target.id==='xlQ'){F.q=e.target.value.trim();render()}});
+ var dlg=$('#xl-dlg');if(dlg){dlg.addEventListener('cancel',function(e){e.preventDefault();close()});dlg.addEventListener('click',function(e){if(e.target===dlg)close()})}}
+function cp(t){try{navigator.clipboard.writeText(t).then(function(){toast('انتسخ ✓')})}catch(e){toast('ما قدرت أنسخ')}}
+window.xlOpen=function(id){load(function(){render();if(id&&T(id))open(id)})};
+function boot(){bind();var h='';try{h=location.hash.slice(1)}catch(e){}if(h==='excel'||/^excel-[a-z0-9]+$/.test(h))window.xlOpen(h.slice(6)||'')}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script><!--XLJS-END-->
 <!--CHAT-START--><div class="ai-w" id="aiW">
 <button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiP"><span class="ai-ic">💬</span><span class="ai-tx">عندك سؤال؟</span></button>
 <section class="ai-p" id="aiP" hidden role="dialog" aria-label="مساعد المنصة">
@@ -4260,7 +4901,7 @@ if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(jou
 </style>
 <script>
 (function(){
-var SEC={journey:['🧭 رحلة المحاسب','journey'],fields:['💼 مجالات المحاسبة والمهام','fields'],'journey-acc':['📒 مجال المحاسبة','journey-acc'],'journey-ext':['🔍 مجال المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مجال المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مجال المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مجال البيع على الخارطة','journey-off'],'journey-for':['⚖️ مجال المحاسبة القضائية','journey-for'],'journey-con':['📈 مجال الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مجال الزكاة والضريبة','journey-zak'],
+var SEC={journey:['🧭 رحلة المحاسب','journey'],excel:['📊 الإكسل المحاسبي (مهام وشركة افتراضية)','excel'],fields:['💼 مجالات المحاسبة والمهام','fields'],'journey-acc':['📒 مجال المحاسبة','journey-acc'],'journey-ext':['🔍 مجال المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مجال المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مجال المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مجال البيع على الخارطة','journey-off'],'journey-for':['⚖️ مجال المحاسبة القضائية','journey-for'],'journey-con':['📈 مجال الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مجال الزكاة والضريبة','journey-zak'],
  course:['📘 مبادئ المحاسبة المالية','course'],'unit-1':['📘 الوحدة 1: المدخل لعلم المحاسبة','unit-1'],'unit-2':['📘 الوحدة 2: تحليل العمليات المالية','unit-2'],'unit-3':['📘 الوحدة 3: الدورة المحاسبية','unit-3'],'unit-4':['📘 الوحدة 4: التسويات والقوائم المالية','unit-4'],'unit-5':['📘 الوحدة 5: العمليات التجارية','unit-5'],final:['📝 الاختبار النهائي','final'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
  free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],cvbs:['📝 اصنع سيرتك الذاتية (ATS)','res','cvbs'],
  'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
