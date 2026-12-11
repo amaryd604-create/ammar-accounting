@@ -180,6 +180,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 
 
 
+
 <!--JR-START--><style>.jr-hero{background:var(--ox);color:#fff;overflow:hidden}
 .jr-hero .wrap{padding-block:clamp(22px,4vw,46px)}
 .jr-hero h1{font-size:clamp(30px,4.8vw,48px);margin:.1em 0 .2em}
@@ -524,6 +525,11 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .erp-pop .jr-promo{background:linear-gradient(135deg,light-dark(#3d290a,#0a3d36),light-dark(#5a3c0f,#0f5a4f));border-radius:14px;padding:10px}
 
 .jr-panel{scroll-margin-top:calc(var(--toph,64px) + 66px)!important}
+
+.dcp .wm span{display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}
+.dcp .wm small{font-size:.55em;font-weight:800;margin-top:4px}
+.jr-cpy{margin-top:16px;padding-top:10px;border-top:1px dashed var(--ln);font-size:12.5px;line-height:1.7;color:var(--mut);text-align:center}
+.erp-cpy{flex:none;background:#fff;border-top:1px solid #dfe5e8;color:#6b7a76;font-size:12px;text-align:center;padding:6px 10px;line-height:1.6}
 </style><main id="v-journey" class="view" hidden>
 <section class="jr-hero"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -2839,6 +2845,7 @@ route();
 
 
 
+
 <!--JRJS-START--><script>/* ===== رسومات رحلة المحاسب (SVG أصلية) ===== */
 var JR_SKIN=['#e8b48c','#d9a07a','#c98b62'];
 function jrDefs(id){return '<defs><pattern id="sh'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.2" height="7" fill="#d8323a"/><rect width="7" height="3.2" fill="#d8323a" opacity=".55"/></pattern><linearGradient id="bg'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ede3"/><stop offset="1" stop-color="#eadecd"/></linearGradient></defs>';}
@@ -2953,7 +2960,7 @@ function jrRoad(){
 
 /* ===== نماذج المستندات (توضيحية للتعليم، بأسماء وأرقام افتراضية) ===== */
 var JR_CO='<div class="lg"><i>ع</i><div>شركة عمار بن ياسر<div style="font-size:11px;color:#6b7a76;font-weight:600">الرياض · سجل تجاري: 10XXXXXXXX</div></div></div>';
-var JR_WM='<div class="wm">نموذج توضيحي</div>';
+var JR_WM='<div class="wm"><span>منصة عمار بن ياسر<small>نموذج توضيحي</small></span></div>';
 var JR_DOCS={
 inv:{t:'فاتورة ضريبية',s:'أول مستند يصلك من المورد',p:'هذه فاتورة شراء أدوات مكتبية. أي عملية شراء تبدأ بمستند مثلها، ومنها يُسجَّل القيد.',n:['الرقم الضريبي للمورد: تتأكد منه لأن ضريبة المدخلات لا تُخصم بدونه.','رقم الفاتورة وتاريخها: يُكتبان في بيان القيد ليسهل الرجوع للمستند.','المبلغ قبل الضريبة: هذا هو المصروف الذي يُحمَّل على الحساب.','ضريبة القيمة المضافة 15%: تُسجَّل في حساب ضريبة المدخلات، لا في المصروف.','رمز الاستجابة السريعة (QR): من متطلبات الفوترة الإلكترونية.'],
 h:'<div class="dcp">'+JR_WM+'<div class="hd"><div class="lg"><i>ر</i><div>مؤسسة الريادة للتجهيزات<div style="font-size:11px;color:#6b7a76;font-weight:600" data-n="1">الرقم الضريبي: 3XXXXXXXXXX0003</div></div></div><div class="tt">فاتورة ضريبية<small>TAX INVOICE</small></div></div><div class="two"><div class="box"><b>العميل</b>شركة عمار بن ياسر</div><div class="box" data-n="2"><b>رقم الفاتورة · التاريخ</b>INV-1045 · 2026/11/12</div></div><table><tr><th>الصنف</th><th class="n">الكمية</th><th class="n">السعر</th><th class="n">الإجمالي</th></tr><tr><td>ورق طباعة A4</td><td class="n">20</td><td class="n">25.00</td><td class="n">500.00</td></tr><tr><td>حبر طابعة</td><td class="n">4</td><td class="n">180.00</td><td class="n">720.00</td></tr><tr><td colspan="3" data-n="3">الإجمالي قبل الضريبة</td><td class="n">1,220.00</td></tr><tr><td colspan="3" data-n="4">ضريبة القيمة المضافة 15%</td><td class="n">183.00</td></tr><tr class="tot"><td colspan="3">الإجمالي المستحق (ريال)</td><td class="n">1,403.00</td></tr></table><div style="display:flex;justify-content:space-between;align-items:end"><div class="note">شروط الدفع: خلال 30 يوماً</div><div class="qr" data-n="5"></div></div></div>'},
@@ -3035,7 +3042,7 @@ var JR_PATHS=[
 
 /* ===== مهام افتراضية من المدير (مستند فيه خطأ مقصود) ===== */
 var JR_TCO='<div class="lg"><i>ع</i><div>شركة عمار بن ياسر<div style="font-size:11px;color:#6b7a76;font-weight:600">الرياض · سجل تجاري: 10XXXXXXXX</div></div></div>';
-var JR_TWM='<div class="wm">مهمة تدريبية</div>';
+var JR_TWM='<div class="wm"><span>منصة عمار بن ياسر<small>مهمة تدريبية</small></span></div>';
 var JR_TASKS={
 acc:{erp:1,boss:'أبو فهد · المدير المالي',msg:'سجّل فاتورة صيانة الأجهزة المرفقة على مصروفات السنة المالية 2025، وأبغى القيد في النظام اليوم.',
  doc:'<div class="dcp">'+JR_TWM+'<div class="hd"><div class="lg"><i>أ</i><div>مؤسسة الأفق للتقنية<div style="font-size:11px;color:#6b7a76;font-weight:600">الرقم الضريبي: 3XXXXXXXXXX0003</div></div></div><div class="tt">فاتورة ضريبية<small>TAX INVOICE</small></div></div><div class="two"><div class="box"><b>العميل</b>شركة عمار بن ياسر</div><div class="box"><b>رقم الفاتورة · التاريخ</b>INV-2207 · 2025/12/28</div></div><table><tr><th>البيان</th><th class="n">المبلغ</th></tr><tr><td>صيانة أجهزة الحاسب (عقد ربع سنوي)</td><td class="n">2,400.00</td></tr><tr><td>ضريبة القيمة المضافة 15%</td><td class="n">300.00</td></tr><tr class="tot"><td>الإجمالي المستحق (ريال)</td><td class="n">2,700.00</td></tr></table><div class="qr"></div></div>',
@@ -3091,7 +3098,7 @@ zak:{boss:'أ. ماجد · مدير الزكاة والضريبة',msg:'جهّز
 (function(){
 var ACC=[['1101','الصندوق'],['1102','البنك الأهلي'],['1180','ضريبة القيمة المضافة - مدخلات'],['2101','الموردون - مؤسسة الأفق للتقنية'],['2150','ضريبة القيمة المضافة - مخرجات'],['4101','إيرادات المبيعات'],['5101','الرواتب والأجور'],['5105','مصروف الصيانة والإصلاح'],['5110','مصروف الإيجار']];
 var NM={};ACC.forEach(function(a){NM[a[0]]=a[1]});
-var INV='<div class="dcp"><div class="wm">مهمة تدريبية</div><div class="hd"><div class="lg"><i>أ</i><div>مؤسسة الأفق للتقنية<div style="font-size:11px;color:#6b7a76;font-weight:600">الرقم الضريبي: 3XXXXXXXXXX0003</div></div></div><div class="tt">فاتورة ضريبية<small>TAX INVOICE</small></div></div>'+
+var INV='<div class="dcp"><div class="wm"><span>منصة عمار بن ياسر<small>مهمة تدريبية</small></span></div><div class="hd"><div class="lg"><i>أ</i><div>مؤسسة الأفق للتقنية<div style="font-size:11px;color:#6b7a76;font-weight:600">الرقم الضريبي: 3XXXXXXXXXX0003</div></div></div><div class="tt">فاتورة ضريبية<small>TAX INVOICE</small></div></div>'+
 '<div class="two"><div class="box"><b>العميل</b>شركة عمار بن ياسر</div><div class="box"><b>رقم الفاتورة · التاريخ</b>INV-1187 · <span class="erp-dt">2024/11/15</span></div></div>'+
 '<table><tr><th>البيان</th><th class="n">المبلغ</th></tr><tr><td>صيانة أجهزة الحاسب والطابعات</td><td class="n">2,400.00</td></tr><tr><td>ضريبة القيمة المضافة 15%</td><td class="n">360.00</td></tr><tr class="tot"><td>الإجمالي المستحق (ريال)</td><td class="n">2,760.00</td></tr></table>'+
 '<div class="two" style="margin-top:10px"><div class="box"><b>طريقة الدفع</b>آجل · خلال 30 يوم</div><div class="box"><b>الحالة</b>غير مدفوعة</div></div></div>';
@@ -3105,7 +3112,7 @@ function lineRow(l){return '<tr><td><select class="erp-a">'+opts(l.a)+'</select>
 function shell(){
   D=document.createElement('dialog');D.className='erp-dlg';D.setAttribute('aria-label','برنامج محاسبي تدريبي');
   D.innerHTML='<div class="erp"><header class="erp-top"><div class="erp-brand"><i>ع</i><div><b>نظام عمار المحاسبي</b><small>بيئة تدريب · بيانات وهمية</small></div></div><span class="erp-fy">السنة المالية: 2025</span><span class="erp-user">👤 محاسب متدرب</span><button class="erp-x" data-e="close" aria-label="إغلاق">×</button></header>'+
-  '<div class="erp-body"><nav class="erp-side"><button data-e="inbox">📥 <span>البريد</span><em class="erp-bd">1</em></button><button data-e="list">📒 <span>القيود اليومية</span></button><button data-e="nope">🧾 <span>الفواتير</span></button><button data-e="nope">📊 <span>التقارير</span></button><button data-e="nope">🗂️ <span>دليل الحسابات</span></button></nav><section class="erp-main" id="erp-main"></section></div></div>';
+  '<div class="erp-body"><nav class="erp-side"><button data-e="inbox">📥 <span>البريد</span><em class="erp-bd">1</em></button><button data-e="list">📒 <span>القيود اليومية</span></button><button data-e="nope">🧾 <span>الفواتير</span></button><button data-e="nope">📊 <span>التقارير</span></button><button data-e="nope">🗂️ <span>دليل الحسابات</span></button></nav><section class="erp-main" id="erp-main"></section></div><div class="erp-cpy">© 2026 منصة عمار بن ياسر — جميع الحقوق محفوظة · المهام والمستندات من إعداد المنصة، والأسماء والأرقام افتراضية</div></div>';
   document.body.appendChild(D);
   D.addEventListener('click',onClick);
   D.addEventListener('input',function(e){if(e.target.matches('.erp-d,.erp-c,.erp-a'))totals()});
@@ -3256,7 +3263,7 @@ function openTask(id){
     else h+='<input class="jr-tin" '+(q.t==='num'?'inputmode="decimal" placeholder="اكتب الرقم"':'placeholder="اكتب الإجابة" dir="ltr"')+' data-i="'+i+'">';
     h+='<div class="jr-fb" hidden></div></li>';
   });
-  h+='</ol><div class="jr-row"><button class="jr-btn" data-tcheck="1">تحقق من إجاباتي</button></div><div id="jr-tres"></div>';
+  h+='</ol><div class="jr-row"><button class="jr-btn" data-tcheck="1">تحقق من إجاباتي</button></div><div id="jr-tres"></div><div class="jr-cpy">© 2026 منصة عمار بن ياسر — جميع الحقوق محفوظة · المهام والمستندات من إعداد المنصة، والأسماء والأرقام افتراضية</div>';
   Q('#jr-tnt').innerHTML=h;
   var g=Q('#jr-tdlg');try{g.showModal()}catch(e){g.setAttribute('open','')}
   Q('#jr-tnt').scrollTop=0;
