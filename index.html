@@ -779,6 +779,7 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 <!--JR-END-->
 
 
+
 <!--XL-START--><style>#v-excel .xl-mut{color:var(--mut);font-size:14px}
 .xl-co{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:18px 20px;margin-bottom:16px}
 .xl-logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e3b23c,#b07a1c);color:#2e2412;flex:none}
@@ -952,6 +953,7 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 .xg-gb{display:flex;flex-wrap:wrap;gap:6px}.xg-gb button{font:inherit;font-size:13px;padding:6px 11px;border-radius:9px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer}
 .xg td.xgr{box-shadow:inset 0 0 0 2px #e3b23c;background:light-dark(#fff3d6,#1d4a3f)}
 .xl-stuck{margin-top:10px;padding:12px;border-radius:14px;border:1px dashed #e3b23c;display:grid;gap:8px}.xl-stuck b{font-size:14.5px}
+.xl-help{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--mut);padding-top:4px;border-top:1px dashed var(--ln)}.xl-help .xl-lnk{font-size:14px;font-weight:700}
 </style><main id="v-excel" class="view" hidden>
 <section class="pbar"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -4440,6 +4442,7 @@ if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(jou
 </script><!--JRJS-END-->
 
 
+
 <!--XLJS-START--><script>/* XL mini spreadsheet engine — Excel-compatible subset for accounting tasks */
 (function(G){
 'use strict';
@@ -4744,7 +4747,8 @@ function open(id){load(function(){var t=T(id);if(!t)return;cur=t;hintN=0;grid=nu
  '<section data-p="sub" hidden><div class="xl-sub" id="xlSub"><h3>'+(fxi?'✅ تحقق من إجابتك':'📤 سلّم للمدير')+'</h3><p class="xl-mut">اكتب الأرقام اللي طلعت لك، أو اضغط «جيب من ورقتي» إذا اشتغلت في الموقع.</p><div class="xl-ans">'+
  t.ans.map(function(a,i){var inp=a.k==='opt'?'<select data-xa="'+i+'"><option value="">اختر…</option>'+a.opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>':'<input data-xa="'+i+'" inputmode="decimal" dir="ltr" placeholder="'+(a.k==='p'?'مثال: 45.2%':a.k==='i'?'رقم':'0.00')+'">';
   return '<label><span>'+esc(a.lab)+'</span>'+inp+'<em class="xl-mk" data-xm="'+i+'"></em></label>'}).join('')+'</div>'+
- '<div class="xl-btns"><button class="b" data-xfill>↙ جيب من ورقتي</button><button class="b a" data-xcheck>سلّم ←</button></div><div id="xlReply"></div></div></section>'+
+ '<div class="xl-btns"><button class="b" data-xfill>↙ جيب من ورقتي</button><button class="b a" data-xcheck>سلّم ←</button></div>'+
+ '<div class="xl-help"><span>ما عرفت؟</span>'+(t.hints.length?'<button class="xl-lnk" data-xhint>💡 تلميح</button>':'')+'<button class="xl-lnk" data-xguide="1">👣 حلها معي خطوة بخطوة</button><button class="xl-lnk" data-xsolnow>👁 اعرض الحل</button></div><div class="xl-hints"></div><div id="xlReply"></div></div></section>'+
  '<section data-p="sol" hidden><div id="xlSol"></div></section>'+
  '</div>';
  if(dlg.showModal&&!dlg.open)dlg.showModal();
@@ -4986,6 +4990,7 @@ function bind(){document.addEventListener('click',function(e){var x;
  if((x=e.target.closest('[data-xl]'))){F.l=x.dataset.xl;$$('[data-xl]').forEach(function(b){b.classList.toggle('on',b===x)});render();return}
  if((x=e.target.closest('[data-xt]'))){F.t=x.dataset.xt;$$('[data-xt]').forEach(function(b){b.classList.toggle('on',b===x)});render();return}
  if((x=e.target.closest('[data-xmode]'))){mode(x.dataset.xmode);return}
+ if(e.target.closest('[data-xsolnow]')){cur._solOk=1;pane('sol');return}
  if((x=e.target.closest('[data-xpane]'))){pane(x.dataset.xpane);return}
  if((x=e.target.closest('[data-xguide]'))){ls('xl_g_'+cur.id,x.dataset.xguide==='1');mode('web');return}
  if(e.target.closest('[data-xcheck]')){check();return}
