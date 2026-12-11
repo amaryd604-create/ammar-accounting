@@ -778,6 +778,7 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 <dialog class="jr-dlg jr-tdlg" id="jr-tdlg" aria-label="مهمة افتراضية"><button class="x" data-tclose="1" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-tpv"></div><div class="nt" id="jr-tnt"></div></div></dialog>
 <!--JR-END-->
 
+
 <!--XL-START--><style>#v-excel .xl-mut{color:var(--mut);font-size:14px}
 .xl-co{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:18px 20px;margin-bottom:16px}
 .xl-logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e3b23c,#b07a1c);color:#2e2412;flex:none}
@@ -950,6 +951,7 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 .xg-why{color:var(--mut);font-size:13.5px}.xg-ok{font-weight:800;color:light-dark(#2f5fb3,#4fd1a0)}.xg-bad{color:var(--cr);font-weight:700}
 .xg-gb{display:flex;flex-wrap:wrap;gap:6px}.xg-gb button{font:inherit;font-size:13px;padding:6px 11px;border-radius:9px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer}
 .xg td.xgr{box-shadow:inset 0 0 0 2px #e3b23c;background:light-dark(#fff3d6,#1d4a3f)}
+.xl-stuck{margin-top:10px;padding:12px;border-radius:14px;border:1px dashed #e3b23c;display:grid;gap:8px}.xl-stuck b{font-size:14.5px}
 </style><main id="v-excel" class="view" hidden>
 <section class="pbar"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -4437,6 +4439,7 @@ if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(jou
 })();
 </script><!--JRJS-END-->
 
+
 <!--XLJS-START--><script>/* XL mini spreadsheet engine — Excel-compatible subset for accounting tasks */
 (function(G){
 'use strict';
@@ -4776,7 +4779,7 @@ function check(){var t=cur,ok=0,msgs=[],empt=[],gr=null;if(grid){grid.commit();g
   (nx?'<button class="b a xl-next" data-xopen="'+nx.id+'">المهمة الجاية: '+esc(nx.title)+' ←</button>':'');
   if(first)toast('أنجزت المهمة ✓')}
  else if(empt.length===t.ans.length){r.innerHTML='<p class="xl-mut">عبّ الأرقام أول، أو اضغط «جيب من ورقتي».</p>'}
- else{r.innerHTML='<div class="xl-rep no"><div class="xl-av">'+(isFx(t)?'!':esc(initials(t.frm.n)))+'</div><div><b>'+(isFx(t)?'قرّبت':esc(t.frm.n))+'</b><p>'+(ok?'فيه أرقام صح، بس ':'')+(msgs.length?'راجع شغلك قبل ما أعتمده:':'باقي أرقام ما سلّمتها:')+'</p><ul>'+msgs.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+empt.map(function(m){return '<li>ما عبّيت: '+esc(m)+'</li>'}).join('')+'</ul></div></div>'}
+ else{r.innerHTML='<div class="xl-rep no"><div class="xl-av">'+(isFx(t)?'!':esc(initials(t.frm.n)))+'</div><div><b>'+(isFx(t)?'قرّبت':esc(t.frm.n))+'</b><p>'+(ok?'فيه أرقام صح، بس ':'')+(msgs.length?'راجع شغلك قبل ما أعتمده:':'باقي أرقام ما سلّمتها:')+'</p><ul>'+msgs.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+empt.map(function(m){return '<li>ما عبّيت: '+esc(m)+'</li>'}).join('')+'</ul></div></div>';t._tries=(t._tries||0)+1;t._solOk=1;r.insertAdjacentHTML('beforeend','<div class="xl-stuck"><b>'+(t._tries>1?'صعبة؟ عادي، كلنا مرّينا فيها. شوف الحل وتعلّم منه، وبعدها جرّب مهمة ثانية.':'ما عرفت وش الغلط؟ اختر وش يساعدك:')+'</b><div class="xl-btns">'+(t.hints.length?'<button class="b" data-xhint>💡 تلميح</button>':'')+'<button class="b" data-xguide="1">👣 حلها معي خطوة بخطوة</button><button class="b a" data-xpane="sol">👁 اعرض الحل</button></div><div class="xl-hints"></div></div>')}
  if(gr&&!all&&gr.bad+gr.emp){r.insertAdjacentHTML('beforeend','<p class="xl-gr">🔍 فحصت ورقتك: <b>'+gr.ok+'</b> خلية صح'+(gr.bad?' · <b class="no">'+gr.bad+'</b> غلط (ملوّنة بالأحمر)':'')+(gr.emp?' · '+gr.emp+' باقية فاضية':'')+'. <button class="xl-lnk" data-xpane="work">ارجع لورقتك ←</button></p>')}
  r.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function share(t){var u='https://ammaracc.com/#excel',txt=(isFx(t)?'تمرّنت على معادلة '+t.fx:'خلّصت مهمة «'+t.title+'»')+' في قسم الإكسل المحاسبي على منصة عمار بن ياسر 👌\nمنصة مجانية لطلاب وخريجي المحاسبة: مهام إكسل عملية في شركة افتراضية، تشتغل عليها وتسلّمها لمديرك.\nجرّبها: '+u;
@@ -4787,8 +4790,8 @@ function share(t){var u='https://ammaracc.com/#excel',txt=(isFx(t)?'تمرّنت
  '<button class="b" data-xcp="'+esc(txt)+'">نسخ المنشور</button></div></div>'}
 function praise(t){var p=['ممتاز، الأرقام مضبوطة. هذا بالضبط اللي أبيه.','شغل نظيف، اعتمدته. شكراً.','تمام، طابق. خلّ نفس الملف قالب للشهر الجاي.','كذا الشغل! أرقام دقيقة وبالمعادلات.'];return p[t.id.length%p.length]}
 function nextOf(t){var c=D.tasks.filter(function(x){return !done[x.id]&&x.id!==t.id&&isFx(x)===isFx(t)});if(isFx(t)){var ap=D.tasks.filter(function(x){return !isFx(x)&&!done[x.id]&&usesFn(x,t.fx)})[0];return ap||c[0]}return c.filter(function(x){return x.field===t.field})[0]||c.filter(function(x){return x.type===t.type})[0]||c[0]}
-function hint(){var t=cur;if(hintN>=t.hints.length)return;hintN++;$('#xlHints').innerHTML=t.hints.slice(0,hintN).map(function(h,i){return '<p class="xl-hint">💡 '+(i+1)+'/'+t.hints.length+': '+esc(h)+'</p>'}).join('');
- $('[data-xhint]').textContent=hintN>=t.hints.length?'💡 خلصت التلميحات':'💡 تلميح ثاني'}
+function hint(){var t=cur;if(hintN>=t.hints.length)return;hintN++;var hh=t.hints.slice(0,hintN).map(function(h,i){return '<p class="xl-hint">💡 '+(i+1)+'/'+t.hints.length+': '+esc(h)+'</p>'}).join('');$$('#xlHints,.xl-hints').forEach(function(el){el.innerHTML=hh});
+ $$('[data-xhint]').forEach(function(b){b.textContent=hintN>=t.hints.length?'💡 خلصت التلميحات':'💡 تلميح ثاني'})}
 function showSol(){var t=cur,el=$('#xlSol');
  el.innerHTML=thinkHTML(t)+'<h3 class="xl-h3">✍️ الحل خطوة بخطوة</h3>'+stepsHTML(t)+
  (t.alt?'<p class="xl-alt">🖥️ '+esc(t.alt)+'</p>':'')+
