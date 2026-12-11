@@ -1226,8 +1226,219 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
   <button class="back" data-back>→ رجوع</button>
   <h1>أسئلة المقابلات الشخصية</h1>
   <p>أكثر الأسئلة تكراراً في مقابلات وظائف المحاسبة: 20 سؤال لكل قطاع، ومع كل سؤال طريقة الإجابة. اختر اللغة: كثير من الشركات والبنوك تسوي المقابلة بالإنجليزي.</p>
+  <p style="margin-top:10px"><a class="b4go" href="#b4" onclick="event.preventDefault();document.getElementById('b4').scrollIntoView({behavior:'smooth'})" style="color:inherit;font-weight:800">🏢 جديد: مقابلات شركات البيق فور (بالإنجليزي) ↓</a></p>
   <div class="eseg"><button data-il="ar" aria-pressed="true"><b>بالعربي</b><small>الأسئلة والإجابات بالعربي</small></button><button data-il="en" aria-pressed="false"><b dir="ltr">In English</b><small>نفس الأسئلة بالإنجليزي</small></button></div>
 </div></section>
+<!--B4-START--><section class="band b4" id="b4" dir="ltr" lang="en"><div class="wrap">
+ <div class="b4-hd"><span class="b4-k">Big Four · English</span><h2>Big Four interviews</h2><p>How to apply to Deloitte, PwC, EY and KPMG in Saudi Arabia, what to expect, tips, and interview questions with model answers.</p></div>
+ <div class="b4-tabs" role="tablist" id="b4t"></div>
+ <div id="b4p"></div>
+ <a class="b4-en" href="en.html#course"><span>Want to strengthen your accounting English?</span><b>Study Accounting Principles in English →</b></a>
+ <p class="b4-disc">This platform is not affiliated with Deloitte, PwC, EY or KPMG. Program details are summarised from each firm's public careers pages, and the process descriptions come from candidates' shared experiences. Questions, model answers and practice items are written by the platform. Programs and requirements change, so always check the official careers page before applying.</p>
+</div></section>
+<style>
+.b4{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;text-align:left}
+.b4-hd{margin-bottom:14px}.b4-hd h2{margin:6px 0 4px;font-size:clamp(24px,3.4vw,32px)}.b4-hd p{margin:0;color:var(--mut);max-width:70ch}
+.b4-k{display:inline-block;background:var(--gold);color:#2e2412;font-weight:900;font-size:12.5px;border-radius:999px;padding:4px 12px}
+.b4-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.b4-tabs button{font:inherit;font-weight:800;font-size:15px;border:1.5px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.b4-tabs button[aria-selected=true]{background:#2e2412;color:#ffd36a;border-color:#2e2412}
+.b4-in{color:var(--mut);margin:0 0 14px;max-width:75ch}
+.b4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.b4-grid{grid-template-columns:1fr}}
+.b4-c{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:14px 16px}
+.b4-c h3{margin:0 0 8px;font-size:17px}
+.b4-c ol,.b4-c ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.6}
+.b4-lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b4-lk a{background:#e3b23c;color:#2e2412;font-weight:900;font-size:14px;border-radius:12px;padding:9px 14px;text-decoration:none}
+.b4-star{background:color-mix(in srgb,var(--gold) 14%,var(--pan));border:1.5px dashed var(--gold);border-radius:18px;padding:12px 16px;margin:12px 0;font-size:14.5px}
+.b4-star b{display:block;margin-bottom:4px}
+.b4-qh{margin:22px 0 8px;font-size:19px}
+.b4-q{background:var(--pan);border:1px solid var(--ln);border-radius:14px;margin-bottom:8px}
+.b4-q summary{cursor:pointer;padding:12px 14px;font-weight:800;list-style:none;display:flex;gap:10px;align-items:flex-start}
+.b4-q summary::-webkit-details-marker{display:none}
+.b4-q summary::before{content:"+";flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:900}
+.b4-q[open] summary::before{content:"−";background:var(--gold);color:#2e2412}
+.b4-q .tg{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.b4-q p{margin:0;padding:0 14px 14px 48px;color:var(--ink);line-height:1.7;font-size:14.5px}
+.b4-set{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.b4-set h3{margin:0 0 6px}.b4-set .in{color:var(--mut);font-size:14px;margin:0 0 8px}
+.b4-pas{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin-bottom:10px}
+.b4-mq{border-top:1px solid var(--ln);padding:10px 0}
+.b4-mq .qq{font-weight:800;margin-bottom:6px}
+.b4-mq label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14.5px}
+.b4-mq button{font:inherit;font-weight:800;font-size:13.5px;border:0;background:#2e2412;color:#ffd36a;border-radius:10px;padding:7px 14px;margin-top:4px;cursor:pointer}
+.b4-fb{margin-top:6px;font-size:14px;border-radius:10px;padding:8px 10px}
+.b4-fb.ok{background:light-dark(#fbf1d6,#ffffff14)}.b4-fb.no{background:light-dark(#fdf0f2,#ffffff10)}
+.b4-en{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px;background:#2e2412;color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none}
+.b4-en b{background:#e3b23c;color:#2e2412;border-radius:12px;padding:8px 14px}
+.b4-disc{margin:12px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+</style>
+<script>
+(function(){
+var B4={
+common:{
+ name:'All firms',
+ intro:'Deloitte, PwC, EY and KPMG hire graduates in Saudi Arabia every year. Their processes differ in the details, but most include an online application, online assessments, and one or more interviews. Start here, then open each firm.',
+ apply:[
+  'Prepare an English CV (one page) and a short LinkedIn profile that matches it.',
+  'Follow each firm\'s official careers page and LinkedIn. Graduate programs usually open for a limited window, and early applicants have the best chance.',
+  'Apply for the line of service that fits you (Audit/Assurance, Tax, Consulting, Deals) and know why you chose it.',
+  'Expect online tests after applying. Depending on the firm and the year, they can include accounting knowledge, English, and short timed aptitude tests (numerical, verbal or diagrammatic reasoning).',
+  'If you pass, you will be invited to interviews or an assessment center.'
+ ],
+ tips:[
+  'Answer behavioral questions with the STAR method: Situation, Task, Action, Result. Keep each answer around 1–2 minutes.',
+  'Revise the basics in English: the three financial statements, double entry, accruals, depreciation, inventory, revenue recognition and audit basics.',
+  'Practice timed tests. Most aptitude tests are short and strict on time, so speed matters as much as accuracy.',
+  'Read the firm\'s values and recent news on its official website, and link them to your own experience.',
+  'Prepare two or three smart questions to ask the interviewer at the end.',
+  'Dress formally, test your camera and internet for video interviews, and join or arrive early.'
+ ],
+ qs:[
+  {g:'b',q:'Tell me about yourself.',a:'Keep it to about one minute: your degree and university, the most relevant training or experience, any professional certificate you hold or are studying for, and finish with why you are interested in this role. Avoid repeating your whole CV.'},
+  {g:'b',q:'Why do you want to join a Big Four firm?',a:'Focus on learning and exposure: working with clients from different industries, structured training, strong technical standards, and a clear career path. Show that you understand the work is demanding and that you are ready for it.'},
+  {g:'b',q:'Describe a time you worked under pressure with several tasks at once.',a:'Use STAR. Describe the deadline and the tasks, explain how you prioritised (for example a simple plan or checklist), how you communicated with your team or supervisor, and the result. Close with what you learned about managing your time.'},
+  {g:'b',q:'Tell me about a time you had to adapt to a very different environment.',a:'Choose a real change, such as a new team, internship, city or system. Explain what was difficult, what you did to adjust (asked questions, observed, learned quickly), and the positive result.'},
+  {g:'b',q:'Tell me about a time it was important to keep others informed about your work.',a:'Give an example from a group project or internship. Explain who needed updates, how you kept them informed (regular short updates, shared files), and how this prevented problems or helped the team deliver on time.'},
+  {g:'b',q:'Tell me about a mistake you made and how you handled it.',a:'Pick a real but manageable mistake. Explain how you noticed it, how you owned it and fixed it, and what you changed afterwards so it would not happen again. Interviewers look for honesty and learning.'},
+  {g:'b',q:'Describe a disagreement within a team and how you resolved it.',a:'Show that you listened to the other view, focused on the facts and the goal, and agreed on a way forward. Avoid blaming others.'},
+  {g:'b',q:'What are your strengths and weaknesses?',a:'Give one or two strengths with a short example each. For a weakness, choose a real one that is not critical for the role, and explain what you are doing to improve it.'},
+  {g:'t',q:'What is materiality?',a:'Information is material if omitting, misstating or obscuring it could reasonably be expected to influence the decisions of the primary users of the financial statements. Auditors set an overall materiality level, often based on a benchmark such as a percentage of profit before tax or revenue, and a lower performance materiality to plan their work.'},
+  {g:'t',q:'What are the components of audit risk?',a:'Audit risk is the risk of giving an inappropriate opinion when the financial statements are materially misstated. It is made up of the risk of material misstatement (inherent risk and control risk), which the auditor assesses, and detection risk, which the auditor controls through the nature, timing and extent of audit procedures.'},
+  {g:'t',q:'What types of audit opinion are there?',a:'Unmodified: the statements are fairly presented. Qualified: there is a material misstatement, or the auditor could not obtain sufficient evidence, but the effect is not pervasive. Adverse: misstatements are material and pervasive. Disclaimer: the auditor could not obtain sufficient appropriate evidence and the possible effects are material and pervasive.'},
+  {g:'t',q:'Walk me through the three main financial statements and how they link.',a:'The income statement shows performance for the period. Profit flows into retained earnings in equity on the statement of financial position, and is the starting point of operating cash flows in the statement of cash flows (indirect method). The cash flow statement explains the change in cash, and the closing cash agrees to the statement of financial position.'},
+  {g:'t',q:'How do you record depreciation, and where does it appear?',a:'Debit depreciation expense and credit accumulated depreciation. The expense appears in profit or loss for the period, while accumulated depreciation is deducted from the cost of the asset on the statement of financial position. Common methods under IAS 16 are straight-line, diminishing balance and units of production.'},
+  {g:'t',q:'What is the difference between a provision and a reserve?',a:'A provision is a liability of uncertain timing or amount (IAS 37). It is recognised when there is a present obligation from a past event, an outflow is probable, and the amount can be reliably estimated. A reserve is part of equity, such as a statutory reserve or retained earnings, and is not an obligation to anyone.'},
+  {g:'t',q:'What is the difference between accrual and cash accounting?',a:'Under the accrual basis, revenue and expenses are recognised when they are earned or incurred, regardless of when cash moves. Under the cash basis, they are recorded only when cash is received or paid. IFRS financial statements (except the cash flow statement) use the accrual basis.'},
+  {g:'t',q:'What are the five steps of revenue recognition under IFRS 15?',a:'1) Identify the contract. 2) Identify the performance obligations. 3) Determine the transaction price. 4) Allocate the price to the performance obligations. 5) Recognise revenue when (or as) each obligation is satisfied.'},
+  {g:'t',q:'How is inventory measured under IFRS?',a:'At the lower of cost and net realisable value (IAS 2). Cost can be assigned using FIFO or weighted average. LIFO is not permitted under IFRS.'},
+  {g:'t',q:'How would you audit accounts receivable?',a:'Send external confirmations to a sample of customers, test receipts after the year end, review the aging report and the adequacy of the expected credit loss allowance, and perform cut-off testing on sales around the year end.'},
+  {g:'t',q:'What is the difference between capital and revenue expenditure?',a:'Capital expenditure creates or improves an asset that brings future economic benefits, so it is added to the asset\'s cost and depreciated. Revenue expenditure keeps an asset in its normal condition, such as routine repairs and maintenance, and is expensed immediately.'},
+  {g:'t',q:'What does going concern mean?',a:'It is the assumption that the entity will continue operating for the foreseeable future and has no intention or need to liquidate. Financial statements are prepared on this basis unless management intends to liquidate or has no realistic alternative.'},
+  {g:'t',q:'What is working capital?',a:'Current assets minus current liabilities. It shows whether the business can cover its short-term obligations from its short-term resources.'}
+ ],
+ sets:['acc','num','verb']
+},
+deloitte:{
+ name:'Deloitte',
+ intro:'Deloitte Middle East runs Mustaqbaly, a program for Saudi graduates and students. For fresh graduates it is a selective three-year program where you work and study at the same time.',
+ links:[['Deloitte Middle East jobs portal','https://middleeastjobs.deloitte.com/careersME'],['Mustaqbaly program (KSA)','https://www.deloitte.com/middle-east/en/about/people/mustaqbaly-ksa.html']],
+ req:['For graduates: no experience required, a minimum GPA of 3 (out of 4), and a degree in accounting, finance or an equivalent qualification, as stated on the program page.','Analytical thinking and good communication skills.'],
+ apply:['Search the jobs portal for "Mustaqbaly" or for Audit & Assurance graduate and intern roles in Saudi Arabia.','Create a profile, upload your CV and complete the online application.','Watch for openings linked to university career fairs, which Deloitte attends in Saudi Arabia, and apply through the link they share.','Complete any online assessments you are invited to, then prepare for interviews.'],
+ expect:['Online application.','Online assessments (format can vary by role and year).','Interviews with HR and with the business, usually covering your motivation, behavioral questions and accounting basics.'],
+ tips:['Read about the Mustaqbaly program and explain why a work-and-study path suits you.','Be ready to discuss your GPA, your training and any certificate you are working towards.','Revise audit basics: materiality, audit risk, audit opinions and the financial statements.'],
+ qs:[
+  {g:'b',q:'Why Deloitte, and why Audit & Assurance?',a:'Link your answer to what you have learned about the firm from its official pages (its programs for Saudi talent, training and the range of clients), and explain how audit will build your understanding of many businesses early in your career.'},
+  {g:'b',q:'How will you balance work and study in a program like Mustaqbaly?',a:'Show planning skills: a fixed weekly schedule, prioritising deadlines, and communicating early with your manager when study and work peaks overlap. Mention a time you already balanced several commitments.'},
+  {g:'t',q:'A client capitalised SAR 50,000 of repairs as an asset. What is the effect?',a:'Assets are overstated by SAR 50,000 (less any depreciation charged), and expenses and therefore profit are understated. The correction is to expense the routine repairs.'}
+ ],
+ sets:['acc','num']
+},
+pwc:{
+ name:'PwC',
+ intro:'PwC Middle East runs graduate programmes by line of service, such as Assurance, Consulting, Deals, Tax & Legal and Internal Firm Services, with roles in Saudi Arabia.',
+ links:[['PwC Middle East graduates & undergraduates','https://www.pwc.com/m1/en/careers/graduates-and-undergraduates-careers.html'],['Graduate programmes by line of service','https://pwc.com/m1/en/careers/lines-service-how-apply-join-graduate-programme.html']],
+ req:['Fluent English, with a preference for native Arabic (spoken and written), as stated on PwC\'s programme pages.','A relevant degree for the line of service you choose.'],
+ apply:['Read the programme page for each line of service and choose the one that fits you.','Apply through PwC\'s official careers website. PwC asks candidates to verify vacancies there and to be careful with unsolicited approaches.','Complete the online stages you are invited to.','Prepare for a recorded video interview and later interviews with the business.'],
+ expect:['Online application.','A recorded video interview: candidates report around five questions with a short time to prepare and about one minute to answer each.','Interviews with the line of service.'],
+ tips:['Practise answering out loud to a camera with a one-minute timer.','Know exactly which line of service and business unit you want, and why.','Use STAR and keep each answer focused on one clear example.'],
+ qs:[
+  {g:'b',q:'Briefly tell me about yourself.',a:'One minute: degree, most relevant experience or training, one achievement, and why PwC and this line of service. End on your motivation, not on your hobbies.'},
+  {g:'b',q:'Describe a time you were under pressure to deliver a challenging project with several components.',a:'STAR: describe the project and the deadline, how you broke it into parts and prioritised, how you coordinated with others, and the outcome. Mention one thing you would do better next time.'},
+  {g:'b',q:'Tell me about a time you had to adapt to a very different environment.',a:'Choose a clear change (new country, internship, team or system). Explain how you learned quickly, asked for feedback and adjusted, and what the result was.'},
+  {g:'b',q:'Tell me about a time it was important to keep others informed about your work.',a:'Explain who depended on your updates (team, professor, manager), how you kept them informed, and how this helped the work succeed.'},
+  {g:'b',q:'Why PwC? Why this line of service, and do you have a preferred business unit?',a:'Mention specific points from PwC Middle East\'s official pages, connect the line of service to your skills and goals, and name a preferred area if you have one while showing you are open to learning across the team.'}
+ ],
+ sets:['verb','num']
+},
+ey:{
+ name:'EY',
+ intro:'EY MENA runs graduate programs and internship, co-op and work experience programs, with roles in Riyadh.',
+ links:[['EY MENA student programs','https://www.ey.com/em/en/careers/students']],
+ req:['Eligible if you are in the final year of your degree or completed university within 18 months of applying, as stated on EY\'s student page.','Some roles in Saudi Arabia are open to Saudi nationals only, as stated in the job posting.'],
+ apply:['Open EY\'s student programs page and choose a graduate or internship program in your city.','Apply online and answer all application questions.','After EY reviews your application, you may receive an email from "EY Careers" inviting you to complete the online assessments.','If you pass, you will be invited to interviews.'],
+ expect:['Online application.','Online assessments: candidates report an accounting knowledge test (multiple choice) and an English test with reading passages.','Interviews (HR and technical).'],
+ tips:['Revise accounting principles in English: accruals, prepayments, capital vs revenue expenditure, inventory and cash flows.','For the English test, read the question first, then scan the passage for the answer.','Manage your time: do not stay too long on one question.'],
+ qs:[
+  {g:'b',q:'Why EY?',a:'Refer to what you read on EY\'s official careers pages (programs for graduates, learning and the types of clients), and connect it to your goals.'},
+  {g:'t',q:'Is a refundable deposit received from a customer revenue?',a:'No. The entity must return it, so it is a liability until it is refunded or applied against a sale.'},
+  {g:'t',q:'How are start-up costs treated under IFRS?',a:'They are recognised as an expense when incurred (IAS 38), because they do not create an intangible asset that can be recognised.'}
+ ],
+ sets:['acc','verb']
+},
+kpmg:{
+ name:'KPMG',
+ intro:'KPMG in Saudi Arabia runs the Hamaat graduate program for Audit, Tax and Advisory in Riyadh, Jeddah and Khobar, plus COOP and internship programs for senior students.',
+ links:[['KPMG Saudi COOP & internship programs','https://kpmg.com/sa/en/careers/coop-and-internship-programs.html'],['KPMG Saudi jobs site (search "Hamaat")','https://slccareers.kpmg.com/']],
+ req:['Hamaat is for recent graduates; the Advisory posting asks for a minimum GPA of 3.0 out of 4.0 or 4.0 out of 5.0.','The Audit Hamaat program is described as a three-year journey; check each posting for its own requirements.'],
+ apply:['Search KPMG\'s jobs site for "Hamaat" (graduates) or "COOP" / "Internship" (students).','Apply online during the application window; postings say applications are open for a limited time.','Complete the online assessments you are invited to.','If shortlisted, attend an assessment center and interviews.'],
+ expect:['Online application.','Online assessments: candidates report an accounting knowledge test (multiple choice).','An assessment center: candidates report a welcome session, a group exercise and case study, a team presentation, and individual interviews in one day.'],
+ tips:['In the group exercise, contribute ideas, listen, involve quieter members and help the team finish on time. Being the loudest is not the goal.','In the presentation, structure it: the problem, your recommendation, the reasons and the next steps.','Revise audit concepts: materiality, audit risk, audit opinions, IAS 16 and depreciation.','Dress formally and arrive early on the assessment day.'],
+ qs:[
+  {g:'t',q:'Which standard covers property, plant and equipment, and how is it measured?',a:'IAS 16. PPE is initially measured at cost (purchase price plus costs to bring it to working condition). After that, an entity uses either the cost model or the revaluation model, and depreciates the asset over its useful life.'},
+  {g:'t',q:'What are the depreciation methods?',a:'Straight-line, diminishing (reducing) balance, and units of production. Revaluation is a measurement model under IAS 16, not a depreciation method.'},
+  {g:'t',q:'What are the activities in the statement of cash flows?',a:'Operating, investing and financing. For example, buying equipment is investing, and paying dividends or repaying a loan is financing.'},
+  {g:'b',q:'In the group exercise you disagree with the team\'s choice. What do you do?',a:'Explain your view briefly with evidence, listen to the others, and if the team still disagrees, support the decision and help deliver it. Assessors look at teamwork, not only at who was right.'}
+ ],
+ sets:['acc','num','verb']
+}
+};
+var B4SETS={
+acc:{t:'Accounting knowledge (practice)',qs:[
+ {q:'An increase in the allowance for doubtful debts will:',o:['Increase profit for the year','Decrease profit for the year','Have no effect on profit','Increase cash'],a:1,e:'The increase is recorded as an expense (impairment loss), so profit decreases. Cash is not affected.'},
+ {q:'A refundable deposit received from a customer should be recorded as:',o:['Revenue','An expense','A liability','Equity'],a:2,e:'The entity has an obligation to return it, so it is a liability.'},
+ {q:'A company buys office equipment for SAR 25,000 on credit. The entry is:',o:['Dr Office expense / Cr Cash','Dr Office equipment / Cr Accounts payable','Dr Accounts payable / Cr Office equipment','Dr Office equipment / Cr Cash'],a:1,e:'An asset increases (debit) and a liability to the supplier increases (credit). No cash has been paid yet.'},
+ {q:'During the year a company spent: SAR 150,000 replacing a roof with an improved roof that extends the building\'s life, SAR 40,000 repainting walls, and SAR 20,000 on a new electrical system that greatly improves the building. How much should be capitalised?',o:['SAR 150,000','SAR 170,000','SAR 190,000','SAR 210,000'],a:1,e:'Improvements are capitalised (150,000 + 20,000). Repainting is routine maintenance and is expensed.'},
+ {q:'Under IFRS, start-up costs (for example legal and registration fees to open a new branch) are:',o:['Capitalised and amortised','Capitalised and not amortised','Expensed when incurred','Deferred until the business is liquidated'],a:2,e:'IAS 38 requires start-up costs to be expensed when incurred.'},
+ {q:'Purchases SAR 300,000, freight-in SAR 5,000, purchase returns SAR 8,000, purchase discounts SAR 12,000. Net purchases are:',o:['SAR 285,000','SAR 295,000','SAR 305,000','SAR 280,000'],a:0,e:'300,000 + 5,000 − 8,000 − 12,000 = 285,000. Freight-in is part of the cost of purchases.'},
+ {q:'Under the accrual basis, cash received from a customer before the goods are delivered is recorded as:',o:['Revenue when cash is received','A liability (contract liability)','An expense','A reduction of inventory'],a:1,e:'Revenue is recognised when the goods are delivered. Until then, the entity owes the goods, so it records a liability.'},
+ {q:'Which of these is a current asset?',o:['Machinery','Goodwill','Prepaid expenses','Long-term loan'],a:2,e:'Prepaid expenses will be used within the next 12 months. Machinery and goodwill are non-current assets, and a long-term loan is a liability.'},
+ {q:'A machine bought for SAR 40,000 was wrongly recorded as an expense. The effect on the current year is:',o:['Assets overstated, profit overstated','Assets understated, profit understated','No effect on profit','Liabilities overstated'],a:1,e:'The asset is missing from the statement of financial position, and the full cost reduced profit instead of being depreciated over time.'},
+ {q:'The main purpose of the statement of cash flows is to show:',o:['The profit for the period','Cash receipts and cash payments during the period','The value of the company\'s shares','Changes in inventory'],a:1,e:'It explains how cash changed through operating, investing and financing activities.'}
+]},
+num:{t:'Numerical reasoning (practice)',intro:'Sales by region (SAR millions): Riyadh Q1 1.20 / Q2 1.50 · Jeddah Q1 0.90 / Q2 0.81 · Dammam Q1 0.60 / Q2 0.72',qs:[
+ {q:'By what percentage did Riyadh sales increase from Q1 to Q2?',o:['20%','25%','30%','15%'],a:1,e:'(1.50 − 1.20) ÷ 1.20 = 25%.'},
+ {q:'Which region\'s sales decreased, and by how much in percentage terms?',o:['Jeddah, 9%','Jeddah, 10%','Dammam, 10%','Riyadh, 10%'],a:1,e:'Jeddah fell from 0.90 to 0.81: (0.81 − 0.90) ÷ 0.90 = −10%.'},
+ {q:'What were total sales in Q2?',o:['SAR 2.70m','SAR 3.03m','SAR 2.93m','SAR 3.13m'],a:1,e:'1.50 + 0.81 + 0.72 = 3.03.'},
+ {q:'Approximately what share of Q2 total sales came from Dammam?',o:['20%','24%','28%','31%'],a:1,e:'0.72 ÷ 3.03 ≈ 23.8%, about 24%.'}
+]},
+verb:{t:'Verbal reasoning (practice)',intro:'Read the passage, then decide whether each statement is True, False, or Cannot say (the passage does not give enough information).',passage:'Many audit teams now use data analytics to test entire populations of transactions instead of small samples. This helps auditors find unusual items, such as payments made at weekends or duplicate invoice numbers. However, analytics does not replace professional judgement: auditors still need to understand why an item is unusual and whether it matters. Firms also invest in training so that new joiners can use these tools from their first year.',qs:[
+ {q:'Data analytics allows auditors to test all transactions in a population.',o:['True','False','Cannot say'],a:0,e:'The passage says teams use analytics to test entire populations instead of small samples.'},
+ {q:'Data analytics removes the need for professional judgement.',o:['True','False','Cannot say'],a:1,e:'The passage states that analytics does not replace professional judgement.'},
+ {q:'Most audit firms no longer use sampling at all.',o:['True','False','Cannot say'],a:2,e:'The passage says many teams use analytics, but it does not say whether firms have stopped sampling completely.'},
+ {q:'New joiners receive training on analytics tools.',o:['True','False','Cannot say'],a:0,e:'The passage says firms invest in training so new joiners can use the tools from their first year.'}
+]}
+};
+
+var cur='common',ORDER=['common','deloitte','pwc','ey','kpmg'];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
+function qa(q,i){return '<details class="b4-q"><summary><span>'+esc(q.q)+'</span><span class="tg">'+(q.g==='t'?'Technical':'Behavioral')+'</span></summary><p>'+esc(q.a)+'</p></details>'}
+function set(k){var S=B4SETS[k];return '<div class="b4-set" data-set="'+k+'"><h3>'+esc(S.t)+'</h3>'+(S.intro?'<p class="in">'+esc(S.intro)+'</p>':'')+(S.passage?'<div class="b4-pas">'+esc(S.passage)+'</div>':'')+S.qs.map(function(q,i){return '<div class="b4-mq" data-i="'+i+'"><div class="qq">'+(i+1)+'. '+esc(q.q)+'</div>'+q.o.map(function(o,j){return '<label><input type="radio" name="b4'+k+cur+i+'" value="'+j+'"> '+esc(o)+'</label>'}).join('')+'<button type="button" data-b4chk="1">Check</button><div class="b4-fb" hidden></div></div>'}).join('')+'</div>'}
+function render(){
+ var F=B4[cur],h='<p class="b4-in">'+esc(F.intro)+'</p><div class="b4-grid">';
+ h+='<div class="b4-c"><h3>How to apply</h3><ol>'+li(F.apply)+'</ol>'+(F.links?'<div class="b4-lk">'+F.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>':'')+'</div>';
+ if(F.req)h+='<div class="b4-c"><h3>Who can apply</h3><ul>'+li(F.req)+'</ul></div>';
+ if(F.expect)h+='<div class="b4-c"><h3>What to expect</h3><ol>'+li(F.expect)+'</ol></div>';
+ h+='<div class="b4-c"><h3>Tips</h3><ul>'+li(F.tips)+'</ul></div></div>';
+ if(cur==='common')h+='<div class="b4-star"><b>The STAR method</b><b style="display:inline">S</b>ituation: set the scene briefly. <b style="display:inline">T</b>ask: what you had to do. <b style="display:inline">A</b>ction: what <i>you</i> did, step by step. <b style="display:inline">R</b>esult: the outcome, ideally with a number, and what you learned.</div>';
+ var B=F.qs.filter(function(q){return q.g==='b'}),T=F.qs.filter(function(q){return q.g==='t'});
+ if(B.length)h+='<h3 class="b4-qh">Behavioral questions'+(cur==='common'?'':' reported for '+esc(F.name))+'</h3>'+B.map(qa).join('');
+ if(T.length)h+='<h3 class="b4-qh">Technical questions</h3>'+T.map(qa).join('');
+ h+='<h3 class="b4-qh">Practice for the online assessments</h3>'+F.sets.map(set).join('');
+ document.getElementById('b4p').innerHTML=h;
+}
+function tabs(){document.getElementById('b4t').innerHTML=ORDER.map(function(k){return '<button type="button" role="tab" data-b4="'+k+'" aria-selected="'+(k===cur)+'">'+(k==='common'?'⭐ ':'🏢 ')+esc(B4[k].name)+'</button>'}).join('')}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-b4]');if(t){cur=t.dataset.b4;tabs();render();return}
+ var c=e.target.closest('[data-b4chk]');if(c){var m=c.closest('.b4-mq'),k=c.closest('.b4-set').dataset.set,q=B4SETS[k].qs[+m.dataset.i],r=m.querySelector('input:checked'),fb=m.querySelector('.b4-fb');fb.hidden=false;
+  if(!r){fb.className='b4-fb no';fb.textContent='Choose an answer first.';return}
+  var ok=+r.value===q.a;fb.className='b4-fb '+(ok?'ok':'no');fb.innerHTML=(ok?'✓ Correct. ':'✗ Not quite. The answer is: <b>'+esc(q.o[q.a])+'</b>. ')+esc(q.e)}
+});
+if(document.getElementById('b4t')){tabs();render()}
+})();
+</script><!--B4-END-->
 <section class="band"><div class="wrap" id="ivb"></div></section>
 </main>
 <style>
