@@ -181,6 +181,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 
 
 
+
 <!--JR-START--><style>.jr-hero{background:var(--ox);color:#fff;overflow:hidden}
 .jr-hero .wrap{padding-block:clamp(22px,4vw,46px)}
 .jr-hero h1{font-size:clamp(30px,4.8vw,48px);margin:.1em 0 .2em}
@@ -530,13 +531,82 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .dcp .wm small{font-size:.55em;font-weight:800;margin-top:4px}
 .jr-cpy{margin-top:16px;padding-top:10px;border-top:1px dashed var(--ln);font-size:12.5px;line-height:1.7;color:var(--mut);text-align:center}
 .erp-cpy{flex:none;background:#fff;border-top:1px solid #dfe5e8;color:#6b7a76;font-size:12px;text-align:center;padding:6px 10px;line-height:1.6}
+
+
+.jr-map{margin-top:22px;background:light-dark(#ffffffb8,#ffffff10);border:1.5px solid light-dark(#e6cd98,#ffffff2a);border-radius:24px;padding:18px clamp(14px,2.4vw,26px) 20px;text-align:start}
+.jr-skip{font-size:14px;font-weight:700;opacity:.85;margin-bottom:10px}
+.jr-skip a{font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.jr-lane{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#e3b23c;color:#2e2412!important;border-radius:16px;padding:9px 16px;font-size:15px}
+.jr-lane *{color:inherit!important}
+.jr-lane span{font-size:20px}
+.jr-stops{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.jr-stops::before{content:"";position:absolute;top:26px;right:8%;left:8%;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,light-dark(#c9a463,#e3b23c) 0 18px,transparent 18px 28px),light-dark(#efdcb4,#ffffff1a)}
+.jr-stops li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 6px}
+.jr-stops li>i{position:relative;z-index:1;font-style:normal;width:58px;height:58px;border-radius:50%;background:light-dark(#fff,#0e2b27);border:3px solid #e3b23c;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 16px light-dark(#9a6a1222,#0006)}
+.jr-stops li.st0>i,.jr-stops li.stj>i{background:#e3b23c;width:64px;height:64px;font-size:30px;margin-top:-3px}
+.jr-stops b{display:block;font-size:16px;line-height:1.35}
+.jr-stops small{display:block;font-size:13.5px;line-height:1.6;opacity:.82;margin-top:2px}
+.jr-go{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.jr-go a,.jr-go button{font:inherit;font-size:13px;font-weight:800;text-decoration:none;border-radius:10px;padding:6px 11px;background:#e3b23c;color:#2e2412!important;border:0;cursor:pointer;line-height:1.3}
+.jr-go button{background:transparent;border:1.5px solid #c9a463;color:light-dark(#2e2412,#ffd36a)!important}
+.jr-after{margin-top:18px;border-top:2px dashed light-dark(#e6cd98,#ffffff2a);padding-top:16px;display:grid;gap:10px}
+.jr-afh{display:flex;gap:10px;align-items:center}
+.jr-afh>span{flex:none;width:46px;height:46px;border-radius:14px;background:#e3b23c;display:grid;place-items:center;font-size:24px}
+.jr-afh small{display:block;font-size:13.5px;font-weight:700;opacity:.8}
+.jr-afh b{display:block;font-size:19px}
+.jr-after ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jr-after li{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fbf4e4,#ffffff0d);border-radius:14px;padding:10px 12px}
+.jr-after li i{flex:none;font-style:normal;font-size:20px}
+.jr-after li b{display:block;font-size:15px}
+.jr-after li small{display:block;font-size:13px;line-height:1.55;opacity:.82}
+.jr-after .jr-go{justify-content:flex-start;margin:0}
+@media(max-width:900px){
+ .jr-stops{grid-template-columns:1fr;gap:14px}
+ .jr-stops::before{top:20px;bottom:20px;right:28px;left:auto;width:6px;height:auto;background:repeating-linear-gradient(180deg,light-dark(#c9a463,#e3b23c) 0 18px,transparent 18px 28px),light-dark(#efdcb4,#ffffff1a)}
+ .jr-stops li{flex-direction:row;align-items:flex-start;text-align:start;padding:0}
+ .jr-stops li>i,.jr-stops li.st0>i,.jr-stops li.stj>i{flex:none;margin:0}
+ .jr-stops li.st0>i,.jr-stops li.stj>i{width:62px;height:62px;margin-right:-2px}
+ .jr-go{justify-content:flex-start}
+ .jr-after ul{grid-template-columns:1fr}
+}
+
+.jr-try{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;background:light-dark(#fffdf6,#ffffff12);border:2px dashed #e3b23c;border-radius:18px;padding:14px 16px;box-shadow:0 10px 24px light-dark(#9a6a121f,#0004)}
+.jr-tryi{flex:none;width:48px;height:48px;border-radius:14px;background:#e3b23c;display:grid;place-items:center;font-size:25px}
+.jr-try>div{flex:1;min-width:200px}
+.jr-try b{display:block;font-size:18px}
+.jr-try small{display:block;font-size:14px;line-height:1.6;opacity:.9}
+.jr-trybtn{flex:none;font:inherit;font-weight:900;font-size:15px;border:0;border-radius:12px;padding:11px 20px;background:light-dark(#2e2412,#e3b23c);color:light-dark(#ffd36a,#2e2412)!important;cursor:pointer}
+@keyframes jrflash{0%,100%{box-shadow:0 0 0 0 #e3b23c00}30%{box-shadow:0 0 0 8px #e3b23c88}}
+.jr-flash{animation:jrflash 1.2s ease 2}
 </style><main id="v-journey" class="view" hidden>
 <section class="jr-hero"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
   <div class="jr-eye">رحلة المحاسب</div>
   <h1>من التخرج الجامعي إلى سوق العمل</h1>
-  <p>تخيل أنك أحمد، خريج بكالوريوس محاسبة، واستلمت وثيقة التخرج. هذه رحلتك خطوة بخطوة: كيف تستغل فترة الانتظار، وأي شهادة تناسبك، وما المهام اللي بتشتغل عليها فعلاً في كل مسار، مع نماذج للمستندات اللي بتمسكها بيدك.</p>
-  <div id="jr-road"></div><ol class="jr-ms"><li><i>🎓</i>تخرجت</li><li><i>📚</i>طوّر نفسك</li><li><i>🏅</i>شهادة مهنية</li><li><i>🧭</i>اختر مسارك</li><li><i>💼</i>أول وظيفة</li></ol>
+  <p>تخيل أنك أحمد، خريج بكالوريوس محاسبة، واستلمت وثيقة التخرج. <b>لا تنتظر الوظيفة عشان تبدأ:</b> قدّم على الوظائف من أول يوم، وخلّ وقت الانتظار يشتغل لصالحك. هذي خريطتك، وكل محطة فيها تنقلك للقسم اللي يساعدك.</p>
+  <div id="jr-road" hidden></div>
+  <div class="jr-map">
+   <div class="jr-skip">توظفت على طول؟ <a href="#jr-after" data-jr>انزل لـ«بعد الوظيفة» ↓</a></div>
+   <div class="jr-lane"><span>📮</span><b>طول الطريق:</b> قدّم على الوظائف كل أسبوع، ولا توقف التقديم لين تتوظف</div>
+   <div class="jr-try"><span class="jr-tryi">💼</span><div><b>جرّب تشتغل كموظف الحين</b><small>استلم مهمة من مديرك واشتغل عليها بنفسك. وأول ما تخلصها، تقدر تبدأ مسار جديد.</small></div><button type="button" class="jr-trybtn" data-jrtask="1">جرّب تشتغل ↓</button></div>
+   <ol class="jr-stops">
+    <li class="st0"><i>🎓</i><div><b>تخرجت</b><small>وثيقة التخرج بيدك، والرحلة تبدأ الحين</small></div></li>
+    <li><i>🧭</i><div><b>اعرف وين تبي تشتغل</b><small>اقرأ مسارات المحاسبة الثمانية، وجرّب مهمة من مديرك في كل مسار</small><span class="jr-go"><a href="#jr-c3" data-jr>اقرأ المسارات ↓</a><button type="button" data-jrtask="1">جرّب مهمة ↓</button></span></div></li>
+    <li><i>💻</i><div><b>قوّ أساسك</b><small>راجع القيود والقوائم المالية، وطوّر الإكسل والإنجليزي</small><span class="jr-go"><button data-go="course">مبادئ المحاسبة</button><button data-go="eng">تعلّم إنجليزي</button></span></div></li>
+    <li><i>🏅</i><div><b>شهادة تناسبك الحين</b><small>شهادة قصيرة مثل فني المحاسبة أو IFRS تقوّي سيرتك وأنت تقدّم</small><span class="jr-go"><a href="#jr-c2" data-jr>وش الشهادات المناسبة؟ ↓</a></span></div></li>
+    <li><i>🎤</i><div><b>جهّز للمقابلة</b><small>سيرة ذاتية مرتبة، وتدرّب على أسئلة المقابلات قبل ما يتصلون</small><span class="jr-go"><a href="#jr-c5" data-jr>السيرة الذاتية ↓</a><button data-go="iv">أسئلة المقابلات</button></span></div></li>
+    <li class="stj"><i>💼</i><div><b>الوظيفة 🎉</b><small>وصلت! وهنا تبدأ مرحلة ثانية</small></div></li>
+   </ol>
+   <div class="jr-after" id="jr-after">
+    <div class="jr-afh"><span>💼</span><div><small>بعد الوظيفة، أو إذا توظفت على طول</small><b>كمّل تطوير نفسك</b></div></div>
+    <ul>
+     <li><i>🎓</i><div><b>خطّط لشهادتك المهنية</b><small>الشهادات الكبيرة مثل الزمالة تحتاج خبرة، فابدأ التخطيط لها من أول سنة</small></div></li>
+     <li><i>📈</i><div><b>تطوّر داخل شغلك</b><small>تعلّم أنظمة الشركة، واطلب مهام جديدة، وافهم سبب كل قيد</small></div></li>
+     <li><i>🗂️</i><div><b>وثّق إنجازاتك أول بأول</b><small>تفيدك في التقييم والترقية وتحديث سيرتك</small></div></li>
+    </ul>
+    <span class="jr-go"><a href="#jr-c2" data-jr>الشهادات المهنية ↓</a></span>
+   </div>
+  </div>
 </div></section>
 <nav class="jr-chaps" aria-label="فصول الرحلة"><div class="wrap">
   <a href="#jr-c1" data-jr><b>1</b>تخرجت.. ماذا بعد؟</a>
@@ -2846,6 +2916,7 @@ route();
 
 
 
+
 <!--JRJS-START--><script>/* ===== رسومات رحلة المحاسب (SVG أصلية) ===== */
 var JR_SKIN=['#e8b48c','#d9a07a','#c98b62'];
 function jrDefs(id){return '<defs><pattern id="sh'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.2" height="7" fill="#d8323a"/><rect width="7" height="3.2" fill="#d8323a" opacity=".55"/></pattern><linearGradient id="bg'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ede3"/><stop offset="1" stop-color="#eadecd"/></linearGradient></defs>';}
@@ -3185,7 +3256,7 @@ function twist(){
   '<p><b>الصح:</b> لا ترحّل القيد، وتأكد من الشخص اللي أرسلها لك قبل أي شي.</p></div>'+
   '<div class="erp-reply"><small>✉️ ردّ جاهز للمدير</small><p>هلا أبو فهد، الفاتورة INV-1187 تاريخها 15 نوفمبر 2024 وإحنا في السنة المالية 2025. ممكن تتأكد لي هل هي مرسلة بالغلط أو سُجلت قبل في 2024؟ حفظت القيد مسودة لين توصلني منك.</p></div>'+
   '<p class="erp-les">💡 درس المهمة: المحاسب ما يسجّل أي مستند قبل ما يتأكد من <b>تاريخه</b> وإنه يخص الفترة الحالية، حتى لو طلبه المدير.</p>'+
-  '<div class="erp-acts"><button class="erp-b" data-e="back">رجوع للمسار وكمّل ←</button><button class="erp-b o" data-e="other">جرّب مهمة مسار ثاني</button><button class="erp-b g" data-e="seelist">شوف القيد في النظام</button></div>'+(window.jrPromo?jrPromo():'')+'</div>';
+  '<div class="erp-acts"><button class="erp-b" data-e="back">رجوع للمسار وكمّل ←</button><button class="erp-b o" data-e="other">ابدأ مسار جديد ←</button><button class="erp-b g" data-e="seelist">شوف القيد في النظام</button></div>'+(window.jrPromo?jrPromo():'')+'</div>';
   D.querySelector('.erp').appendChild(o);o.querySelector('.erp-pop').scrollTop=0;
 }
 function sol(){
@@ -3282,7 +3353,7 @@ function checkTask(){
     else{all=false;fb.innerHTML='✗ '+(val===null||val===''?'ما جاوبت':'مو صحيح')+' · <b>تلميح:</b> '+q.h+(TTRY[i]>=2?' · <b>الجواب:</b> '+(q.t==='ch'?q.o[q.a]:(q.t==='num'?Number(q.a).toLocaleString('en-US'):q.a)):'');}
   });
   var R=Q('#jr-tres');
-  if(all){tmark(TID);R.innerHTML='<div class="jr-tok"><div class="big">🎉 أحسنت! المدير اعتمد شغلك</div><p>'+T.ok+'</p><div class="jr-row"><button class="jr-btn" data-tback="1">رجوع للمسار وكمّل ←</button><button class="jr-btn o" data-tother="1">جرّب مهمة مسار ثاني</button></div>'+jrPromo()+'</div>';R.scrollIntoView({behavior:'smooth',block:'nearest'});renderPicker();}
+  if(all){tmark(TID);R.innerHTML='<div class="jr-tok"><div class="big">🎉 أحسنت! المدير اعتمد شغلك</div><p>'+T.ok+'</p><div class="jr-row"><button class="jr-btn" data-tback="1">رجوع للمسار وكمّل ←</button><button class="jr-btn o" data-tother="1">ابدأ مسار جديد ←</button></div>'+jrPromo()+'</div>';R.scrollIntoView({behavior:'smooth',block:'nearest'});renderPicker();}
   else R.innerHTML='<div class="jr-tno">في إجابات تحتاج مراجعة. ارجع للمستند وحاول مرة ثانية، وبعد محاولتين يطلع لك الجواب.</div>';
 }
 function renderPicker(){
@@ -3319,7 +3390,7 @@ function renderQuiz(){
   if(qi>=QZ.length){
     var best=Object.keys(qs).sort(function(a,b){return qs[b]-qs[a]})[0],i=JR_PATHS.findIndex(function(p){return p.id===best}),p=JR_PATHS[i];
     var sec=Object.keys(qs).sort(function(a,b){return qs[b]-qs[a]})[1],p2=JR_PATHS.find(function(x){return x.id===sec});
-    el.innerHTML='<div class="jr-res"><div class="jr-art">'+sc(p.scene)+'</div><div><span class="jr-role">المسار الأقرب لك</span><h3>'+p.e+' '+p.t+'</h3><p style="margin:.3em 0;color:var(--mut)">'+p.intro+'</p>'+(p2?'<p style="margin:.3em 0;font-weight:700">وممكن يناسبك بعد: '+p2.e+' '+p2.t+'</p>':'')+'<div class="jr-row"><button class="jr-btn" data-goto="'+i+'">شوف مهام المسار ←</button><button class="jr-btn o" data-retry>أعد الأسئلة</button></div></div></div>';
+    el.innerHTML='<div class="jr-res"><div class="jr-art">'+sc(p.scene)+'</div><div><span class="jr-role">المسار الأقرب لك</span><h3>'+p.e+' '+p.t+'</h3><p style="margin:.3em 0;color:var(--mut)">'+p.intro+'</p>'+(p2?'<p style="margin:.3em 0;font-weight:700">وممكن يناسبك بعد: '+p2.e+' '+p2.t+'</p>':'')+'<div class="jr-row"><button class="jr-btn" data-goto="'+i+'">ابدأ هذا المسار ←</button><button class="jr-btn o" data-retry>أعد الأسئلة</button></div></div></div>';
     return;
   }
   var z=QZ[qi];
@@ -3336,7 +3407,7 @@ function shareBox(){
 }
 function build(){
   if(built)return;built=true;
-  Q('#jr-road').innerHTML=jrRoad();
+  var _r=Q('#jr-road');if(_r&&!_r.hidden)_r.innerHTML=jrRoad();
   root.querySelectorAll('[data-scene]').forEach(function(d){d.innerHTML=sc(d.dataset.scene)});
   renderPicker();renderPanel();renderQuiz();shareBox();
   Q('#jr-cv').innerHTML=CV.map(function(c){return '<div class="jr-cvr"><span class="e">'+c[0]+'</span><div><b>'+c[1]+'</b><span>'+c[2]+'</span></div></div>'}).join('');
@@ -3354,7 +3425,8 @@ function build(){
     if(t.id==='jr-x'){Q('#jr-dlg').close();return}
     if(t.dataset.a!=null){var o=QZ[qi].o[+t.dataset.a][1];for(var k in o)qs[k]=(qs[k]||0)+o[k];qi++;renderQuiz();return}
     if(t.hasAttribute('data-retry')){qi=0;qs={};renderQuiz();return}
-    if(t.dataset.goto!=null){cur=+t.dataset.goto;curSub=0;renderPicker();renderPanel();Q('#jr-c3').scrollIntoView({behavior:'smooth'});return}
+    if(t.dataset.goto!=null){cur=+t.dataset.goto;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(t.dataset.jrtask){ev.preventDefault();var tc=Q('#jr-panel .jr-tcard');if(tc){tc.scrollIntoView({behavior:'smooth',block:'center'});tc.classList.remove('jr-flash');void tc.offsetWidth;tc.classList.add('jr-flash')}return}
     if(t.dataset.nshare){try{navigator.share({title:'رحلة المحاسب',text:shareBox.txt,url:shareBox.url})}catch(e){}return}
     if(t.dataset.copytxt){var m=shareBox.txt+'\n'+shareBox.url;try{navigator.clipboard.writeText(m).then(function(){t.textContent='تم النسخ ✓'},function(){prompt('انسخ الرسالة:',m)})}catch(e){prompt('انسخ الرسالة:',m)}return}
     if(t.dataset.copy){var u=t.dataset.copy;try{navigator.clipboard.writeText(u).then(function(){t.textContent='تم النسخ ✓'},function(){prompt('انسخ الرابط:',u)})}catch(e){prompt('انسخ الرابط:',u)}return}
