@@ -71,10 +71,10 @@ async function aiChat(req,env){const J=(o,s=200)=>Response.json(o,{status:s,head
   let go=[];t=t.replace(/\[\[\s*روابط\s*[:：]([^\]]*)\]\]/g,(_,x)=>{go.push(...x.split(/[,،\s]+/));return ''}).trim();
   go=[...new Set(go.map(x=>x.trim()).filter(x=>AI_SEC[x]))].slice(0,2);
   return J({t:t.slice(0,3000),go})}
-async function aiDiag(env,u){const pick=u.searchParams.get('t');const out={v:2,tries:[]};const msgs=[{role:'system',content:'أجب بكلمة واحدة.'},{role:'user',content:'وش عاصمة السعودية؟'},{role:'assistant',content:'الرياض'},{role:'user',content:'وش عملتها؟'}];
+async function aiDiag(env,u){const pick=u.pathname.split('/')[2]||'';const out={v:2,tries:[]};const msgs=[{role:'system',content:'أجب بكلمة واحدة.'},{role:'user',content:'وش عاصمة السعودية؟'},{role:'assistant',content:'الرياض'},{role:'user',content:'وش عملتها؟'}];
   const T=[['g4-ctk',AI_MODEL,{chat_template_kwargs:{enable_thinking:false}}],['g4-re-none',AI_MODEL,{reasoning_effort:'none'}],['g4-re-low',AI_MODEL,{reasoning_effort:'low'}],['g4-think-false',AI_MODEL,{thinking:false}],['scout','@cf/meta/llama-4-scout-17b-16e-instruct',{}],['mistral','@cf/mistralai/mistral-small-3.1-24b-instruct',{}]];
   for(const [n,mod,x] of T.filter(t=>!pick||t[0]===pick)){const o={n};try{const r=await env.AI.run(mod,{messages:msgs,max_tokens:300,...x});const c=r&&r.choices&&r.choices[0]&&r.choices[0].message;o.text=aiText(r).slice(0,80);o.reason=c&&c.reasoning_content?String(c.reasoning_content).length:0;o.usage=r&&r.usage}catch(e){o.err=String(e&&e.message||e).slice(0,160)}out.tries.push(o)}
-  return Response.json(out,{headers:{'cache-control':'no-store'}})}
+  return new Response(JSON.stringify(out),{headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'}})}
 async function aiTest(u,env){return Response.redirect(u.origin+'/',302)}
 // ---- AI-CHAT-END ----
 const LV={e:'السهل',m:'المتوسط',h:'الصعب'};
@@ -95,7 +95,7 @@ export default{async fetch(req,env){
   if(u.hostname==='www.ammaracc.com'){u.hostname='ammaracc.com';return Response.redirect(u.href,301)}
   if(u.pathname==='/api/chat')return aiChat(req,env);
   if(u.pathname==='/ai-test')return aiTest(u,env);
-  if(u.pathname==='/diag-ai-7k2')return aiDiag(env,u);
+  if(u.pathname.startsWith('/diag-ai-7k2'))return aiDiag(env,u).catch(e=>new Response('ERR '+String(e&&e.stack||e).slice(0,500)));
   const am=/^\/api\/r\/([a-z0-9]{6,16})$/.exec(u.pathname);
   if(am){if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
     if(req.method!=='GET'&&req.method!=='POST')return new Response('no',{status:405,headers:CORS});
