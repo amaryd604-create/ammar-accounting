@@ -179,6 +179,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 </style>
 
 
+
 <!--JR-START--><style>.jr-hero{background:var(--ox);color:#fff;overflow:hidden}
 .jr-hero .wrap{padding-block:clamp(22px,4vw,46px)}
 .jr-hero h1{font-size:clamp(30px,4.8vw,48px);margin:.1em 0 .2em}
@@ -521,6 +522,8 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .jr-mini:hover{background:#ffffff33}
 .jr-pinh{margin-top:6px;font-size:13.5px;line-height:1.7;color:#fff;background:#00000026;border-radius:9px;padding:6px 10px}
 .erp-pop .jr-promo{background:linear-gradient(135deg,light-dark(#3d290a,#0a3d36),light-dark(#5a3c0f,#0f5a4f));border-radius:14px;padding:10px}
+
+.jr-panel{scroll-margin-top:calc(var(--toph,64px) + 66px)!important}
 </style><main id="v-journey" class="view" hidden>
 <section class="jr-hero"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -1860,6 +1863,7 @@ function route(force){
   else if(h==='ifrs'){openIfrs();show('ifrs')}
   else if(h==='certs')show('certs');
   else if(h==='journey'){if(window.jrOpen)jrOpen();show('journey')}
+  else if(/^journey-[a-z]+$/.test(h)){show('journey');if(window.jrOpen)jrOpen(h.slice(8))}
   else if(h==='eng'||h==='eng-learn'){renderEng();show('eng')}
   else if(h==='iv'){renderIV();show('iv')}
   else if(h==='op')show('op');
@@ -2828,6 +2832,7 @@ route();
 </script>
 
 
+
 <!--JRJS-START--><script>/* ===== رسومات رحلة المحاسب (SVG أصلية) ===== */
 var JR_SKIN=['#e8b48c','#d9a07a','#c98b62'];
 function jrDefs(id){return '<defs><pattern id="sh'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.2" height="7" fill="#d8323a"/><rect width="7" height="3.2" fill="#d8323a" opacity=".55"/></pattern><linearGradient id="bg'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ede3"/><stop offset="1" stop-color="#eadecd"/></linearGradient></defs>';}
@@ -3236,7 +3241,7 @@ function tmark(id){try{var d=tdone();d[id]=1;localStorage.setItem('jr_tasks',JSO
 function norm(s){s=String(s||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[٫]/g,'.').replace(/[,،\s]|ريال|ر\.س/g,'');return s}
 function openTask(id){
   var T=JR_TASKS[id];
-  if(T.erp&&window.jrErpOpen){TID=id;jrErpOpen({done:function(){tmark(id);renderPicker();renderPanel()},back:function(){renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})},other:function(){cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-paths').scrollIntoView({behavior:'smooth',block:'start'})}});return}TID=id;TTRY={};
+  if(T.erp&&window.jrErpOpen){TID=id;jrErpOpen({done:function(){tmark(id);renderPicker();renderPanel()},back:function(){renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})},other:function(){cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})}});return}TID=id;TTRY={};
   Q('#jr-tpv').innerHTML='<div class="jr-tdoc-l">📎 المستند المرفق</div>'+T.doc;
   var h='<span class="lbl">مهمة افتراضية</span><div class="jr-msgb"><div class="jr-tav">💼</div><div><b>'+T.boss+'</b><p>'+T.msg+'</p></div></div><p style="margin:10px 0 8px;font-weight:700">اقرأ المستند وجاوب:</p><ol class="jr-tq">';
   T.qs.forEach(function(q,i){
@@ -3332,7 +3337,7 @@ function build(){
     if(t.dataset.tcheck){checkTask();return}
     if(t.dataset.tclose){Q('#jr-tdlg').close();return}
     if(t.dataset.tback){Q('#jr-tdlg').close();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(t.dataset.tother){Q('#jr-tdlg').close();cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-paths').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(t.dataset.tother){Q('#jr-tdlg').close();cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(t.id==='jr-x'){Q('#jr-dlg').close();return}
     if(t.dataset.a!=null){var o=QZ[qi].o[+t.dataset.a][1];for(var k in o)qs[k]=(qs[k]||0)+o[k];qi++;renderQuiz();return}
     if(t.hasAttribute('data-retry')){qi=0;qs={};renderQuiz();return}
@@ -3345,8 +3350,8 @@ function build(){
   Q('#jr-tdlg').addEventListener('click',function(e){if(e.target===this)this.close()});
   Q('#jr-tdlg').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('jr-tin')){e.preventDefault();checkTask()}});
 }
-window.jrOpen=function(){build();};
-if(location.hash==='#journey')build();
+window.jrOpen=function(pid){build();if(pid){var i=-1;JR_PATHS.forEach(function(p,k){if(p.id===pid)i=k});if(i>=0){cur=i;curSub=0;renderPicker();renderPanel();setTimeout(function(){var e=Q('#jr-panel');if(e)e.scrollIntoView({block:'start'})},350)}}};
+if(location.hash==='#journey')build();else if(/^#journey-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(9));
 })();
 </script><!--JRJS-END-->
 </body>
