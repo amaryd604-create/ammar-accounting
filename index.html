@@ -777,6 +777,7 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 <dialog class="jr-dlg" id="jr-dlg" aria-label="مستند مكبّر"><button class="x" id="jr-x" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-pv"></div><div class="nt" id="jr-nt"></div></div></dialog>
 <dialog class="jr-dlg jr-tdlg" id="jr-tdlg" aria-label="مهمة افتراضية"><button class="x" data-tclose="1" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-tpv"></div><div class="nt" id="jr-tnt"></div></div></dialog>
 <!--JR-END-->
+
 <!--XL-START--><style>#v-excel .xl-mut{color:var(--mut);font-size:14px}
 .xl-co{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:18px 20px;margin-bottom:16px}
 .xl-logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e3b23c,#b07a1c);color:#2e2412;flex:none}
@@ -939,6 +940,16 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 .xl-fill{color:var(--acc)!important;font-weight:700}
 @media (max-width:760px){.xl-pn{top:57px}.xl-pn button{padding:7px 10px;font-size:13px}.xl-fw{grid-template-columns:1fr auto}.xl-fw b{grid-column:1/-1}}
 @media (max-width:760px){.xg-tools button{white-space:nowrap;padding:5px 8px;font-size:12px}}
+.xl-gch{display:grid;gap:10px}.xl-gch h3{margin:0;font-size:16.5px}
+.xg-guide{border:2px solid #e3b23c;border-top:0;background:light-dark(#fffaf0,#0f2b26);padding:12px 14px;display:grid;gap:6px;font-size:14.5px;line-height:1.8}
+.xg-guide:empty{display:none}.xg-guide p{margin:0}
+.xg-gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.xg-gh b{font-size:15px}.xg-gh .xl-lnk{margin-inline-start:auto;font-size:13px}
+.xg-dots{display:flex;gap:4px}.xg-dots i{width:9px;height:9px;border-radius:50%;background:var(--ln)}.xg-dots i.d{background:#b07a1c}.xg-dots i.c{background:#e3b23c;box-shadow:0 0 0 3px light-dark(#f7e3b0,#3a5a2f)}
+.xg-tool code,.xg-sk code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--acc);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.xg-sk code{background:var(--soft);padding:2px 8px;border-radius:6px;color:var(--ink)}
+.xg-why{color:var(--mut);font-size:13.5px}.xg-ok{font-weight:800;color:light-dark(#2f5fb3,#4fd1a0)}.xg-bad{color:var(--cr);font-weight:700}
+.xg-gb{display:flex;flex-wrap:wrap;gap:6px}.xg-gb button{font:inherit;font-size:13px;padding:6px 11px;border-radius:9px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer}
+.xg td.xgr{box-shadow:inset 0 0 0 2px #e3b23c;background:light-dark(#fff3d6,#1d4a3f)}
 </style><main id="v-excel" class="view" hidden>
 <section class="pbar"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -4425,6 +4436,7 @@ window.jrOpen=function(pid){build();if(pid){var i=-1;JR_PATHS.forEach(function(p
 if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(journey|fields)-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(location.hash.indexOf('-')+1));
 })();
 </script><!--JRJS-END-->
+
 <!--XLJS-START--><script>/* XL mini spreadsheet engine — Excel-compatible subset for accounting tasks */
 (function(G){
 'use strict';
@@ -4740,10 +4752,11 @@ function pane(p){var dlg=$('#xl-dlg');if(p==='sol'&&!solOk())return;$$('[data-p]
 function solOk(){if(done[cur.id]||cur._solOk)return true;if(window.confirm('متأكد؟ جرّب تحل أول، أو خذ تلميح من قسم الشغل. الحل يفيدك أكثر بعد المحاولة.')){cur._solOk=1;return true}return false}
 function close(){var d=$('#xl-dlg');if(d.open)d.close();cur=null;grid=null;solGrid=null;try{history.replaceState(null,'','#excel')}catch(e){}render()}
 function mode(m,stay){var t=cur;ls('xl_mode_'+t.id,m);$$('.xl-mode').forEach(function(b){b.classList.toggle('on',b.dataset.xmode===m)});var w=$('#xlWork');
- $('#xlWMode').innerHTML=m==='web'?'🧮 تشتغل في إكسل الموقع · <button class="xl-lnk" data-xmode="file">بدّل للملف على جهازك</button>':'⬇️ تشتغل على جهازك · <button class="xl-lnk" data-xmode="web">بدّل لإكسل الموقع</button>';
+ $('#xlWMode').innerHTML=m==='web'?'🧮 إكسل الموقع'+(ls('xl_g_'+t.id)==null?'':ls('xl_g_'+t.id)?' · 👣 خطوة بخطوة · <button class="xl-lnk" data-xguide="0">أشتغل لحالي</button>':' · 💪 لحالك · <button class="xl-lnk" data-xguide="1">معي خطوة بخطوة</button>')+' · <button class="xl-lnk" data-xmode="file">الملف على جهازك</button>':'⬇️ تشتغل على جهازك · <button class="xl-lnk" data-xmode="web">بدّل لإكسل الموقع</button>';
  if(!stay)pane('work');
- if(m==='web'){w.innerHTML='<div class="xl-gw" id="xlGrid"></div>';var saved=ls('xl_w_'+t.id);
-  grid=new Grid($('#xlGrid'),t,saved,function(state){ls('xl_w_'+t.id,state)});}
+ if(m==='web'){var gp=ls('xl_g_'+t.id);if(gp==null){grid=null;w.innerHTML='<div class="xl-gch"><h3>كيف تبي تشتغل في الإكسل؟</h3><div class="xl-modes"><button class="xl-mode on" data-xguide="1"><b>👣 معي خطوة بخطوة</b><span>أقول لك كل خطوة: أي خلية، ووش تحسب، وبأي دالة، وأتأكد من كل خطوة قبل اللي بعدها. أنسب لأول مرة.</span></button><button class="xl-mode" data-xguide="0"><b>💪 أشتغل لحالي</b><span>جدول وبيانات، وتطبّق المطلوب بنفسك، وتفحص ورقتك متى ما بغيت.</span></button></div></div>'}
+  else{w.innerHTML='<div class="xl-gw" id="xlGrid"></div>';var saved=ls('xl_w_'+t.id);
+  grid=new Grid($('#xlGrid'),t,saved,function(state){ls('xl_w_'+t.id,state)});if(gp)grid.guideStart()}}
  else{grid=null;w.innerHTML='<div class="xl-file"><a class="b a" href="xl/files/'+t.id+'.xlsx" download="'+esc(t.subject)+'.xlsx">⬇️ حمّل ملف الشركة (xlsx)</a>'+
   '<p>الملف فيه ورقة «اقرأني» بالرسالة والمطلوب، والأوراق بنفس الترتيب اللي في الموقع. اشتغل في نفس الخلايا المطلوبة عشان نقدر نصحّح ملفك خلية خلية.</p>'+
   '<label class="xl-up"><input type="file" accept=".xlsx" id="xlUp"><span>📤 ارفع ملفك بعد ما تخلص</span></label><p class="xl-mut">ملفك يتقرا داخل جهازك بس، وما يترفع لأي مكان.</p><div id="xlUpRes"></div></div>'}
@@ -4835,13 +4848,14 @@ Grid.prototype.build=function(){var me=this;
  this.el.innerHTML='<div class="xg-bar"><div class="xg-tabs">'+this.sheets.map(function(s,i){return '<button data-gs="'+i+'">'+esc(s.name)+(Object.keys(s.sol).length&&!me.solved?' ✎':'')+'</button>'}).join('')+'</div>'+
  (this.ro?'':'<div class="xg-tools"><button data-gt="check" class="pri" title="قارن ورقتك بالحل">🔍 افحص ورقتي</button><button data-gt="fill" title="انسخ معادلة الخلية لتحت لين آخر صف">⤓ اسحب لتحت</button><button data-gt="undo" title="تراجع (Ctrl+Z)">↶</button><button data-gt="reset" title="رجّع الورقة لأصلها">⟲ من جديد</button><button data-gt="big" title="تكبير">⛶</button></div>')+'</div>'+
  '<div class="xg-fx"><span class="xg-nm" dir="ltr"></span><span class="xg-fi">fx</span><input class="xg-in" dir="auto" '+(this.ro?'readonly':'')+' spellcheck="false" autocomplete="off" placeholder="'+(this.ro?'':'اختر خلية واكتب، والمعادلة تبدأ بـ =')+'"></div>'+
- (this.ro?'':'<div class="xg-keys">'+['=','+','-','*','/','(',')',',',':','$','"','>','<','&'].map(function(k){return '<button data-key="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+me.fnKeys().map(function(n){return '<button class="fn" data-key="'+n+'(">'+n+'</button>'}).join('')+'</div><div class="xg-coach" hidden></div>')+'<div class="xg-sc" tabindex="0"><table class="xg"></table></div><div class="xg-st"></div>'+(this.ro?'':'<p class="xg-tip">اكتب = وابدأ المعادلة، وتقدر تضغط على خلية أو تسحب على نطاق عشان ينضاف للمعادلة. Enter للحفظ، والأسهم للتنقل، وCtrl+C / Ctrl+V للنسخ.</p>');
+ (this.ro?'':'<div class="xg-keys">'+['=','+','-','*','/','(',')',',',':','$','"','>','<','&'].map(function(k){return '<button data-key="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+me.fnKeys().map(function(n){return '<button class="fn" data-key="'+n+'(">'+n+'</button>'}).join('')+'</div><div class="xg-coach" hidden></div><div class="xg-guide"></div>')+'<div class="xg-sc" tabindex="0"><table class="xg"></table></div><div class="xg-st"></div>'+(this.ro?'':'<p class="xg-tip">اكتب = وابدأ المعادلة، وتقدر تضغط على خلية أو تسحب على نطاق عشان ينضاف للمعادلة. Enter للحفظ، والأسهم للتنقل، وCtrl+C / Ctrl+V للنسخ.</p>');
  this.inp=$('.xg-in',this.el);this.sc=$('.xg-sc',this.el);this.tb=$('table',this.el);
  this.el.addEventListener('click',function(e){var b=e.target.closest('[data-gs]');if(b){var rm=me.isRefMode()||me.keepRef;me.keepRef=false;if(rm){me.si=+b.dataset.gs;me.draw();me.inp.focus();return}me.commit();me.si=+b.dataset.gs;me.sel={r:1,c:0,r2:1,c2:0};me.draw();return}
   var g=e.target.closest('[data-gt]');if(g){var a=g.dataset.gt;if(a==='check'){var r=me.verify();$('.xg-st',me.el).innerHTML='🔍 <b>'+r.ok+'</b> صح'+(r.bad?' · <b class="no">'+r.bad+'</b> غلط (بالأحمر)':'')+(r.emp?' · '+r.emp+' باقية':'')+(!r.bad&&!r.emp?' · 🎉 ورقتك كاملة وصحيحة، روح سلّم!':'');return}
   if(a==='fill')me.fillDown();else if(a==='undo')me.doUndo();else if(a==='reset'){if(confirm('ترجع الورقة «'+me.S().name+'» لأصلها وتمسح شغلك فيها؟')){me.push();me.S().cells=Object.assign({},me.t.sheets[me.si].cells);me.save();me.draw()}}else if(a==='big'){me.el.classList.toggle('xg-big');}}});
  this.el.addEventListener('mousedown',function(e){if(e.target.closest('[data-gs]')&&me.isRefMode()){e.preventDefault();me.keepRef=true}});
  this.el.addEventListener('mousedown',function(e){if(e.target.closest('[data-key]'))e.preventDefault()});
+ this.el.addEventListener('click',function(e){var g=e.target.closest('[data-gh]');if(g)me.gAct(g.dataset.gh)});
  this.el.addEventListener('click',function(e){var k=e.target.closest('[data-key]');if(!k)return;var i=me.inp,v=i.value,t=k.dataset.key;if(document.activeElement!==i){i.focus();i.setSelectionRange(v.length,v.length)}
   if(v===''&&t!=='=')t='='+t;var p=i.selectionStart,q=i.selectionEnd;i.value=v.slice(0,p)+t+v.slice(q);i.setSelectionRange(p+t.length,p+t.length);me.refAnchor=null;me.coachStep('input')});
  this.tb.addEventListener('mousedown',function(e){var td=e.target.closest('td[data-a]');if(!td)return;var p=X.parseAddr(td.dataset.a);
@@ -4884,9 +4898,10 @@ Grid.prototype.draw=function(){var me=this,S=this.S(),d=this.dims(),b=this.book(
  for(var r=0;r<d.r;r++){h+='<tr><th class="xg-c0">'+(r+1)+'</th>';for(var c2=0;c2<d.c;c2++){var a=X.addr(r,c2),raw=S.cells[a],v=raw,cls=[];
    if(typeof raw==='string'&&raw.charAt(0)==='='){v=b.get(S.name,r,c2);cls.push('xf')}
    var tx='';if(v!=null&&v!==''){if(X.isE(v)){tx=v.e;cls.push('xer')}else if(typeof v==='number'){var f=me.fmtOf(a,{r:r,c:c2});tx=X.fmt(v,f||'g');cls.push('xn')}else if(typeof v==='boolean'){tx=v?'TRUE':'FALSE';cls.push('xn')}else tx=String(v)}
-   if(r===0&&raw!=null&&raw!=='')cls.push('xhd');if(me.solved&&S.sol[a])cls.push('xsol');else if(!me.solved&&S.sol[a])cls.push('xtodo');var mk=me.marks&&me.marks[S.name+'!'+a];if(mk)cls.push('mk-'+mk);if(me.cs===0&&me.ct===a&&me.si===me.cSi)cls.push('xcoach');
+   if(r===0&&raw!=null&&raw!=='')cls.push('xhd');if(me.solved&&S.sol[a])cls.push('xsol');else if(!me.solved&&S.sol[a])cls.push('xtodo');var mk=me.marks&&me.marks[S.name+'!'+a];if(mk)cls.push('mk-'+mk);if(me.cs===0&&me.ct===a&&me.si===me.cSi)cls.push('xcoach');if(me.guided){var gs=me.gStep(me.gi);if(gs&&gs.si===me.si){if(gs.a===a&&me.gPhase==='write')cls.push('xcoach');else if(me.gPhase==='fill'&&gs.cells.indexOf(a)>=0&&a!==gs.a)cls.push('xgr')}}
    h+='<td data-a="'+a+'" class="'+cls.join(' ')+'">'+esc(tx)+'</td>'}h+='</tr>'}
- this.tb.innerHTML=h+'</tbody>';this.paintSel();if(this.cs===0&&!this._cscr){var cc=$('td.xcoach',this.tb);if(cc){var sc=this.sc,R=cc.getBoundingClientRect(),C=sc.getBoundingClientRect();if(R.width){this._cscr=1;sc.scrollLeft+=(R.left+R.width/2)-(C.left+C.width/2)}}}};
+ this.tb.innerHTML=h+'</tbody>';this.paintSel();if(this.guided&&!this._gscr){var gc=$('td.xcoach',this.tb);if(gc){var sc0=this.sc,R0=gc.getBoundingClientRect(),C0=sc0.getBoundingClientRect();if(R0.width){this._gscr=1;sc0.scrollLeft+=(R0.left+R0.width/2)-(C0.left+C0.width/2);sc0.scrollTop+=(R0.top-C0.top)-60}}}
+ if(this.cs===0&&!this._cscr){var cc=$('td.xcoach',this.tb);if(cc){var sc=this.sc,R=cc.getBoundingClientRect(),C=sc.getBoundingClientRect();if(R.width){this._cscr=1;sc.scrollLeft+=(R.left+R.width/2)-(C.left+C.width/2)}}}};
 Grid.prototype.paintSel=function(){var me=this,s=this.sel;$$('.xg td.xsel,.xg td.xcur,.xg td.xref',this.tb).forEach(function(x){x.classList.remove('xsel','xcur','xref')});
  var r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2),sum=0,cnt=0,num=0,b=this.lastBook;
  for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){var td=$('td[data-a="'+X.addr(r,c)+'"]',this.tb);if(td)td.classList.add('xsel');var v=b.get(this.S().name,r,c);if(v!=null&&v!==''){cnt++;if(typeof v==='number'){sum+=v;num++}}}
@@ -4904,7 +4919,7 @@ Grid.prototype.setRaw=function(si,a,txt){var S=this.sheets[si];txt=txt==null?'':
 Grid.prototype.commit=function(){if(this.ro||this.editA==null)return;var S=this.sheets[this.editSi],a=this.editA,old=S.cells[a],nv=this.inp.value;
  var oldTxt=old==null?'':(typeof old==='number'&&this.fmtOfSheet(this.editSi,a)==='d'?X.fmt(old,'d'):String(old));if(nv===oldTxt){if(this.si!==this.editSi){this.si=this.editSi;this.draw()}return}
  if(nv.charAt(0)==='='){try{X.parse(nv.slice(1))}catch(e){}}
- this.push();this.setRaw(this.editSi,a,nv);if(this.marks)delete this.marks[this.sheets[this.editSi].name+'!'+a];this.save();this.coachStep('commit');if(this.si!==this.editSi){this.si=this.editSi;this.sel={r:X.parseAddr(a).r,c:X.parseAddr(a).c,r2:X.parseAddr(a).r,c2:X.parseAddr(a).c}}this.draw()};
+ this.push();this.setRaw(this.editSi,a,nv);if(this.marks)delete this.marks[this.sheets[this.editSi].name+'!'+a];this.save();this.coachStep('commit');this._gpend=1;if(this.si!==this.editSi){this.si=this.editSi;this.sel={r:X.parseAddr(a).r,c:X.parseAddr(a).c,r2:X.parseAddr(a).r,c2:X.parseAddr(a).c}}this.draw();if(this._gpend){this._gpend=0;this.gCheck()}};
 Grid.prototype.fmtOfSheet=function(si,a){var S=this.sheets[si],p=X.parseAddr(a);if(this.ov[S.name+'!'+a])return this.ov[S.name+'!'+a];return p.r===0?null:S.fmt[X.colL(p.c)]};
 Grid.prototype.move=function(dr,dc,ext){var d=this.dims(),s=this.sel;if(ext){s.r2=Math.max(0,Math.min(d.r-1,s.r2+dr));s.c2=Math.max(0,Math.min(d.c-1,s.c2+dc))}else{s.r=Math.max(0,Math.min(d.r-1,s.r+dr));s.c=Math.max(0,Math.min(d.c-1,s.c+dc));s.r2=s.r;s.c2=s.c}this.paintSel()};
 Grid.prototype.clear=function(){var s=this.sel,S=this.S();this.push();for(var r=Math.min(s.r,s.r2);r<=Math.max(s.r,s.r2);r++)for(var c=Math.min(s.c,s.c2);c<=Math.max(s.c,s.c2);c++)delete S.cells[X.addr(r,c)];this.save();this.draw()};
@@ -4920,10 +4935,45 @@ Grid.prototype.paste=function(txt){var s=this.sel,S=this.S(),me=this,cl=this.cli
   if(mine){if(v===''||v==null)delete S.cells[X.addr(r,c)];else S.cells[X.addr(r,c)]=v}else me.setRaw(this.si,X.addr(r,c),v)}
  this.save();this.draw()};
 Grid.prototype.fillDown=function(){if(this.ro)return;this.commit();var s=this.sel,S=this.S(),r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2);
+ var gs0=this.guided&&this.gPhase==='fill'?this.gStep(this.gi):null;if(gs0&&r1===r2){this.si=gs0.si;S=this.S();r1=gs0.p.r;c1=c2=gs0.p.c;r2=X.parseAddr(gs0.cells[gs0.cells.length-1]).r}
  if(r1===r2){var last=0;Object.keys(S.cells).forEach(function(a){var p=X.parseAddr(a);if(p&&(p.c===c1-1||p.c===c1+1||p.c===0)&&S.cells[a]!==''&&p.r>last)last=p.r});r2=last}
  if(r2<=r1){toast('اكتب المعادلة في أول خلية، وبعدها اضغط «اسحب لتحت».');return}
  this.push();for(var c=c1;c<=c2;c++){var src=S.cells[X.addr(r1,c)];if(src==null)continue;for(var r=r1+1;r<=r2;r++)S.cells[X.addr(r,c)]=typeof src==='string'&&src.charAt(0)==='='?X.shift(src,r-r1,0):src}
- this.sel={r:r1,c:c1,r2:r2,c2:c2};this.save();this.draw();toast('نسخت المعادلة لين الصف '+(r2+1))};
+ this.sel={r:r1,c:c1,r2:r2,c2:c2};this.save();this.draw();toast('نسخت المعادلة لين الصف '+(r2+1));this.gCheck()};
+/* ---------- guided mode ---------- */
+Grid.prototype.gStep=function(i){var t=this.t,s=t.steps[i];if(!s)return null;var x=solSheetOf(t,s.c),si=0;for(var k=0;k<this.sheets.length;k++)if(this.sheets[k].name===x.sh)si=k;
+ var p=X.parseAddr(x.a);if(!p)return null;var cells=[x.a];if(s.fill){var q=X.parseAddr(String(s.fill).replace(/^.*!/,''));if(q){cells=[];for(var r=p.r;r<=q.r;r++)for(var c=p.c;c<=Math.max(p.c,q.c);c++)cells.push(X.addr(r,c))}}
+ if(!this.sheets[si].sol[x.a])return null;return {s:s,si:si,a:x.a,p:p,cells:cells}};
+Grid.prototype.gOk=function(st,which){var b=this.book(),sb=this._sb||(this._sb=solBook(this.t)),nm=this.sheets[st.si].name,ok=true,first=null;
+ (which==='one'?[st.a]:st.cells).forEach(function(a){var p=X.parseAddr(a),u=b.get(nm,p.r,p.c),e=sb.get(nm,p.r,p.c);if(!(u!=null&&u!==''&&same(u,e))){ok=false;if(first==null)first={a:a,u:u,e:e}}});return {ok:ok,first:first}};
+Grid.prototype.guideStart=function(){this.guided=true;this.cs=-1;var el=$('.xg-coach',this.el);if(el)el.hidden=true;this.gi=-1;this.gNext()};
+Grid.prototype.gNext=function(){var N=this.t.steps.length;do{this.gi++}while(this.gi<N&&(function(me){var st=me.gStep(me.gi);return !st||me.gOk(st).ok})(this));
+ this.gPhase='write';this.gHelp=0;this.gMsg='';var st=this.gStep(this.gi);if(st){this.si=st.si;this.sel={r:st.p.r,c:st.p.c,r2:st.p.r,c2:st.p.c};this._gscr=0}this.draw();this.gRender()};
+Grid.prototype.gRender=function(){var el=$('.xg-guide',this.el);if(!el)return;var t=this.t,N=t.steps.length,st=this.gStep(this.gi);
+ if(!st){var rep=this.verify();el.innerHTML='<div class="xg-gh"><b>🎉 خلّصت كل الخطوات!</b></div><p>'+(rep.emp?'باقي '+rep.emp+' خلية فاضية، عبّها بنفس الطريقة، وبعدها ':'')+'روح «التسليم» واضغط «جيب من ورقتي».</p><div class="xl-btns"><button class="b a" data-xpane="sub">سلّم للمدير ←</button></div>';return}
+ var s=st.s,g=goalOf(t,s.c),fs=fns(s.f),nm=this.sheets[st.si].name,multi=this.sheets.length>1,where=(multi?'في ورقة «'+esc(nm)+'» ':'')+'اضغط على الخلية <b dir="ltr">'+st.a+'</b> (اللي تومض)';
+ var h='<div class="xg-gh"><b>👣 الخطوة '+(this.gi+1)+' من '+N+'</b><span class="xg-dots">'+t.steps.map(function(_,i){return '<i class="'+(i<this.gi?'d':i===this.gi?'c':'')+'"></i>'},this).join('')+'</span><button class="xl-lnk" data-xguide="0">💪 أكمّل لحالي</button></div>';
+ if(this.gPhase==='fill'){h+='<p class="xg-ok">✅ صح! المعادلة شغالة.</p><p>الحين انسخها لباقي الصفوف: خلك على <b dir="ltr">'+st.a+'</b> واضغط <b>«⤓ اسحب لتحت»</b>، وتنسخ لين <b dir="ltr">'+esc(String(s.fill).replace(/^.*!/,''))+'</b>.</p>'}
+ else{h+='<p>'+where+'، واكتب فيها معادلة '+(g?'تحسب '+esc(g):'الخطوة')+'.</p>';
+  h+='<p class="xg-tool">🧰 '+(fs.length?fs.map(function(n){return 'استخدم <code dir="ltr">'+n+'</code>: '+esc(FD[n])}).join(' · '):'ما تحتاج دالة: معادلة حسابية بسيطة بين الخلايا (+ − × ÷).')+'</p>';
+  if(s.w)h+='<p class="xg-why">💡 '+esc(s.w)+'</p>';
+  if(this.gHelp>=1)h+='<p class="xg-sk">بداية المعادلة: <code dir="ltr">'+esc(skel(s.f))+'</code></p>';
+  if(this.gHelp>=2)h+='<p class="xg-sk">المعادلة كاملة: <code dir="ltr">'+esc(s.f)+'</code></p>'}
+ if(this.gMsg)h+='<p class="xg-bad">'+this.gMsg+'</p>';
+ h+='<div class="xg-gb">'+(this.gPhase==='write'?(this.gHelp<1?'<button data-gh="1">💡 وريني البداية</button>':'')+(this.gHelp<2?'<button data-gh="2">👀 وريني المعادلة</button>':'<button data-gh="put">📋 حطها في الشريط</button>'):'')+'<button data-gh="skip">⏭ حطها لي وكمّل</button></div>';
+ el.innerHTML=h};
+function skel(f){var m=/^=([A-Z][A-Z0-9.]*)\(/.exec(f);if(m)return '='+m[1]+'( … )';var r=f.match(/(?:'[^']+'|[\w؀-ۿ]+!)?\$?[A-Z]{1,3}\$?\d+/g);return r?'='+r[0]+' …':f.slice(0,4)+' …'}
+Grid.prototype.gCheck=function(){if(!this.guided)return;var st=this.gStep(this.gi);if(!st)return;this.gMsg='';
+ if(this.gPhase==='write'){var r=this.gOk(st,'one');if(r.ok){if(st.cells.length>1){if(this.gOk(st).ok){this.gNext();return}this.gPhase='fill';this.si=st.si;this.sel={r:st.p.r,c:st.p.c,r2:st.p.r,c2:st.p.c};this.draw()}else{toast('✓ صح!');this.gNext();return}}
+  else{var u=r.first.u;if(u!=null&&u!==''){this.gMsg='✗ الناتج '+(X.isE(u)?'طلع خطأ '+u.e:'طلع '+esc(fmtV(u)))+'، والمتوقع '+esc(fmtV(r.first.e))+'. '+(this.gHelp<2?'جرّب «وريني البداية».':'قارن معادلتك بالمكتوبة.')}}}
+ else{var r2=this.gOk(st);if(r2.ok){toast('✓ ممتاز!');this.gNext();return}var f=r2.first;if(f.u!=null&&f.u!=='')this.gMsg='✗ الخلية <b dir="ltr">'+f.a+'</b> طلعت '+esc(X.isE(f.u)?f.u.e:fmtV(f.u))+' والمتوقع '+esc(fmtV(f.e))+'. تأكد إن المراجع اللي لازم تثبت عليها $.'}
+ this.gRender()};
+function fmtV(v){return typeof v==='number'?X.fmt(v,'auto'):String(v)}
+Grid.prototype.gAct=function(k){var st=this.gStep(this.gi);if(!st)return;
+ if(k==='1'||k==='2'){this.gHelp=Math.max(this.gHelp,+k);this.gRender();return}
+ if(k==='put'){this.si=st.si;this.sel={r:st.p.r,c:st.p.c,r2:st.p.r,c2:st.p.c};this.draw();this.inp.value=st.s.f;this.inp.focus();this.inp.setSelectionRange(st.s.f.length,st.s.f.length);this.editSi=st.si;this.editA=st.a;toast('اضغط Enter');return}
+ if(k==='skip'){this.push();var S=this.sheets[st.si],p0=st.p;st.cells.forEach(function(a){var p=X.parseAddr(a);S.cells[a]=X.shift(st.s.f,p.r-p0.r,p.c-p0.c)});this.save();this.gNext()}};
+
 /* ---------- events ---------- */
 function bind(){document.addEventListener('click',function(e){var x;
  if((x=e.target.closest('[data-xopen]'))){e.preventDefault();open(x.dataset.xopen);return}
@@ -4934,6 +4984,7 @@ function bind(){document.addEventListener('click',function(e){var x;
  if((x=e.target.closest('[data-xt]'))){F.t=x.dataset.xt;$$('[data-xt]').forEach(function(b){b.classList.toggle('on',b===x)});render();return}
  if((x=e.target.closest('[data-xmode]'))){mode(x.dataset.xmode);return}
  if((x=e.target.closest('[data-xpane]'))){pane(x.dataset.xpane);return}
+ if((x=e.target.closest('[data-xguide]'))){ls('xl_g_'+cur.id,x.dataset.xguide==='1');mode('web');return}
  if(e.target.closest('[data-xcheck]')){check();return}
  if(e.target.closest('[data-xqs]')){load(function(){open('fx-sum');mode('web')});return}
  if(e.target.closest('[data-xcvadd]')){if(window.cvbAddBullet&&window.cvbAddBullet(cur.cv))toast('انضاف لسيرتك ✓ تلقاه في «أخرى» ← «اصنع سيرتك»');else cp(cur.cv);return}
