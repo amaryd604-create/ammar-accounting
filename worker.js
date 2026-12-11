@@ -71,10 +71,7 @@ async function aiChat(req,env){const J=(o,s=200)=>Response.json(o,{status:s,head
   let go=[];t=t.replace(/\[\[\s*روابط\s*[:：]([^\]]*)\]\]/g,(_,x)=>{go.push(...x.split(/[,،\s]+/));return ''}).trim();
   go=[...new Set(go.map(x=>x.trim()).filter(x=>AI_SEC[x]))].slice(0,2);
   return J({t:t.slice(0,3000),go})}
-async function aiTest(u,env){const [p,w]=await Promise.all([env.ASSETS.fetch(new Request(new URL('/',u))),env.ASSETS.fetch(new Request(new URL('/ai/widget.html',u)))]);
-  let h=await p.text();const wt=await w.text();
-  h=h.replace('<head>','<head><meta name="robots" content="noindex">').replace(/<\/body>(?![\s\S]*<\/body>)/,wt+'</body>');
-  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}})}
+async function aiTest(u,env){return Response.redirect(u.origin+'/',302)}
 // ---- AI-CHAT-END ----
 const LV={e:'السهل',m:'المتوسط',h:'الصعب'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
