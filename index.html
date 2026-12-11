@@ -3691,6 +3691,7 @@ if(location.hash==='#journey')build();else if(/^#journey-[a-z]+$/.test(location.
 .b4c ol,.b4c ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.7}
 .b4lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .b4lk a{background:#e3b23c;color:#2e2412;font-weight:900;font-size:14px;border-radius:12px;padding:9px 14px;text-decoration:none}
+.b4li{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln);font-size:14px;line-height:1.8}.b4lk a.li{background:#0a66c2;color:#fff}.b4lk a.li.o{background:transparent;color:light-dark(#0a66c2,#7ab8ff);border:1.5px solid currentColor}
 .b4in{color:var(--mut);margin:4px 0 0;line-height:1.8}
 .b4star{background:color-mix(in srgb,var(--gold) 14%,var(--pan));border:1.5px dashed var(--gold);border-radius:18px;padding:12px 16px;margin:12px 0;font-size:14.5px;line-height:1.8}
 .b4h{margin:22px 0 8px;font-size:19px}
@@ -3944,6 +3945,8 @@ var B4SAR={
 };
 
 var ivB=null,B4K=['deloitte','pwc','ey','kpmg'];
+var B4LI={deloitte:['Deloitte','Deloitte Middle East'],pwc:['PwC','PwC Middle East'],ey:['EY','EY MENA'],kpmg:['KPMG','KPMG Saudi Arabia']};
+function b4li(k){var L=B4LI[k],e=encodeURIComponent;return '<div class="b4li"><b>💼 على لينكدإن:</b> الشركة تنشر وظائف التخرج والتدريب على لينكدإن بعد، وتقدر تقدّم منها مباشرة. تابع صفحتها، وفعّل تنبيه الوظائف (Job alert) عشان يوصلك أي إعلان جديد.<div class="b4lk"><a class="li" href="https://www.linkedin.com/jobs/search/?keywords='+e(L[0])+'&location='+e('Saudi Arabia')+'&f_E=1%2C2" target="_blank" rel="noopener">وظائف التخرج والتدريب على لينكدإن ↗</a><a class="li o" href="https://www.linkedin.com/search/results/companies/?keywords='+e(L[1])+'" target="_blank" rel="noopener">صفحة <span dir="ltr">'+L[1]+'</span> على لينكدإن ↗</a></div></div>'}
 function b4e(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function b4row(){return '<div class="b4row"><span class="b4lb">🏢 شركات البيق فور (الأسئلة بالإنجليزي):</span>'+B4K.map(function(k){return '<button class="pill" data-ib="'+k+'" aria-pressed="'+(ivB===k)+'" dir="ltr">'+B4[k].name+'</button>'}).join('')+'</div>'}
 function b4q(q,ar,i,open){return '<details class="ivq"'+(open?' open':'')+'><summary><span class="ivn">'+(i+1)+'</span><span class="en" dir="ltr" lang="en">'+b4e(q.q)+'</span><span class="tg">'+(q.g==='t'?'فني':'سلوكي')+'</span></summary><div class="iva"><div dir="ltr" lang="en" class="en"><b>How to answer:</b> '+b4e(q.a)+'</div>'+(ar?'<div class="b4ar">💡 بالعربي: '+b4e(ar)+'</div>':'')+'</div></details>'}
@@ -3953,7 +3956,7 @@ function renderB4(ivOpen){
  var pills=document.querySelector('#ivb .epills');var top=pills?pills.outerHTML:'';
  var h=top+b4row()+'<div class="ivbar"><span>🏢 <span dir="ltr">'+F.name+'</span>: طريقة التقديم والأسئلة</span><button class="b" id="ivAll">'+(ivOpen?'أخفِ الإجابات':'اعرض كل الإجابات')+'</button></div>';
  h+='<p class="b4in">'+A.intro+'</p><div class="b4g">';
- h+='<div class="b4c"><h3>📝 كيف تقدّم</h3><ol>'+A.apply.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="b4lk">'+F.links.map(function(l,i){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+(A.links[i]||l[0])+' ↗</a>'}).join('')+'</div></div>';
+ h+='<div class="b4c"><h3>📝 كيف تقدّم</h3><ol>'+A.apply.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="b4lk">'+F.links.map(function(l,i){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+(A.links[i]||l[0])+' ↗</a>'}).join('')+'</div>'+b4li(ivB)+'</div>';
  h+='<div class="b4c"><h3>✅ مين يقدر يتقدم</h3><ul>'+A.req.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
  h+='<div class="b4c"><h3>🧭 وش تتوقع</h3><ol>'+A.expect.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div>';
  h+='<div class="b4c"><h3>💡 نصائح</h3><ul>'+A.tips.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
