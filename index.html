@@ -119,6 +119,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
   <nav class="tabs" aria-label="الصفحات">
     <button class="tab" data-go="about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>عني</button>
     <button class="tab" data-go="journey"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>رحلة المحاسب</button>
+    <button class="tab" data-go="fields"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>مجالات المحاسبة</button>
     <button class="tab" data-go="course"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>مبادئ المحاسبة</button>
     <button class="tab" data-go="ifrs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>شهادة IFRS</button>
     <button class="tab" data-go="certs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>الشهادات المهنية</button>
@@ -177,6 +178,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .stats span{font-size:13px;color:var(--mut);line-height:1.4;display:block}
 .bio .mail{margin-top:12px;font-weight:700}.bio .mail a{color:var(--acc)}
 </style>
+
 
 
 
@@ -595,6 +597,32 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .jr-lv.l3{background:#e3b23c;color:#2e2412}
 @media(max-width:640px){.jr-tl li{grid-template-columns:minmax(0,1fr);gap:8px}.jr-lv{justify-self:start}.jr-tl li .jr-btn{justify-content:center}}
 .dcp tr.bad td{background:light-dark(#fdf0f2,#fdf0f2)}
+
+/* قسم مجالات المحاسبة */
+.jr-flink{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:color-mix(in srgb,var(--gold) 14%,var(--pan));border:2px dashed var(--gold);border-radius:20px;padding:16px 18px}
+.jr-flink .ic{font-size:34px}.jr-flink div{flex:1;min-width:220px}.jr-flink b{display:block;font-size:19px}.jr-flink small{color:var(--mut);font-size:14.5px;line-height:1.7}
+.jr-fq{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.jr-fq a,.jr-fq button{font:inherit;font-weight:800;font-size:14.5px;border-radius:12px;padding:9px 14px;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold);background:var(--pan);color:var(--ink)}
+.jr-fq a:first-child{background:#e3b23c;color:#2e2412}
+#v-fields #jr-c3{padding-top:28px}
+
+/* جدولك اليومي */
+.jr-plan{background:var(--pan);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;margin-top:14px}
+.jr-ph2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.jr-ph2 b{font-size:18px}
+.jr-ph2 span{background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13.5px}
+.jr-pl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.jr-pl li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--ln);border-radius:16px;padding:12px;background:color-mix(in srgb,var(--gold) 5%,var(--pan))}
+.jr-pl li.dn{opacity:.72;background:color-mix(in srgb,var(--gold) 16%,var(--pan))}.jr-pl li.dn .bd b{text-decoration:line-through}
+.jr-pl .ck{position:relative;width:28px;height:28px;margin-top:2px;cursor:pointer}.jr-pl .ck input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.jr-pl .ck span{position:absolute;inset:0;border:2px solid var(--gold);border-radius:8px;background:var(--pan)}
+.jr-pl .ck input:checked+span{background:#e3b23c}.jr-pl .ck input:checked+span::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:#2e2412}
+.jr-pl .tm{font-weight:900;background:#2e2412;color:#ffd36a;border-radius:10px;padding:4px 10px;font-size:13.5px;white-space:nowrap;margin-top:2px}
+.jr-pl .bd b{display:block;font-size:16.5px}.jr-pl .bd small{display:block;color:var(--mut);font-size:14px;line-height:1.7;margin-top:2px}
+.jr-pl .jr-go{margin-top:8px}
+@media(max-width:520px){.jr-pl li{grid-template-columns:auto minmax(0,1fr)}.jr-pl .tm{grid-column:2;justify-self:start}.jr-pl .bd{grid-column:1/-1}}
+.jr-h3{margin:22px 0 10px;font-size:19px}
+
+.jr-plansec{background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
 </style><main id="v-journey" class="view" hidden>
 <section class="jr-hero"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -605,10 +633,10 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
   <div class="jr-map">
    <div class="jr-skip">توظفت على طول؟ <a href="#jr-after" data-jr>انزل لـ«بعد الوظيفة» ↓</a></div>
    <div class="jr-lane"><span>📮</span><b>طول الطريق:</b> قدّم على الوظائف كل أسبوع، ولا توقف التقديم لين تتوظف</div>
-   <div class="jr-try"><span class="jr-tryi">💼</span><div><b>جرّب تشتغل كموظف الحين</b><small>استلم مهمة من مديرك واشتغل عليها بنفسك. وأول ما تخلصها، تقدر تبدأ مسار جديد.</small></div><button type="button" class="jr-trybtn" data-jrtask="1">جرّب تشتغل ↓</button></div>
+   <div class="jr-try"><span class="jr-tryi">💼</span><div><b>جرّب تشتغل كموظف الحين</b><small>استلم مهمة من مديرك واشتغل عليها بنفسك. وأول ما تخلصها، تقدر تبدأ مسار جديد.</small></div><button type="button" class="jr-trybtn" data-jrtask="1">جرّب تشتغل ←</button></div>
    <ol class="jr-stops">
-    <li class="st0"><i>🎓</i><div><b>تخرجت</b><small>وثيقة التخرج بيدك، والرحلة تبدأ الحين</small></div></li>
-    <li><i>🧭</i><div><b>اعرف وين تبي تشتغل</b><small>اقرأ مسارات المحاسبة الثمانية، وجرّب مهمة من مديرك في كل مسار</small><span class="jr-go"><a href="#jr-c3" data-jr>اقرأ المسارات ↓</a><button type="button" data-jrtask="1">جرّب مهمة ↓</button></span></div></li>
+    <li class="st0"><i>🎓</i><div><b>تخرجت</b><small>وثيقة التخرج بيدك، والرحلة تبدأ الحين</small><span class="jr-go"><a href="#jr-plan" data-jr>جدولك اليومي ↓</a></span></div></li>
+    <li><i>🧭</i><div><b>اعرف وين تبي تشتغل</b><small>اقرأ مسارات المحاسبة الثمانية، وجرّب مهمة من مديرك في كل مسار</small><span class="jr-go"><button type="button" data-go="fields">مجالات المحاسبة ←</button><button type="button" data-jrtask="1">جرّب مهمة ←</button></span></div></li>
     <li><i>💻</i><div><b>قوّ أساسك</b><small>راجع القيود والقوائم المالية، وطوّر الإكسل والإنجليزي</small><span class="jr-go"><button data-go="course">مبادئ المحاسبة</button><button data-go="eng">تعلّم إنجليزي</button></span></div></li>
     <li><i>🏅</i><div><b>شهادة تناسبك الحين</b><small>شهادة قصيرة مثل فني المحاسبة أو IFRS تقوّي سيرتك وأنت تقدّم</small><span class="jr-go"><a href="#jr-c2" data-jr>وش الشهادات المناسبة؟ ↓</a></span></div></li>
     <li><i>🎤</i><div><b>جهّز للمقابلة</b><small>سيرة ذاتية مرتبة، وتدرّب على أسئلة المقابلات قبل ما يتصلون</small><span class="jr-go"><a href="#jr-c5" data-jr>السيرة الذاتية ↓</a><button data-go="iv">أسئلة المقابلات</button></span></div></li>
@@ -625,13 +653,25 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
    </div>
   </div>
 </div></section>
+<section class="jr-sec jr-plansec" id="jr-plan"><div class="wrap">
+  <div class="jr-kick"><i>📅</i>خطتك لين تتوظف</div>
+  <h2 class="jr-h">جدولك اليومي بعد التخرج</h2>
+  <p class="jr-lead">فترة الانتظار تفرق كثير إذا كان عندك روتين. هذا جدول مقترح ياخذ <b>قرابة 3 ساعات في اليوم</b>، وتقدر تعدّله على وقتك. علّم على اللي خلصته، والعلامات ترجع من جديد كل يوم.</p>
+  <div class="jr-plan"><div class="jr-ph2"><b>📅 روتينك اليومي</b><span id="jr-pcount">0 من 5</span></div><ol class="jr-pl"><li data-pk="0"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">30 د</div><div class="bd"><b>📮 قدّم على الوظائف</b><small>كل يوم: لينكدإن، وجدارات، ومواقع الشركات. قدّم على 3 إلى 5 وظائف، وسجّل وين قدّمت ومتى.</small><span class="jr-go"><button type="button" data-go="iv">صفحة البيق فور ←</button></span></div></li><li data-pk="1"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">30 د</div><div class="bd"><b>🔤 إنجليزي</b><small>درس قصير ومصطلحات محاسبية بالإنجليزي. الشركات الكبيرة تسوي المقابلة بالإنجليزي.</small><span class="jr-go"><button type="button" data-go="eng">تعلّم إنجليزي ←</button></span></div></li><li data-pk="2"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">60 د</div><div class="bd"><b>📘 طوّر معلوماتك المحاسبية</b><small>وحدة من مبادئ المحاسبة، أو معيار من IFRS، أو مذاكرة لشهادة مهنية. قليل كل يوم أحسن من كثير مرة بالأسبوع.</small><span class="jr-go"><button type="button" data-go="course">مبادئ المحاسبة ←</button><button type="button" data-go="ifrs">شهادة IFRS ←</button><button type="button" data-go="certs">الشهادات المهنية ←</button></span></div></li><li data-pk="3"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">30 د</div><div class="bd"><b>💼 جرّب تشتغل</b><small>مهمة وحدة من مجالات المحاسبة: تستلمها من مديرك وتشتغل عليها كأنك موظف.</small><span class="jr-go"><button type="button" data-go="fields">مجالات المحاسبة ←</button></span></div></li><li data-pk="4"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">20 د</div><div class="bd"><b>🎤 جهّز للمقابلة</b><small>جاوب على 3 أسئلة بصوت عالي، وسجّل نفسك وشوف وين تتحسن.</small><span class="jr-go"><button type="button" data-go="iv">أسئلة المقابلات ←</button></span></div></li></ol></div>
+  <h3 class="jr-h3">🗓️ مرة كل أسبوع</h3>
+  <div class="jr-g3"><div class="jr-c"><h3><span class="jr-ic">📊</span>الإكسل</h3><p>تعلّم دالة أو مهارة جديدة كل أسبوع: VLOOKUP/XLOOKUP، والجداول المحورية، والتنسيق الشرطي.</p></div><div class="jr-c"><h3><span class="jr-ic">📄</span>السيرة الذاتية ولينكدإن</h3><p>حدّثها بكل مهارة أو شهادة أو مهمة جديدة أنجزتها.</p></div><div class="jr-c"><h3><span class="jr-ic">🤝</span>التواصل</h3><p>تواصل مع محاسبين وخريجين سبقوك على لينكدإن، واسألهم عن تجاربهم.</p></div><div class="jr-c"><h3><span class="jr-ic">🎁</span>المقاعد المجانية</h3><p>تابع حساب المنصة @Acc_A12 وصفحة الدورات المجانية، عشان ما تفوتك فرصة.</p></div></div>
+  <div class="jr-tip">الاستمرار أهم من الكمية. لو يومك مزحوم، لا تترك اليوم كله: قدّم على وظيفة، وسوّ نص ساعة من المحاسبة أو الإنجليزي.</div>
+</div></section>
+<script>(function(){var K='jr_plan',d=new Date().toISOString().slice(0,10),S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}if(S.d!==d)S={d:d,v:{}};
+var L=document.querySelectorAll('#jr-plan .jr-pl li'),C=document.getElementById('jr-pcount');function up(){var n=0;L.forEach(function(li){var on=!!S.v[li.dataset.pk];li.classList.toggle('dn',on);li.querySelector('input').checked=on;if(on)n++});if(C)C.textContent=(n===L.length?'🎉 ':'')+n+' من '+L.length}
+L.forEach(function(li){li.querySelector('input').addEventListener('change',function(e){S.v[li.dataset.pk]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}up()})});up()})();</script>
+
 <nav class="jr-chaps" aria-label="فصول الرحلة"><div class="wrap">
   <a href="#jr-c1" data-jr><b>1</b>تخرجت.. ماذا بعد؟</a>
   <a href="#jr-c2" data-jr><b>2</b>الشهادات المهنية</a>
-  <a href="#jr-c3" data-jr><b>3</b>اختر مسارك</a>
-  <a href="#jr-c4" data-jr><b>4</b>اكتشف مسارك</a>
-  <a href="#jr-c5" data-jr><b>5</b>سيرتك الذاتية</a>
-  <a href="#jr-c6" data-jr><b>6</b>رسالة أخيرة</a>
+  <a href="#jr-c5" data-jr><b>3</b>سيرتك الذاتية</a>
+  <a href="#jr-c6" data-jr><b>4</b>رسالة أخيرة</a>
+  <a href="#fields" data-go="fields"><b>🧭</b>مجالات المحاسبة ←</a>
 </div></nav>
 
 <section class="jr-sec" id="jr-c1"><div class="wrap jr-split">
@@ -675,23 +715,10 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
   <div class="jr-row"><a class="jr-btn" href="#certs" data-go="certs">تفاصيل الشهادات واختبارات تجريبية ←</a><a class="jr-btn o" href="#ifrs" data-go="ifrs">ذاكر IFRS مجاناً</a></div>
 </div></section>
 
-<section class="jr-sec" id="jr-c3"><div class="wrap">
-  <div class="jr-kick"><i>3</i>الفصل الثالث</div>
-  <h2 class="jr-h">اختر مسارك المهني</h2>
-  <p class="jr-lead">تخصص المحاسبة يفتح لك أبواب كثيرة، مو وظيفة وحدة. اضغط على أي مسار وشوف مهامه، ومثال من الواقع، والمستندات اللي بتشتغل عليها. وفي كل مسار <b>مهمة افتراضية من المدير</b> تجرب فيها الشغل بنفسك.</p>
-  <div class="jr-paths" id="jr-paths" role="group" aria-label="المسارات"></div>
-  <div class="jr-panel" id="jr-panel" aria-live="polite"></div>
-</div></section>
-
-<section class="jr-sec" id="jr-c4"><div class="wrap">
-  <div class="jr-kick"><i>4</i>الفصل الرابع</div>
-  <h2 class="jr-h">محتار؟ اكتشف المسار الأقرب لك</h2>
-  <p class="jr-lead">أربعة أسئلة سريعة تعطيك ترشيحاً مبدئياً. هي للاستكشاف فقط، والقرار لك.</p>
-  <div class="jr-quiz" id="jr-quiz"></div>
-</div></section>
+<section class="jr-sec" id="jr-fl"><div class="wrap"><div class="jr-flink"><span class="ic">🧭</span><div><b>مجالات المحاسبة والمهام</b><small>تعرّف على مجالات المحاسبة الثمانية، وجرّب 24 مهمة من مديرك، واكتشف المجال الأقرب لك، كلها في قسم «مجالات المحاسبة».</small></div><button type="button" class="jr-btn" data-go="fields">افتح مجالات المحاسبة ←</button></div></div></section>
 
 <section class="jr-sec" id="jr-c5"><div class="wrap">
-  <div class="jr-kick"><i>5</i>الفصل الخامس</div>
+  <div class="jr-kick"><i>3</i>الفصل الثالث</div>
   <h2 class="jr-h">كيف تستفيد من تجاربك في سيرتك الذاتية؟</h2>
   <p class="jr-lead">سوق العمل لا يبحث فقط عن شخص يحمل شهادة بكالوريوس، بل عن شخص يفهم طبيعة العمل ويستطيع تنفيذ المهام. كل تجربة تضيف لك مهارات:</p>
   <div class="jr-cv" id="jr-cv"></div>
@@ -704,7 +731,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 </div></section>
 
 <section class="jr-final" id="jr-c6"><div class="wrap">
-  <div class="jr-eye">الفصل السادس · رسالة أخيرة للخريج</div>
+  <div class="jr-eye">الفصل الرابع · رسالة أخيرة للخريج</div>
   <h2>أول وظيفة ليست آخر وظيفة، بل بداية رحلتك</h2>
   <p>تخصص المحاسبة ليس مجرد قيود يومية أو قوائم مالية، بل مجال واسع يفتح لك قطاعات ومسارات متعددة. لا تنتظر أول وظيفة لكي تبدأ التعلم: استغل فترة ما بعد التخرج، وطوّر مهاراتك، وتعرّف على المجالات، واختر المسار الذي يناسبك.</p>
   <p class="jr-quote">«كل مهارة تتعلمها اليوم قد تكون سبباً في حصولك على فرصة أفضل غداً»</p>
@@ -717,9 +744,30 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
   </div></div>
 </div></section>
 
+</main>
+<main id="v-fields" class="view" hidden>
+<section class="pbar"><div class="wrap">
+  <button class="back" data-back>→ رجوع</button>
+  <h1>مجالات المحاسبة</h1>
+  <p>تخصص المحاسبة يفتح لك أبواب كثيرة، مو وظيفة وحدة. هنا 8 مجالات: لكل مجال وش مهامه، ومثال من الواقع، والمستندات اللي بتشتغل عليها، و3 مهام من مديرك تجرب فيها الشغل بنفسك، من المبتدئ للمتقدم.</p>
+  <div class="jr-fq"><a href="#jr-c3" data-jr>اختر المجال ↓</a><a href="#jr-c4" data-jr>محتار؟ اكتشف المجال الأقرب لك ↓</a><button type="button" data-go="journey">رحلة المحاسب ←</button></div>
+</div></section>
+<section class="jr-sec" id="jr-c3"><div class="wrap">
+  <h2 class="jr-h">اختر المجال</h2>
+  <p class="jr-lead">اضغط على أي مجال وشوف مهامه، ومثال من الواقع، والمستندات اللي بتشتغل عليها. وتحت كل مجال <b>3 مهام من مديرك</b> مرتبة من المبتدئ للمتقدم.</p>
+  <div class="jr-paths" id="jr-paths" role="group" aria-label="المسارات"></div>
+  <div class="jr-panel" id="jr-panel" aria-live="polite"></div>
+</div></section>
+
+<section class="jr-sec" id="jr-c4"><div class="wrap">
+    <h2 class="jr-h">محتار؟ اكتشف المسار الأقرب لك</h2>
+  <p class="jr-lead">أربعة أسئلة سريعة تعطيك ترشيحاً مبدئياً. هي للاستكشاف فقط، والقرار لك.</p>
+  <div class="jr-quiz" id="jr-quiz"></div>
+</div></section>
+
+</main>
 <dialog class="jr-dlg" id="jr-dlg" aria-label="مستند مكبّر"><button class="x" id="jr-x" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-pv"></div><div class="nt" id="jr-nt"></div></div></dialog>
 <dialog class="jr-dlg jr-tdlg" id="jr-tdlg" aria-label="مهمة افتراضية"><button class="x" data-tclose="1" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-tpv"></div><div class="nt" id="jr-tnt"></div></div></dialog>
-</main>
 <!--JR-END-->
 <main id="v-about" class="view">
 <section class="hero"><div class="wrap">
@@ -1930,7 +1978,7 @@ const TR=[
 ];
 
 /* ================= العرض ================= */
-const views=['about','journey','course','ifrs','certs','unit','final','eng','iv','op','res','free','calc'];
+const views=['about','journey','fields','course','ifrs','certs','unit','final','eng','iv','op','res','free','calc'];
 let cur=null,curTab='sum';
 function score(i){const s=store.get('acc-q',{});return s[i]}
 function renderCourse(){const av=$('#allv');if(av&&!av.children.length)av.innerHTML=VIDS.map(v=>vcard([v[0],`<span class="vu">الوحدة ${v[2]+1}</span>${v[1]}`])).join('');
@@ -1965,7 +2013,8 @@ function route(force){
   else if(h==='ifrs'){openIfrs();show('ifrs')}
   else if(h==='certs')show('certs');
   else if(h==='journey'){if(window.jrOpen)jrOpen();show('journey')}
-  else if(/^journey-[a-z]+$/.test(h)){show('journey');if(window.jrOpen)jrOpen(h.slice(8))}
+  else if(h==='fields'){show('fields');if(window.jrOpen)jrOpen()}
+  else if(/^(journey|fields)-[a-z]+$/.test(h)){show('fields');if(window.jrOpen)jrOpen(h.slice(h.indexOf('-')+1))}
   else if(h==='eng'||h==='eng-learn'){renderEng();show('eng')}
   else if(h==='iv'){renderIV();show('iv')}
   else if(h==='op')show('op');
@@ -2939,90 +2988,306 @@ route();
 
 
 
-<!--CHAT-START--><div class="ai-w" id="aiW">
-<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiP"><span class="ai-ic">💬</span><span class="ai-tx">عندك سؤال؟</span></button>
-<section class="ai-p" id="aiP" hidden role="dialog" aria-label="مساعد المنصة">
- <header class="ai-h"><span class="ai-av">🤖</span><div><b>مساعد المنصة</b><small>اسأل عن المحاسبة أو عن المنصة</small></div><button type="button" class="ai-x" id="aiX" aria-label="إغلاق">✕</button></header>
- <div class="ai-m" id="aiM" aria-live="polite"></div>
- <div class="ai-ch" id="aiCh"></div>
- <form class="ai-f" id="aiF"><input id="aiI" autocomplete="off" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit" aria-label="إرسال">➤</button></form>
- <p class="ai-n">ردود ذكاء اصطناعي للتعلّم، وممكن يغلط · ما تُعتبر استشارة رسمية</p>
-</section></div>
-<style>
-.ai-w{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:59;font-family:inherit}
-.ai-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;background:#e3b23c;color:#2e2412;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 8px 22px #6b4a1240}
-.ai-fab .ai-ic{font-size:20px}
-.ai-w.open .ai-fab{display:none}
-.ai-p{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(580px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px #0004;overflow:hidden}
-.ai-p[hidden]{display:none}
-.ai-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:light-dark(linear-gradient(135deg,#fff6dd,#f3dfae),#12302b);border-bottom:1px solid var(--ln)}
-.ai-av{width:38px;height:38px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px}
-.ai-h div{flex:1}.ai-h b{display:block;font-size:16px}.ai-h small{font-size:13px;color:var(--mut);font-weight:700}
-.ai-x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;width:36px;height:36px;border-radius:50%}
-.ai-x:hover{background:var(--soft)}
-.ai-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.ai-b{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere}
-.ai-b.bot{background:var(--pan);border:1px solid var(--ln);border-start-start-radius:4px;align-self:flex-start}
-.ai-b.me{background:#e3b23c;color:#2e2412;border-start-end-radius:4px;align-self:flex-end;font-weight:700}
-.ai-b p{margin:0 0 6px}.ai-b p:last-child{margin:0}
-.ai-b .jr{display:block;background:var(--soft);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13.5px}
-.ai-go{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.ai-go button{font:inherit;font-size:13.5px;font-weight:900;text-align:start;border:1.5px solid var(--gold);background:light-dark(#fff7e2,#ffffff10);color:light-dark(#6b4512,#ffd36a);border-radius:12px;padding:8px 12px;cursor:pointer}
-.ai-go button:hover{background:#e3b23c;color:#2e2412}
-.ai-ty{display:flex;gap:4px;padding:12px 14px}.ai-ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:aity 1s infinite}.ai-ty i:nth-child(2){animation-delay:.15s}.ai-ty i:nth-child(3){animation-delay:.3s}
-@keyframes aity{50%{opacity:.25;transform:translateY(-3px)}}
-.ai-ch{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
-.ai-ch button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--gold);background:var(--pan);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
-.ai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
-.ai-f input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:44px;background:var(--pan);color:var(--ink)}
-.ai-f input:focus{outline:2px solid var(--gold);border-color:transparent}
-.ai-f button{border:0;background:#e3b23c;color:#2e2412;border-radius:12px;width:46px;font-size:18px;cursor:pointer;transform:scaleX(-1)}
-.ai-f button:disabled{opacity:.5}
-.ai-n{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mut);text-align:center}
-@media(max-width:640px){.ai-w{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.ai-fab .ai-tx{font-size:14px}
- .ai-p{left:0;right:0;bottom:0;width:100%;max-width:none;height:82vh;border-radius:22px 22px 0 0;border-bottom:0}}
-@media (prefers-reduced-motion:reduce){.ai-ty i{animation:none}}
+
+<!--B4-START--><style>
+.b4row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 16px;padding-top:12px;border-top:1px dashed var(--ln);position:relative;z-index:1}
+.b4row .b4lb{flex-basis:100%;font-weight:800;font-size:14px;color:var(--mut)}
+.b4row .pill{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.b4g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media(max-width:760px){.b4g{grid-template-columns:1fr}}
+.b4c{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:14px 16px}
+.b4c h3{margin:0 0 8px;font-size:17px}
+.b4c ol,.b4c ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.7}
+.b4lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b4lk a{background:#e3b23c;color:#2e2412;font-weight:900;font-size:14px;border-radius:12px;padding:9px 14px;text-decoration:none}
+.b4li{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln);font-size:14px;line-height:1.8}.b4lk a.li{background:#0a66c2;color:#fff}.b4lk a.li.o{background:transparent;color:light-dark(#0a66c2,#7ab8ff);border:1.5px solid currentColor}
+.b4in{color:var(--mut);margin:4px 0 0;line-height:1.8}
+.b4star{background:color-mix(in srgb,var(--gold) 14%,var(--pan));border:1.5px dashed var(--gold);border-radius:18px;padding:12px 16px;margin:12px 0;font-size:14.5px;line-height:1.8}
+.b4h{margin:22px 0 8px;font-size:19px}
+.ivq summary .en{text-align:left;flex:1}.ivq .en{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.ivq .tg{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.b4ar{margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 10px;line-height:1.8}
+.b4set{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.b4set h3{margin:0 0 6px}.b4set .in{color:var(--mut);font-size:14px;margin:0 0 8px}
+.b4pas{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin-bottom:10px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.b4mq{border-top:1px solid var(--ln);padding:10px 0}
+.b4mq .qq{font-weight:800;margin-bottom:6px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.b4mq label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14.5px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.b4mq button{font:inherit;font-weight:800;font-size:13.5px;border:0;background:#2e2412;color:#ffd36a;border-radius:10px;padding:7px 16px;margin-top:4px;cursor:pointer}
+.b4fb{margin-top:8px;font-size:14px;border-radius:10px;padding:8px 10px;line-height:1.8}
+.b4tr{margin-top:4px}.b4ol{margin:4px 0 0;padding-inline-start:20px}.b4ol li{padding:1px 0}.b4ol li.c{font-weight:800}.b4ol li.w{color:#b42350}.b4fb.ok{background:light-dark(#fbf1d6,#ffffff14)}.b4fb.no{background:light-dark(#fdf0f2,#ffffff10)}
+.b4en{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px;background:#2e2412;color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none}
+.b4en b{background:#e3b23c;color:#2e2412;border-radius:12px;padding:8px 14px}
+.b4disc{margin:12px 0 0;font-size:12.5px;color:var(--mut);line-height:1.7}
 </style>
 <script>
-(function(){
-var SEC={journey:['🧭 رحلة المحاسب','journey'],'journey-acc':['📒 مسار المحاسبة','journey-acc'],'journey-ext':['🔍 مسار المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مسار المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مسار المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مسار البيع على الخارطة','journey-off'],'journey-for':['⚖️ مسار المحاسبة القضائية','journey-for'],'journey-con':['📈 مسار الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مسار الزكاة والضريبة','journey-zak'],
- course:['📘 مبادئ المحاسبة المالية','course'],'unit-1':['📘 الوحدة 1: المدخل لعلم المحاسبة','unit-1'],'unit-2':['📘 الوحدة 2: تحليل العمليات المالية','unit-2'],'unit-3':['📘 الوحدة 3: الدورة المحاسبية','unit-3'],'unit-4':['📘 الوحدة 4: التسويات والقوائم المالية','unit-4'],'unit-5':['📘 الوحدة 5: العمليات التجارية','unit-5'],final:['📝 الاختبار النهائي','final'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
- free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],
- 'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
-var CAN={
- dr:{q:'وش الفرق بين المدين والدائن؟',a:'كل قيد له طرفين بنفس المبلغ: **مدين** و**دائن**.\n\n• الأصول والمصروفات تزيد بالمدين.\n• الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.\n\nمثال: شريت أثاث نقداً بـ5,000:\nمن حـ/ الأثاث 5,000\nإلى حـ/ الصندوق 5,000\n\nالأثاث زاد، والنقد نقص.',g:['course']},
- sc:{q:'كيف أستعد لاختبار سوكبا؟',a:'أول شي حدّد الشهادة اللي تناسبك: إذا بادئ، **فني المحاسبة** بداية حلوة، و**الزمالة** هي أعلى شهادة.\n\n• ابدأ بمادة وحدة وركّز عليها.\n• حدّد موعد الاختبار من الحين، عشان تمشي على خطة.\n• حل أسئلة كثير، ولا تكتفي بالقراءة.',g:['certs','c-fellow']},
- vt:{q:'وش هي ضريبة القيمة المضافة؟',a:'ضريبة غير مباشرة على أغلب السلع والخدمات، ونسبتها في السعودية **15%**. المنشأة تجمعها من العميل وتوردها للهيئة، فما تعتبر إيراد لها.\n\nمثال: بعت خدمة بـ1,000:\nمن حـ/ العميل 1,150\nإلى حـ/ الإيرادات 1,000\nإلى حـ/ ضريبة المخرجات 150',g:['calc-vat','c-vat']},
- gr:{q:'تخرجت، وش أبدأ فيه؟',a:'لا تنتظر الوظيفة عشان تبدأ:\n\n• قدّم على الوظائف من أول يوم.\n• جرّب مهام الوظائف المحاسبية عشان تعرف وش يناسبك.\n• قوّ أساسك، وجهّز للمقابلة.',g:['journey','cvs']}};
-var W=document.getElementById('aiW'),P=document.getElementById('aiP'),M=document.getElementById('aiM'),C=document.getElementById('aiCh'),F=document.getElementById('aiF'),I=document.getElementById('aiI'),B=document.getElementById('aiFab'),H=[],busy=false;
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(t){var L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n'),o='',jr=[],p=[];
- function fp(){if(p.length){o+='<p>'+p.join('<br>')+'</p>';p=[]}}function fj(){if(jr.length){o+='<span class="jr">'+jr.join('<br>')+'</span>';jr=[]}}
- L.forEach(function(l){l=l.trim().replace(/^[-*]\s+/,'• ').replace(/^#+\s*/,'');if(/^(من|إلى|الى)\s*(حـ|ح)\s*\//.test(l)){fp();jr.push(l)}else if(!l){fp();fj()}else{fj();p.push(l)}});fp();fj();return o}
-function add(cls,h){var d=document.createElement('div');d.className='ai-b '+cls;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
-function bot(t,g){var h=fmt(t),k=(g||[]).filter(function(x){return SEC[x]});if(k.length)h+='<div class="ai-go">'+k.map(function(x){return '<button type="button" data-sec="'+x+'">'+SEC[x][0]+' ←</button>'}).join('')+'</div>';var d=add('bot',h);M.scrollTop=d.offsetTop-10}
-function chips(){C.innerHTML=Object.keys(CAN).map(function(k){return '<button type="button" data-k="'+k+'">'+CAN[k].q+'</button>'}).join('')}
-function nav(id){var s=SEC[id];if(!s)return;if(matchMedia('(max-width:640px)').matches)open(false);
- try{if(location.hash.slice(1)===s[1])window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=s[1]}catch(e){}
- if(s[2])setTimeout(function(){var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
-function done(){busy=false;F.querySelector('button').disabled=false;chips()}
-function ask(t,k){t=String(t||'').trim().slice(0,500);if(busy||!t)return;busy=true;F.querySelector('button').disabled=true;add('me',esc(t));C.innerHTML='';
- var ty=add('bot','<div class="ai-ty"><i></i><i></i><i></i></div>');ty.style.padding='0';
- if(k){setTimeout(function(){ty.remove();bot(CAN[k].a,CAN[k].g);H.push({r:'u',t:t},{r:'a',t:CAN[k].a});done()},700);return}
- H.push({r:'u',t:t});
- fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:H.slice(-8)})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}},function(){return {s:r.status,j:null}})})
- .then(function(x){ty.remove();if(x.s===200&&x.j&&x.j.t){bot(x.j.t,x.j.go);H.push({r:'a',t:x.j.t})}else{H.pop();
-   bot(x.s===429?(x.j&&x.j.e)||'وصلت حد الأسئلة لليوم، ارجع بكرة 🙏':x.s===404?'هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.':'صار خطأ بسيط، جرّب بعد شوي.')}done()})
- .catch(function(){ty.remove();H.pop();bot('هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.');done()})}
-function open(o){P.hidden=!o;W.classList.toggle('open',o);B.setAttribute('aria-expanded',o);if(o){if(!M.children.length){bot('هلا 👋 عندك سؤال؟ اكتبه هنا وأساعدك، وإذا فيه قسم في الموقع يفيدك أدلّك عليه.');chips()}if(!matchMedia('(max-width:640px)').matches)setTimeout(function(){I.focus()},50)}else B.focus()}
-B.addEventListener('click',function(){open(true)});
-document.getElementById('aiX').addEventListener('click',function(){open(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden)open(false)});
-C.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(CAN[b.dataset.k].q,b.dataset.k)});
-M.addEventListener('click',function(e){var b=e.target.closest('button[data-sec]');if(b)nav(b.dataset.sec)});
-F.addEventListener('submit',function(e){e.preventDefault();var t=I.value;I.value='';ask(t)});
-})();
-</script><!--CHAT-END-->
+var B4={
+common:{
+ name:'All firms',
+ intro:'Deloitte, PwC, EY and KPMG hire graduates in Saudi Arabia every year. Their processes differ in the details, but most include an online application, online assessments, and one or more interviews. Start here, then open each firm.',
+ apply:[
+  'Prepare an English CV (one page) and a short LinkedIn profile that matches it.',
+  'Follow each firm\'s official careers page and LinkedIn. Graduate programs usually open for a limited window, and early applicants have the best chance.',
+  'Apply for the line of service that fits you (Audit/Assurance, Tax, Consulting, Deals) and know why you chose it.',
+  'Expect online tests after applying. Depending on the firm and the year, they can include accounting knowledge, English, and short timed aptitude tests (numerical, verbal or diagrammatic reasoning).',
+  'If you pass, you will be invited to interviews or an assessment center.'
+ ],
+ tips:[
+  'Answer behavioral questions with the STAR method: Situation, Task, Action, Result. Keep each answer around 1–2 minutes.',
+  'Revise the basics in English: the three financial statements, double entry, accruals, depreciation, inventory, revenue recognition and audit basics.',
+  'Practice timed tests. Most aptitude tests are short and strict on time, so speed matters as much as accuracy.',
+  'Read the firm\'s values and recent news on its official website, and link them to your own experience.',
+  'Prepare two or three smart questions to ask the interviewer at the end.',
+  'Dress formally, test your camera and internet for video interviews, and join or arrive early.'
+ ],
+ qs:[
+  {g:'b',q:'Tell me about yourself.',a:'Keep it to about one minute: your degree and university, the most relevant training or experience, any professional certificate you hold or are studying for, and finish with why you are interested in this role. Avoid repeating your whole CV.'},
+  {g:'b',q:'Why do you want to join a Big Four firm?',a:'Focus on learning and exposure: working with clients from different industries, structured training, strong technical standards, and a clear career path. Show that you understand the work is demanding and that you are ready for it.'},
+  {g:'b',q:'Describe a time you worked under pressure with several tasks at once.',a:'Use STAR. Describe the deadline and the tasks, explain how you prioritised (for example a simple plan or checklist), how you communicated with your team or supervisor, and the result. Close with what you learned about managing your time.'},
+  {g:'b',q:'Tell me about a time you had to adapt to a very different environment.',a:'Choose a real change, such as a new team, internship, city or system. Explain what was difficult, what you did to adjust (asked questions, observed, learned quickly), and the positive result.'},
+  {g:'b',q:'Tell me about a time it was important to keep others informed about your work.',a:'Give an example from a group project or internship. Explain who needed updates, how you kept them informed (regular short updates, shared files), and how this prevented problems or helped the team deliver on time.'},
+  {g:'b',q:'Tell me about a mistake you made and how you handled it.',a:'Pick a real but manageable mistake. Explain how you noticed it, how you owned it and fixed it, and what you changed afterwards so it would not happen again. Interviewers look for honesty and learning.'},
+  {g:'b',q:'Describe a disagreement within a team and how you resolved it.',a:'Show that you listened to the other view, focused on the facts and the goal, and agreed on a way forward. Avoid blaming others.'},
+  {g:'b',q:'What are your strengths and weaknesses?',a:'Give one or two strengths with a short example each. For a weakness, choose a real one that is not critical for the role, and explain what you are doing to improve it.'},
+  {g:'t',q:'What is materiality?',a:'Information is material if omitting, misstating or obscuring it could reasonably be expected to influence the decisions of the primary users of the financial statements. Auditors set an overall materiality level, often based on a benchmark such as a percentage of profit before tax or revenue, and a lower performance materiality to plan their work.'},
+  {g:'t',q:'What are the components of audit risk?',a:'Audit risk is the risk of giving an inappropriate opinion when the financial statements are materially misstated. It is made up of the risk of material misstatement (inherent risk and control risk), which the auditor assesses, and detection risk, which the auditor controls through the nature, timing and extent of audit procedures.'},
+  {g:'t',q:'What types of audit opinion are there?',a:'Unmodified: the statements are fairly presented. Qualified: there is a material misstatement, or the auditor could not obtain sufficient evidence, but the effect is not pervasive. Adverse: misstatements are material and pervasive. Disclaimer: the auditor could not obtain sufficient appropriate evidence and the possible effects are material and pervasive.'},
+  {g:'t',q:'Walk me through the three main financial statements and how they link.',a:'The income statement shows performance for the period. Profit flows into retained earnings in equity on the statement of financial position, and is the starting point of operating cash flows in the statement of cash flows (indirect method). The cash flow statement explains the change in cash, and the closing cash agrees to the statement of financial position.'},
+  {g:'t',q:'How do you record depreciation, and where does it appear?',a:'Debit depreciation expense and credit accumulated depreciation. The expense appears in profit or loss for the period, while accumulated depreciation is deducted from the cost of the asset on the statement of financial position. Common methods under IAS 16 are straight-line, diminishing balance and units of production.'},
+  {g:'t',q:'What is the difference between a provision and a reserve?',a:'A provision is a liability of uncertain timing or amount (IAS 37). It is recognised when there is a present obligation from a past event, an outflow is probable, and the amount can be reliably estimated. A reserve is part of equity, such as a statutory reserve or retained earnings, and is not an obligation to anyone.'},
+  {g:'t',q:'What is the difference between accrual and cash accounting?',a:'Under the accrual basis, revenue and expenses are recognised when they are earned or incurred, regardless of when cash moves. Under the cash basis, they are recorded only when cash is received or paid. IFRS financial statements (except the cash flow statement) use the accrual basis.'},
+  {g:'t',q:'What are the five steps of revenue recognition under IFRS 15?',a:'1) Identify the contract. 2) Identify the performance obligations. 3) Determine the transaction price. 4) Allocate the price to the performance obligations. 5) Recognise revenue when (or as) each obligation is satisfied.'},
+  {g:'t',q:'How is inventory measured under IFRS?',a:'At the lower of cost and net realisable value (IAS 2). Cost can be assigned using FIFO or weighted average. LIFO is not permitted under IFRS.'},
+  {g:'t',q:'How would you audit accounts receivable?',a:'Send external confirmations to a sample of customers, test receipts after the year end, review the aging report and the adequacy of the expected credit loss allowance, and perform cut-off testing on sales around the year end.'},
+  {g:'t',q:'What is the difference between capital and revenue expenditure?',a:'Capital expenditure creates or improves an asset that brings future economic benefits, so it is added to the asset\'s cost and depreciated. Revenue expenditure keeps an asset in its normal condition, such as routine repairs and maintenance, and is expensed immediately.'},
+  {g:'t',q:'What does going concern mean?',a:'It is the assumption that the entity will continue operating for the foreseeable future and has no intention or need to liquidate. Financial statements are prepared on this basis unless management intends to liquidate or has no realistic alternative.'},
+  {g:'t',q:'What is working capital?',a:'Current assets minus current liabilities. It shows whether the business can cover its short-term obligations from its short-term resources.'}
+ ],
+ sets:['acc','num','verb']
+},
+deloitte:{
+ name:'Deloitte',
+ intro:'Deloitte Middle East runs Mustaqbaly, a program for Saudi graduates and students. For fresh graduates it is a selective three-year program where you work and study at the same time.',
+ links:[['Deloitte Middle East jobs portal','https://middleeastjobs.deloitte.com/careersME'],['Mustaqbaly program (KSA)','https://www.deloitte.com/middle-east/en/about/people/mustaqbaly-ksa.html']],
+ req:['For graduates: no experience required, a minimum GPA of 3 (out of 4), and a degree in accounting, finance or an equivalent qualification, as stated on the program page.','Analytical thinking and good communication skills.'],
+ apply:['Search the jobs portal for "Mustaqbaly" or for Audit & Assurance graduate and intern roles in Saudi Arabia.','Create a profile, upload your CV and complete the online application.','Watch for openings linked to university career fairs, which Deloitte attends in Saudi Arabia, and apply through the link they share.','Complete any online assessments you are invited to, then prepare for interviews.'],
+ expect:['Online application.','Online assessments (format can vary by role and year).','Interviews with HR and with the business, usually covering your motivation, behavioral questions and accounting basics.'],
+ tips:['Read about the Mustaqbaly program and explain why a work-and-study path suits you.','Be ready to discuss your GPA, your training and any certificate you are working towards.','Revise audit basics: materiality, audit risk, audit opinions and the financial statements.'],
+ qs:[
+  {g:'b',q:'Why Deloitte, and why Audit & Assurance?',a:'Link your answer to what you have learned about the firm from its official pages (its programs for Saudi talent, training and the range of clients), and explain how audit will build your understanding of many businesses early in your career.'},
+  {g:'b',q:'How will you balance work and study in a program like Mustaqbaly?',a:'Show planning skills: a fixed weekly schedule, prioritising deadlines, and communicating early with your manager when study and work peaks overlap. Mention a time you already balanced several commitments.'},
+  {g:'t',q:'A client capitalised SAR 50,000 of repairs as an asset. What is the effect?',a:'Assets are overstated by SAR 50,000 (less any depreciation charged), and expenses and therefore profit are understated. The correction is to expense the routine repairs.'}
+ ],
+ sets:['acc','num']
+},
+pwc:{
+ name:'PwC',
+ intro:'PwC Middle East runs graduate programmes by line of service, such as Assurance, Consulting, Deals, Tax & Legal and Internal Firm Services, with roles in Saudi Arabia.',
+ links:[['PwC Middle East graduates & undergraduates','https://www.pwc.com/m1/en/careers/graduates-and-undergraduates-careers.html'],['Graduate programmes by line of service','https://pwc.com/m1/en/careers/lines-service-how-apply-join-graduate-programme.html']],
+ req:['Fluent English, with a preference for native Arabic (spoken and written), as stated on PwC\'s programme pages.','A relevant degree for the line of service you choose.'],
+ apply:['Read the programme page for each line of service and choose the one that fits you.','Apply through PwC\'s official careers website. PwC asks candidates to verify vacancies there and to be careful with unsolicited approaches.','Complete the online stages you are invited to.','Prepare for a recorded video interview and later interviews with the business.'],
+ expect:['Online application.','A recorded video interview: candidates report around five questions with a short time to prepare and about one minute to answer each.','Interviews with the line of service.'],
+ tips:['Practise answering out loud to a camera with a one-minute timer.','Know exactly which line of service and business unit you want, and why.','Use STAR and keep each answer focused on one clear example.'],
+ qs:[
+  {g:'b',q:'Briefly tell me about yourself.',a:'One minute: degree, most relevant experience or training, one achievement, and why PwC and this line of service. End on your motivation, not on your hobbies.'},
+  {g:'b',q:'Describe a time you were under pressure to deliver a challenging project with several components.',a:'STAR: describe the project and the deadline, how you broke it into parts and prioritised, how you coordinated with others, and the outcome. Mention one thing you would do better next time.'},
+  {g:'b',q:'Tell me about a time you had to adapt to a very different environment.',a:'Choose a clear change (new country, internship, team or system). Explain how you learned quickly, asked for feedback and adjusted, and what the result was.'},
+  {g:'b',q:'Tell me about a time it was important to keep others informed about your work.',a:'Explain who depended on your updates (team, professor, manager), how you kept them informed, and how this helped the work succeed.'},
+  {g:'b',q:'Why PwC? Why this line of service, and do you have a preferred business unit?',a:'Mention specific points from PwC Middle East\'s official pages, connect the line of service to your skills and goals, and name a preferred area if you have one while showing you are open to learning across the team.'}
+ ],
+ sets:['verb','num']
+},
+ey:{
+ name:'EY',
+ intro:'EY MENA runs graduate programs and internship, co-op and work experience programs, with roles in Riyadh.',
+ links:[['EY MENA student programs','https://www.ey.com/em/en/careers/students']],
+ req:['Eligible if you are in the final year of your degree or completed university within 18 months of applying, as stated on EY\'s student page.','Some roles in Saudi Arabia are open to Saudi nationals only, as stated in the job posting.'],
+ apply:['Open EY\'s student programs page and choose a graduate or internship program in your city.','Apply online and answer all application questions.','After EY reviews your application, you may receive an email from "EY Careers" inviting you to complete the online assessments.','If you pass, you will be invited to interviews.'],
+ expect:['Online application.','Online assessments: candidates report an accounting knowledge test (multiple choice) and an English test with reading passages.','Interviews (HR and technical).'],
+ tips:['Revise accounting principles in English: accruals, prepayments, capital vs revenue expenditure, inventory and cash flows.','For the English test, read the question first, then scan the passage for the answer.','Manage your time: do not stay too long on one question.'],
+ qs:[
+  {g:'b',q:'Why EY?',a:'Refer to what you read on EY\'s official careers pages (programs for graduates, learning and the types of clients), and connect it to your goals.'},
+  {g:'t',q:'Is a refundable deposit received from a customer revenue?',a:'No. The entity must return it, so it is a liability until it is refunded or applied against a sale.'},
+  {g:'t',q:'How are start-up costs treated under IFRS?',a:'They are recognised as an expense when incurred (IAS 38), because they do not create an intangible asset that can be recognised.'}
+ ],
+ sets:['acc','verb']
+},
+kpmg:{
+ name:'KPMG',
+ intro:'KPMG in Saudi Arabia runs the Hamaat graduate program for Audit, Tax and Advisory in Riyadh, Jeddah and Khobar, plus COOP and internship programs for senior students.',
+ links:[['KPMG Saudi COOP & internship programs','https://kpmg.com/sa/en/careers/coop-and-internship-programs.html'],['KPMG Saudi jobs site (search "Hamaat")','https://slccareers.kpmg.com/']],
+ req:['Hamaat is for recent graduates; the Advisory posting asks for a minimum GPA of 3.0 out of 4.0 or 4.0 out of 5.0.','The Audit Hamaat program is described as a three-year journey; check each posting for its own requirements.'],
+ apply:['Search KPMG\'s jobs site for "Hamaat" (graduates) or "COOP" / "Internship" (students).','Apply online during the application window; postings say applications are open for a limited time.','Complete the online assessments you are invited to.','If shortlisted, attend an assessment center and interviews.'],
+ expect:['Online application.','Online assessments: candidates report an accounting knowledge test (multiple choice).','An assessment center: candidates report a welcome session, a group exercise and case study, a team presentation, and individual interviews in one day.'],
+ tips:['In the group exercise, contribute ideas, listen, involve quieter members and help the team finish on time. Being the loudest is not the goal.','In the presentation, structure it: the problem, your recommendation, the reasons and the next steps.','Revise audit concepts: materiality, audit risk, audit opinions, IAS 16 and depreciation.','Dress formally and arrive early on the assessment day.'],
+ qs:[
+  {g:'t',q:'Which standard covers property, plant and equipment, and how is it measured?',a:'IAS 16. PPE is initially measured at cost (purchase price plus costs to bring it to working condition). After that, an entity uses either the cost model or the revaluation model, and depreciates the asset over its useful life.'},
+  {g:'t',q:'What are the depreciation methods?',a:'Straight-line, diminishing (reducing) balance, and units of production. Revaluation is a measurement model under IAS 16, not a depreciation method.'},
+  {g:'t',q:'What are the activities in the statement of cash flows?',a:'Operating, investing and financing. For example, buying equipment is investing, and paying dividends or repaying a loan is financing.'},
+  {g:'b',q:'In the group exercise you disagree with the team\'s choice. What do you do?',a:'Explain your view briefly with evidence, listen to the others, and if the team still disagrees, support the decision and help deliver it. Assessors look at teamwork, not only at who was right.'}
+ ],
+ sets:['acc','num','verb']
+}
+};
+var B4SETS={
+acc:{t:'Accounting knowledge (practice)',qs:[
+ {q:'An increase in the allowance for doubtful debts will:',o:['Increase profit for the year','Decrease profit for the year','Have no effect on profit','Increase cash'],a:1,e:'The increase is recorded as an expense (impairment loss), so profit decreases. Cash is not affected.'},
+ {q:'A refundable deposit received from a customer should be recorded as:',o:['Revenue','An expense','A liability','Equity'],a:2,e:'The entity has an obligation to return it, so it is a liability.'},
+ {q:'A company buys office equipment for SAR 25,000 on credit. The entry is:',o:['Dr Office expense / Cr Cash','Dr Office equipment / Cr Accounts payable','Dr Accounts payable / Cr Office equipment','Dr Office equipment / Cr Cash'],a:1,e:'An asset increases (debit) and a liability to the supplier increases (credit). No cash has been paid yet.'},
+ {q:'During the year a company spent: SAR 150,000 replacing a roof with an improved roof that extends the building\'s life, SAR 40,000 repainting walls, and SAR 20,000 on a new electrical system that greatly improves the building. How much should be capitalised?',o:['SAR 150,000','SAR 170,000','SAR 190,000','SAR 210,000'],a:1,e:'Improvements are capitalised (150,000 + 20,000). Repainting is routine maintenance and is expensed.'},
+ {q:'Under IFRS, start-up costs (for example legal and registration fees to open a new branch) are:',o:['Capitalised and amortised','Capitalised and not amortised','Expensed when incurred','Deferred until the business is liquidated'],a:2,e:'IAS 38 requires start-up costs to be expensed when incurred.'},
+ {q:'Purchases SAR 300,000, freight-in SAR 5,000, purchase returns SAR 8,000, purchase discounts SAR 12,000. Net purchases are:',o:['SAR 285,000','SAR 295,000','SAR 305,000','SAR 280,000'],a:0,e:'300,000 + 5,000 − 8,000 − 12,000 = 285,000. Freight-in is part of the cost of purchases.'},
+ {q:'Under the accrual basis, cash received from a customer before the goods are delivered is recorded as:',o:['Revenue when cash is received','A liability (contract liability)','An expense','A reduction of inventory'],a:1,e:'Revenue is recognised when the goods are delivered. Until then, the entity owes the goods, so it records a liability.'},
+ {q:'Which of these is a current asset?',o:['Machinery','Goodwill','Prepaid expenses','Long-term loan'],a:2,e:'Prepaid expenses will be used within the next 12 months. Machinery and goodwill are non-current assets, and a long-term loan is a liability.'},
+ {q:'A machine bought for SAR 40,000 was wrongly recorded as an expense. The effect on the current year is:',o:['Assets overstated, profit overstated','Assets understated, profit understated','No effect on profit','Liabilities overstated'],a:1,e:'The asset is missing from the statement of financial position, and the full cost reduced profit instead of being depreciated over time.'},
+ {q:'The main purpose of the statement of cash flows is to show:',o:['The profit for the period','Cash receipts and cash payments during the period','The value of the company\'s shares','Changes in inventory'],a:1,e:'It explains how cash changed through operating, investing and financing activities.'}
+]},
+num:{t:'Numerical reasoning (practice)',intro:'Sales by region (SAR millions): Riyadh Q1 1.20 / Q2 1.50 · Jeddah Q1 0.90 / Q2 0.81 · Dammam Q1 0.60 / Q2 0.72',qs:[
+ {q:'By what percentage did Riyadh sales increase from Q1 to Q2?',o:['20%','25%','30%','15%'],a:1,e:'(1.50 − 1.20) ÷ 1.20 = 25%.'},
+ {q:'Which region\'s sales decreased, and by how much in percentage terms?',o:['Jeddah, 9%','Jeddah, 10%','Dammam, 10%','Riyadh, 10%'],a:1,e:'Jeddah fell from 0.90 to 0.81: (0.81 − 0.90) ÷ 0.90 = −10%.'},
+ {q:'What were total sales in Q2?',o:['SAR 2.70m','SAR 3.03m','SAR 2.93m','SAR 3.13m'],a:1,e:'1.50 + 0.81 + 0.72 = 3.03.'},
+ {q:'Approximately what share of Q2 total sales came from Dammam?',o:['20%','24%','28%','31%'],a:1,e:'0.72 ÷ 3.03 ≈ 23.8%, about 24%.'}
+]},
+verb:{t:'Verbal reasoning (practice)',intro:'Read the passage, then decide whether each statement is True, False, or Cannot say (the passage does not give enough information).',passage:'Many audit teams now use data analytics to test entire populations of transactions instead of small samples. This helps auditors find unusual items, such as payments made at weekends or duplicate invoice numbers. However, analytics does not replace professional judgement: auditors still need to understand why an item is unusual and whether it matters. Firms also invest in training so that new joiners can use these tools from their first year.',qs:[
+ {q:'Data analytics allows auditors to test all transactions in a population.',o:['True','False','Cannot say'],a:0,e:'The passage says teams use analytics to test entire populations instead of small samples.'},
+ {q:'Data analytics removes the need for professional judgement.',o:['True','False','Cannot say'],a:1,e:'The passage states that analytics does not replace professional judgement.'},
+ {q:'Most audit firms no longer use sampling at all.',o:['True','False','Cannot say'],a:2,e:'The passage says many teams use analytics, but it does not say whether firms have stopped sampling completely.'},
+ {q:'New joiners receive training on analytics tools.',o:['True','False','Cannot say'],a:0,e:'The passage says firms invest in training so new joiners can use the tools from their first year.'}
+]}
+};
+
+/* النصوص العربية لقسم البيق فور: الشرح بالعربي، والأسئلة تبقى بالإنجليزي */
+var B4AR={
+ common:{
+  n:['خلّها دقيقة وحدة: تخصصك وجامعتك، وأهم تدريب أو خبرة، والشهادة اللي معك أو تذاكرها، وتختم بليش تبي هالوظيفة. لا تعيد سيرتك الذاتية كاملة.',
+   'ركّز على التعلّم: عملاء من مجالات مختلفة، وتدريب منظم، ومسار وظيفي واضح. وبيّن إنك عارف إن الشغل ضغطه عالي وإنك مستعد له.',
+   'جاوب بطريقة STAR: الموقف، والمطلوب منك، وش سويت بالضبط (مثل إنك رتبت الأولويات بخطة)، والنتيجة. واختم بوش تعلمت.',
+   'اختر تغيير حقيقي: فريق جديد، أو تدريب، أو مدينة، أو نظام جديد. وضّح الصعوبة، وكيف تأقلمت بسرعة، والنتيجة.',
+   'مثال من مشروع جماعي أو تدريب: مين كان يحتاج يعرف تقدّم شغلك، وكيف كنت تبلّغهم، وكيف هذا منع مشاكل أو ساعد الفريق يخلّص بوقته.',
+   'اختر غلطة حقيقية بس مو خطيرة. وضّح كيف انتبهت لها، وكيف تحملت مسؤوليتها وصلحتها، ووش غيّرت بعدها. يبون يشوفون الصدق والتعلّم.',
+   'بيّن إنك سمعت الرأي الثاني، وركزت على الحقائق وهدف الفريق، واتفقتوا على حل. ولا تلوم أحد.',
+   'نقطة أو نقطتين قوة، مع مثال قصير لكل وحدة. والضعف يكون حقيقي بس مو أساسي للوظيفة، وتذكر وش تسوي عشان تحسّنه.',
+   'الأهمية النسبية: المعلومة تكون جوهرية إذا حذفها أو الخطأ فيها ممكن يغيّر قرار مستخدمي القوائم المالية. والمراجع يحدد مستوى لها، غالباً نسبة من الربح قبل الضريبة أو من الإيرادات.',
+   'خطر المراجعة يتكون من: الخطر الملازم وخطر الرقابة (وهم خطر التحريف الجوهري، والمراجع يقيّمه)، وخطر الاكتشاف (والمراجع يتحكم فيه بإجراءاته).',
+   'أنواع الرأي: نظيف (غير معدّل)، ومتحفظ (خطأ جوهري بس مو منتشر)، وسلبي (خطأ جوهري ومنتشر)، والامتناع عن إبداء الرأي (ما قدر يجمع أدلة كافية والأثر ممكن يكون جوهري ومنتشر). انتبه: المتحفظ يكون على أخطاء جوهرية، مو غير جوهرية.',
+   'قائمة الدخل تبيّن الأداء. صافي الربح ينتقل للأرباح المبقاة في حقوق الملكية، ويكون أول رقم في التدفقات التشغيلية بالطريقة غير المباشرة. ورصيد النقد آخر المدة في قائمة التدفقات يطابق قائمة المركز المالي.',
+   'القيد: من حـ/ مصروف الإهلاك إلى حـ/ مجمع الإهلاك. المصروف يظهر في قائمة الدخل، والمجمع يُطرح من تكلفة الأصل في قائمة المركز المالي.',
+   'المخصص التزام مبلغه أو توقيته غير مؤكد (IAS 37)، والاحتياطي جزء من حقوق الملكية مثل الاحتياطي النظامي، وما هو التزام لأحد.',
+   'أساس الاستحقاق يسجل الإيراد والمصروف وقت ما يتحقق، بغض النظر عن وقت دفع النقد. والأساس النقدي يسجلهم بس لما ينقبض أو ينصرف النقد.',
+   'خطوات IFRS 15 الخمس: تحديد العقد، ثم التزامات الأداء، ثم سعر المعاملة، ثم توزيعه على الالتزامات، ثم الاعتراف بالإيراد عند الوفاء بكل التزام.',
+   'المخزون يُقاس بالتكلفة أو صافي القيمة القابلة للتحقق أيهما أقل (IAS 2). والطرق المسموحة: الوارد أولاً صادر أولاً (FIFO) والمتوسط المرجح. وطريقة LIFO ممنوعة في IFRS.',
+   'مصادقات من عينة عملاء، وفحص التحصيلات بعد نهاية السنة، ومراجعة أعمار الديون ومخصص الخسائر الائتمانية، واختبار القطع للمبيعات حول نهاية السنة.',
+   'المصروف الرأسمالي يضيف أصل أو يحسّنه، فيُرسمل ويُهلك. والمصروف الإيرادي يحافظ على الأصل مثل الصيانة الدورية، فيُحمّل مصروف على طول.',
+   'الاستمرارية: افتراض إن المنشأة مستمرة في شغلها في المستقبل المنظور، وما عندها نية أو حاجة للتصفية.',
+   'رأس المال العامل = الأصول المتداولة − الالتزامات المتداولة، ويبيّن قدرة المنشأة تغطي التزاماتها القصيرة.']
+ },
+ deloitte:{
+  intro:'ديلويت الشرق الأوسط عندها برنامج «مستقبلي» للسعوديين. وللخريجين، هو برنامج مدته ثلاث سنوات، تشتغل فيه وتدرس بنفس الوقت.',
+  links:['بوابة وظائف ديلويت الشرق الأوسط','صفحة برنامج مستقبلي'],
+  req:['للخريجين: ما يحتاج خبرة، وأقل معدل 3 من 4، وبكالوريوس محاسبة أو مالية أو ما يعادلها، حسب صفحة البرنامج.','قدرة تحليلية ومهارات تواصل جيدة.'],
+  apply:['ادخل بوابة الوظائف وابحث عن «Mustaqbaly»، أو عن وظائف التخرج والتدريب في المراجعة (Audit & Assurance) في السعودية.','سوّ حساب، وارفع سيرتك، وكمّل طلب التقديم.','تابع معارض التوظيف في الجامعات السعودية، لأن ديلويت تشارك فيها وتنشر روابط تقديم خاصة فيها.','إذا جاتك دعوة لاختبارات إلكترونية خلّصها، وبعدها جهّز للمقابلات.'],
+  expect:['تقديم إلكتروني.','اختبارات إلكترونية، ونوعها يختلف حسب الوظيفة والسنة.','مقابلات مع الموارد البشرية ومع القسم، وغالباً تسألك عن دافعك، وأسئلة سلوكية، وأساسيات المحاسبة.'],
+  tips:['اقرأ عن برنامج «مستقبلي» ووضّح ليش يناسبك مسار الشغل مع الدراسة.','كن جاهز تتكلم عن معدلك وتدريبك وأي شهادة تذاكرها.','راجع أساسيات المراجعة: الأهمية النسبية، وخطر المراجعة، وأنواع الرأي، والقوائم المالية.'],
+  n:['اربط جوابك بمعلومات من صفحات الشركة الرسمية (برامجها للسعوديين، والتدريب، وتنوع العملاء)، ووضّح كيف المراجعة تعطيك فهم لشركات كثيرة من بداية مشوارك.',
+   'بيّن إنك منظم: جدول أسبوعي ثابت، وترتيب للأولويات، وتبلغ مديرك بدري لما تتعارض فترات الشغل مع الدراسة. واذكر موقف وفّقت فيه بين أكثر من التزام.',
+   'الإصلاحات الدورية مصروف، مو أصل. فلو رسملها العميل، تطلع الأصول أكبر بـ50,000 (ناقص الإهلاك المحسوب عليها)، والمصروفات أقل، فالربح يطلع أكبر من الصحيح.']
+ },
+ pwc:{
+  intro:'برايس ووترهاوس كوبرز الشرق الأوسط (PwC) عندها برامج تخرج حسب خط الخدمة: المراجعة والتأكيد (Assurance)، والاستشارات، والصفقات (Deals)، والضرائب والقانون، والخدمات الداخلية، ولها وظائف في السعودية.',
+  links:['صفحة الخريجين في PwC الشرق الأوسط','برامج التخرج حسب خط الخدمة'],
+  req:['إنجليزي بطلاقة، ويفضّلون العربية كلغة أم كتابة ومحادثة، حسب صفحات البرامج.','شهادة مناسبة لخط الخدمة اللي تختاره.'],
+  apply:['اقرأ صفحة كل خط خدمة واختر اللي يناسبك.','قدّم من موقع التوظيف الرسمي لـPwC، والشركة تطلب التأكد من أي وظيفة من موقعها والحذر من أي تواصل غير رسمي.','كمّل المراحل الإلكترونية اللي تنطلب منك.','جهّز لمقابلة فيديو مسجلة، وبعدها مقابلات مع القسم.'],
+  expect:['تقديم إلكتروني.','مقابلة فيديو مسجلة: حسب تجارب المتقدمين، تقريباً 5 أسئلة، ولكل سؤال وقت قصير للتحضير ودقيقة تقريباً للإجابة.','مقابلات مع خط الخدمة.'],
+  tips:['تدرّب تجاوب بصوت عالي قدام الكاميرا، ومعك مؤقت دقيقة.','اعرف بالضبط أي خط خدمة وأي وحدة تبي، وليش.','استخدم STAR، وخلّ كل جواب على مثال واحد واضح.'],
+  n:['دقيقة وحدة: تخصصك، وأهم خبرة أو تدريب، وإنجاز واحد، وليش PwC وخط الخدمة هذا. اختم بدافعك، مو بهواياتك.',
+   'STAR: وصف المشروع والموعد، وكيف قسمته لأجزاء ورتبت الأولويات، وكيف نسقت مع غيرك، والنتيجة. واذكر شي كنت بتسويه أفضل.',
+   'اختر تغيير واضح، ووضّح كيف تعلمت بسرعة، وطلبت ملاحظات، وتأقلمت، والنتيجة.',
+   'وضّح مين كان يعتمد على تحديثاتك (فريق، دكتور، مدير)، وكيف كنت تبلغهم، وكيف هذا ساعد الشغل ينجح.',
+   'اذكر نقاط محددة من صفحات PwC الشرق الأوسط الرسمية، واربط خط الخدمة بمهاراتك وأهدافك. وإذا عندك وحدة مفضلة اذكرها، مع إنك مرن وتبي تتعلم في الفريق كله.']
+ },
+ ey:{
+  intro:'إرنست ويونغ (EY) في الشرق الأوسط وشمال أفريقيا عندها برامج تخرج، وبرامج تدريب وتعاوني، ولها وظائف في الرياض.',
+  links:['صفحة برامج الطلاب في EY'],
+  req:['تقدر تتقدم إذا كنت في آخر سنة من دراستك، أو تخرجت قبل التقديم بـ18 شهر أو أقل، حسب صفحة الطلاب في EY.','بعض الوظائف في السعودية للسعوديين فقط، حسب إعلان الوظيفة.'],
+  apply:['ادخل صفحة برامج الطلاب، واختر برنامج تخرج أو تدريب في مدينتك.','قدّم إلكترونياً وجاوب كل أسئلة الطلب.','بعد ما يراجعون طلبك، ممكن يوصلك إيميل من «EY Careers» يدعوك للاختبارات الإلكترونية.','إذا نجحت، تنعزم على المقابلات.'],
+  expect:['تقديم إلكتروني.','اختبارات إلكترونية: حسب تجارب المتقدمين، فيه اختبار معرفة محاسبية (اختيار من متعدد)، واختبار إنجليزي فيه قطع قراءة.','مقابلات (موارد بشرية وفنية).'],
+  tips:['راجع مبادئ المحاسبة بالإنجليزي: الاستحقاق، والمدفوع مقدماً، والمصروف الرأسمالي والإيرادي، والمخزون، والتدفقات النقدية.','في اختبار الإنجليزي: اقرأ السؤال أول، وبعدها دوّر على الجواب في القطعة.','نظّم وقتك، ولا تطوّل على سؤال واحد.'],
+  n:['ارجع لصفحات التوظيف الرسمية في EY (برامج الخريجين، والتعلّم، ونوع العملاء)، واربطها بأهدافك.',
+   'لا. المنشأة لازم ترجعه، فهو التزام لين يرجع للعميل أو ينحسب من قيمة بيع.',
+   'مصاريف التأسيس تُحمّل مصروف وقت حدوثها حسب IAS 38، لأنها ما تكوّن أصل غير ملموس يُعترف فيه. وانتبه: بعض المصادر القديمة تقول تُرسمل، وهذا غلط حسب IFRS.']
+ },
+ kpmg:{
+  intro:'كي بي إم جي (KPMG) في السعودية عندها برنامج «همّات» للخريجين في المراجعة والضرائب والاستشارات، في الرياض وجدة والخبر، وبرامج تعاوني وتدريب لطلاب السنة الأخيرة.',
+  links:['برامج التعاوني والتدريب في KPMG السعودية','موقع وظائف KPMG (ابحث عن Hamaat)'],
+  req:['«همّات» للخريجين الجدد، وإعلان مسار الاستشارات يطلب معدل 3.0 من 4.0 أو 4.0 من 5.0 كحد أدنى.','مسار المراجعة في «همّات» مدته ثلاث سنوات حسب إعلانه، وكل إعلان له شروطه.'],
+  apply:['ابحث في موقع وظائف KPMG عن «Hamaat» للخريجين، أو «COOP» و«Internship» للطلاب.','قدّم خلال فترة التقديم، لأن الإعلانات تقول إن التقديم مفتوح لفترة محدودة.','خلّص الاختبارات الإلكترونية اللي تنطلب منك.','إذا ترشحت، تحضر يوم تقييم (Assessment Center) ومقابلات.'],
+  expect:['تقديم إلكتروني.','اختبارات إلكترونية: حسب تجارب المتقدمين، فيه اختبار معرفة محاسبية (اختيار من متعدد).','يوم تقييم: حسب تجارب المتقدمين، فيه ترحيب، وتمرين جماعي ودراسة حالة، وعرض تقديمي للفريق، ومقابلات فردية، كلها في يوم واحد.'],
+  tips:['في التمرين الجماعي: شارك بأفكارك، واسمع غيرك، وأشرك اللي ساكتين، وساعد الفريق يخلّص بوقته. الهدف مو إنك أعلى صوت.','في العرض: رتّبه كذا: المشكلة، ثم توصيتك، ثم الأسباب، ثم الخطوات الجاية.','راجع مفاهيم المراجعة: الأهمية النسبية، وخطر المراجعة، وأنواع الرأي، وIAS 16، والإهلاك.','البس رسمي واحضر بدري يوم التقييم.'],
+  n:['IAS 16: الأصل يُقاس أول مرة بالتكلفة (سعر الشراء وكل تكلفة لازمة عشان يصير جاهز للاستخدام). وبعدها المنشأة تختار نموذج التكلفة أو نموذج إعادة التقييم، وتهلك الأصل على عمره الإنتاجي.',
+   'القسط الثابت، والقسط المتناقص، ووحدات الإنتاج. وإعادة التقييم نموذج قياس في IAS 16، مو طريقة إهلاك.',
+   'التشغيلية والاستثمارية والتمويلية. مثلاً: شراء معدات استثمارية، وتوزيع أرباح أو سداد قرض تمويلية.',
+   'وضّح رأيك باختصار ومعه دليل، واسمع الباقين. وإذا الفريق ما اقتنع، ادعم القرار وساعد في تنفيذه. المقيّمين يشوفون العمل الجماعي، مو مين كان رأيه صح.']
+ }
+};
+var B4SAR={
+ acc:{t:'اختبار المعرفة المحاسبية (تدريب)',o:[["زيادة ربح السنة", "نقص ربح السنة", "ما لها أثر على الربح", "زيادة النقد"], ["إيراد", "مصروف", "التزام", "حقوق ملكية"], ["من حـ/ مصروفات مكتبية إلى حـ/ النقدية", "من حـ/ المعدات المكتبية إلى حـ/ الدائنين (الموردين)", "من حـ/ الدائنين إلى حـ/ المعدات المكتبية", "من حـ/ المعدات المكتبية إلى حـ/ النقدية"], ["150,000 ريال", "170,000 ريال", "190,000 ريال", "210,000 ريال"], ["تُرسمل وتُستهلك (تُطفأ)", "تُرسمل وما تُستهلك", "تُحمّل مصروف وقت حدوثها", "تتأجل لين تصفية النشاط"], ["285,000 ريال", "295,000 ريال", "305,000 ريال", "280,000 ريال"], ["إيراد وقت استلام النقد", "التزام (التزام عقد)", "مصروف", "تخفيض للمخزون"], ["الآلات", "الشهرة", "المصروفات المدفوعة مقدماً", "قرض طويل الأجل"], ["الأصول أكبر من الصحيح، والربح أكبر من الصحيح", "الأصول أقل من الصحيح، والربح أقل من الصحيح", "ما فيه أثر على الربح", "الالتزامات أكبر من الصحيح"], ["ربح الفترة", "المقبوضات والمدفوعات النقدية خلال الفترة", "قيمة أسهم الشركة", "التغيرات في المخزون"]],q:["زيادة مخصص الديون المشكوك في تحصيلها تؤدي إلى:", "التأمين المسترد اللي تستلمه المنشأة من العميل يُسجّل كـ:", "شركة اشترت معدات مكتبية بـ25,000 ريال بالآجل. القيد الصحيح:", "خلال السنة صرفت شركة: 150,000 لاستبدال سقف بسقف أفضل يطوّل عمر المبنى، و40,000 لدهان الجدران، و20,000 لنظام كهربائي جديد يحسّن المبنى بشكل كبير. كم المبلغ اللي يُرسمل؟", "حسب IFRS، مصاريف التأسيس (مثل الرسوم القانونية والتسجيل لفتح فرع جديد) تكون:", "المشتريات 300,000، ومصاريف نقل المشتريات 5,000، ومردودات المشتريات 8,000، وخصم المشتريات 12,000. كم صافي المشتريات؟", "حسب أساس الاستحقاق، النقد المستلم من العميل قبل تسليم البضاعة يُسجّل كـ:", "أي هذي أصل متداول؟", "آلة اشترتها الشركة بـ40,000 سُجلت بالغلط كمصروف. وش أثرها على السنة الحالية؟", "الهدف الأساسي من قائمة التدفقات النقدية إنها توضح:"],a:["نقص ربح السنة", "التزام", "من حـ/ المعدات المكتبية إلى حـ/ الدائنين (الموردين)", "170,000 ريال", "مصروف وقت حدوثها", "285,000 ريال", "التزام (التزام عقد)", "المصروفات المدفوعة مقدماً", "الأصول أقل من الصحيح، والربح أقل من الصحيح", "المقبوضات والمدفوعات النقدية خلال الفترة"],e:[
+  'زيادة مخصص الديون المشكوك فيها تُسجل مصروف (خسارة انخفاض)، فالربح ينقص. والنقد ما يتأثر.',
+  'التأمين المسترد لازم يرجع للعميل، فهو التزام، مو إيراد.',
+  'الأصل (المعدات) يزيد فيكون مدين، والالتزام للمورد يزيد فيكون دائن. وما انصرف نقد للحين.',
+  'التحسينات تُرسمل: 150,000 + 20,000 = 170,000. أما دهان الجدران فهو صيانة دورية، يُحمّل مصروف.',
+  'حسب IAS 38، مصاريف التأسيس تُحمّل مصروف وقت حدوثها.',
+  '300,000 + 5,000 − 8,000 − 12,000 = 285,000. ومصاريف نقل المشتريات جزء من تكلفتها.',
+  'الإيراد يُسجل لما تتسلم البضاعة. وقبلها المنشأة ملتزمة تسلّم البضاعة، فتسجل التزام.',
+  'المصروفات المدفوعة مقدماً بتُستهلك خلال 12 شهر، فهي أصل متداول. والآلات والشهرة أصول غير متداولة، والقرض طويل الأجل التزام.',
+  'الأصل ما ظهر في قائمة المركز المالي، والتكلفة كلها نقّصت الربح بدل ما تتوزع بالإهلاك على السنوات.',
+  'قائمة التدفقات النقدية توضح كيف تغيّر النقد من خلال الأنشطة التشغيلية والاستثمارية والتمويلية.']},
+ num:{t:'الاستدلال الرقمي (تدريب)',o:[["20%", "25%", "30%", "15%"], ["جدة، 9%", "جدة، 10%", "الدمام، 10%", "الرياض، 10%"], ["2.70 مليون ريال", "3.03 مليون ريال", "2.93 مليون ريال", "3.13 مليون ريال"], ["20%", "24%", "28%", "31%"]],q:["بكم نسبة زادت مبيعات الرياض من الربع الأول للربع الثاني؟", "أي منطقة نزلت مبيعاتها، وبكم نسبة؟", "كم إجمالي المبيعات في الربع الثاني؟", "تقريباً كم نسبة مبيعات الدمام من إجمالي الربع الثاني؟"],a:["25%", "جدة، 10%", "3.03 مليون ريال", "24%"],in:'الجدول التالي يبيّن المبيعات حسب المنطقة بملايين الريالات:',e:[
+  '(1.50 − 1.20) ÷ 1.20 = 25%',
+  'جدة نزلت من 0.90 إلى 0.81: (0.81 − 0.90) ÷ 0.90 = −10%',
+  '1.50 + 0.81 + 0.72 = 3.03',
+  '0.72 ÷ 3.03 ≈ 23.8%، يعني تقريباً 24%']},
+ verb:{t:'الفهم المقروء (تدريب)',o:[["صح", "غلط", "ما نقدر نحدد"], ["صح", "غلط", "ما نقدر نحدد"], ["صح", "غلط", "ما نقدر نحدد"], ["صح", "غلط", "ما نقدر نحدد"]],q:["التحليلات تسمح للمراجعين يفحصون كل العمليات في المجتمع.", "التحليلات تلغي الحاجة للحكم المهني.", "أغلب مكاتب المراجعة ما عادت تستخدم العينات أبداً.", "الموظفين الجدد ياخذون تدريب على أدوات التحليل."],a:["صح (True)", "غلط (False)", "ما نقدر نحدد (Cannot say)", "صح (True)"],in:'اقرأ القطعة، وحدد لكل عبارة: صح (True)، أو غلط (False)، أو ما نقدر نحدد (Cannot say) إذا القطعة ما فيها معلومة كافية.',e:[
+  'صح: القطعة تقول إن الفرق تستخدم التحليلات لفحص المجتمع كامل بدل العينات الصغيرة.',
+  'غلط: القطعة تقول بوضوح إن التحليلات ما تغني عن الحكم المهني.',
+  'ما نقدر نحدد: القطعة تقول إن فرق كثيرة تستخدم التحليلات، بس ما تقول إن الشركات تركت العينات تماماً.',
+  'صح: القطعة تقول إن الشركات تدرّب الموظفين الجدد على هالأدوات من أول سنة.']}
+};
+
+var ivB=null,B4K=['deloitte','pwc','ey','kpmg'];
+var B4LI={deloitte:['Deloitte','Deloitte Middle East'],pwc:['PwC','PwC Middle East'],ey:['EY','EY MENA'],kpmg:['KPMG','KPMG Saudi Arabia']};
+function b4li(k){var L=B4LI[k],e=encodeURIComponent;return '<div class="b4li"><b>💼 على لينكدإن:</b> الشركة تنشر وظائف التخرج والتدريب على لينكدإن بعد، وتقدر تقدّم منها مباشرة. تابع صفحتها، وفعّل تنبيه الوظائف (Job alert) عشان يوصلك أي إعلان جديد.<div class="b4lk"><a class="li" href="https://www.linkedin.com/jobs/search/?keywords='+e(L[0])+'&location='+e('Saudi Arabia')+'&f_E=1%2C2" target="_blank" rel="noopener">وظائف التخرج والتدريب على لينكدإن ↗</a><a class="li o" href="https://www.linkedin.com/search/results/companies/?keywords='+e(L[1])+'" target="_blank" rel="noopener">صفحة <span dir="ltr">'+L[1]+'</span> على لينكدإن ↗</a></div></div>'}
+function b4e(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function b4row(){return '<div class="b4row"><span class="b4lb">🏢 شركات البيق فور (الأسئلة بالإنجليزي):</span>'+B4K.map(function(k){return '<button class="pill" data-ib="'+k+'" aria-pressed="'+(ivB===k)+'" dir="ltr">'+B4[k].name+'</button>'}).join('')+'</div>'}
+function b4q(q,ar,i,open){return '<details class="ivq"'+(open?' open':'')+'><summary><span class="ivn">'+(i+1)+'</span><span class="en" dir="ltr" lang="en">'+b4e(q.q)+'</span><span class="tg">'+(q.g==='t'?'فني':'سلوكي')+'</span></summary><div class="iva"><div dir="ltr" lang="en" class="en"><b>How to answer:</b> '+b4e(q.a)+'</div>'+(ar?'<div class="b4ar">💡 بالعربي: '+b4e(ar)+'</div>':'')+'</div></details>'}
+function b4set(k,f){var S=B4SETS[k],A=B4SAR[k];return '<div class="b4set" data-set="'+k+'"><h3>'+A.t+'</h3>'+(A.in?'<p class="in">'+A.in+'</p>':'')+(k==='num'?'<div class="b4pas" dir="ltr">'+b4e(S.intro)+'</div>':'')+(S.passage?'<div class="b4pas" dir="ltr" lang="en">'+b4e(S.passage)+'</div>':'')+S.qs.map(function(q,i){return '<div class="b4mq" data-i="'+i+'"><div class="qq" dir="ltr" lang="en">'+(i+1)+'. '+b4e(q.q)+'</div><div dir="ltr">'+q.o.map(function(o,j){return '<label><input type="radio" name="b4'+f+k+i+'" value="'+j+'"> '+b4e(o)+'</label>'}).join('')+'</div><button type="button" data-b4chk="1">تحقق</button><div class="b4fb" hidden></div></div>'}).join('')+'</div>'}
+function renderB4(ivOpen){
+ var F=B4[ivB],A=B4AR[ivB],C=B4.common,CA=B4AR.common;
+ var pills=document.querySelector('#ivb .epills');var top=pills?pills.outerHTML:'';
+ var h=top+b4row()+'<div class="ivbar"><span>🏢 <span dir="ltr">'+F.name+'</span>: طريقة التقديم والأسئلة</span><button class="b" id="ivAll">'+(ivOpen?'أخفِ الإجابات':'اعرض كل الإجابات')+'</button></div>';
+ h+='<p class="b4in">'+A.intro+'</p><div class="b4g">';
+ h+='<div class="b4c"><h3>📝 كيف تقدّم</h3><ol>'+A.apply.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="b4lk">'+F.links.map(function(l,i){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+(A.links[i]||l[0])+' ↗</a>'}).join('')+'</div>'+b4li(ivB)+'</div>';
+ h+='<div class="b4c"><h3>✅ مين يقدر يتقدم</h3><ul>'+A.req.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="b4c"><h3>🧭 وش تتوقع</h3><ol>'+A.expect.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div>';
+ h+='<div class="b4c"><h3>💡 نصائح</h3><ul>'+A.tips.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
+ h+='<div class="b4star"><b>طريقة STAR للأسئلة السلوكية:</b><br>• <b dir="ltr">Situation</b>: الموقف باختصار.<br>• <b dir="ltr">Task</b>: وش كان المطلوب منك.<br>• <b dir="ltr">Action</b>: وش سويت أنت، خطوة بخطوة.<br>• <b dir="ltr">Result</b>: النتيجة (وبرقم إذا تقدر) ووش تعلمت.<br>وخلّ كل جواب دقيقة إلى دقيقتين.</div>';
+ var n=0;h+='<h3 class="b4h">أسئلة خاصة بـ<span dir="ltr">'+F.name+'</span></h3><div class="ivl">'+F.qs.map(function(q,i){return b4q(q,A.n[i],n++,ivOpen)}).join('')+'</div>';
+ var Bq=[],Tq=[];C.qs.forEach(function(q,i){(q.g==='t'?Tq:Bq).push([q,CA.n[i]])});
+ h+='<h3 class="b4h">أسئلة سلوكية تتكرر في كل شركات البيق فور</h3><div class="ivl">'+Bq.map(function(x){return b4q(x[0],x[1],n++,ivOpen)}).join('')+'</div>';
+ h+='<h3 class="b4h">أسئلة فنية تتكرر في كل شركات البيق فور</h3><div class="ivl">'+Tq.map(function(x){return b4q(x[0],x[1],n++,ivOpen)}).join('')+'</div>';
+ h+='<h3 class="b4h">تدرّب على الاختبارات الإلكترونية</h3><p class="b4in" style="margin-bottom:10px">الأسئلة بالإنجليزي مثل الاختبار الحقيقي، وإذا غلطت يطلع لك الشرح بالعربي.</p>'+F.sets.map(function(k){return b4set(k,ivB)}).join('');
+ h+='<a class="b4en" href="en.html#course"><span>تبي تقوّي إنجليزيك المحاسبي؟</span><b>ادرس مبادئ المحاسبة بالإنجليزي ←</b></a>';
+ h+='<p class="b4disc">المنصة غير تابعة لهذه الشركات. معلومات البرامج ملخصة من صفحات التوظيف الرسمية لكل شركة، ووصف المراحل من تجارب المتقدمين. والأسئلة والإجابات النموذجية وأسئلة التدريب من إعداد المنصة. والبرامج وشروطها تتغير، فتأكد من صفحة الشركة الرسمية قبل التقديم.</p>';
+ var B=document.getElementById('ivb');B.dir='rtl';B.innerHTML=h;
+ B.querySelectorAll('.epills [data-is]').forEach(function(b){b.setAttribute('aria-pressed','false')});
+}
+document.addEventListener('click',function(e){
+ var c=e.target.closest('[data-b4chk]');if(!c||!c.closest('#v-iv'))return;
+ var m=c.closest('.b4mq'),k=c.closest('.b4set').dataset.set,i=+m.dataset.i,q=B4SETS[k].qs[i],ar=B4SAR[k].e[i],r=m.querySelector('input:checked'),fb=m.querySelector('.b4fb');fb.hidden=false;
+ if(!r){fb.className='b4fb no';fb.textContent='اختر إجابة أول.';return}
+ var S=B4SAR[k],qa=S.q?S.q[i]:'',aa=S.a?S.a[i]:'';var ok=+r.value===q.a;fb.className='b4fb '+(ok?'ok':'no');fb.innerHTML=(ok?'<b>✓ صح.</b>':'<b>✗ غلط.</b> الجواب الصحيح: <b dir="ltr">'+b4e(q.o[q.a])+'</b>')+(qa?'<div class="b4tr">📝 ترجمة السؤال: '+b4e(qa)+'</div>':'')+(S.o&&S.o[i]?'<div class="b4tr">📋 الخيارات بالعربي:<ol class="b4ol">'+S.o[i].map(function(x,j){return '<li class="'+(j===q.a?'c':(j===+r.value?'w':''))+'"><span dir="ltr">'+b4e(q.o[j])+'</span> ← '+b4e(x)+(j===q.a?' ✓':(j===+r.value?' ✗ (اخترته)':''))+'</li>'}).join('')+'</ol></div>':'')+'<div class="b4tr">💡 الشرح: '+b4e(ar)+'</div>';
+});
+if(typeof renderIV==='function'){var _b=document.getElementById('ivb');if(_b&&_b.innerHTML)renderIV()}
+</script><!--B4-END-->
 <!--JRJS-START--><script>/* ===== رسومات رحلة المحاسب (SVG أصلية) ===== */
 var JR_SKIN=['#e8b48c','#d9a07a','#c98b62'];
 function jrDefs(id){return '<defs><pattern id="sh'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.2" height="7" fill="#d8323a"/><rect width="7" height="3.2" fill="#d8323a" opacity=".55"/></pattern><linearGradient id="bg'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ede3"/><stop offset="1" stop-color="#eadecd"/></linearGradient></defs>';}
@@ -3535,7 +3800,7 @@ window.jrErpOpen=function(cb){
 /* ===== منطق صفحة رحلة المحاسب ===== */
 (function(){
 var root=document.getElementById('v-journey');if(!root)return;
-var Q=function(s){return root.querySelector(s)},sid=0,built=false;
+var Q=function(s){return document.querySelector(s)},sid=0,built=false;
 function sc(k){sid++;return jrScene(k,'j'+sid)}
 function docThumb(k){var d=JR_DOCS[k];return '<button class="jr-dt" data-doc="'+k+'"><div class="th"><div>'+d.h+'</div></div><b>'+d.t+'</b><small>'+d.s+'</small></button>'}
 var cur=0,curSub=0,TID=null,TTRY={};
@@ -3649,11 +3914,11 @@ function shareBox(){
 function build(){
   if(built)return;built=true;
   var _r=Q('#jr-road');if(_r&&!_r.hidden)_r.innerHTML=jrRoad();
-  root.querySelectorAll('[data-scene]').forEach(function(d){d.innerHTML=sc(d.dataset.scene)});
+  document.querySelectorAll('#v-journey [data-scene],#v-fields [data-scene]').forEach(function(d){d.innerHTML=sc(d.dataset.scene)});
   renderPicker();renderPanel();renderQuiz();shareBox();
   Q('#jr-cv').innerHTML=CV.map(function(c){return '<div class="jr-cvr"><span class="e">'+c[0]+'</span><div><b>'+c[1]+'</b><span>'+c[2]+'</span></div></div>'}).join('');
-  root.addEventListener('click',function(ev){
-    var t=ev.target.closest('button,a');if(!t||!root.contains(t))return;
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest('button,a');if(!t||!t.closest('#v-journey,#v-fields,#jr-dlg,#jr-tdlg'))return;
     if(t.hasAttribute('data-jr')){ev.preventDefault();var s=document.querySelector(t.getAttribute('href'));if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return}
     if(t.dataset.p!=null){cur=+t.dataset.p;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(t.dataset.s!=null){curSub=+t.dataset.s;renderPanel();return}
@@ -3667,7 +3932,7 @@ function build(){
     if(t.dataset.a!=null){var o=QZ[qi].o[+t.dataset.a][1];for(var k in o)qs[k]=(qs[k]||0)+o[k];qi++;renderQuiz();return}
     if(t.hasAttribute('data-retry')){qi=0;qs={};renderQuiz();return}
     if(t.dataset.goto!=null){cur=+t.dataset.goto;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(t.dataset.jrtask){ev.preventDefault();var tc=Q('#jr-panel .jr-tlist')||Q('#jr-panel .jr-tcard');if(tc){tc.scrollIntoView({behavior:'smooth',block:'center'});tc.classList.remove('jr-flash');void tc.offsetWidth;tc.classList.add('jr-flash')}return}
+    if(t.dataset.jrtask){ev.preventDefault();var fl=function(){var tc=Q('#jr-panel .jr-tlist')||Q('#jr-panel .jr-tcard');if(tc){tc.scrollIntoView({behavior:'smooth',block:'center'});tc.classList.remove('jr-flash');void tc.offsetWidth;tc.classList.add('jr-flash')}};var vf=document.getElementById('v-fields');if(vf&&vf.hidden){location.hash='fields';setTimeout(fl,500)}else fl();return}
     if(t.dataset.nshare){try{navigator.share({title:'رحلة المحاسب',text:shareBox.txt,url:shareBox.url})}catch(e){}return}
     if(t.dataset.copytxt){var m=shareBox.txt+'\n'+shareBox.url;try{navigator.clipboard.writeText(m).then(function(){t.textContent='تم النسخ ✓'},function(){prompt('انسخ الرسالة:',m)})}catch(e){prompt('انسخ الرسالة:',m)}return}
     if(t.dataset.copy){var u=t.dataset.copy;try{navigator.clipboard.writeText(u).then(function(){t.textContent='تم النسخ ✓'},function(){prompt('انسخ الرابط:',u)})}catch(e){prompt('انسخ الرابط:',u)}return}
@@ -3677,307 +3942,92 @@ function build(){
   Q('#jr-tdlg').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('jr-tin')){e.preventDefault();checkTask()}});
 }
 window.jrOpen=function(pid){build();if(pid){var i=-1;JR_PATHS.forEach(function(p,k){if(p.id===pid)i=k});if(i>=0){cur=i;curSub=0;renderPicker();renderPanel();setTimeout(function(){var e=Q('#jr-panel');if(e)e.scrollIntoView({block:'start'})},350)}}};
-if(location.hash==='#journey')build();else if(/^#journey-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(9));
+if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(journey|fields)-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(location.hash.indexOf('-')+1));
 })();
 </script><!--JRJS-END-->
-<!--B4-START--><style>
-.b4row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 16px;padding-top:12px;border-top:1px dashed var(--ln);position:relative;z-index:1}
-.b4row .b4lb{flex-basis:100%;font-weight:800;font-size:14px;color:var(--mut)}
-.b4row .pill{font-family:"IBM Plex Sans",system-ui,sans-serif}
-.b4g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-@media(max-width:760px){.b4g{grid-template-columns:1fr}}
-.b4c{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:14px 16px}
-.b4c h3{margin:0 0 8px;font-size:17px}
-.b4c ol,.b4c ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.7}
-.b4lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.b4lk a{background:#e3b23c;color:#2e2412;font-weight:900;font-size:14px;border-radius:12px;padding:9px 14px;text-decoration:none}
-.b4li{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln);font-size:14px;line-height:1.8}.b4lk a.li{background:#0a66c2;color:#fff}.b4lk a.li.o{background:transparent;color:light-dark(#0a66c2,#7ab8ff);border:1.5px solid currentColor}
-.b4in{color:var(--mut);margin:4px 0 0;line-height:1.8}
-.b4star{background:color-mix(in srgb,var(--gold) 14%,var(--pan));border:1.5px dashed var(--gold);border-radius:18px;padding:12px 16px;margin:12px 0;font-size:14.5px;line-height:1.8}
-.b4h{margin:22px 0 8px;font-size:19px}
-.ivq summary .en{text-align:left;flex:1}.ivq .en{font-family:"IBM Plex Sans",system-ui,sans-serif}
-.ivq .tg{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap}
-.b4ar{margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 10px;line-height:1.8}
-.b4set{background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:14px 16px;margin-bottom:12px}
-.b4set h3{margin:0 0 6px}.b4set .in{color:var(--mut);font-size:14px;margin:0 0 8px}
-.b4pas{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin-bottom:10px;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.b4mq{border-top:1px solid var(--ln);padding:10px 0}
-.b4mq .qq{font-weight:800;margin-bottom:6px;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.b4mq label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14.5px;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.b4mq button{font:inherit;font-weight:800;font-size:13.5px;border:0;background:#2e2412;color:#ffd36a;border-radius:10px;padding:7px 16px;margin-top:4px;cursor:pointer}
-.b4fb{margin-top:8px;font-size:14px;border-radius:10px;padding:8px 10px;line-height:1.8}
-.b4tr{margin-top:4px}.b4ol{margin:4px 0 0;padding-inline-start:20px}.b4ol li{padding:1px 0}.b4ol li.c{font-weight:800}.b4ol li.w{color:#b42350}.b4fb.ok{background:light-dark(#fbf1d6,#ffffff14)}.b4fb.no{background:light-dark(#fdf0f2,#ffffff10)}
-.b4en{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px;background:#2e2412;color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none}
-.b4en b{background:#e3b23c;color:#2e2412;border-radius:12px;padding:8px 14px}
-.b4disc{margin:12px 0 0;font-size:12.5px;color:var(--mut);line-height:1.7}
+<!--CHAT-START--><div class="ai-w" id="aiW">
+<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiP"><span class="ai-ic">💬</span><span class="ai-tx">عندك سؤال؟</span></button>
+<section class="ai-p" id="aiP" hidden role="dialog" aria-label="مساعد المنصة">
+ <header class="ai-h"><span class="ai-av">🤖</span><div><b>مساعد المنصة</b><small>اسأل عن المحاسبة أو عن المنصة</small></div><button type="button" class="ai-x" id="aiX" aria-label="إغلاق">✕</button></header>
+ <div class="ai-m" id="aiM" aria-live="polite"></div>
+ <div class="ai-ch" id="aiCh"></div>
+ <form class="ai-f" id="aiF"><input id="aiI" autocomplete="off" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit" aria-label="إرسال">➤</button></form>
+ <p class="ai-n">ردود ذكاء اصطناعي للتعلّم، وممكن يغلط · ما تُعتبر استشارة رسمية</p>
+</section></div>
+<style>
+.ai-w{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:59;font-family:inherit}
+.ai-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;background:#e3b23c;color:#2e2412;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 8px 22px #6b4a1240}
+.ai-fab .ai-ic{font-size:20px}
+.ai-w.open .ai-fab{display:none}
+.ai-p{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(580px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px #0004;overflow:hidden}
+.ai-p[hidden]{display:none}
+.ai-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:light-dark(linear-gradient(135deg,#fff6dd,#f3dfae),#12302b);border-bottom:1px solid var(--ln)}
+.ai-av{width:38px;height:38px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px}
+.ai-h div{flex:1}.ai-h b{display:block;font-size:16px}.ai-h small{font-size:13px;color:var(--mut);font-weight:700}
+.ai-x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.ai-x:hover{background:var(--soft)}
+.ai-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-b{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere}
+.ai-b.bot{background:var(--pan);border:1px solid var(--ln);border-start-start-radius:4px;align-self:flex-start}
+.ai-b.me{background:#e3b23c;color:#2e2412;border-start-end-radius:4px;align-self:flex-end;font-weight:700}
+.ai-b p{margin:0 0 6px}.ai-b p:last-child{margin:0}
+.ai-b .jr{display:block;background:var(--soft);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.ai-go{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ai-go button{font:inherit;font-size:13.5px;font-weight:900;text-align:start;border:1.5px solid var(--gold);background:light-dark(#fff7e2,#ffffff10);color:light-dark(#6b4512,#ffd36a);border-radius:12px;padding:8px 12px;cursor:pointer}
+.ai-go button:hover{background:#e3b23c;color:#2e2412}
+.ai-ty{display:flex;gap:4px;padding:12px 14px}.ai-ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:aity 1s infinite}.ai-ty i:nth-child(2){animation-delay:.15s}.ai-ty i:nth-child(3){animation-delay:.3s}
+@keyframes aity{50%{opacity:.25;transform:translateY(-3px)}}
+.ai-ch{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.ai-ch button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--gold);background:var(--pan);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
+.ai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
+.ai-f input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:44px;background:var(--pan);color:var(--ink)}
+.ai-f input:focus{outline:2px solid var(--gold);border-color:transparent}
+.ai-f button{border:0;background:#e3b23c;color:#2e2412;border-radius:12px;width:46px;font-size:18px;cursor:pointer;transform:scaleX(-1)}
+.ai-f button:disabled{opacity:.5}
+.ai-n{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mut);text-align:center}
+@media(max-width:640px){.ai-w{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.ai-fab .ai-tx{font-size:14px}
+ .ai-p{left:0;right:0;bottom:0;width:100%;max-width:none;height:82vh;border-radius:22px 22px 0 0;border-bottom:0}}
+@media (prefers-reduced-motion:reduce){.ai-ty i{animation:none}}
 </style>
 <script>
-var B4={
-common:{
- name:'All firms',
- intro:'Deloitte, PwC, EY and KPMG hire graduates in Saudi Arabia every year. Their processes differ in the details, but most include an online application, online assessments, and one or more interviews. Start here, then open each firm.',
- apply:[
-  'Prepare an English CV (one page) and a short LinkedIn profile that matches it.',
-  'Follow each firm\'s official careers page and LinkedIn. Graduate programs usually open for a limited window, and early applicants have the best chance.',
-  'Apply for the line of service that fits you (Audit/Assurance, Tax, Consulting, Deals) and know why you chose it.',
-  'Expect online tests after applying. Depending on the firm and the year, they can include accounting knowledge, English, and short timed aptitude tests (numerical, verbal or diagrammatic reasoning).',
-  'If you pass, you will be invited to interviews or an assessment center.'
- ],
- tips:[
-  'Answer behavioral questions with the STAR method: Situation, Task, Action, Result. Keep each answer around 1–2 minutes.',
-  'Revise the basics in English: the three financial statements, double entry, accruals, depreciation, inventory, revenue recognition and audit basics.',
-  'Practice timed tests. Most aptitude tests are short and strict on time, so speed matters as much as accuracy.',
-  'Read the firm\'s values and recent news on its official website, and link them to your own experience.',
-  'Prepare two or three smart questions to ask the interviewer at the end.',
-  'Dress formally, test your camera and internet for video interviews, and join or arrive early.'
- ],
- qs:[
-  {g:'b',q:'Tell me about yourself.',a:'Keep it to about one minute: your degree and university, the most relevant training or experience, any professional certificate you hold or are studying for, and finish with why you are interested in this role. Avoid repeating your whole CV.'},
-  {g:'b',q:'Why do you want to join a Big Four firm?',a:'Focus on learning and exposure: working with clients from different industries, structured training, strong technical standards, and a clear career path. Show that you understand the work is demanding and that you are ready for it.'},
-  {g:'b',q:'Describe a time you worked under pressure with several tasks at once.',a:'Use STAR. Describe the deadline and the tasks, explain how you prioritised (for example a simple plan or checklist), how you communicated with your team or supervisor, and the result. Close with what you learned about managing your time.'},
-  {g:'b',q:'Tell me about a time you had to adapt to a very different environment.',a:'Choose a real change, such as a new team, internship, city or system. Explain what was difficult, what you did to adjust (asked questions, observed, learned quickly), and the positive result.'},
-  {g:'b',q:'Tell me about a time it was important to keep others informed about your work.',a:'Give an example from a group project or internship. Explain who needed updates, how you kept them informed (regular short updates, shared files), and how this prevented problems or helped the team deliver on time.'},
-  {g:'b',q:'Tell me about a mistake you made and how you handled it.',a:'Pick a real but manageable mistake. Explain how you noticed it, how you owned it and fixed it, and what you changed afterwards so it would not happen again. Interviewers look for honesty and learning.'},
-  {g:'b',q:'Describe a disagreement within a team and how you resolved it.',a:'Show that you listened to the other view, focused on the facts and the goal, and agreed on a way forward. Avoid blaming others.'},
-  {g:'b',q:'What are your strengths and weaknesses?',a:'Give one or two strengths with a short example each. For a weakness, choose a real one that is not critical for the role, and explain what you are doing to improve it.'},
-  {g:'t',q:'What is materiality?',a:'Information is material if omitting, misstating or obscuring it could reasonably be expected to influence the decisions of the primary users of the financial statements. Auditors set an overall materiality level, often based on a benchmark such as a percentage of profit before tax or revenue, and a lower performance materiality to plan their work.'},
-  {g:'t',q:'What are the components of audit risk?',a:'Audit risk is the risk of giving an inappropriate opinion when the financial statements are materially misstated. It is made up of the risk of material misstatement (inherent risk and control risk), which the auditor assesses, and detection risk, which the auditor controls through the nature, timing and extent of audit procedures.'},
-  {g:'t',q:'What types of audit opinion are there?',a:'Unmodified: the statements are fairly presented. Qualified: there is a material misstatement, or the auditor could not obtain sufficient evidence, but the effect is not pervasive. Adverse: misstatements are material and pervasive. Disclaimer: the auditor could not obtain sufficient appropriate evidence and the possible effects are material and pervasive.'},
-  {g:'t',q:'Walk me through the three main financial statements and how they link.',a:'The income statement shows performance for the period. Profit flows into retained earnings in equity on the statement of financial position, and is the starting point of operating cash flows in the statement of cash flows (indirect method). The cash flow statement explains the change in cash, and the closing cash agrees to the statement of financial position.'},
-  {g:'t',q:'How do you record depreciation, and where does it appear?',a:'Debit depreciation expense and credit accumulated depreciation. The expense appears in profit or loss for the period, while accumulated depreciation is deducted from the cost of the asset on the statement of financial position. Common methods under IAS 16 are straight-line, diminishing balance and units of production.'},
-  {g:'t',q:'What is the difference between a provision and a reserve?',a:'A provision is a liability of uncertain timing or amount (IAS 37). It is recognised when there is a present obligation from a past event, an outflow is probable, and the amount can be reliably estimated. A reserve is part of equity, such as a statutory reserve or retained earnings, and is not an obligation to anyone.'},
-  {g:'t',q:'What is the difference between accrual and cash accounting?',a:'Under the accrual basis, revenue and expenses are recognised when they are earned or incurred, regardless of when cash moves. Under the cash basis, they are recorded only when cash is received or paid. IFRS financial statements (except the cash flow statement) use the accrual basis.'},
-  {g:'t',q:'What are the five steps of revenue recognition under IFRS 15?',a:'1) Identify the contract. 2) Identify the performance obligations. 3) Determine the transaction price. 4) Allocate the price to the performance obligations. 5) Recognise revenue when (or as) each obligation is satisfied.'},
-  {g:'t',q:'How is inventory measured under IFRS?',a:'At the lower of cost and net realisable value (IAS 2). Cost can be assigned using FIFO or weighted average. LIFO is not permitted under IFRS.'},
-  {g:'t',q:'How would you audit accounts receivable?',a:'Send external confirmations to a sample of customers, test receipts after the year end, review the aging report and the adequacy of the expected credit loss allowance, and perform cut-off testing on sales around the year end.'},
-  {g:'t',q:'What is the difference between capital and revenue expenditure?',a:'Capital expenditure creates or improves an asset that brings future economic benefits, so it is added to the asset\'s cost and depreciated. Revenue expenditure keeps an asset in its normal condition, such as routine repairs and maintenance, and is expensed immediately.'},
-  {g:'t',q:'What does going concern mean?',a:'It is the assumption that the entity will continue operating for the foreseeable future and has no intention or need to liquidate. Financial statements are prepared on this basis unless management intends to liquidate or has no realistic alternative.'},
-  {g:'t',q:'What is working capital?',a:'Current assets minus current liabilities. It shows whether the business can cover its short-term obligations from its short-term resources.'}
- ],
- sets:['acc','num','verb']
-},
-deloitte:{
- name:'Deloitte',
- intro:'Deloitte Middle East runs Mustaqbaly, a program for Saudi graduates and students. For fresh graduates it is a selective three-year program where you work and study at the same time.',
- links:[['Deloitte Middle East jobs portal','https://middleeastjobs.deloitte.com/careersME'],['Mustaqbaly program (KSA)','https://www.deloitte.com/middle-east/en/about/people/mustaqbaly-ksa.html']],
- req:['For graduates: no experience required, a minimum GPA of 3 (out of 4), and a degree in accounting, finance or an equivalent qualification, as stated on the program page.','Analytical thinking and good communication skills.'],
- apply:['Search the jobs portal for "Mustaqbaly" or for Audit & Assurance graduate and intern roles in Saudi Arabia.','Create a profile, upload your CV and complete the online application.','Watch for openings linked to university career fairs, which Deloitte attends in Saudi Arabia, and apply through the link they share.','Complete any online assessments you are invited to, then prepare for interviews.'],
- expect:['Online application.','Online assessments (format can vary by role and year).','Interviews with HR and with the business, usually covering your motivation, behavioral questions and accounting basics.'],
- tips:['Read about the Mustaqbaly program and explain why a work-and-study path suits you.','Be ready to discuss your GPA, your training and any certificate you are working towards.','Revise audit basics: materiality, audit risk, audit opinions and the financial statements.'],
- qs:[
-  {g:'b',q:'Why Deloitte, and why Audit & Assurance?',a:'Link your answer to what you have learned about the firm from its official pages (its programs for Saudi talent, training and the range of clients), and explain how audit will build your understanding of many businesses early in your career.'},
-  {g:'b',q:'How will you balance work and study in a program like Mustaqbaly?',a:'Show planning skills: a fixed weekly schedule, prioritising deadlines, and communicating early with your manager when study and work peaks overlap. Mention a time you already balanced several commitments.'},
-  {g:'t',q:'A client capitalised SAR 50,000 of repairs as an asset. What is the effect?',a:'Assets are overstated by SAR 50,000 (less any depreciation charged), and expenses and therefore profit are understated. The correction is to expense the routine repairs.'}
- ],
- sets:['acc','num']
-},
-pwc:{
- name:'PwC',
- intro:'PwC Middle East runs graduate programmes by line of service, such as Assurance, Consulting, Deals, Tax & Legal and Internal Firm Services, with roles in Saudi Arabia.',
- links:[['PwC Middle East graduates & undergraduates','https://www.pwc.com/m1/en/careers/graduates-and-undergraduates-careers.html'],['Graduate programmes by line of service','https://pwc.com/m1/en/careers/lines-service-how-apply-join-graduate-programme.html']],
- req:['Fluent English, with a preference for native Arabic (spoken and written), as stated on PwC\'s programme pages.','A relevant degree for the line of service you choose.'],
- apply:['Read the programme page for each line of service and choose the one that fits you.','Apply through PwC\'s official careers website. PwC asks candidates to verify vacancies there and to be careful with unsolicited approaches.','Complete the online stages you are invited to.','Prepare for a recorded video interview and later interviews with the business.'],
- expect:['Online application.','A recorded video interview: candidates report around five questions with a short time to prepare and about one minute to answer each.','Interviews with the line of service.'],
- tips:['Practise answering out loud to a camera with a one-minute timer.','Know exactly which line of service and business unit you want, and why.','Use STAR and keep each answer focused on one clear example.'],
- qs:[
-  {g:'b',q:'Briefly tell me about yourself.',a:'One minute: degree, most relevant experience or training, one achievement, and why PwC and this line of service. End on your motivation, not on your hobbies.'},
-  {g:'b',q:'Describe a time you were under pressure to deliver a challenging project with several components.',a:'STAR: describe the project and the deadline, how you broke it into parts and prioritised, how you coordinated with others, and the outcome. Mention one thing you would do better next time.'},
-  {g:'b',q:'Tell me about a time you had to adapt to a very different environment.',a:'Choose a clear change (new country, internship, team or system). Explain how you learned quickly, asked for feedback and adjusted, and what the result was.'},
-  {g:'b',q:'Tell me about a time it was important to keep others informed about your work.',a:'Explain who depended on your updates (team, professor, manager), how you kept them informed, and how this helped the work succeed.'},
-  {g:'b',q:'Why PwC? Why this line of service, and do you have a preferred business unit?',a:'Mention specific points from PwC Middle East\'s official pages, connect the line of service to your skills and goals, and name a preferred area if you have one while showing you are open to learning across the team.'}
- ],
- sets:['verb','num']
-},
-ey:{
- name:'EY',
- intro:'EY MENA runs graduate programs and internship, co-op and work experience programs, with roles in Riyadh.',
- links:[['EY MENA student programs','https://www.ey.com/em/en/careers/students']],
- req:['Eligible if you are in the final year of your degree or completed university within 18 months of applying, as stated on EY\'s student page.','Some roles in Saudi Arabia are open to Saudi nationals only, as stated in the job posting.'],
- apply:['Open EY\'s student programs page and choose a graduate or internship program in your city.','Apply online and answer all application questions.','After EY reviews your application, you may receive an email from "EY Careers" inviting you to complete the online assessments.','If you pass, you will be invited to interviews.'],
- expect:['Online application.','Online assessments: candidates report an accounting knowledge test (multiple choice) and an English test with reading passages.','Interviews (HR and technical).'],
- tips:['Revise accounting principles in English: accruals, prepayments, capital vs revenue expenditure, inventory and cash flows.','For the English test, read the question first, then scan the passage for the answer.','Manage your time: do not stay too long on one question.'],
- qs:[
-  {g:'b',q:'Why EY?',a:'Refer to what you read on EY\'s official careers pages (programs for graduates, learning and the types of clients), and connect it to your goals.'},
-  {g:'t',q:'Is a refundable deposit received from a customer revenue?',a:'No. The entity must return it, so it is a liability until it is refunded or applied against a sale.'},
-  {g:'t',q:'How are start-up costs treated under IFRS?',a:'They are recognised as an expense when incurred (IAS 38), because they do not create an intangible asset that can be recognised.'}
- ],
- sets:['acc','verb']
-},
-kpmg:{
- name:'KPMG',
- intro:'KPMG in Saudi Arabia runs the Hamaat graduate program for Audit, Tax and Advisory in Riyadh, Jeddah and Khobar, plus COOP and internship programs for senior students.',
- links:[['KPMG Saudi COOP & internship programs','https://kpmg.com/sa/en/careers/coop-and-internship-programs.html'],['KPMG Saudi jobs site (search "Hamaat")','https://slccareers.kpmg.com/']],
- req:['Hamaat is for recent graduates; the Advisory posting asks for a minimum GPA of 3.0 out of 4.0 or 4.0 out of 5.0.','The Audit Hamaat program is described as a three-year journey; check each posting for its own requirements.'],
- apply:['Search KPMG\'s jobs site for "Hamaat" (graduates) or "COOP" / "Internship" (students).','Apply online during the application window; postings say applications are open for a limited time.','Complete the online assessments you are invited to.','If shortlisted, attend an assessment center and interviews.'],
- expect:['Online application.','Online assessments: candidates report an accounting knowledge test (multiple choice).','An assessment center: candidates report a welcome session, a group exercise and case study, a team presentation, and individual interviews in one day.'],
- tips:['In the group exercise, contribute ideas, listen, involve quieter members and help the team finish on time. Being the loudest is not the goal.','In the presentation, structure it: the problem, your recommendation, the reasons and the next steps.','Revise audit concepts: materiality, audit risk, audit opinions, IAS 16 and depreciation.','Dress formally and arrive early on the assessment day.'],
- qs:[
-  {g:'t',q:'Which standard covers property, plant and equipment, and how is it measured?',a:'IAS 16. PPE is initially measured at cost (purchase price plus costs to bring it to working condition). After that, an entity uses either the cost model or the revaluation model, and depreciates the asset over its useful life.'},
-  {g:'t',q:'What are the depreciation methods?',a:'Straight-line, diminishing (reducing) balance, and units of production. Revaluation is a measurement model under IAS 16, not a depreciation method.'},
-  {g:'t',q:'What are the activities in the statement of cash flows?',a:'Operating, investing and financing. For example, buying equipment is investing, and paying dividends or repaying a loan is financing.'},
-  {g:'b',q:'In the group exercise you disagree with the team\'s choice. What do you do?',a:'Explain your view briefly with evidence, listen to the others, and if the team still disagrees, support the decision and help deliver it. Assessors look at teamwork, not only at who was right.'}
- ],
- sets:['acc','num','verb']
-}
-};
-var B4SETS={
-acc:{t:'Accounting knowledge (practice)',qs:[
- {q:'An increase in the allowance for doubtful debts will:',o:['Increase profit for the year','Decrease profit for the year','Have no effect on profit','Increase cash'],a:1,e:'The increase is recorded as an expense (impairment loss), so profit decreases. Cash is not affected.'},
- {q:'A refundable deposit received from a customer should be recorded as:',o:['Revenue','An expense','A liability','Equity'],a:2,e:'The entity has an obligation to return it, so it is a liability.'},
- {q:'A company buys office equipment for SAR 25,000 on credit. The entry is:',o:['Dr Office expense / Cr Cash','Dr Office equipment / Cr Accounts payable','Dr Accounts payable / Cr Office equipment','Dr Office equipment / Cr Cash'],a:1,e:'An asset increases (debit) and a liability to the supplier increases (credit). No cash has been paid yet.'},
- {q:'During the year a company spent: SAR 150,000 replacing a roof with an improved roof that extends the building\'s life, SAR 40,000 repainting walls, and SAR 20,000 on a new electrical system that greatly improves the building. How much should be capitalised?',o:['SAR 150,000','SAR 170,000','SAR 190,000','SAR 210,000'],a:1,e:'Improvements are capitalised (150,000 + 20,000). Repainting is routine maintenance and is expensed.'},
- {q:'Under IFRS, start-up costs (for example legal and registration fees to open a new branch) are:',o:['Capitalised and amortised','Capitalised and not amortised','Expensed when incurred','Deferred until the business is liquidated'],a:2,e:'IAS 38 requires start-up costs to be expensed when incurred.'},
- {q:'Purchases SAR 300,000, freight-in SAR 5,000, purchase returns SAR 8,000, purchase discounts SAR 12,000. Net purchases are:',o:['SAR 285,000','SAR 295,000','SAR 305,000','SAR 280,000'],a:0,e:'300,000 + 5,000 − 8,000 − 12,000 = 285,000. Freight-in is part of the cost of purchases.'},
- {q:'Under the accrual basis, cash received from a customer before the goods are delivered is recorded as:',o:['Revenue when cash is received','A liability (contract liability)','An expense','A reduction of inventory'],a:1,e:'Revenue is recognised when the goods are delivered. Until then, the entity owes the goods, so it records a liability.'},
- {q:'Which of these is a current asset?',o:['Machinery','Goodwill','Prepaid expenses','Long-term loan'],a:2,e:'Prepaid expenses will be used within the next 12 months. Machinery and goodwill are non-current assets, and a long-term loan is a liability.'},
- {q:'A machine bought for SAR 40,000 was wrongly recorded as an expense. The effect on the current year is:',o:['Assets overstated, profit overstated','Assets understated, profit understated','No effect on profit','Liabilities overstated'],a:1,e:'The asset is missing from the statement of financial position, and the full cost reduced profit instead of being depreciated over time.'},
- {q:'The main purpose of the statement of cash flows is to show:',o:['The profit for the period','Cash receipts and cash payments during the period','The value of the company\'s shares','Changes in inventory'],a:1,e:'It explains how cash changed through operating, investing and financing activities.'}
-]},
-num:{t:'Numerical reasoning (practice)',intro:'Sales by region (SAR millions): Riyadh Q1 1.20 / Q2 1.50 · Jeddah Q1 0.90 / Q2 0.81 · Dammam Q1 0.60 / Q2 0.72',qs:[
- {q:'By what percentage did Riyadh sales increase from Q1 to Q2?',o:['20%','25%','30%','15%'],a:1,e:'(1.50 − 1.20) ÷ 1.20 = 25%.'},
- {q:'Which region\'s sales decreased, and by how much in percentage terms?',o:['Jeddah, 9%','Jeddah, 10%','Dammam, 10%','Riyadh, 10%'],a:1,e:'Jeddah fell from 0.90 to 0.81: (0.81 − 0.90) ÷ 0.90 = −10%.'},
- {q:'What were total sales in Q2?',o:['SAR 2.70m','SAR 3.03m','SAR 2.93m','SAR 3.13m'],a:1,e:'1.50 + 0.81 + 0.72 = 3.03.'},
- {q:'Approximately what share of Q2 total sales came from Dammam?',o:['20%','24%','28%','31%'],a:1,e:'0.72 ÷ 3.03 ≈ 23.8%, about 24%.'}
-]},
-verb:{t:'Verbal reasoning (practice)',intro:'Read the passage, then decide whether each statement is True, False, or Cannot say (the passage does not give enough information).',passage:'Many audit teams now use data analytics to test entire populations of transactions instead of small samples. This helps auditors find unusual items, such as payments made at weekends or duplicate invoice numbers. However, analytics does not replace professional judgement: auditors still need to understand why an item is unusual and whether it matters. Firms also invest in training so that new joiners can use these tools from their first year.',qs:[
- {q:'Data analytics allows auditors to test all transactions in a population.',o:['True','False','Cannot say'],a:0,e:'The passage says teams use analytics to test entire populations instead of small samples.'},
- {q:'Data analytics removes the need for professional judgement.',o:['True','False','Cannot say'],a:1,e:'The passage states that analytics does not replace professional judgement.'},
- {q:'Most audit firms no longer use sampling at all.',o:['True','False','Cannot say'],a:2,e:'The passage says many teams use analytics, but it does not say whether firms have stopped sampling completely.'},
- {q:'New joiners receive training on analytics tools.',o:['True','False','Cannot say'],a:0,e:'The passage says firms invest in training so new joiners can use the tools from their first year.'}
-]}
-};
-
-/* النصوص العربية لقسم البيق فور: الشرح بالعربي، والأسئلة تبقى بالإنجليزي */
-var B4AR={
- common:{
-  n:['خلّها دقيقة وحدة: تخصصك وجامعتك، وأهم تدريب أو خبرة، والشهادة اللي معك أو تذاكرها، وتختم بليش تبي هالوظيفة. لا تعيد سيرتك الذاتية كاملة.',
-   'ركّز على التعلّم: عملاء من مجالات مختلفة، وتدريب منظم، ومسار وظيفي واضح. وبيّن إنك عارف إن الشغل ضغطه عالي وإنك مستعد له.',
-   'جاوب بطريقة STAR: الموقف، والمطلوب منك، وش سويت بالضبط (مثل إنك رتبت الأولويات بخطة)، والنتيجة. واختم بوش تعلمت.',
-   'اختر تغيير حقيقي: فريق جديد، أو تدريب، أو مدينة، أو نظام جديد. وضّح الصعوبة، وكيف تأقلمت بسرعة، والنتيجة.',
-   'مثال من مشروع جماعي أو تدريب: مين كان يحتاج يعرف تقدّم شغلك، وكيف كنت تبلّغهم، وكيف هذا منع مشاكل أو ساعد الفريق يخلّص بوقته.',
-   'اختر غلطة حقيقية بس مو خطيرة. وضّح كيف انتبهت لها، وكيف تحملت مسؤوليتها وصلحتها، ووش غيّرت بعدها. يبون يشوفون الصدق والتعلّم.',
-   'بيّن إنك سمعت الرأي الثاني، وركزت على الحقائق وهدف الفريق، واتفقتوا على حل. ولا تلوم أحد.',
-   'نقطة أو نقطتين قوة، مع مثال قصير لكل وحدة. والضعف يكون حقيقي بس مو أساسي للوظيفة، وتذكر وش تسوي عشان تحسّنه.',
-   'الأهمية النسبية: المعلومة تكون جوهرية إذا حذفها أو الخطأ فيها ممكن يغيّر قرار مستخدمي القوائم المالية. والمراجع يحدد مستوى لها، غالباً نسبة من الربح قبل الضريبة أو من الإيرادات.',
-   'خطر المراجعة يتكون من: الخطر الملازم وخطر الرقابة (وهم خطر التحريف الجوهري، والمراجع يقيّمه)، وخطر الاكتشاف (والمراجع يتحكم فيه بإجراءاته).',
-   'أنواع الرأي: نظيف (غير معدّل)، ومتحفظ (خطأ جوهري بس مو منتشر)، وسلبي (خطأ جوهري ومنتشر)، والامتناع عن إبداء الرأي (ما قدر يجمع أدلة كافية والأثر ممكن يكون جوهري ومنتشر). انتبه: المتحفظ يكون على أخطاء جوهرية، مو غير جوهرية.',
-   'قائمة الدخل تبيّن الأداء. صافي الربح ينتقل للأرباح المبقاة في حقوق الملكية، ويكون أول رقم في التدفقات التشغيلية بالطريقة غير المباشرة. ورصيد النقد آخر المدة في قائمة التدفقات يطابق قائمة المركز المالي.',
-   'القيد: من حـ/ مصروف الإهلاك إلى حـ/ مجمع الإهلاك. المصروف يظهر في قائمة الدخل، والمجمع يُطرح من تكلفة الأصل في قائمة المركز المالي.',
-   'المخصص التزام مبلغه أو توقيته غير مؤكد (IAS 37)، والاحتياطي جزء من حقوق الملكية مثل الاحتياطي النظامي، وما هو التزام لأحد.',
-   'أساس الاستحقاق يسجل الإيراد والمصروف وقت ما يتحقق، بغض النظر عن وقت دفع النقد. والأساس النقدي يسجلهم بس لما ينقبض أو ينصرف النقد.',
-   'خطوات IFRS 15 الخمس: تحديد العقد، ثم التزامات الأداء، ثم سعر المعاملة، ثم توزيعه على الالتزامات، ثم الاعتراف بالإيراد عند الوفاء بكل التزام.',
-   'المخزون يُقاس بالتكلفة أو صافي القيمة القابلة للتحقق أيهما أقل (IAS 2). والطرق المسموحة: الوارد أولاً صادر أولاً (FIFO) والمتوسط المرجح. وطريقة LIFO ممنوعة في IFRS.',
-   'مصادقات من عينة عملاء، وفحص التحصيلات بعد نهاية السنة، ومراجعة أعمار الديون ومخصص الخسائر الائتمانية، واختبار القطع للمبيعات حول نهاية السنة.',
-   'المصروف الرأسمالي يضيف أصل أو يحسّنه، فيُرسمل ويُهلك. والمصروف الإيرادي يحافظ على الأصل مثل الصيانة الدورية، فيُحمّل مصروف على طول.',
-   'الاستمرارية: افتراض إن المنشأة مستمرة في شغلها في المستقبل المنظور، وما عندها نية أو حاجة للتصفية.',
-   'رأس المال العامل = الأصول المتداولة − الالتزامات المتداولة، ويبيّن قدرة المنشأة تغطي التزاماتها القصيرة.']
- },
- deloitte:{
-  intro:'ديلويت الشرق الأوسط عندها برنامج «مستقبلي» للسعوديين. وللخريجين، هو برنامج مدته ثلاث سنوات، تشتغل فيه وتدرس بنفس الوقت.',
-  links:['بوابة وظائف ديلويت الشرق الأوسط','صفحة برنامج مستقبلي'],
-  req:['للخريجين: ما يحتاج خبرة، وأقل معدل 3 من 4، وبكالوريوس محاسبة أو مالية أو ما يعادلها، حسب صفحة البرنامج.','قدرة تحليلية ومهارات تواصل جيدة.'],
-  apply:['ادخل بوابة الوظائف وابحث عن «Mustaqbaly»، أو عن وظائف التخرج والتدريب في المراجعة (Audit & Assurance) في السعودية.','سوّ حساب، وارفع سيرتك، وكمّل طلب التقديم.','تابع معارض التوظيف في الجامعات السعودية، لأن ديلويت تشارك فيها وتنشر روابط تقديم خاصة فيها.','إذا جاتك دعوة لاختبارات إلكترونية خلّصها، وبعدها جهّز للمقابلات.'],
-  expect:['تقديم إلكتروني.','اختبارات إلكترونية، ونوعها يختلف حسب الوظيفة والسنة.','مقابلات مع الموارد البشرية ومع القسم، وغالباً تسألك عن دافعك، وأسئلة سلوكية، وأساسيات المحاسبة.'],
-  tips:['اقرأ عن برنامج «مستقبلي» ووضّح ليش يناسبك مسار الشغل مع الدراسة.','كن جاهز تتكلم عن معدلك وتدريبك وأي شهادة تذاكرها.','راجع أساسيات المراجعة: الأهمية النسبية، وخطر المراجعة، وأنواع الرأي، والقوائم المالية.'],
-  n:['اربط جوابك بمعلومات من صفحات الشركة الرسمية (برامجها للسعوديين، والتدريب، وتنوع العملاء)، ووضّح كيف المراجعة تعطيك فهم لشركات كثيرة من بداية مشوارك.',
-   'بيّن إنك منظم: جدول أسبوعي ثابت، وترتيب للأولويات، وتبلغ مديرك بدري لما تتعارض فترات الشغل مع الدراسة. واذكر موقف وفّقت فيه بين أكثر من التزام.',
-   'الإصلاحات الدورية مصروف، مو أصل. فلو رسملها العميل، تطلع الأصول أكبر بـ50,000 (ناقص الإهلاك المحسوب عليها)، والمصروفات أقل، فالربح يطلع أكبر من الصحيح.']
- },
- pwc:{
-  intro:'برايس ووترهاوس كوبرز الشرق الأوسط (PwC) عندها برامج تخرج حسب خط الخدمة: المراجعة والتأكيد (Assurance)، والاستشارات، والصفقات (Deals)، والضرائب والقانون، والخدمات الداخلية، ولها وظائف في السعودية.',
-  links:['صفحة الخريجين في PwC الشرق الأوسط','برامج التخرج حسب خط الخدمة'],
-  req:['إنجليزي بطلاقة، ويفضّلون العربية كلغة أم كتابة ومحادثة، حسب صفحات البرامج.','شهادة مناسبة لخط الخدمة اللي تختاره.'],
-  apply:['اقرأ صفحة كل خط خدمة واختر اللي يناسبك.','قدّم من موقع التوظيف الرسمي لـPwC، والشركة تطلب التأكد من أي وظيفة من موقعها والحذر من أي تواصل غير رسمي.','كمّل المراحل الإلكترونية اللي تنطلب منك.','جهّز لمقابلة فيديو مسجلة، وبعدها مقابلات مع القسم.'],
-  expect:['تقديم إلكتروني.','مقابلة فيديو مسجلة: حسب تجارب المتقدمين، تقريباً 5 أسئلة، ولكل سؤال وقت قصير للتحضير ودقيقة تقريباً للإجابة.','مقابلات مع خط الخدمة.'],
-  tips:['تدرّب تجاوب بصوت عالي قدام الكاميرا، ومعك مؤقت دقيقة.','اعرف بالضبط أي خط خدمة وأي وحدة تبي، وليش.','استخدم STAR، وخلّ كل جواب على مثال واحد واضح.'],
-  n:['دقيقة وحدة: تخصصك، وأهم خبرة أو تدريب، وإنجاز واحد، وليش PwC وخط الخدمة هذا. اختم بدافعك، مو بهواياتك.',
-   'STAR: وصف المشروع والموعد، وكيف قسمته لأجزاء ورتبت الأولويات، وكيف نسقت مع غيرك، والنتيجة. واذكر شي كنت بتسويه أفضل.',
-   'اختر تغيير واضح، ووضّح كيف تعلمت بسرعة، وطلبت ملاحظات، وتأقلمت، والنتيجة.',
-   'وضّح مين كان يعتمد على تحديثاتك (فريق، دكتور، مدير)، وكيف كنت تبلغهم، وكيف هذا ساعد الشغل ينجح.',
-   'اذكر نقاط محددة من صفحات PwC الشرق الأوسط الرسمية، واربط خط الخدمة بمهاراتك وأهدافك. وإذا عندك وحدة مفضلة اذكرها، مع إنك مرن وتبي تتعلم في الفريق كله.']
- },
- ey:{
-  intro:'إرنست ويونغ (EY) في الشرق الأوسط وشمال أفريقيا عندها برامج تخرج، وبرامج تدريب وتعاوني، ولها وظائف في الرياض.',
-  links:['صفحة برامج الطلاب في EY'],
-  req:['تقدر تتقدم إذا كنت في آخر سنة من دراستك، أو تخرجت قبل التقديم بـ18 شهر أو أقل، حسب صفحة الطلاب في EY.','بعض الوظائف في السعودية للسعوديين فقط، حسب إعلان الوظيفة.'],
-  apply:['ادخل صفحة برامج الطلاب، واختر برنامج تخرج أو تدريب في مدينتك.','قدّم إلكترونياً وجاوب كل أسئلة الطلب.','بعد ما يراجعون طلبك، ممكن يوصلك إيميل من «EY Careers» يدعوك للاختبارات الإلكترونية.','إذا نجحت، تنعزم على المقابلات.'],
-  expect:['تقديم إلكتروني.','اختبارات إلكترونية: حسب تجارب المتقدمين، فيه اختبار معرفة محاسبية (اختيار من متعدد)، واختبار إنجليزي فيه قطع قراءة.','مقابلات (موارد بشرية وفنية).'],
-  tips:['راجع مبادئ المحاسبة بالإنجليزي: الاستحقاق، والمدفوع مقدماً، والمصروف الرأسمالي والإيرادي، والمخزون، والتدفقات النقدية.','في اختبار الإنجليزي: اقرأ السؤال أول، وبعدها دوّر على الجواب في القطعة.','نظّم وقتك، ولا تطوّل على سؤال واحد.'],
-  n:['ارجع لصفحات التوظيف الرسمية في EY (برامج الخريجين، والتعلّم، ونوع العملاء)، واربطها بأهدافك.',
-   'لا. المنشأة لازم ترجعه، فهو التزام لين يرجع للعميل أو ينحسب من قيمة بيع.',
-   'مصاريف التأسيس تُحمّل مصروف وقت حدوثها حسب IAS 38، لأنها ما تكوّن أصل غير ملموس يُعترف فيه. وانتبه: بعض المصادر القديمة تقول تُرسمل، وهذا غلط حسب IFRS.']
- },
- kpmg:{
-  intro:'كي بي إم جي (KPMG) في السعودية عندها برنامج «همّات» للخريجين في المراجعة والضرائب والاستشارات، في الرياض وجدة والخبر، وبرامج تعاوني وتدريب لطلاب السنة الأخيرة.',
-  links:['برامج التعاوني والتدريب في KPMG السعودية','موقع وظائف KPMG (ابحث عن Hamaat)'],
-  req:['«همّات» للخريجين الجدد، وإعلان مسار الاستشارات يطلب معدل 3.0 من 4.0 أو 4.0 من 5.0 كحد أدنى.','مسار المراجعة في «همّات» مدته ثلاث سنوات حسب إعلانه، وكل إعلان له شروطه.'],
-  apply:['ابحث في موقع وظائف KPMG عن «Hamaat» للخريجين، أو «COOP» و«Internship» للطلاب.','قدّم خلال فترة التقديم، لأن الإعلانات تقول إن التقديم مفتوح لفترة محدودة.','خلّص الاختبارات الإلكترونية اللي تنطلب منك.','إذا ترشحت، تحضر يوم تقييم (Assessment Center) ومقابلات.'],
-  expect:['تقديم إلكتروني.','اختبارات إلكترونية: حسب تجارب المتقدمين، فيه اختبار معرفة محاسبية (اختيار من متعدد).','يوم تقييم: حسب تجارب المتقدمين، فيه ترحيب، وتمرين جماعي ودراسة حالة، وعرض تقديمي للفريق، ومقابلات فردية، كلها في يوم واحد.'],
-  tips:['في التمرين الجماعي: شارك بأفكارك، واسمع غيرك، وأشرك اللي ساكتين، وساعد الفريق يخلّص بوقته. الهدف مو إنك أعلى صوت.','في العرض: رتّبه كذا: المشكلة، ثم توصيتك، ثم الأسباب، ثم الخطوات الجاية.','راجع مفاهيم المراجعة: الأهمية النسبية، وخطر المراجعة، وأنواع الرأي، وIAS 16، والإهلاك.','البس رسمي واحضر بدري يوم التقييم.'],
-  n:['IAS 16: الأصل يُقاس أول مرة بالتكلفة (سعر الشراء وكل تكلفة لازمة عشان يصير جاهز للاستخدام). وبعدها المنشأة تختار نموذج التكلفة أو نموذج إعادة التقييم، وتهلك الأصل على عمره الإنتاجي.',
-   'القسط الثابت، والقسط المتناقص، ووحدات الإنتاج. وإعادة التقييم نموذج قياس في IAS 16، مو طريقة إهلاك.',
-   'التشغيلية والاستثمارية والتمويلية. مثلاً: شراء معدات استثمارية، وتوزيع أرباح أو سداد قرض تمويلية.',
-   'وضّح رأيك باختصار ومعه دليل، واسمع الباقين. وإذا الفريق ما اقتنع، ادعم القرار وساعد في تنفيذه. المقيّمين يشوفون العمل الجماعي، مو مين كان رأيه صح.']
- }
-};
-var B4SAR={
- acc:{t:'اختبار المعرفة المحاسبية (تدريب)',o:[["زيادة ربح السنة", "نقص ربح السنة", "ما لها أثر على الربح", "زيادة النقد"], ["إيراد", "مصروف", "التزام", "حقوق ملكية"], ["من حـ/ مصروفات مكتبية إلى حـ/ النقدية", "من حـ/ المعدات المكتبية إلى حـ/ الدائنين (الموردين)", "من حـ/ الدائنين إلى حـ/ المعدات المكتبية", "من حـ/ المعدات المكتبية إلى حـ/ النقدية"], ["150,000 ريال", "170,000 ريال", "190,000 ريال", "210,000 ريال"], ["تُرسمل وتُستهلك (تُطفأ)", "تُرسمل وما تُستهلك", "تُحمّل مصروف وقت حدوثها", "تتأجل لين تصفية النشاط"], ["285,000 ريال", "295,000 ريال", "305,000 ريال", "280,000 ريال"], ["إيراد وقت استلام النقد", "التزام (التزام عقد)", "مصروف", "تخفيض للمخزون"], ["الآلات", "الشهرة", "المصروفات المدفوعة مقدماً", "قرض طويل الأجل"], ["الأصول أكبر من الصحيح، والربح أكبر من الصحيح", "الأصول أقل من الصحيح، والربح أقل من الصحيح", "ما فيه أثر على الربح", "الالتزامات أكبر من الصحيح"], ["ربح الفترة", "المقبوضات والمدفوعات النقدية خلال الفترة", "قيمة أسهم الشركة", "التغيرات في المخزون"]],q:["زيادة مخصص الديون المشكوك في تحصيلها تؤدي إلى:", "التأمين المسترد اللي تستلمه المنشأة من العميل يُسجّل كـ:", "شركة اشترت معدات مكتبية بـ25,000 ريال بالآجل. القيد الصحيح:", "خلال السنة صرفت شركة: 150,000 لاستبدال سقف بسقف أفضل يطوّل عمر المبنى، و40,000 لدهان الجدران، و20,000 لنظام كهربائي جديد يحسّن المبنى بشكل كبير. كم المبلغ اللي يُرسمل؟", "حسب IFRS، مصاريف التأسيس (مثل الرسوم القانونية والتسجيل لفتح فرع جديد) تكون:", "المشتريات 300,000، ومصاريف نقل المشتريات 5,000، ومردودات المشتريات 8,000، وخصم المشتريات 12,000. كم صافي المشتريات؟", "حسب أساس الاستحقاق، النقد المستلم من العميل قبل تسليم البضاعة يُسجّل كـ:", "أي هذي أصل متداول؟", "آلة اشترتها الشركة بـ40,000 سُجلت بالغلط كمصروف. وش أثرها على السنة الحالية؟", "الهدف الأساسي من قائمة التدفقات النقدية إنها توضح:"],a:["نقص ربح السنة", "التزام", "من حـ/ المعدات المكتبية إلى حـ/ الدائنين (الموردين)", "170,000 ريال", "مصروف وقت حدوثها", "285,000 ريال", "التزام (التزام عقد)", "المصروفات المدفوعة مقدماً", "الأصول أقل من الصحيح، والربح أقل من الصحيح", "المقبوضات والمدفوعات النقدية خلال الفترة"],e:[
-  'زيادة مخصص الديون المشكوك فيها تُسجل مصروف (خسارة انخفاض)، فالربح ينقص. والنقد ما يتأثر.',
-  'التأمين المسترد لازم يرجع للعميل، فهو التزام، مو إيراد.',
-  'الأصل (المعدات) يزيد فيكون مدين، والالتزام للمورد يزيد فيكون دائن. وما انصرف نقد للحين.',
-  'التحسينات تُرسمل: 150,000 + 20,000 = 170,000. أما دهان الجدران فهو صيانة دورية، يُحمّل مصروف.',
-  'حسب IAS 38، مصاريف التأسيس تُحمّل مصروف وقت حدوثها.',
-  '300,000 + 5,000 − 8,000 − 12,000 = 285,000. ومصاريف نقل المشتريات جزء من تكلفتها.',
-  'الإيراد يُسجل لما تتسلم البضاعة. وقبلها المنشأة ملتزمة تسلّم البضاعة، فتسجل التزام.',
-  'المصروفات المدفوعة مقدماً بتُستهلك خلال 12 شهر، فهي أصل متداول. والآلات والشهرة أصول غير متداولة، والقرض طويل الأجل التزام.',
-  'الأصل ما ظهر في قائمة المركز المالي، والتكلفة كلها نقّصت الربح بدل ما تتوزع بالإهلاك على السنوات.',
-  'قائمة التدفقات النقدية توضح كيف تغيّر النقد من خلال الأنشطة التشغيلية والاستثمارية والتمويلية.']},
- num:{t:'الاستدلال الرقمي (تدريب)',o:[["20%", "25%", "30%", "15%"], ["جدة، 9%", "جدة، 10%", "الدمام، 10%", "الرياض، 10%"], ["2.70 مليون ريال", "3.03 مليون ريال", "2.93 مليون ريال", "3.13 مليون ريال"], ["20%", "24%", "28%", "31%"]],q:["بكم نسبة زادت مبيعات الرياض من الربع الأول للربع الثاني؟", "أي منطقة نزلت مبيعاتها، وبكم نسبة؟", "كم إجمالي المبيعات في الربع الثاني؟", "تقريباً كم نسبة مبيعات الدمام من إجمالي الربع الثاني؟"],a:["25%", "جدة، 10%", "3.03 مليون ريال", "24%"],in:'الجدول التالي يبيّن المبيعات حسب المنطقة بملايين الريالات:',e:[
-  '(1.50 − 1.20) ÷ 1.20 = 25%',
-  'جدة نزلت من 0.90 إلى 0.81: (0.81 − 0.90) ÷ 0.90 = −10%',
-  '1.50 + 0.81 + 0.72 = 3.03',
-  '0.72 ÷ 3.03 ≈ 23.8%، يعني تقريباً 24%']},
- verb:{t:'الفهم المقروء (تدريب)',o:[["صح", "غلط", "ما نقدر نحدد"], ["صح", "غلط", "ما نقدر نحدد"], ["صح", "غلط", "ما نقدر نحدد"], ["صح", "غلط", "ما نقدر نحدد"]],q:["التحليلات تسمح للمراجعين يفحصون كل العمليات في المجتمع.", "التحليلات تلغي الحاجة للحكم المهني.", "أغلب مكاتب المراجعة ما عادت تستخدم العينات أبداً.", "الموظفين الجدد ياخذون تدريب على أدوات التحليل."],a:["صح (True)", "غلط (False)", "ما نقدر نحدد (Cannot say)", "صح (True)"],in:'اقرأ القطعة، وحدد لكل عبارة: صح (True)، أو غلط (False)، أو ما نقدر نحدد (Cannot say) إذا القطعة ما فيها معلومة كافية.',e:[
-  'صح: القطعة تقول إن الفرق تستخدم التحليلات لفحص المجتمع كامل بدل العينات الصغيرة.',
-  'غلط: القطعة تقول بوضوح إن التحليلات ما تغني عن الحكم المهني.',
-  'ما نقدر نحدد: القطعة تقول إن فرق كثيرة تستخدم التحليلات، بس ما تقول إن الشركات تركت العينات تماماً.',
-  'صح: القطعة تقول إن الشركات تدرّب الموظفين الجدد على هالأدوات من أول سنة.']}
-};
-
-var ivB=null,B4K=['deloitte','pwc','ey','kpmg'];
-var B4LI={deloitte:['Deloitte','Deloitte Middle East'],pwc:['PwC','PwC Middle East'],ey:['EY','EY MENA'],kpmg:['KPMG','KPMG Saudi Arabia']};
-function b4li(k){var L=B4LI[k],e=encodeURIComponent;return '<div class="b4li"><b>💼 على لينكدإن:</b> الشركة تنشر وظائف التخرج والتدريب على لينكدإن بعد، وتقدر تقدّم منها مباشرة. تابع صفحتها، وفعّل تنبيه الوظائف (Job alert) عشان يوصلك أي إعلان جديد.<div class="b4lk"><a class="li" href="https://www.linkedin.com/jobs/search/?keywords='+e(L[0])+'&location='+e('Saudi Arabia')+'&f_E=1%2C2" target="_blank" rel="noopener">وظائف التخرج والتدريب على لينكدإن ↗</a><a class="li o" href="https://www.linkedin.com/search/results/companies/?keywords='+e(L[1])+'" target="_blank" rel="noopener">صفحة <span dir="ltr">'+L[1]+'</span> على لينكدإن ↗</a></div></div>'}
-function b4e(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function b4row(){return '<div class="b4row"><span class="b4lb">🏢 شركات البيق فور (الأسئلة بالإنجليزي):</span>'+B4K.map(function(k){return '<button class="pill" data-ib="'+k+'" aria-pressed="'+(ivB===k)+'" dir="ltr">'+B4[k].name+'</button>'}).join('')+'</div>'}
-function b4q(q,ar,i,open){return '<details class="ivq"'+(open?' open':'')+'><summary><span class="ivn">'+(i+1)+'</span><span class="en" dir="ltr" lang="en">'+b4e(q.q)+'</span><span class="tg">'+(q.g==='t'?'فني':'سلوكي')+'</span></summary><div class="iva"><div dir="ltr" lang="en" class="en"><b>How to answer:</b> '+b4e(q.a)+'</div>'+(ar?'<div class="b4ar">💡 بالعربي: '+b4e(ar)+'</div>':'')+'</div></details>'}
-function b4set(k,f){var S=B4SETS[k],A=B4SAR[k];return '<div class="b4set" data-set="'+k+'"><h3>'+A.t+'</h3>'+(A.in?'<p class="in">'+A.in+'</p>':'')+(k==='num'?'<div class="b4pas" dir="ltr">'+b4e(S.intro)+'</div>':'')+(S.passage?'<div class="b4pas" dir="ltr" lang="en">'+b4e(S.passage)+'</div>':'')+S.qs.map(function(q,i){return '<div class="b4mq" data-i="'+i+'"><div class="qq" dir="ltr" lang="en">'+(i+1)+'. '+b4e(q.q)+'</div><div dir="ltr">'+q.o.map(function(o,j){return '<label><input type="radio" name="b4'+f+k+i+'" value="'+j+'"> '+b4e(o)+'</label>'}).join('')+'</div><button type="button" data-b4chk="1">تحقق</button><div class="b4fb" hidden></div></div>'}).join('')+'</div>'}
-function renderB4(ivOpen){
- var F=B4[ivB],A=B4AR[ivB],C=B4.common,CA=B4AR.common;
- var pills=document.querySelector('#ivb .epills');var top=pills?pills.outerHTML:'';
- var h=top+b4row()+'<div class="ivbar"><span>🏢 <span dir="ltr">'+F.name+'</span>: طريقة التقديم والأسئلة</span><button class="b" id="ivAll">'+(ivOpen?'أخفِ الإجابات':'اعرض كل الإجابات')+'</button></div>';
- h+='<p class="b4in">'+A.intro+'</p><div class="b4g">';
- h+='<div class="b4c"><h3>📝 كيف تقدّم</h3><ol>'+A.apply.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="b4lk">'+F.links.map(function(l,i){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+(A.links[i]||l[0])+' ↗</a>'}).join('')+'</div>'+b4li(ivB)+'</div>';
- h+='<div class="b4c"><h3>✅ مين يقدر يتقدم</h3><ul>'+A.req.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
- h+='<div class="b4c"><h3>🧭 وش تتوقع</h3><ol>'+A.expect.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div>';
- h+='<div class="b4c"><h3>💡 نصائح</h3><ul>'+A.tips.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
- h+='<div class="b4star"><b>طريقة STAR للأسئلة السلوكية:</b><br>• <b dir="ltr">Situation</b>: الموقف باختصار.<br>• <b dir="ltr">Task</b>: وش كان المطلوب منك.<br>• <b dir="ltr">Action</b>: وش سويت أنت، خطوة بخطوة.<br>• <b dir="ltr">Result</b>: النتيجة (وبرقم إذا تقدر) ووش تعلمت.<br>وخلّ كل جواب دقيقة إلى دقيقتين.</div>';
- var n=0;h+='<h3 class="b4h">أسئلة خاصة بـ<span dir="ltr">'+F.name+'</span></h3><div class="ivl">'+F.qs.map(function(q,i){return b4q(q,A.n[i],n++,ivOpen)}).join('')+'</div>';
- var Bq=[],Tq=[];C.qs.forEach(function(q,i){(q.g==='t'?Tq:Bq).push([q,CA.n[i]])});
- h+='<h3 class="b4h">أسئلة سلوكية تتكرر في كل شركات البيق فور</h3><div class="ivl">'+Bq.map(function(x){return b4q(x[0],x[1],n++,ivOpen)}).join('')+'</div>';
- h+='<h3 class="b4h">أسئلة فنية تتكرر في كل شركات البيق فور</h3><div class="ivl">'+Tq.map(function(x){return b4q(x[0],x[1],n++,ivOpen)}).join('')+'</div>';
- h+='<h3 class="b4h">تدرّب على الاختبارات الإلكترونية</h3><p class="b4in" style="margin-bottom:10px">الأسئلة بالإنجليزي مثل الاختبار الحقيقي، وإذا غلطت يطلع لك الشرح بالعربي.</p>'+F.sets.map(function(k){return b4set(k,ivB)}).join('');
- h+='<a class="b4en" href="en.html#course"><span>تبي تقوّي إنجليزيك المحاسبي؟</span><b>ادرس مبادئ المحاسبة بالإنجليزي ←</b></a>';
- h+='<p class="b4disc">المنصة غير تابعة لهذه الشركات. معلومات البرامج ملخصة من صفحات التوظيف الرسمية لكل شركة، ووصف المراحل من تجارب المتقدمين. والأسئلة والإجابات النموذجية وأسئلة التدريب من إعداد المنصة. والبرامج وشروطها تتغير، فتأكد من صفحة الشركة الرسمية قبل التقديم.</p>';
- var B=document.getElementById('ivb');B.dir='rtl';B.innerHTML=h;
- B.querySelectorAll('.epills [data-is]').forEach(function(b){b.setAttribute('aria-pressed','false')});
-}
-document.addEventListener('click',function(e){
- var c=e.target.closest('[data-b4chk]');if(!c||!c.closest('#v-iv'))return;
- var m=c.closest('.b4mq'),k=c.closest('.b4set').dataset.set,i=+m.dataset.i,q=B4SETS[k].qs[i],ar=B4SAR[k].e[i],r=m.querySelector('input:checked'),fb=m.querySelector('.b4fb');fb.hidden=false;
- if(!r){fb.className='b4fb no';fb.textContent='اختر إجابة أول.';return}
- var S=B4SAR[k],qa=S.q?S.q[i]:'',aa=S.a?S.a[i]:'';var ok=+r.value===q.a;fb.className='b4fb '+(ok?'ok':'no');fb.innerHTML=(ok?'<b>✓ صح.</b>':'<b>✗ غلط.</b> الجواب الصحيح: <b dir="ltr">'+b4e(q.o[q.a])+'</b>')+(qa?'<div class="b4tr">📝 ترجمة السؤال: '+b4e(qa)+'</div>':'')+(S.o&&S.o[i]?'<div class="b4tr">📋 الخيارات بالعربي:<ol class="b4ol">'+S.o[i].map(function(x,j){return '<li class="'+(j===q.a?'c':(j===+r.value?'w':''))+'"><span dir="ltr">'+b4e(q.o[j])+'</span> ← '+b4e(x)+(j===q.a?' ✓':(j===+r.value?' ✗ (اخترته)':''))+'</li>'}).join('')+'</ol></div>':'')+'<div class="b4tr">💡 الشرح: '+b4e(ar)+'</div>';
-});
-if(typeof renderIV==='function'){var _b=document.getElementById('ivb');if(_b&&_b.innerHTML)renderIV()}
-</script><!--B4-END-->
+(function(){
+var SEC={journey:['🧭 رحلة المحاسب','journey'],fields:['💼 مجالات المحاسبة والمهام','fields'],'journey-acc':['📒 مجال المحاسبة','journey-acc'],'journey-ext':['🔍 مجال المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مجال المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مجال المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مجال البيع على الخارطة','journey-off'],'journey-for':['⚖️ مجال المحاسبة القضائية','journey-for'],'journey-con':['📈 مجال الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مجال الزكاة والضريبة','journey-zak'],
+ course:['📘 مبادئ المحاسبة المالية','course'],'unit-1':['📘 الوحدة 1: المدخل لعلم المحاسبة','unit-1'],'unit-2':['📘 الوحدة 2: تحليل العمليات المالية','unit-2'],'unit-3':['📘 الوحدة 3: الدورة المحاسبية','unit-3'],'unit-4':['📘 الوحدة 4: التسويات والقوائم المالية','unit-4'],'unit-5':['📘 الوحدة 5: العمليات التجارية','unit-5'],final:['📝 الاختبار النهائي','final'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
+ free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],
+ 'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
+var CAN={
+ dr:{q:'وش الفرق بين المدين والدائن؟',a:'كل قيد له طرفين بنفس المبلغ: **مدين** و**دائن**.\n\n• الأصول والمصروفات تزيد بالمدين.\n• الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.\n\nمثال: شريت أثاث نقداً بـ5,000:\nمن حـ/ الأثاث 5,000\nإلى حـ/ الصندوق 5,000\n\nالأثاث زاد، والنقد نقص.',g:['course']},
+ sc:{q:'كيف أستعد لاختبار سوكبا؟',a:'أول شي حدّد الشهادة اللي تناسبك: إذا بادئ، **فني المحاسبة** بداية حلوة، و**الزمالة** هي أعلى شهادة.\n\n• ابدأ بمادة وحدة وركّز عليها.\n• حدّد موعد الاختبار من الحين، عشان تمشي على خطة.\n• حل أسئلة كثير، ولا تكتفي بالقراءة.',g:['certs','c-fellow']},
+ vt:{q:'وش هي ضريبة القيمة المضافة؟',a:'ضريبة غير مباشرة على أغلب السلع والخدمات، ونسبتها في السعودية **15%**. المنشأة تجمعها من العميل وتوردها للهيئة، فما تعتبر إيراد لها.\n\nمثال: بعت خدمة بـ1,000:\nمن حـ/ العميل 1,150\nإلى حـ/ الإيرادات 1,000\nإلى حـ/ ضريبة المخرجات 150',g:['calc-vat','c-vat']},
+ gr:{q:'تخرجت، وش أبدأ فيه؟',a:'لا تنتظر الوظيفة عشان تبدأ:\n\n• قدّم على الوظائف من أول يوم.\n• جرّب مهام الوظائف المحاسبية عشان تعرف وش يناسبك.\n• قوّ أساسك، وجهّز للمقابلة.',g:['journey','cvs']}};
+var W=document.getElementById('aiW'),P=document.getElementById('aiP'),M=document.getElementById('aiM'),C=document.getElementById('aiCh'),F=document.getElementById('aiF'),I=document.getElementById('aiI'),B=document.getElementById('aiFab'),H=[],busy=false;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(t){var L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n'),o='',jr=[],p=[];
+ function fp(){if(p.length){o+='<p>'+p.join('<br>')+'</p>';p=[]}}function fj(){if(jr.length){o+='<span class="jr">'+jr.join('<br>')+'</span>';jr=[]}}
+ L.forEach(function(l){l=l.trim().replace(/^[-*]\s+/,'• ').replace(/^#+\s*/,'');if(/^(من|إلى|الى)\s*(حـ|ح)\s*\//.test(l)){fp();jr.push(l)}else if(!l){fp();fj()}else{fj();p.push(l)}});fp();fj();return o}
+function add(cls,h){var d=document.createElement('div');d.className='ai-b '+cls;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
+function bot(t,g){var h=fmt(t),k=(g||[]).filter(function(x){return SEC[x]});if(k.length)h+='<div class="ai-go">'+k.map(function(x){return '<button type="button" data-sec="'+x+'">'+SEC[x][0]+' ←</button>'}).join('')+'</div>';var d=add('bot',h);M.scrollTop=d.offsetTop-10}
+function chips(){C.innerHTML=Object.keys(CAN).map(function(k){return '<button type="button" data-k="'+k+'">'+CAN[k].q+'</button>'}).join('')}
+function nav(id){var s=SEC[id];if(!s)return;if(matchMedia('(max-width:640px)').matches)open(false);
+ try{if(location.hash.slice(1)===s[1])window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=s[1]}catch(e){}
+ if(s[2])setTimeout(function(){var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
+function done(){busy=false;F.querySelector('button').disabled=false;chips()}
+function ask(t,k){t=String(t||'').trim().slice(0,500);if(busy||!t)return;busy=true;F.querySelector('button').disabled=true;add('me',esc(t));C.innerHTML='';
+ var ty=add('bot','<div class="ai-ty"><i></i><i></i><i></i></div>');ty.style.padding='0';
+ if(k){setTimeout(function(){ty.remove();bot(CAN[k].a,CAN[k].g);H.push({r:'u',t:t},{r:'a',t:CAN[k].a});done()},700);return}
+ H.push({r:'u',t:t});
+ fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:H.slice(-8)})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}},function(){return {s:r.status,j:null}})})
+ .then(function(x){ty.remove();if(x.s===200&&x.j&&x.j.t){bot(x.j.t,x.j.go);H.push({r:'a',t:x.j.t})}else{H.pop();
+   bot(x.s===429?(x.j&&x.j.e)||'وصلت حد الأسئلة لليوم، ارجع بكرة 🙏':x.s===404?'هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.':'صار خطأ بسيط، جرّب بعد شوي.')}done()})
+ .catch(function(){ty.remove();H.pop();bot('هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.');done()})}
+function open(o){P.hidden=!o;W.classList.toggle('open',o);B.setAttribute('aria-expanded',o);if(o){if(!M.children.length){bot('هلا 👋 عندك سؤال؟ اكتبه هنا وأساعدك، وإذا فيه قسم في الموقع يفيدك أدلّك عليه.');chips()}if(!matchMedia('(max-width:640px)').matches)setTimeout(function(){I.focus()},50)}else B.focus()}
+B.addEventListener('click',function(){open(true)});
+document.getElementById('aiX').addEventListener('click',function(){open(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden)open(false)});
+C.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(CAN[b.dataset.k].q,b.dataset.k)});
+M.addEventListener('click',function(e){var b=e.target.closest('button[data-sec]');if(b)nav(b.dataset.sec)});
+F.addEventListener('submit',function(e){e.preventDefault();var t=I.value;I.value='';ask(t)});
+})();
+</script><!--CHAT-END-->
 </body>
 </html>
