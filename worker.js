@@ -1,7 +1,8 @@
 import {DurableObject} from 'cloudflare:workers';
 // ---- AI-CHAT-START ----
-const AI_MODEL='@cf/google/gemma-4-26b-a4b-it',AI_FALLBACK='@cf/google/gemma-3-12b-it';
-const AI_PER_IP=20,AI_PER_DAY=200;
+const AI_MODEL='@cf/google/gemma-4-26b-a4b-it',AI_FALLBACK='@cf/meta/llama-4-scout-17b-16e-instruct';
+const AI_OPT={[AI_MODEL]:{chat_template_kwargs:{enable_thinking:false}}};
+const AI_PER_IP=20,AI_PER_DAY=300;
 const AI_SEC={journey:'رحلة المحاسب: من التخرج لسوق العمل، فيها 8 مسارات وظيفية ومهام عملية تجرّب فيها شغل الموظف',
  'journey-acc':'مسار المحاسبة (محاسب عام، قيود، تسويات، قوائم مالية)','journey-ext':'مسار المراجعة الخارجية','journey-int':'مسار المراجعة الداخلية والرقابة والمخاطر','journey-lc':'مسار المحتوى المحلي','journey-off':'مسار البيع على الخارطة (المشاريع العقارية)','journey-for':'مسار المحاسبة القضائية','journey-con':'مسار الاستشارات المحاسبية','journey-zak':'مسار الزكاة والضريبة',
  course:'دورة مبادئ المحاسبة المالية: 5 وحدات واختبار نهائي','unit-1':'الوحدة 1: المدخل لعلم المحاسبة (الفروض والمبادئ والمستفيدين والمصطلحات)','unit-2':'الوحدة 2: تحليل العمليات المالية للمدين والدائن ومعادلة الميزانية','unit-3':'الوحدة 3: الدورة المحاسبية: اليومية والترحيل للأستاذ وميزان المراجعة واكتشاف الأخطاء','unit-4':'الوحدة 4: قيود التسوية وميزان المراجعة المعدل وقائمتي الدخل والمركز المالي','unit-5':'الوحدة 5: المحاسبة عن العمليات التجارية (الشراء والبيع وقائمة الدخل وقيود الإقفال)',final:'الاختبار النهائي الشامل لمبادئ المحاسبة',quiz10:'اختبار محاسبة سريع وتتحدى فيه صديقك',ifrs:'الاستعداد لشهادة المعايير الدولية للتقرير المالي IFRS',
@@ -66,15 +67,11 @@ async function aiChat(req,env){const J=(o,s=200)=>Response.json(o,{status:s,head
   const q=await (await env.Q.get(env.Q.idFromName('ai')).fetch('https://q/',{method:'POST',body:JSON.stringify({ip,day})})).json();
   if(!q.ok)return J({e:q.e},429);
   const msgs=[{role:'system',content:AI_SYS},...m];let t='';
-  for(const mod of [AI_MODEL,AI_FALLBACK]){try{t=aiText(await env.AI.run(mod,{messages:msgs,max_tokens:700,temperature:0.3}));if(t)break}catch(e){console.log('ai',mod,String(e))}}
+  for(const mod of [AI_MODEL,AI_FALLBACK]){try{t=aiText(await env.AI.run(mod,{messages:msgs,max_tokens:700,temperature:0.3,...(AI_OPT[mod]||{})}));if(t)break}catch(e){console.log('ai',mod,String(e))}}
   if(!t)return J({e:'ai'},502);
   let go=[];t=t.replace(/\[\[\s*روابط\s*[:：]([^\]]*)\]\]/g,(_,x)=>{go.push(...x.split(/[,،\s]+/));return ''}).trim();
   go=[...new Set(go.map(x=>x.trim()).filter(x=>AI_SEC[x]))].slice(0,2);
   return J({t:t.slice(0,3000),go})}
-async function aiDiag(env,u){const pick=u.pathname.split('/')[2]||'',real=u.pathname.split('/')[3]==='real';const out={v:2,tries:[]};const msgs=[{role:'system',content:'أجب بكلمة واحدة.'},{role:'user',content:'وش عاصمة السعودية؟'},{role:'assistant',content:'الرياض'},{role:'user',content:'وش عملتها؟'}];
-  const T=[['g4-ctk',AI_MODEL,{chat_template_kwargs:{enable_thinking:false}}],['g4-re-none',AI_MODEL,{reasoning_effort:'none'}],['g4-re-low',AI_MODEL,{reasoning_effort:'low'}],['g4-think-false',AI_MODEL,{thinking:false}],['scout','@cf/meta/llama-4-scout-17b-16e-instruct',{}],['mistral','@cf/mistralai/mistral-small-3.1-24b-instruct',{}]];
-  for(const [n,mod,x] of T.filter(t=>!pick||t[0]===pick)){const o={n};try{const r=await env.AI.run(mod,{messages:real?[{role:'system',content:AI_SYS},{role:'user',content:'وش الفرق بين المصروف المدفوع مقدماً والمصروف المستحق؟ واعطني قيد لكل واحد'},{role:'assistant',content:'المدفوع مقدماً أصل، والمستحق التزام.'},{role:'user',content:'طيب وين ألقى شرح التسويات في الموقع؟'}]:msgs,max_tokens:real?700:300,...x});const c=r&&r.choices&&r.choices[0]&&r.choices[0].message;o.text=aiText(r).slice(0,real?1500:80);o.reason=c&&c.reasoning_content?String(c.reasoning_content).length:0;o.usage=r&&r.usage}catch(e){o.err=String(e&&e.message||e).slice(0,160)}out.tries.push(o)}
-  return new Response(JSON.stringify(out),{headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'}})}
 async function aiTest(u,env){return Response.redirect(u.origin+'/',302)}
 // ---- AI-CHAT-END ----
 const LV={e:'السهل',m:'المتوسط',h:'الصعب'};
@@ -95,7 +92,6 @@ export default{async fetch(req,env){
   if(u.hostname==='www.ammaracc.com'){u.hostname='ammaracc.com';return Response.redirect(u.href,301)}
   if(u.pathname==='/api/chat')return aiChat(req,env);
   if(u.pathname==='/ai-test')return aiTest(u,env);
-  if(u.pathname.startsWith('/diag-ai-7k2'))return aiDiag(env,u).catch(e=>new Response('ERR '+String(e&&e.stack||e).slice(0,500)));
   const am=/^\/api\/r\/([a-z0-9]{6,16})$/.exec(u.pathname);
   if(am){if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
     if(req.method!=='GET'&&req.method!=='POST')return new Response('no',{status:405,headers:CORS});
