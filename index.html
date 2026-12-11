@@ -182,6 +182,7 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 
 
 
+
 <!--JR-START--><style>.jr-hero{background:var(--ox);color:#fff;overflow:hidden}
 .jr-hero .wrap{padding-block:clamp(22px,4vw,46px)}
 .jr-hero h1{font-size:clamp(30px,4.8vw,48px);margin:.1em 0 .2em}
@@ -578,6 +579,22 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .jr-trybtn{flex:none;font:inherit;font-weight:900;font-size:15px;border:0;border-radius:12px;padding:11px 20px;background:light-dark(#2e2412,#e3b23c);color:light-dark(#ffd36a,#2e2412)!important;cursor:pointer}
 @keyframes jrflash{0%,100%{box-shadow:0 0 0 0 #e3b23c00}30%{box-shadow:0 0 0 8px #e3b23c88}}
 .jr-flash{animation:jrflash 1.2s ease 2}
+/* قائمة المهام لكل مسار */
+.jr-tlist{margin-top:26px;background:color-mix(in srgb,var(--gold) 12%,var(--pan));border:2px dashed var(--gold);border-radius:20px;padding:16px;scroll-margin-top:calc(var(--toph,64px) + 20px)}
+.jr-tlh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.jr-tlh b{display:block;font-size:18px}.jr-tlh small{color:var(--mut);font-size:14px}
+.jr-tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.jr-tl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:12px 14px}
+.jr-tl li.dn{border-color:color-mix(in srgb,var(--gold) 60%,var(--ln))}
+.jr-tl .tx b{display:block;font-size:16px}.jr-tl .tx b em{font-style:normal;font-size:12.5px;color:light-dark(#8a5a12,#ffd36a);font-weight:800}
+.jr-tl .tx small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px;line-height:1.6}
+.jr-tl .sk{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;background:var(--soft);border-radius:8px;padding:2px 8px}
+.jr-lv{font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 10px;white-space:nowrap;text-align:center}
+.jr-lv.l1{background:light-dark(#fbf1d6,#ffffff14);color:light-dark(#8a5a12,#ffd36a)}
+.jr-lv.l2{background:light-dark(#f3dfae,#ffffff22);color:light-dark(#6b4512,#ffe6a6)}
+.jr-lv.l3{background:#e3b23c;color:#2e2412}
+@media(max-width:640px){.jr-tl li{grid-template-columns:minmax(0,1fr);gap:8px}.jr-lv{justify-self:start}.jr-tl li .jr-btn{justify-content:center}}
+.dcp tr.bad td{background:light-dark(#fdf0f2,#fdf0f2)}
 </style><main id="v-journey" class="view" hidden>
 <section class="jr-hero"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
@@ -2920,6 +2937,91 @@ route();
 
 
 
+
+<!--CHAT-START--><div class="ai-w" id="aiW">
+<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiP"><span class="ai-ic">💬</span><span class="ai-tx">عندك سؤال؟</span></button>
+<section class="ai-p" id="aiP" hidden role="dialog" aria-label="مساعد المنصة">
+ <header class="ai-h"><span class="ai-av">🤖</span><div><b>مساعد المنصة</b><small>اسأل عن المحاسبة أو عن المنصة</small></div><button type="button" class="ai-x" id="aiX" aria-label="إغلاق">✕</button></header>
+ <div class="ai-m" id="aiM" aria-live="polite"></div>
+ <div class="ai-ch" id="aiCh"></div>
+ <form class="ai-f" id="aiF"><input id="aiI" autocomplete="off" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit" aria-label="إرسال">➤</button></form>
+ <p class="ai-n">ردود ذكاء اصطناعي للتعلّم، وممكن يغلط · ما تُعتبر استشارة رسمية</p>
+</section></div>
+<style>
+.ai-w{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:59;font-family:inherit}
+.ai-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;background:#e3b23c;color:#2e2412;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 8px 22px #6b4a1240}
+.ai-fab .ai-ic{font-size:20px}
+.ai-w.open .ai-fab{display:none}
+.ai-p{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(580px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px #0004;overflow:hidden}
+.ai-p[hidden]{display:none}
+.ai-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:light-dark(linear-gradient(135deg,#fff6dd,#f3dfae),#12302b);border-bottom:1px solid var(--ln)}
+.ai-av{width:38px;height:38px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px}
+.ai-h div{flex:1}.ai-h b{display:block;font-size:16px}.ai-h small{font-size:13px;color:var(--mut);font-weight:700}
+.ai-x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.ai-x:hover{background:var(--soft)}
+.ai-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-b{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere}
+.ai-b.bot{background:var(--pan);border:1px solid var(--ln);border-start-start-radius:4px;align-self:flex-start}
+.ai-b.me{background:#e3b23c;color:#2e2412;border-start-end-radius:4px;align-self:flex-end;font-weight:700}
+.ai-b p{margin:0 0 6px}.ai-b p:last-child{margin:0}
+.ai-b .jr{display:block;background:var(--soft);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.ai-go{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ai-go button{font:inherit;font-size:13.5px;font-weight:900;text-align:start;border:1.5px solid var(--gold);background:light-dark(#fff7e2,#ffffff10);color:light-dark(#6b4512,#ffd36a);border-radius:12px;padding:8px 12px;cursor:pointer}
+.ai-go button:hover{background:#e3b23c;color:#2e2412}
+.ai-ty{display:flex;gap:4px;padding:12px 14px}.ai-ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:aity 1s infinite}.ai-ty i:nth-child(2){animation-delay:.15s}.ai-ty i:nth-child(3){animation-delay:.3s}
+@keyframes aity{50%{opacity:.25;transform:translateY(-3px)}}
+.ai-ch{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.ai-ch button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--gold);background:var(--pan);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
+.ai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
+.ai-f input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:44px;background:var(--pan);color:var(--ink)}
+.ai-f input:focus{outline:2px solid var(--gold);border-color:transparent}
+.ai-f button{border:0;background:#e3b23c;color:#2e2412;border-radius:12px;width:46px;font-size:18px;cursor:pointer;transform:scaleX(-1)}
+.ai-f button:disabled{opacity:.5}
+.ai-n{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mut);text-align:center}
+@media(max-width:640px){.ai-w{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.ai-fab .ai-tx{font-size:14px}
+ .ai-p{left:0;right:0;bottom:0;width:100%;max-width:none;height:82vh;border-radius:22px 22px 0 0;border-bottom:0}}
+@media (prefers-reduced-motion:reduce){.ai-ty i{animation:none}}
+</style>
+<script>
+(function(){
+var SEC={journey:['🧭 رحلة المحاسب','journey'],'journey-acc':['📒 مسار المحاسبة','journey-acc'],'journey-ext':['🔍 مسار المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مسار المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مسار المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مسار البيع على الخارطة','journey-off'],'journey-for':['⚖️ مسار المحاسبة القضائية','journey-for'],'journey-con':['📈 مسار الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مسار الزكاة والضريبة','journey-zak'],
+ course:['📘 مبادئ المحاسبة المالية','course'],'unit-1':['📘 الوحدة 1: المدخل لعلم المحاسبة','unit-1'],'unit-2':['📘 الوحدة 2: تحليل العمليات المالية','unit-2'],'unit-3':['📘 الوحدة 3: الدورة المحاسبية','unit-3'],'unit-4':['📘 الوحدة 4: التسويات والقوائم المالية','unit-4'],'unit-5':['📘 الوحدة 5: العمليات التجارية','unit-5'],final:['📝 الاختبار النهائي','final'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
+ free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],
+ 'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
+var CAN={
+ dr:{q:'وش الفرق بين المدين والدائن؟',a:'كل قيد له طرفين بنفس المبلغ: **مدين** و**دائن**.\n\n• الأصول والمصروفات تزيد بالمدين.\n• الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.\n\nمثال: شريت أثاث نقداً بـ5,000:\nمن حـ/ الأثاث 5,000\nإلى حـ/ الصندوق 5,000\n\nالأثاث زاد، والنقد نقص.',g:['course']},
+ sc:{q:'كيف أستعد لاختبار سوكبا؟',a:'أول شي حدّد الشهادة اللي تناسبك: إذا بادئ، **فني المحاسبة** بداية حلوة، و**الزمالة** هي أعلى شهادة.\n\n• ابدأ بمادة وحدة وركّز عليها.\n• حدّد موعد الاختبار من الحين، عشان تمشي على خطة.\n• حل أسئلة كثير، ولا تكتفي بالقراءة.',g:['certs','c-fellow']},
+ vt:{q:'وش هي ضريبة القيمة المضافة؟',a:'ضريبة غير مباشرة على أغلب السلع والخدمات، ونسبتها في السعودية **15%**. المنشأة تجمعها من العميل وتوردها للهيئة، فما تعتبر إيراد لها.\n\nمثال: بعت خدمة بـ1,000:\nمن حـ/ العميل 1,150\nإلى حـ/ الإيرادات 1,000\nإلى حـ/ ضريبة المخرجات 150',g:['calc-vat','c-vat']},
+ gr:{q:'تخرجت، وش أبدأ فيه؟',a:'لا تنتظر الوظيفة عشان تبدأ:\n\n• قدّم على الوظائف من أول يوم.\n• جرّب مهام الوظائف المحاسبية عشان تعرف وش يناسبك.\n• قوّ أساسك، وجهّز للمقابلة.',g:['journey','cvs']}};
+var W=document.getElementById('aiW'),P=document.getElementById('aiP'),M=document.getElementById('aiM'),C=document.getElementById('aiCh'),F=document.getElementById('aiF'),I=document.getElementById('aiI'),B=document.getElementById('aiFab'),H=[],busy=false;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(t){var L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n'),o='',jr=[],p=[];
+ function fp(){if(p.length){o+='<p>'+p.join('<br>')+'</p>';p=[]}}function fj(){if(jr.length){o+='<span class="jr">'+jr.join('<br>')+'</span>';jr=[]}}
+ L.forEach(function(l){l=l.trim().replace(/^[-*]\s+/,'• ').replace(/^#+\s*/,'');if(/^(من|إلى|الى)\s*(حـ|ح)\s*\//.test(l)){fp();jr.push(l)}else if(!l){fp();fj()}else{fj();p.push(l)}});fp();fj();return o}
+function add(cls,h){var d=document.createElement('div');d.className='ai-b '+cls;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
+function bot(t,g){var h=fmt(t),k=(g||[]).filter(function(x){return SEC[x]});if(k.length)h+='<div class="ai-go">'+k.map(function(x){return '<button type="button" data-sec="'+x+'">'+SEC[x][0]+' ←</button>'}).join('')+'</div>';var d=add('bot',h);M.scrollTop=d.offsetTop-10}
+function chips(){C.innerHTML=Object.keys(CAN).map(function(k){return '<button type="button" data-k="'+k+'">'+CAN[k].q+'</button>'}).join('')}
+function nav(id){var s=SEC[id];if(!s)return;if(matchMedia('(max-width:640px)').matches)open(false);
+ try{if(location.hash.slice(1)===s[1])window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=s[1]}catch(e){}
+ if(s[2])setTimeout(function(){var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
+function done(){busy=false;F.querySelector('button').disabled=false;chips()}
+function ask(t,k){t=String(t||'').trim().slice(0,500);if(busy||!t)return;busy=true;F.querySelector('button').disabled=true;add('me',esc(t));C.innerHTML='';
+ var ty=add('bot','<div class="ai-ty"><i></i><i></i><i></i></div>');ty.style.padding='0';
+ if(k){setTimeout(function(){ty.remove();bot(CAN[k].a,CAN[k].g);H.push({r:'u',t:t},{r:'a',t:CAN[k].a});done()},700);return}
+ H.push({r:'u',t:t});
+ fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:H.slice(-8)})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}},function(){return {s:r.status,j:null}})})
+ .then(function(x){ty.remove();if(x.s===200&&x.j&&x.j.t){bot(x.j.t,x.j.go);H.push({r:'a',t:x.j.t})}else{H.pop();
+   bot(x.s===429?(x.j&&x.j.e)||'وصلت حد الأسئلة لليوم، ارجع بكرة 🙏':x.s===404?'هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.':'صار خطأ بسيط، جرّب بعد شوي.')}done()})
+ .catch(function(){ty.remove();H.pop();bot('هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.');done()})}
+function open(o){P.hidden=!o;W.classList.toggle('open',o);B.setAttribute('aria-expanded',o);if(o){if(!M.children.length){bot('هلا 👋 عندك سؤال؟ اكتبه هنا وأساعدك، وإذا فيه قسم في الموقع يفيدك أدلّك عليه.');chips()}if(!matchMedia('(max-width:640px)').matches)setTimeout(function(){I.focus()},50)}else B.focus()}
+B.addEventListener('click',function(){open(true)});
+document.getElementById('aiX').addEventListener('click',function(){open(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden)open(false)});
+C.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(CAN[b.dataset.k].q,b.dataset.k)});
+M.addEventListener('click',function(e){var b=e.target.closest('button[data-sec]');if(b)nav(b.dataset.sec)});
+F.addEventListener('submit',function(e){e.preventDefault();var t=I.value;I.value='';ask(t)});
+})();
+</script><!--CHAT-END-->
 <!--JRJS-START--><script>/* ===== رسومات رحلة المحاسب (SVG أصلية) ===== */
 var JR_SKIN=['#e8b48c','#d9a07a','#c98b62'];
 function jrDefs(id){return '<defs><pattern id="sh'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.2" height="7" fill="#d8323a"/><rect width="7" height="3.2" fill="#d8323a" opacity=".55"/></pattern><linearGradient id="bg'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ede3"/><stop offset="1" stop-color="#eadecd"/></linearGradient></defs>';}
@@ -3168,6 +3270,138 @@ zak:{boss:'أ. ماجد · مدير الزكاة والضريبة',msg:'جهّز
  ok:'صح! الفاتورة بدون رقم ضريبي للمورد ما تُخصم ضريبتها. لو خصمتها كان الإقرار ناقص 2,700، وهذا ممكن يجيب غرامة على الشركة.'}
 };
 
+/* ===== مهام إضافية لكل مسار، مرتبة من الأسهل للأصعب ===== */
+(function(){
+function D(t,s,b){return '<div class="dcp">'+JR_TWM+'<div class="hd">'+JR_TCO+'<div class="tt">'+t+'<small>'+s+'</small></div></div>'+b+'</div>'}
+function T(h,rows){return '<table><tr>'+h.map(function(x){return '<th'+(x.charAt(0)==='#'?' class="n"':'')+'>'+x.replace(/^#/,'')+'</th>'}).join('')+'</tr>'+rows.map(function(r){var c=r.c||'';return '<tr'+(c?' class="'+c+'"':'')+'>'+(r.r||r).map(function(x,i){var n=h[i]&&h[i].charAt(0)==='#';return '<td'+(n?' class="n"':'')+'>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function N(t){return '<div class="note">'+t+'</div>'}
+function B(b,t){return '<div class="box"><b>'+b+'</b>'+t+'</div>'}
+var X={
+/* ---------- المحاسبة ---------- */
+acc2:{boss:'أبو فهد · المدير المالي',msg:'رصيد البنك في دفاترنا ما يطابق كشف البنك. سوّ لي مذكرة تسوية بنكية لشهر ديسمبر.',
+ doc:D('مذكرة تسوية بنكية','ديسمبر 2026',T(['البيان','#المبلغ'],[['الرصيد حسب دفاتر الشركة','45,000'],['الرصيد حسب كشف البنك','52,300']])+
+  '<table style="margin-top:12px"><tr><th>ملاحظات من المطابقة</th><th class="n">المبلغ</th></tr><tr><td>شيك رقم 1187 لمورد، ما صُرف من البنك للحين</td><td class="n">8,500</td></tr><tr><td>إيداع بتاريخ 31/12، ما ظهر في كشف البنك</td><td class="n">3,000</td></tr><tr><td>عمولة بنكية في الكشف، ما سُجلت في الدفاتر</td><td class="n">200</td></tr><tr><td>حوالة من عميل في الكشف، ما سُجلت في الدفاتر</td><td class="n">2,000</td></tr></table>'),
+ qs:[{t:'num',q:'كم الرصيد المعدّل حسب كشف البنك؟',a:46800,h:'رصيد البنك + الإيداع اللي ما ظهر − الشيك اللي ما انصرف'},
+  {t:'num',q:'كم الرصيد المعدّل حسب الدفاتر؟',a:46800,h:'رصيد الدفاتر − العمولة + حوالة العميل'},
+  {t:'ch',q:'أي البنود تحتاج قيد في دفاتر الشركة؟',o:['الشيك المعلّق والإيداع اللي في الطريق','العمولة البنكية وحوالة العميل','البنود الأربعة كلها'],a:1,h:'البنود اللي البنك سجلها وأنت ما سجلتها، هي اللي تحتاج قيد عندك.'}],
+ ok:'الرصيدين تطابقوا على 46,800. العمولة والحوالة سجلها البنك وما سجلتها الشركة، فتحتاج قيد في الدفاتر. أما الشيك المعلّق والإيداع فهي فروق توقيت تنحل لحالها لما يسجلها البنك.'},
+acc3:{boss:'أبو فهد · المدير المالي',msg:'قفلنا السنة. راجع مصروف التأمين قبل ما نطلع القوائم المالية لسنة 2026.',
+ doc:D('وثيقة تأمين طبي','POLICY 5521',B('مدة الوثيقة','من 1 أكتوبر 2026 إلى 30 سبتمبر 2027 (12 شهراً)')+'<div class="box" style="margin-top:10px"><b>القسط السنوي</b>24,000 ريال، دُفع كامل بتاريخ 1 أكتوبر 2026</div>'+
+  '<table style="margin-top:12px"><tr><th>من دفتر الأستاذ: مصروف التأمين 2026</th><th class="n">المبلغ</th></tr><tr><td>2026/10/01 · قسط التأمين الطبي</td><td class="n">24,000</td></tr><tr class="tot"><td>الرصيد حسب الدفاتر</td><td class="n">24,000</td></tr></table>'),
+ qs:[{t:'num',q:'كم مصروف التأمين الصحيح لسنة 2026؟',a:6000,h:'الوثيقة 12 شهر، ويخص 2026 منها أكتوبر ونوفمبر وديسمبر: 24,000 × 3 ÷ 12'},
+  {t:'num',q:'كم التأمين المدفوع مقدماً في 31 ديسمبر 2026؟',a:18000,h:'الأشهر اللي تخص 2027: 24,000 − مصروف 2026'},
+  {t:'ch',q:'وش قيد التسوية الصحيح؟',o:['من حـ/ مصروف التأمين 18,000 إلى حـ/ تأمين مدفوع مقدماً 18,000','من حـ/ تأمين مدفوع مقدماً 18,000 إلى حـ/ مصروف التأمين 18,000','ما يحتاج قيد'],a:1,h:'المصروف مسجل أكبر من اللازم، فنقلل المصروف (دائن) ونثبت الأصل (مدين).'}],
+ ok:'ممتاز! الشركة حمّلت 2026 بمصروف سنة كاملة، والصحيح 3 أشهر بس. بقيد التسوية، ينزل المصروف إلى 6,000 ويطلع أصل «تأمين مدفوع مقدماً» بـ18,000. وهذا مبدأ الاستحقاق اللي تعتمد عليه القوائم المالية.'},
+/* ---------- المراجعة الخارجية ---------- */
+ext2:{boss:'أ. سعد · المراجع المسؤول',msg:'وصلنا رد المصادقة من عميل الشركة «الريادة». قارنه بالدفاتر وقل لي هل فيه فرق يحتاج تعديل.',
+ doc:D('رد مصادقة رصيد عميل','CONFIRMATION',B('من: شركة الريادة التجارية','رصيدنا المستحق لكم في 31 ديسمبر 2026 هو <b style="display:inline;font-size:13px">78,500 ريال</b>. ملاحظة: حوّلنا لكم 6,500 ريال بتاريخ 30 ديسمبر 2026.')+
+  T(['البيان','#المبلغ'],[['رصيد «الريادة» حسب دفاتر الشركة في 31/12/2026','85,000']])+
+  '<table style="margin-top:12px"><tr><th>من كشف بنك الشركة</th><th class="n">المبلغ</th></tr><tr><td>2027/01/03 · حوالة واردة من شركة الريادة</td><td class="n">6,500</td></tr></table>'),
+ qs:[{t:'num',q:'كم الفرق بين الدفاتر ورد العميل؟',a:6500,h:'85,000 − 78,500'},
+  {t:'ch',q:'وش سبب الفرق؟',o:['خطأ في دفاتر الشركة','فرق توقيت: دفعة أرسلها العميل قبل نهاية السنة ووصلت بعدها','العميل ما يعترف بالدين'],a:1,h:'شوف تاريخ التحويل عند العميل، وتاريخ وصوله في كشف بنك الشركة.'},
+  {t:'ch',q:'هل تطلب من الشركة تعدّل رصيد العميل في 31/12؟',o:['نعم، تخفّضه 6,500','لا، الرصيد صحيح لأن المبلغ وصل بعد نهاية السنة، وأوثّق الفرق ودليله في ورقة العمل','نعم، ترفعه 6,500'],a:1,h:'المبلغ ما دخل حساب الشركة إلا في 2027.'}],
+ ok:'صح! الفرق فرق توقيت وموثّق بكشف البنك، فما يحتاج تعديل. المراجع الشاطر ما يوقف عند وجود الفرق، يتتبع سببه ويجيب الدليل.'},
+ext3:{boss:'أ. سعد · المراجع المسؤول',msg:'سوّ اختبار القطع (Cut-off) لفواتير المبيعات حول نهاية السنة، وقل لي أثره على إيرادات 2026.',
+ doc:D('اختبار القطع للمبيعات','CUT-OFF TEST',T(['الفاتورة','تاريخ الفاتورة','تاريخ التسليم','سُجلت في','#المبلغ'],[['INV-901','2026/12/28','2026/12/29','2026','50,000'],['INV-902','2026/12/30','2027/01/02','2026','40,000'],['INV-903','2027/01/02','2026/12/31','2027','25,000']])+N('الإيراد يُسجل لما تنتقل السيطرة على البضاعة للعميل، يعني عند التسليم.')),
+ qs:[{t:'num',q:'كم الإيراد المسجل في 2026 وهو يخص 2027؟',a:40000,h:'دوّر على فاتورة تسليمها في 2027 وسُجلت في 2026.'},
+  {t:'num',q:'كم الإيراد اللي يخص 2026 وما سُجل فيها؟',a:25000,h:'دوّر على فاتورة تسليمها في 2026 وسُجلت في 2027.'},
+  {t:'ch',q:'وش الأثر الصافي على إيرادات 2026؟',o:['مضخّمة بـ15,000','ناقصة بـ15,000','مضخّمة بـ65,000'],a:0,h:'40,000 زيادة − 25,000 نقص'}],
+ ok:'ممتاز! تاريخ الفاتورة ما يكفي، العبرة بتاريخ التسليم. فاتورتين في الفترة الغلط، وصافي أثرهم إن إيرادات 2026 مضخّمة بـ15,000. وهذا من أهم الاختبارات اللي يسويها المراجع عند نهاية السنة.'},
+/* ---------- المراجعة الداخلية ---------- */
+int2:{boss:'أ. منى · مديرة المراجعة الداخلية',msg:'سوّينا جرد مفاجئ لعهدة الصندوق في الفرع. هذا المحضر، طلّع لي النتيجة والملاحظات.',
+ doc:D('محضر جرد مفاجئ لعهدة نقدية','فرع الشمال',T(['البيان','#المبلغ'],[['مبلغ العهدة المعتمد','5,000'],['النقد الموجود عند العد','2,950'],['فواتير مصروفات مرفقة (منها فاتورة 450 بدون اعتماد وبدون اسم المورد)','1,600'],['ورقة بخط اليد: «سلفة لسعد» بدون توقيع','300']])+N('العهدة النقدية مخصصة للمصروفات النثرية للفرع فقط.')),
+ qs:[{t:'num',q:'كم العجز في العهدة؟',a:150,h:'5,000 − (النقد + الفواتير + ورقة السلفة)'},
+  {t:'num',q:'كم المصروفات المؤيدة بمستندات صحيحة؟',a:1150,h:'1,600 − الفاتورة اللي بدون اعتماد'},
+  {t:'ch',q:'وش الملاحظة على ورقة السلفة؟',o:['عادي، السلفة جزء من العهدة','العهدة للمصروفات وليست للسلف الشخصية، والورقة بدون توقيع ولا اعتماد','المبلغ صغير وما يستاهل'],a:1,h:'ارجع للملاحظة تحت الجدول: العهدة مخصصة لإيش؟'}],
+ ok:'أحسنت! ثلاث ملاحظات: عجز 150، وفاتورة 450 ما تُقبل بدون اعتماد ومورد واضح، وسلفة شخصية من العهدة بدون توقيع. توصيتك: تسوية العجز، واسترداد السلفة، وتذكير أمين العهدة بالسياسة.'},
+int3:{boss:'أ. منى · مديرة المراجعة الداخلية',msg:'طلعت لي مدفوعات مورد «الإمداد» لشهر نوفمبر، ومعها سجل تعديلات بيانات الموردين. شوف وش اللي يقلق.',
+ doc:D('مدفوعات مورد: شركة الإمداد','نوفمبر 2026',T(['التاريخ','الفاتورة','نفّذها','#المبلغ'],[['2026/11/03','INV-77','سامي','12,400'],{r:['2026/11/24','INV-77','سامي','12,400'],c:'bad'},['2026/11/25','INV-81','سامي','8,900']])+
+  '<table style="margin-top:12px"><tr><th>سجل تعديلات بيانات الموردين</th><th>عدّلها</th></tr><tr><td>2026/11/20 · تغيير رقم الآيبان لشركة الإمداد</td><td>سامي</td></tr></table>'),
+ qs:[{t:'num',q:'كم المبلغ اللي انصرف مرتين؟',a:12400,h:'دوّر على رقم فاتورة متكرر.'},
+  {t:'ch',q:'وش الخلل الرقابي الأخطر؟',o:['سامي يعدّل بيانات الموردين البنكية وينفّذ المدفوعات بنفسه','المدفوعات بالريال','المورد عنده أكثر من فاتورة'],a:0,h:'شوف مين غيّر الآيبان، ومين دفع بعدها بأربعة أيام.'},
+  {t:'ch',q:'وش توصيتك؟',o:['فصل صلاحية تعديل بيانات الموردين عن صلاحية الدفع، وتنبيه آلي يمنع دفع نفس الفاتورة مرتين، والتحقق من الآيبان الجديد مع المورد مباشرة','نطلب من سامي ينتبه أكثر','نوقف التعامل مع المورد'],a:0,h:'التوصية الجيدة تعالج سبب المشكلة، مو بس المبلغ.'}],
+ ok:'ممتاز! الدفعة المكررة جت بعد تغيير الآيبان بأيام، ونفس الشخص سوّى الاثنين. هذا نمط احتيال معروف، والعلاج رقابة دائمة: فصل المهام، وتنبيه آلي، والتحقق مع المورد من رقم الحساب.'},
+/* ---------- المحتوى المحلي ---------- */
+lc2:{boss:'أ. ريم · مديرة فريق المحتوى المحلي',msg:'صنّف لي مشتريات العميل لسنة 2026 بين موردين محليين وموردين من الخارج.',
+ doc:D('ملخص مشتريات العميل','2026',T(['المورد','الوصف','#المبلغ'],[['مصنع الخليج للحديد','سجل تجاري سعودي، تصنيع داخل المملكة','120,000'],['شركة أوروبية للمعدات','مورد من الخارج، استيراد مباشر','80,000'],['مؤسسة النخبة للصيانة','سجل تجاري سعودي، خدمات داخل المملكة','50,000']])+N('لغرض هذي المهمة: المورد المحلي هو منشأة مسجلة في المملكة وتقدّم السلعة أو الخدمة من داخلها.')),
+ qs:[{t:'num',q:'كم المشتريات من موردين محليين؟',a:170000,h:'اجمع المشتريات من الموردين المسجلين في المملكة.'},
+  {t:'num',q:'كم نسبتها من إجمالي المشتريات؟ (اكتب الرقم بدون %)',a:68,h:'170,000 ÷ 250,000 × 100'},
+  {t:'ch',q:'وش تطلب عشان تتحقق إن المورد محلي؟',o:['السجل التجاري والعنوان الوطني للمورد في المملكة','اسم المورد بالعربي يكفي','سعر الفاتورة'],a:0,h:'الدليل لازم يكون مستند رسمي.'}],
+ ok:'صح! ثلثين المشتريات تقريباً محلية. وتذكّر: في المحتوى المحلي ما نعتمد على الاسم أو الانطباع، كل تصنيف لازم يكون له مستند يدعمه.'},
+lc3:{boss:'أ. ريم · مديرة فريق المحتوى المحلي',msg:'العميل أرسل قائمة موظفيه السعوديين لشهر ديسمبر. طابقها مع شهادة التأمينات واحسب التعويضات اللي تُحتسب.',
+ doc:D('قائمة الموظفين السعوديين حسب العميل','ديسمبر 2026',T(['الموظف','#الراتب','حسب شهادة التأمينات'],[{r:['أحمد','12,000','<span class="ok">سعودي ✓</span>']},{r:['سلمى','9,000','<span class="ok">سعودية ✓</span>']},{r:['ماهر','15,000','<span class="bad">غير سعودي ✗</span>'],c:'bad'}])+N('تعويضات غير السعوديين تُحتسب في المحتوى المحلي بنسبة 53.40%')),
+ qs:[{t:'num',q:'كم رواتب الموظفين السعوديين فعلاً؟',a:21000,h:'اجمع رواتب اللي شهادة التأمينات تثبت إنهم سعوديين.'},
+  {t:'num',q:'كم يُحتسب من راتب ماهر؟',a:8010,h:'15,000 × 53.40%'},
+  {t:'num',q:'كم إجمالي التعويضات اللي تُحتسب في المحتوى المحلي؟',a:29010,h:'رواتب السعوديين + المحتسب من راتب ماهر'}],
+ ok:'ممتاز! العميل كان بيحتسب 36,000 كاملة، والصحيح 29,010. شهادة التأمينات هي الدليل على الجنسية، مو القائمة اللي يرسلها العميل.'},
+/* ---------- البيع على الخارطة ---------- */
+off2:{boss:'م. ناصر · مدير المشروع',msg:'هذي دفعات المشترين لهذا الشهر في مشروع «واحة النخيل». تأكد إنها كلها في مكانها الصحيح.',
+ doc:D('دفعات المشترين','مشروع واحة النخيل',T(['المشتري','الحساب المودع فيه','#المبلغ'],[['فيصل','<span class="ok">حساب الضمان ✓</span>','120,000'],{r:['هند','<span class="bad">الحساب الجاري للشركة ✗</span>','75,000'],c:'bad'},['تركي','<span class="ok">حساب الضمان ✓</span>','90,000']])+N('دفعات المشترين في مشاريع البيع على الخارطة تُودع في حساب الضمان الخاص بالمشروع.')),
+ qs:[{t:'num',q:'كم المبلغ المودع في حساب غلط؟',a:75000,h:'شوف عمود الحساب المودع فيه.'},
+  {t:'num',q:'كم المفروض يكون إجمالي المودع في حساب الضمان؟',a:285000,h:'اجمع دفعات المشترين الثلاثة.'},
+  {t:'ch',q:'وش تسوي؟',o:['أتركه في الحساب الجاري لأنه نفس الشركة','أرفع الملاحظة وأطلب تحويل المبلغ لحساب الضمان، وأوثّق السبب','أصرفه على المشروع مباشرة'],a:1,h:'حساب الضمان يحمي أموال المشترين.'}],
+ ok:'صح! أي دفعة من مشتري لازم تدخل حساب الضمان، حتى لو انحطت بالغلط في حساب الشركة. هذا يحمي المشترين، ويحمي الشركة من المخالفة.'},
+off3:{boss:'م. ناصر · مدير المشروع',msg:'نبي نعرف تكلفة الشقة A-12 قبل ما نسعّرها نهائياً. احسبها من بيانات المشروع.',
+ doc:D('بيانات تكلفة المشروع','مشروع واحة النخيل',T(['البند','#المبلغ / المساحة'],[['تكلفة الأرض','6,000,000'],['تكلفة البناء والتشطيب','14,000,000'],['إجمالي المساحة القابلة للبيع (م²)','10,000'],['مساحة الشقة A-12 (م²)','250'],['سعر البيع المقترح للشقة A-12','650,000']])+N('توزّع تكلفة المشروع على الوحدات حسب المساحة.')),
+ qs:[{t:'num',q:'كم تكلفة المتر المربع؟',a:2000,h:'(تكلفة الأرض + البناء) ÷ إجمالي المساحة القابلة للبيع'},
+  {t:'num',q:'كم تكلفة الشقة A-12؟',a:500000,h:'تكلفة المتر × مساحة الشقة'},
+  {t:'num',q:'كم مجمل الربح المتوقع من الشقة؟',a:150000,h:'سعر البيع − تكلفة الشقة'}],
+ ok:'ممتاز! تكلفة المتر 2,000، والشقة تكلف 500,000، فالربح المتوقع 150,000. محاسب المشاريع العقارية يربط كل وحدة بنصيبها من الأرض والبناء، وعلى هالأساس يتسعّر المشروع.'},
+/* ---------- المحاسبة القضائية ---------- */
+for2:{boss:'أ. عبدالله · الخبير المحاسبي الأول',msg:'المدعي يطالب بغرامة تأخير 100,000. احسب الغرامة الصحيحة حسب العقد.',
+ doc:D('مقتطف من عقد توريد','غرامة التأخير',B('البند التاسع: غرامة التأخير','0.5% من قيمة العقد عن كل أسبوع تأخير، وبحد أقصى 10% من قيمة العقد.')+T(['البيان','#القيمة'],[['قيمة العقد','800,000'],['مدة التأخير الثابتة (أسابيع)','25'],['مطالبة المدعي','100,000']])),
+ qs:[{t:'num',q:'كم الغرامة قبل تطبيق الحد الأقصى؟',a:100000,h:'800,000 × 0.5% × 25'},
+  {t:'num',q:'كم الحد الأقصى للغرامة؟',a:80000,h:'800,000 × 10%'},
+  {t:'num',q:'كم الغرامة المستحقة حسب العقد؟',a:80000,h:'الأقل بين الغرامة المحسوبة والحد الأقصى'}],
+ ok:'صح! الحساب البسيط يعطي 100,000، بس العقد يحدد سقف 10%، فالمستحق 80,000. الخبير المحاسبي يقرأ العقد كامل قبل ما يحسب.'},
+for3:{boss:'أ. عبدالله · الخبير المحاسبي الأول',msg:'المحكمة تبي تعرف كم حوّلت الشركة للشريك سالم في 2026، وهل كلها مسجلة في حسابه الجاري.',
+ doc:D('تتبع التحويلات للشريك','2026','<table><tr><th>من كشف حساب بنك الشركة: تحويلات للشريك سالم</th><th class="n">المبلغ</th></tr><tr><td>2026/02/10</td><td class="n">40,000</td></tr><tr><td>2026/05/18</td><td class="n">25,000</td></tr><tr><td>2026/09/02</td><td class="n">35,000</td></tr></table>'+
+  '<table style="margin-top:12px"><tr><th>من دفتر الأستاذ: جاري الشريك سالم</th><th class="n">المبلغ</th></tr><tr><td>2026/02/10 · سحب</td><td class="n">40,000</td></tr><tr><td>2026/05/18 · سحب</td><td class="n">25,000</td></tr></table>'),
+ qs:[{t:'num',q:'كم إجمالي التحويلات للشريك حسب البنك؟',a:100000,h:'اجمع التحويلات الثلاثة.'},
+  {t:'num',q:'كم المبلغ غير المسجل في حساب جاري الشريك؟',a:35000,h:'قارن البنك بدفتر الأستاذ.'},
+  {t:'ch',q:'كيف تكتب هذي النتيجة في تقريرك؟',o:['«الشريك اختلس 35,000»','«تبيّن وجود تحويل بمبلغ 35,000 للشريك بتاريخ 2026/09/02 غير مسجل في حساب جاري الشريك»، مع الإشارة للمستند','ما أذكره لأنه مبلغ صغير'],a:1,h:'الخبير ينقل الوقائع والأرقام، والحكم للمحكمة.'}],
+ ok:'ممتاز! الخبير المحاسبي ما يتهم ولا يبرّئ. يقدّم الوقائع بالأرقام والتواريخ والمستندات، ويترك الحكم للمحكمة.'},
+/* ---------- الاستشارات ---------- */
+con2:{boss:'أ. هند · مديرة الاستشارات',msg:'عميلنا مصنع تمور، وجاه طلب خصم 20% على طلبية كبيرة. احسب لي أثره قبل ما نرد عليه.',
+ doc:D('بطاقة تكلفة منتج','علبة تمر 1 كجم',T(['البند','#للوحدة (ريال)'],[['مواد خام وتغليف','18'],['أجور مباشرة','7'],['تكاليف صناعية غير مباشرة','5'],{r:['سعر البيع الحالي','42'],c:'tot'}])+N('طلب العميل: خصم 20% على سعر البيع.')),
+ qs:[{t:'num',q:'كم تكلفة الوحدة؟',a:30,h:'مواد + أجور + غير مباشرة'},
+  {t:'num',q:'كم ربح الوحدة بعد الخصم؟',a:3.6,tol:0.01,h:'42 × 80% − تكلفة الوحدة'},
+  {t:'ch',q:'وش توصيتك للعميل؟',o:['يوافق على 20% بدون دراسة','نوضح إن الخصم ينزّل ربح الوحدة من 12 إلى 3.6، ونقترح خصم أقل أو مرتبط بالكمية','يرفع السعر على كل العملاء'],a:1,h:'قارن الربح قبل الخصم وبعده.'}],
+ ok:'أحسنت! خصم 20% يبان بسيط، بس ياكل 70% من ربح الوحدة. المستشار يحوّل الأرقام لقرار، ويعطي العميل بدائل بدل ما يقول «لا».'},
+con3:{boss:'أ. هند · مديرة الاستشارات',msg:'عميل يبي يفتح مطعم، وسألنا: كم طلب لازم يبيع في الشهر عشان ما يخسر؟',
+ doc:D('بيانات مطعم جديد','شهرياً',T(['البند','#المبلغ (ريال)'],[['تكاليف ثابتة (إيجار ورواتب)','180,000'],['متوسط سعر الطلب','120'],['تكلفة متغيرة للطلب (مواد وتغليف)','75']])),
+ qs:[{t:'num',q:'كم هامش المساهمة للطلب؟',a:45,h:'السعر − التكلفة المتغيرة'},
+  {t:'num',q:'كم طلب في الشهر عشان يوصل نقطة التعادل؟',a:4000,h:'التكاليف الثابتة ÷ هامش المساهمة'},
+  {t:'num',q:'كم الربح لو باع 4,500 طلب؟',a:22500,h:'(4,500 − نقطة التعادل) × هامش المساهمة'}],
+ ok:'ممتاز! المطعم يحتاج 4,000 طلب شهرياً، يعني تقريباً 133 طلب يومياً، عشان يغطي تكاليفه. وكل طلب بعدها يضيف 45 ربح. هذا الرقم يساعد العميل يقرر هل الموقع والسعر مناسبين.'},
+/* ---------- الزكاة والضريبة ---------- */
+zak2:{boss:'أ. ماجد · مدير الزكاة والضريبة',msg:'قبل ما نخصم ضريبة هذي الفاتورة في الإقرار، راجعها وقل لي إذا فيها شي.',
+ doc:'<div class="dcp">'+JR_TWM+'<div class="hd"><div class="lg"><i>ض</i><div>مؤسسة الضوء للإنارة<div style="font-size:11px;color:#b42350;font-weight:700">الرقم الضريبي: —</div></div></div><div class="tt">فاتورة ضريبية<small>TAX INVOICE</small></div></div><div class="two"><div class="box"><b>العميل</b>شركة عمار بن ياسر</div><div class="box"><b>رقم الفاتورة · التاريخ</b>LT-330 · 2026/11/14</div></div><table><tr><th>البيان</th><th class="n">المبلغ</th></tr><tr><td>تركيب إنارة للمستودع</td><td class="n">5,000.00</td></tr><tr><td>ضريبة القيمة المضافة 10%</td><td class="n">500.00</td></tr><tr class="tot"><td>الإجمالي (ريال)</td><td class="n">5,500.00</td></tr></table><div class="qr"></div></div>',
+ qs:[{t:'num',q:'كم الضريبة الصحيحة بنسبة 15%؟',a:750,h:'5,000 × 15%'},
+  {t:'num',q:'كم الإجمالي الصحيح للفاتورة؟',a:5750,h:'المبلغ قبل الضريبة + الضريبة الصحيحة'},
+  {t:'ch',q:'وش الناقص في الفاتورة؟',o:['الرقم الضريبي للمورد','اسم العميل','وصف الخدمة'],a:0,h:'شوف تحت اسم المورد.'}],
+ ok:'صح! خطأين: النسبة 10% بدل 15%، والرقم الضريبي للمورد ناقص. وبدون فاتورة ضريبية صحيحة، ما تقدر الشركة تخصم ضريبتها في الإقرار. فنطلب من المورد فاتورة معدّلة.'},
+zak3:{boss:'أ. ماجد · مدير الزكاة والضريبة',msg:'زميلك جهّز مسودة حساب الزكاة. راجعها قبل ما ترسل للعميل.',
+ doc:D('مسودة حساب الزكاة','للتدريب',T(['البند','#المبلغ'],[['رأس المال وحقوق الملكية','1,000,000'],['القروض طويلة الأجل','300,000'],['صافي الأصول الثابتة','700,000'],{r:['الوعاء حسب المسودة: 1,000,000 + 300,000 + 700,000','2,000,000'],c:'bad'}])+N('لغرض المهمة: الوعاء = حقوق الملكية + القروض طويلة الأجل − صافي الأصول الثابتة، والزكاة 2.5% (سنة هجرية). الحساب الفعلي فيه بنود أكثر، والمرجع لائحة هيئة الزكاة والضريبة والجمارك.')),
+ qs:[{t:'num',q:'كم الوعاء الصحيح؟',a:600000,h:'1,000,000 + 300,000 − 700,000'},
+  {t:'num',q:'كم الزكاة المستحقة؟',a:15000,h:'الوعاء × 2.5%'},
+  {t:'ch',q:'وش الخطأ في المسودة؟',o:['جمع صافي الأصول الثابتة بدل ما يحسمها','النسبة غلط','ما فيه خطأ'],a:0,h:'قارن طريقة المسودة بالطريقة اللي تحت الجدول.'}],
+ ok:'ممتاز! الأصول الثابتة تُحسم من الوعاء لأنها مو للتجارة. المسودة كانت بتطلع زكاة 50,000 بدل 15,000. المراجعة قبل الإرسال وفّرت على العميل 35,000.'}
+};
+for(var k in X)JR_TASKS[k]=X[k];
+/* القائمة المرتبة لكل مسار: lv 1 مبتدئ · 2 متوسط · 3 متقدم */
+window.JR_TL={
+ acc:[['acc2',1,'مذكرة تسوية بنكية','التسوية البنكية'],['acc',2,'فاتورة على السنة الخطأ','التحقق قبل التسجيل في النظام'],['acc3',3,'قيد تسوية التأمين المدفوع مقدماً','مبدأ الاستحقاق وقيود التسوية']],
+ ext:[['ext2',1,'رد مصادقة عميل','المصادقات وتتبع الفروق'],['ext',2,'مصروف الإيجار مقابل العقد','المطابقة مع العقود'],['ext3',3,'اختبار القطع للمبيعات','تحقق الإيراد في الفترة الصحيحة']],
+ int:[['int',1,'سند صرف مشبوه','الصلاحيات والفصل بين المهام'],['int2',2,'جرد مفاجئ للعهدة','جرد النقد وتقييم المستندات'],['int3',3,'دفعة مكررة لمورد','اكتشاف مؤشرات الاحتيال']],
+ lc:[['lc2',1,'تصنيف المشتريات','تصنيف الموردين المحليين'],['lc',2,'مطابقة الرواتب مع البنك','مطابقة المستندات'],['lc3',3,'التحقق من الموظفين السعوديين','حساب تعويضات المحتوى المحلي']],
+ off:[['off2',1,'دفعات المشترين وحساب الضمان','حماية أموال المشترين'],['off',2,'اعتماد مستخلص المقاول','مراجعة المستخلصات'],['off3',3,'تكلفة الشقة','توزيع تكلفة المشروع على الوحدات']],
+ for:[['for2',1,'غرامة تأخير حسب العقد','قراءة العقد والحساب'],['for',2,'مبالغ بدون أعمال مقابلها','تحليل المدفوعات'],['for3',3,'تتبع تحويلات الشريك','تتبع الأموال وكتابة النتيجة']],
+ con:[['con2',1,'خصم على طلبية كبيرة','تحليل التكلفة والربحية'],['con',2,'توحيد دليل الحسابات','تصحيح القيود ومراكز التكلفة'],['con3',3,'نقطة التعادل لمطعم','دراسة الجدوى']],
+ zak:[['zak2',1,'فاتورة مورد ناقصة','شروط الفاتورة الضريبية'],['zak',2,'صافي ضريبة القيمة المضافة','إعداد الإقرار الضريبي'],['zak3',3,'مراجعة حساب الزكاة','الوعاء الزكوي']]
+};
+})();
+
 /* ===== محاكاة برنامج محاسبي لمهمة المحاسب ===== */
 (function(){
 var ACC=[['1101','الصندوق'],['1102','البنك الأهلي'],['1180','ضريبة القيمة المضافة - مدخلات'],['2101','الموردون - مؤسسة الأفق للتقنية'],['2150','ضريبة القيمة المضافة - مخرجات'],['4101','إيرادات المبيعات'],['5101','الرواتب والأجور'],['5105','مصروف الصيانة والإصلاح'],['5110','مصروف الإيجار']];
@@ -3328,7 +3562,7 @@ function tmark(id){try{var d=tdone();d[id]=1;localStorage.setItem('jr_tasks',JSO
 function norm(s){s=String(s||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[٫]/g,'.').replace(/[,،\s]|ريال|ر\.س/g,'');return s}
 function openTask(id){
   var T=JR_TASKS[id];
-  if(T.erp&&window.jrErpOpen){TID=id;jrErpOpen({done:function(){tmark(id);renderPicker();renderPanel()},back:function(){renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})},other:function(){cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})}});return}TID=id;TTRY={};
+  if(T.erp&&window.jrErpOpen){try{Q('#jr-tdlg').close()}catch(e){}TID=id;jrErpOpen({done:function(){tmark(id);renderPicker();renderPanel()},back:function(){renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})},other:function(){cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'})}});return}TID=id;TTRY={};
   Q('#jr-tpv').innerHTML='<div class="jr-tdoc-l">📎 المستند المرفق</div>'+T.doc;
   var h='<span class="lbl">مهمة افتراضية</span><div class="jr-msgb"><div class="jr-tav">💼</div><div><b>'+T.boss+'</b><p>'+T.msg+'</p></div></div><p style="margin:10px 0 8px;font-weight:700">اقرأ المستند وجاوب:</p><ol class="jr-tq">';
   T.qs.forEach(function(q,i){
@@ -3356,11 +3590,11 @@ function checkTask(){
     else{all=false;fb.innerHTML='✗ '+(val===null||val===''?'ما جاوبت':'مو صحيح')+' · <b>تلميح:</b> '+q.h+(TTRY[i]>=2?' · <b>الجواب:</b> '+(q.t==='ch'?q.o[q.a]:(q.t==='num'?Number(q.a).toLocaleString('en-US'):q.a)):'');}
   });
   var R=Q('#jr-tres');
-  if(all){tmark(TID);R.innerHTML='<div class="jr-tok"><div class="big">🎉 أحسنت! المدير اعتمد شغلك</div><p>'+T.ok+'</p><div class="jr-row"><button class="jr-btn" data-tback="1">رجوع للمسار وكمّل ←</button><button class="jr-btn o" data-tother="1">ابدأ مسار جديد ←</button></div>'+jrPromo()+'</div>';R.scrollIntoView({behavior:'smooth',block:'nearest'});renderPicker();}
+  if(all){tmark(TID);R.innerHTML='<div class="jr-tok"><div class="big">🎉 أحسنت! المدير اعتمد شغلك</div><p>'+T.ok+'</p><div class="jr-row">'+(function(){var L=(window.JR_TL&&JR_TL[JR_PATHS[cur].id])||[],i=L.findIndex(function(x){return x[0]===TID});return (i>=0&&i<L.length-1)?'<button class="jr-btn" data-task="'+L[i+1][0]+'">المهمة التالية: '+L[i+1][2]+' ←</button>':''})()+'<button class="jr-btn o" data-tback="1">رجوع للمسار وكمّل ←</button><button class="jr-btn o" data-tother="1">ابدأ مسار جديد ←</button></div>'+jrPromo()+'</div>';R.scrollIntoView({behavior:'smooth',block:'nearest'});renderPicker();}
   else R.innerHTML='<div class="jr-tno">في إجابات تحتاج مراجعة. ارجع للمستند وحاول مرة ثانية، وبعد محاولتين يطلع لك الجواب.</div>';
 }
 function renderPicker(){
-  var D=tdone();Q('#jr-paths').innerHTML=JR_PATHS.map(function(p,i){return '<button class="jr-pb" aria-pressed="'+(i===cur)+'" data-p="'+i+'"><span class="e">'+p.e+(D[p.id]?' <span class="done">✓ أنجزت المهمة</span>':'')+'</span><b>'+p.t+(p.nw?' <span class="new">إضافة</span>':'')+'</b><small>'+p.sm+'</small></button>'}).join('');
+  var D=tdone();Q('#jr-paths').innerHTML=JR_PATHS.map(function(p,i){return '<button class="jr-pb" aria-pressed="'+(i===cur)+'" data-p="'+i+'"><span class="e">'+p.e+(function(){var L=(window.JR_TL&&JR_TL[p.id])||[[p.id]],n=L.filter(function(x){return D[x[0]]}).length;return n?' <span class="done">✓ '+n+' من '+L.length+'</span>':''})()+'</span><b>'+p.t+(p.nw?' <span class="new">إضافة</span>':'')+'</b><small>'+p.sm+'</small></button>'}).join('');
 }
 function renderPanel(){
   var p=JR_PATHS[cur],sb=p.subs[curSub]||p.subs[0],h='';
@@ -3371,7 +3605,10 @@ function renderPanel(){
   h+='<div class="jr-ex"><h4>🎯 '+(p.id==='lc'?'ماذا ستكتسب؟':'مثال عملي')+'</h4><p class="q">'+p.ex.q+'</p><ol class="jr-steps">'+p.ex.s.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol><div class="out">'+p.ex.o+'</div></div></div>';
   var TK=JR_TASKS[p.id],TD=tdone()[p.id];
   h+='<h4 style="margin:22px 0 4px;font-size:17px">🗂️ مستندات بتشتغل عليها</h4><p style="margin:0 0 6px;color:var(--mut);font-size:14px">نماذج توضيحية بأسماء وأرقام افتراضية. اضغط على أي مستند لتكبيره وشرح أجزائه.</p><div class="jr-docs">'+sb.docs.map(docThumb).join('')+'</div>';
-  if(TK)h+='<div class="jr-tcard"><div class="jr-tav">💼</div><div><span class="jr-tlbl">مهمة افتراضية'+(TD?' · ✓ أنجزتها':'')+'</span><b>تبي تجرب تستلم مهمة من مديرك؟</b><p>'+TK.boss+' أرسل لك: «'+TK.msg+'»</p></div><button class="jr-btn" data-task="'+p.id+'">'+(TD?'أعد المهمة':'ابدأ المهمة ←')+'</button></div>';
+  var TL=(window.JR_TL&&JR_TL[p.id])||(TK?[[p.id,2,'مهمة من مديرك','']]:[]),DN=tdone(),LV=['','مبتدئ','متوسط','متقدم'];
+  if(TL.length){var nd=TL.filter(function(x){return DN[x[0]]}).length;
+    h+='<div class="jr-tlist"><div class="jr-tlh"><div class="jr-tav">💼</div><div><b>مهام من مديرك</b><small>'+TL.length+' مهام مرتبة من الأسهل للأصعب، وكل مهمة تدربك على مهارة مختلفة'+(nd?' · أنجزت '+nd+' من '+TL.length:'')+'</small></div></div><ol class="jr-tl">'+
+    TL.map(function(x,i){var T=JR_TASKS[x[0]],d=DN[x[0]];return '<li class="'+(d?'dn':'')+'"><span class="jr-lv l'+x[1]+'">'+LV[x[1]]+'</span><div class="tx"><b>'+(i+1)+'. '+x[2]+(d?' <em>✓ أنجزتها</em>':'')+'</b><small>'+T.boss+': «'+T.msg+'»</small>'+(x[3]?'<span class="sk">🎯 المهارة: '+x[3]+'</span>':'')+'</div><button class="jr-btn'+(d?' o':'')+'" data-task="'+x[0]+'">'+(d?'أعد المهمة':'ابدأ ←')+'</button></li>'}).join('')+'</ol></div>'}
   Q('#jr-panel').innerHTML=h;
 }
 function openDoc(k){
@@ -3423,13 +3660,13 @@ function build(){
     if(t.dataset.task){openTask(t.dataset.task);return}
     if(t.dataset.tcheck){checkTask();return}
     if(t.dataset.tclose){Q('#jr-tdlg').close();return}
-    if(t.dataset.tback){Q('#jr-tdlg').close();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(t.dataset.tback){Q('#jr-tdlg').close();renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(t.dataset.tother){Q('#jr-tdlg').close();cur=(cur+1)%JR_PATHS.length;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(t.id==='jr-x'){Q('#jr-dlg').close();return}
     if(t.dataset.a!=null){var o=QZ[qi].o[+t.dataset.a][1];for(var k in o)qs[k]=(qs[k]||0)+o[k];qi++;renderQuiz();return}
     if(t.hasAttribute('data-retry')){qi=0;qs={};renderQuiz();return}
     if(t.dataset.goto!=null){cur=+t.dataset.goto;curSub=0;renderPicker();renderPanel();Q('#jr-panel').scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(t.dataset.jrtask){ev.preventDefault();var tc=Q('#jr-panel .jr-tcard');if(tc){tc.scrollIntoView({behavior:'smooth',block:'center'});tc.classList.remove('jr-flash');void tc.offsetWidth;tc.classList.add('jr-flash')}return}
+    if(t.dataset.jrtask){ev.preventDefault();var tc=Q('#jr-panel .jr-tlist')||Q('#jr-panel .jr-tcard');if(tc){tc.scrollIntoView({behavior:'smooth',block:'center'});tc.classList.remove('jr-flash');void tc.offsetWidth;tc.classList.add('jr-flash')}return}
     if(t.dataset.nshare){try{navigator.share({title:'رحلة المحاسب',text:shareBox.txt,url:shareBox.url})}catch(e){}return}
     if(t.dataset.copytxt){var m=shareBox.txt+'\n'+shareBox.url;try{navigator.clipboard.writeText(m).then(function(){t.textContent='تم النسخ ✓'},function(){prompt('انسخ الرسالة:',m)})}catch(e){prompt('انسخ الرسالة:',m)}return}
     if(t.dataset.copy){var u=t.dataset.copy;try{navigator.clipboard.writeText(u).then(function(){t.textContent='تم النسخ ✓'},function(){prompt('انسخ الرابط:',u)})}catch(e){prompt('انسخ الرابط:',u)}return}
@@ -3442,89 +3679,5 @@ window.jrOpen=function(pid){build();if(pid){var i=-1;JR_PATHS.forEach(function(p
 if(location.hash==='#journey')build();else if(/^#journey-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(9));
 })();
 </script><!--JRJS-END-->
-<!--CHAT-START--><div class="ai-w" id="aiW">
-<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiP"><span class="ai-ic">💬</span><span class="ai-tx">عندك سؤال؟</span></button>
-<section class="ai-p" id="aiP" hidden role="dialog" aria-label="مساعد المنصة">
- <header class="ai-h"><span class="ai-av">🤖</span><div><b>مساعد المنصة</b><small>اسأل عن المحاسبة أو عن المنصة</small></div><button type="button" class="ai-x" id="aiX" aria-label="إغلاق">✕</button></header>
- <div class="ai-m" id="aiM" aria-live="polite"></div>
- <div class="ai-ch" id="aiCh"></div>
- <form class="ai-f" id="aiF"><input id="aiI" autocomplete="off" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit" aria-label="إرسال">➤</button></form>
- <p class="ai-n">ردود ذكاء اصطناعي للتعلّم، وممكن يغلط · ما تُعتبر استشارة رسمية</p>
-</section></div>
-<style>
-.ai-w{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:59;font-family:inherit}
-.ai-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;background:#e3b23c;color:#2e2412;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 8px 22px #6b4a1240}
-.ai-fab .ai-ic{font-size:20px}
-.ai-w.open .ai-fab{display:none}
-.ai-p{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(580px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px #0004;overflow:hidden}
-.ai-p[hidden]{display:none}
-.ai-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:light-dark(linear-gradient(135deg,#fff6dd,#f3dfae),#12302b);border-bottom:1px solid var(--ln)}
-.ai-av{width:38px;height:38px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px}
-.ai-h div{flex:1}.ai-h b{display:block;font-size:16px}.ai-h small{font-size:13px;color:var(--mut);font-weight:700}
-.ai-x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;width:36px;height:36px;border-radius:50%}
-.ai-x:hover{background:var(--soft)}
-.ai-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.ai-b{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere}
-.ai-b.bot{background:var(--pan);border:1px solid var(--ln);border-start-start-radius:4px;align-self:flex-start}
-.ai-b.me{background:#e3b23c;color:#2e2412;border-start-end-radius:4px;align-self:flex-end;font-weight:700}
-.ai-b p{margin:0 0 6px}.ai-b p:last-child{margin:0}
-.ai-b .jr{display:block;background:var(--soft);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13.5px}
-.ai-go{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.ai-go button{font:inherit;font-size:13.5px;font-weight:900;text-align:start;border:1.5px solid var(--gold);background:light-dark(#fff7e2,#ffffff10);color:light-dark(#6b4512,#ffd36a);border-radius:12px;padding:8px 12px;cursor:pointer}
-.ai-go button:hover{background:#e3b23c;color:#2e2412}
-.ai-ty{display:flex;gap:4px;padding:12px 14px}.ai-ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:aity 1s infinite}.ai-ty i:nth-child(2){animation-delay:.15s}.ai-ty i:nth-child(3){animation-delay:.3s}
-@keyframes aity{50%{opacity:.25;transform:translateY(-3px)}}
-.ai-ch{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
-.ai-ch button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--gold);background:var(--pan);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
-.ai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
-.ai-f input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:44px;background:var(--pan);color:var(--ink)}
-.ai-f input:focus{outline:2px solid var(--gold);border-color:transparent}
-.ai-f button{border:0;background:#e3b23c;color:#2e2412;border-radius:12px;width:46px;font-size:18px;cursor:pointer;transform:scaleX(-1)}
-.ai-f button:disabled{opacity:.5}
-.ai-n{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mut);text-align:center}
-@media(max-width:640px){.ai-w{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.ai-fab .ai-tx{font-size:14px}
- .ai-p{left:0;right:0;bottom:0;width:100%;max-width:none;height:82vh;border-radius:22px 22px 0 0;border-bottom:0}}
-@media (prefers-reduced-motion:reduce){.ai-ty i{animation:none}}
-</style>
-<script>
-(function(){
-var SEC={journey:['🧭 رحلة المحاسب','journey'],'journey-acc':['📒 مسار المحاسبة','journey-acc'],'journey-ext':['🔍 مسار المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مسار المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مسار المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مسار البيع على الخارطة','journey-off'],'journey-for':['⚖️ مسار المحاسبة القضائية','journey-for'],'journey-con':['📈 مسار الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مسار الزكاة والضريبة','journey-zak'],
- course:['📘 مبادئ المحاسبة المالية','course'],'unit-1':['📘 الوحدة 1: المدخل لعلم المحاسبة','unit-1'],'unit-2':['📘 الوحدة 2: تحليل العمليات المالية','unit-2'],'unit-3':['📘 الوحدة 3: الدورة المحاسبية','unit-3'],'unit-4':['📘 الوحدة 4: التسويات والقوائم المالية','unit-4'],'unit-5':['📘 الوحدة 5: العمليات التجارية','unit-5'],final:['📝 الاختبار النهائي','final'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
- free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],
- 'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
-var CAN={
- dr:{q:'وش الفرق بين المدين والدائن؟',a:'كل قيد له طرفين بنفس المبلغ: **مدين** و**دائن**.\n\n• الأصول والمصروفات تزيد بالمدين.\n• الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.\n\nمثال: شريت أثاث نقداً بـ5,000:\nمن حـ/ الأثاث 5,000\nإلى حـ/ الصندوق 5,000\n\nالأثاث زاد، والنقد نقص.',g:['course']},
- sc:{q:'كيف أستعد لاختبار سوكبا؟',a:'أول شي حدّد الشهادة اللي تناسبك: إذا بادئ، **فني المحاسبة** بداية حلوة، و**الزمالة** هي أعلى شهادة.\n\n• ابدأ بمادة وحدة وركّز عليها.\n• حدّد موعد الاختبار من الحين، عشان تمشي على خطة.\n• حل أسئلة كثير، ولا تكتفي بالقراءة.',g:['certs','c-fellow']},
- vt:{q:'وش هي ضريبة القيمة المضافة؟',a:'ضريبة غير مباشرة على أغلب السلع والخدمات، ونسبتها في السعودية **15%**. المنشأة تجمعها من العميل وتوردها للهيئة، فما تعتبر إيراد لها.\n\nمثال: بعت خدمة بـ1,000:\nمن حـ/ العميل 1,150\nإلى حـ/ الإيرادات 1,000\nإلى حـ/ ضريبة المخرجات 150',g:['calc-vat','c-vat']},
- gr:{q:'تخرجت، وش أبدأ فيه؟',a:'لا تنتظر الوظيفة عشان تبدأ:\n\n• قدّم على الوظائف من أول يوم.\n• جرّب مهام الوظائف المحاسبية عشان تعرف وش يناسبك.\n• قوّ أساسك، وجهّز للمقابلة.',g:['journey','cvs']}};
-var W=document.getElementById('aiW'),P=document.getElementById('aiP'),M=document.getElementById('aiM'),C=document.getElementById('aiCh'),F=document.getElementById('aiF'),I=document.getElementById('aiI'),B=document.getElementById('aiFab'),H=[],busy=false;
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(t){var L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n'),o='',jr=[],p=[];
- function fp(){if(p.length){o+='<p>'+p.join('<br>')+'</p>';p=[]}}function fj(){if(jr.length){o+='<span class="jr">'+jr.join('<br>')+'</span>';jr=[]}}
- L.forEach(function(l){l=l.trim().replace(/^[-*]\s+/,'• ').replace(/^#+\s*/,'');if(/^(من|إلى|الى)\s*(حـ|ح)\s*\//.test(l)){fp();jr.push(l)}else if(!l){fp();fj()}else{fj();p.push(l)}});fp();fj();return o}
-function add(cls,h){var d=document.createElement('div');d.className='ai-b '+cls;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
-function bot(t,g){var h=fmt(t),k=(g||[]).filter(function(x){return SEC[x]});if(k.length)h+='<div class="ai-go">'+k.map(function(x){return '<button type="button" data-sec="'+x+'">'+SEC[x][0]+' ←</button>'}).join('')+'</div>';var d=add('bot',h);M.scrollTop=d.offsetTop-10}
-function chips(){C.innerHTML=Object.keys(CAN).map(function(k){return '<button type="button" data-k="'+k+'">'+CAN[k].q+'</button>'}).join('')}
-function nav(id){var s=SEC[id];if(!s)return;if(matchMedia('(max-width:640px)').matches)open(false);
- try{if(location.hash.slice(1)===s[1])window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=s[1]}catch(e){}
- if(s[2])setTimeout(function(){var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
-function done(){busy=false;F.querySelector('button').disabled=false;chips()}
-function ask(t,k){t=String(t||'').trim().slice(0,500);if(busy||!t)return;busy=true;F.querySelector('button').disabled=true;add('me',esc(t));C.innerHTML='';
- var ty=add('bot','<div class="ai-ty"><i></i><i></i><i></i></div>');ty.style.padding='0';
- if(k){setTimeout(function(){ty.remove();bot(CAN[k].a,CAN[k].g);H.push({r:'u',t:t},{r:'a',t:CAN[k].a});done()},700);return}
- H.push({r:'u',t:t});
- fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:H.slice(-8)})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}},function(){return {s:r.status,j:null}})})
- .then(function(x){ty.remove();if(x.s===200&&x.j&&x.j.t){bot(x.j.t,x.j.go);H.push({r:'a',t:x.j.t})}else{H.pop();
-   bot(x.s===429?(x.j&&x.j.e)||'وصلت حد الأسئلة لليوم، ارجع بكرة 🙏':x.s===404?'هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.':'صار خطأ بسيط، جرّب بعد شوي.')}done()})
- .catch(function(){ty.remove();H.pop();bot('هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.');done()})}
-function open(o){P.hidden=!o;W.classList.toggle('open',o);B.setAttribute('aria-expanded',o);if(o){if(!M.children.length){bot('هلا 👋 عندك سؤال؟ اكتبه هنا وأساعدك، وإذا فيه قسم في الموقع يفيدك أدلّك عليه.');chips()}if(!matchMedia('(max-width:640px)').matches)setTimeout(function(){I.focus()},50)}else B.focus()}
-B.addEventListener('click',function(){open(true)});
-document.getElementById('aiX').addEventListener('click',function(){open(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden)open(false)});
-C.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(CAN[b.dataset.k].q,b.dataset.k)});
-M.addEventListener('click',function(e){var b=e.target.closest('button[data-sec]');if(b)nav(b.dataset.sec)});
-F.addEventListener('submit',function(e){e.preventDefault();var t=I.value;I.value='';ask(t)});
-})();
-</script><!--CHAT-END-->
 </body>
 </html>
