@@ -20,7 +20,7 @@ const AI_SYS=`أنت «مساعد المنصة» في منصة عمار بن ي�
 - لا تكتب روابط ولا عناوين مواقع داخل الرد، ولا تذكر عن المنصة شي غير موجود في المعلومات تحت.
 
 معلومات عن المنصة (استخدمها لما يسأل أحد عن المنصة أو يحتاج يعرف وين يلقى شي):
-- صاحبها عمار بن ياسر بن دهيش: محاسب ومراجع خارجي، بكالوريوس محاسبة من الكلية التقنية، حاصل على شهادة IFRS من سوكبا (الدورة الأولى 2025م) وشهادة المحتوى المحلي، وأكثر من 900 ساعة تدريب. أشرف على مشروع تدريب خريجين تجاوز مليون مشاهدة وأكثر من 2,000 متقدم. للتواصل المهني: amaryd604@gmail.com.
+- صاحبها عمار بن ياسر بن دهيش: محاسب ومراجع خارجي، بكالوريوس محاسبة من الكلية التقنية، حاصل على شهادة IFRS من سوكبا (الدورة الأولى 2025م) وشهادة المحتوى المحلي، وأكثر من 900 ساعة تدريب. أشرف على مشروع تدريب خريجين تجاوز مليون مشاهدة وأكثر من 2,000 متقدم. وطريقة التواصل معه في صفحة «عني».
 - كل محتوى المنصة مجاني.
 - رحلة المحاسب: خريطة من التخرج للوظيفة (قدّم على الوظائف من أول يوم، اعرف وين تبي تشتغل، قوّ أساسك، شهادة تناسبك، جهّز للمقابلة، وبعد الوظيفة كمّل تطوير نفسك). فيها 8 مسارات: محاسب، مساعد مراجع خارجي، مراجع داخلي، مدقق محتوى محلي، محاسب مشاريع عقارية (البيع على الخارطة)، خبير محاسبي (المحاسبة القضائية)، مستشار محاسبي، مختص زكاة وضريبة. وفي كل مسار مهمة عملية من «مدير» افتراضي مع مستند فيه خطأ مقصود لازم تكتشفه، ومسار المحاسبة فيه برنامج محاسبي تجريبي تسجّل فيه القيد. وفيها اختبار قصير يقترح لك المسار المناسب.
 - مبادئ المحاسبة المالية: 5 وحدات بنفس ترتيب حقيبة الكليات التقنية، وكل وحدة فيها: ملخص، وأمثلة محلولة خطوة بخطوة، وتدريب على القيود، واختبار. فيها مقاطع قصيرة بالرسومات، ونسخة بالإنجليزي، واختبار نهائي تختار فيه الوحدات وعدد الأسئلة والوقت.
@@ -71,6 +71,9 @@ async function aiChat(req,env){const J=(o,s=200)=>Response.json(o,{status:s,head
   let go=[];t=t.replace(/\[\[\s*روابط\s*[:：]([^\]]*)\]\]/g,(_,x)=>{go.push(...x.split(/[,،\s]+/));return ''}).trim();
   go=[...new Set(go.map(x=>x.trim()).filter(x=>AI_SEC[x]))].slice(0,2);
   return J({t:t.slice(0,3000),go})}
+async function aiDiag(env){const out={hasAI:!!env.AI,models:[]};
+  for(const mod of [AI_MODEL,AI_FALLBACK]){const o={mod};try{const r=await env.AI.run(mod,{messages:[{role:'system',content:'أجب بكلمة واحدة.'},{role:'user',content:'وش عاصمة السعودية؟'},{role:'assistant',content:'الرياض'},{role:'user',content:'وش عملتها؟'}],max_tokens:400});o.type=typeof r;o.keys=r&&typeof r==='object'?Object.keys(r):[];o.text=aiText(r).slice(0,120);o.raw=JSON.stringify(r).slice(0,400)}catch(e){o.err=String(e&&e.message||e).slice(0,300)}out.models.push(o)}
+  return Response.json(out,{headers:{'cache-control':'no-store'}})}
 async function aiTest(u,env){return Response.redirect(u.origin+'/',302)}
 // ---- AI-CHAT-END ----
 const LV={e:'السهل',m:'المتوسط',h:'الصعب'};
@@ -91,6 +94,7 @@ export default{async fetch(req,env){
   if(u.hostname==='www.ammaracc.com'){u.hostname='ammaracc.com';return Response.redirect(u.href,301)}
   if(u.pathname==='/api/chat')return aiChat(req,env);
   if(u.pathname==='/ai-test')return aiTest(u,env);
+  if(u.pathname==='/diag-ai-7k2')return aiDiag(env);
   const am=/^\/api\/r\/([a-z0-9]{6,16})$/.exec(u.pathname);
   if(am){if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
     if(req.method!=='GET'&&req.method!=='POST')return new Response('no',{status:405,headers:CORS});
