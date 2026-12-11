@@ -71,8 +71,9 @@ async function aiChat(req,env){const J=(o,s=200)=>Response.json(o,{status:s,head
   let go=[];t=t.replace(/\[\[\s*روابط\s*[:：]([^\]]*)\]\]/g,(_,x)=>{go.push(...x.split(/[,،\s]+/));return ''}).trim();
   go=[...new Set(go.map(x=>x.trim()).filter(x=>AI_SEC[x]))].slice(0,2);
   return J({t:t.slice(0,3000),go})}
-async function aiDiag(env){const out={hasAI:!!env.AI,models:[]};
-  for(const mod of [AI_MODEL,AI_FALLBACK]){const o={mod};try{const r=await env.AI.run(mod,{messages:[{role:'system',content:'أجب بكلمة واحدة.'},{role:'user',content:'وش عاصمة السعودية؟'},{role:'assistant',content:'الرياض'},{role:'user',content:'وش عملتها؟'}],max_tokens:400});o.type=typeof r;o.keys=r&&typeof r==='object'?Object.keys(r):[];o.text=aiText(r).slice(0,120);o.raw=JSON.stringify(r).slice(0,400)}catch(e){o.err=String(e&&e.message||e).slice(0,300)}out.models.push(o)}
+async function aiDiag(env){const out={v:2,tries:[]};const msgs=[{role:'system',content:'أجب بكلمة واحدة.'},{role:'user',content:'وش عاصمة السعودية؟'},{role:'assistant',content:'الرياض'},{role:'user',content:'وش عملتها؟'}];
+  const T=[['g4-ctk',AI_MODEL,{chat_template_kwargs:{enable_thinking:false}}],['g4-re-none',AI_MODEL,{reasoning_effort:'none'}],['g4-re-low',AI_MODEL,{reasoning_effort:'low'}],['g4-think-false',AI_MODEL,{thinking:false}],['scout','@cf/meta/llama-4-scout-17b-16e-instruct',{}],['mistral','@cf/mistralai/mistral-small-3.1-24b-instruct',{}]];
+  for(const [n,mod,x] of T){const o={n};try{const r=await env.AI.run(mod,{messages:msgs,max_tokens:300,...x});const c=r&&r.choices&&r.choices[0]&&r.choices[0].message;o.text=aiText(r).slice(0,80);o.reason=c&&c.reasoning_content?String(c.reasoning_content).length:0;o.usage=r&&r.usage}catch(e){o.err=String(e&&e.message||e).slice(0,160)}out.tries.push(o)}
   return Response.json(out,{headers:{'cache-control':'no-store'}})}
 async function aiTest(u,env){return Response.redirect(u.origin+'/',302)}
 // ---- AI-CHAT-END ----
