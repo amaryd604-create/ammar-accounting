@@ -46,7 +46,7 @@
 (function(){
 var SEC={journey:['🧭 رحلة المحاسب','journey'],fields:['💼 مجالات المحاسبة والمهام','fields'],'journey-acc':['📒 مجال المحاسبة','journey-acc'],'journey-ext':['🔍 مجال المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مجال المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مجال المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مجال البيع على الخارطة','journey-off'],'journey-for':['⚖️ مجال المحاسبة القضائية','journey-for'],'journey-con':['📈 مجال الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مجال الزكاة والضريبة','journey-zak'],
  course:['📘 مبادئ المحاسبة المالية','course'],'unit-1':['📘 الوحدة 1: المدخل لعلم المحاسبة','unit-1'],'unit-2':['📘 الوحدة 2: تحليل العمليات المالية','unit-2'],'unit-3':['📘 الوحدة 3: الدورة المحاسبية','unit-3'],'unit-4':['📘 الوحدة 4: التسويات والقوائم المالية','unit-4'],'unit-5':['📘 الوحدة 5: العمليات التجارية','unit-5'],final:['📝 الاختبار النهائي','final'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
- free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],
+ free:['🎁 دورات ومقاعد مجانية','free'],res:['🧰 أخرى: حاسبات ونماذج وروابط','res'],about:['👤 عن عمار','about'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],cvbs:['📝 اصنع سيرتك الذاتية (ATS)','res','cvbs'],
  'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
 var CAN={
  dr:{q:'وش الفرق بين المدين والدائن؟',a:'كل قيد له طرفين بنفس المبلغ: **مدين** و**دائن**.\n\n• الأصول والمصروفات تزيد بالمدين.\n• الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.\n\nمثال: شريت أثاث نقداً بـ5,000:\nمن حـ/ الأثاث 5,000\nإلى حـ/ الصندوق 5,000\n\nالأثاث زاد، والنقد نقص.',g:['course']},
@@ -63,7 +63,7 @@ function bot(t,g){var h=fmt(t),k=(g||[]).filter(function(x){return SEC[x]});if(k
 function chips(){C.innerHTML=Object.keys(CAN).map(function(k){return '<button type="button" data-k="'+k+'">'+CAN[k].q+'</button>'}).join('')}
 function nav(id){var s=SEC[id];if(!s)return;if(matchMedia('(max-width:640px)').matches)open(false);
  try{if(location.hash.slice(1)===s[1])window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=s[1]}catch(e){}
- if(s[2])setTimeout(function(){var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
+ if(s[2])setTimeout(function(){if(window.resOpen&&(s[2]==='cvs'||s[2]==='cvbs')){resOpen(s[2]);return}var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
 function done(){busy=false;F.querySelector('button').disabled=false;chips()}
 function ask(t,k){t=String(t||'').trim().slice(0,500);if(busy||!t)return;busy=true;F.querySelector('button').disabled=true;add('me',esc(t));C.innerHTML='';
  var ty=add('bot','<div class="ai-ty"><i></i><i></i><i></i></div>');ty.style.padding='0';
