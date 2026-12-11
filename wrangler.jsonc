@@ -8,6 +8,7 @@
     { "pattern": "www.ammaracc.com", "custom_domain": true }
   ],
   "assets": { "directory": "./", "binding": "ASSETS" },
-  "durable_objects": { "bindings": [ { "name": "R", "class_name": "Results" } ] },
-  "migrations": [ { "tag": "v1", "new_sqlite_classes": [ "Results" ] } ]
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [ { "name": "R", "class_name": "Results" }, { "name": "Q", "class_name": "Quota" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": [ "Results" ] }, { "tag": "v2", "new_sqlite_classes": [ "Quota" ] } ]
 }

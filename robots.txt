@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /ai-test
+Disallow: /api/
 Sitemap: https://ammaracc.com/sitemap.xml

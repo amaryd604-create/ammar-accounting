@@ -1,0 +1,84 @@
+<!--CHAT-START--><div class="ai-w" id="aiW">
+<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiP"><span class="ai-ic">💬</span><span class="ai-tx">عندك سؤال؟</span></button>
+<section class="ai-p" id="aiP" hidden role="dialog" aria-label="مساعد المنصة">
+ <header class="ai-h"><span class="ai-av">🤖</span><div><b>مساعد المنصة</b><small>اسأل عن المحاسبة أو عن المنصة</small></div><button type="button" class="ai-x" id="aiX" aria-label="إغلاق">✕</button></header>
+ <div class="ai-m" id="aiM" aria-live="polite"></div>
+ <div class="ai-ch" id="aiCh"></div>
+ <form class="ai-f" id="aiF"><input id="aiI" autocomplete="off" maxlength="500" placeholder="اكتب سؤالك…" aria-label="سؤالك"><button type="submit" aria-label="إرسال">➤</button></form>
+ <p class="ai-n">ردود ذكاء اصطناعي للتعلّم، وممكن يغلط · ما تُعتبر استشارة رسمية</p>
+</section></div>
+<style>
+.ai-w{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:59;font-family:inherit}
+.ai-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;background:#e3b23c;color:#2e2412;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 8px 22px #6b4a1240}
+.ai-fab .ai-ic{font-size:20px}
+.ai-w.open .ai-fab{display:none}
+.ai-p{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:380px;max-width:calc(100vw - 32px);height:min(580px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 18px 50px #0004;overflow:hidden}
+.ai-p[hidden]{display:none}
+.ai-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:light-dark(linear-gradient(135deg,#fff6dd,#f3dfae),#12302b);border-bottom:1px solid var(--ln)}
+.ai-av{width:38px;height:38px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px}
+.ai-h div{flex:1}.ai-h b{display:block;font-size:16px}.ai-h small{font-size:13px;color:var(--mut);font-weight:700}
+.ai-x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.ai-x:hover{background:var(--soft)}
+.ai-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-b{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere}
+.ai-b.bot{background:var(--pan);border:1px solid var(--ln);border-start-start-radius:4px;align-self:flex-start}
+.ai-b.me{background:#e3b23c;color:#2e2412;border-start-end-radius:4px;align-self:flex-end;font-weight:700}
+.ai-b p{margin:0 0 6px}.ai-b p:last-child{margin:0}
+.ai-b .jr{display:block;background:var(--soft);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.ai-go{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ai-go button{font:inherit;font-size:13.5px;font-weight:900;text-align:start;border:1.5px solid var(--gold);background:light-dark(#fff7e2,#ffffff10);color:light-dark(#6b4512,#ffd36a);border-radius:12px;padding:8px 12px;cursor:pointer}
+.ai-go button:hover{background:#e3b23c;color:#2e2412}
+.ai-ty{display:flex;gap:4px;padding:12px 14px}.ai-ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:aity 1s infinite}.ai-ty i:nth-child(2){animation-delay:.15s}.ai-ty i:nth-child(3){animation-delay:.3s}
+@keyframes aity{50%{opacity:.25;transform:translateY(-3px)}}
+.ai-ch{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.ai-ch button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--gold);background:var(--pan);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
+.ai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
+.ai-f input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:44px;background:var(--pan);color:var(--ink)}
+.ai-f input:focus{outline:2px solid var(--gold);border-color:transparent}
+.ai-f button{border:0;background:#e3b23c;color:#2e2412;border-radius:12px;width:46px;font-size:18px;cursor:pointer;transform:scaleX(-1)}
+.ai-f button:disabled{opacity:.5}
+.ai-n{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mut);text-align:center}
+@media(max-width:640px){.ai-w{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.ai-fab .ai-tx{font-size:14px}
+ .ai-p{left:0;right:0;bottom:0;width:100%;max-width:none;height:82vh;border-radius:22px 22px 0 0;border-bottom:0}}
+@media (prefers-reduced-motion:reduce){.ai-ty i{animation:none}}
+</style>
+<script>
+(function(){
+var SEC={journey:['🧭 رحلة المحاسب','journey'],'journey-acc':['📒 مسار المحاسبة','journey-acc'],'journey-ext':['🔍 مسار المراجعة الخارجية','journey-ext'],'journey-int':['🛡️ مسار المراجعة الداخلية','journey-int'],'journey-lc':['🇸🇦 مسار المحتوى المحلي','journey-lc'],'journey-off':['🏗️ مسار البيع على الخارطة','journey-off'],'journey-for':['⚖️ مسار المحاسبة القضائية','journey-for'],'journey-con':['📈 مسار الاستشارات المحاسبية','journey-con'],'journey-zak':['🧾 مسار الزكاة والضريبة','journey-zak'],
+ course:['📘 مبادئ المحاسبة المالية','course'],quiz10:['⚔️ اختبار سريع وتحدّى صديقك','quiz10'],ifrs:['🌐 الاستعداد لشهادة IFRS','ifrs'],certs:['🎓 الشهادات المهنية','certs'],'c-tech':['🎓 شهادة فني المحاسبة','certs','c-tech'],'c-vat':['🎓 شهادة أخصائي ضريبة القيمة المضافة','certs','c-vat'],'c-ifrs':['🎓 شهادة المعايير الدولية IFRS','certs','c-ifrs'],'c-lc':['🎓 شهادة المحتوى المحلي','certs','c-lc'],'c-fellow':['🎓 زمالة سوكبا','certs','c-fellow'],
+ free:['🎁 دورات ومقاعد مجانية','free'],op:['💼 فرص التدريب','op'],iv:['🎤 أسئلة المقابلات الشخصية','iv'],eng:['🔤 تعلّم إنجليزي','eng'],cvs:['📄 نماذج السيرة الذاتية','res','cvs'],
+ 'calc-vat':['🧮 حاسبة ضريبة القيمة المضافة','calc-vat'],'calc-eos':['🧮 حاسبة مكافأة نهاية الخدمة','calc-eos'],'calc-dep':['🧮 حاسبة الاستهلاك','calc-dep'],'calc-zak':['🧮 حاسبة الزكاة','calc-zak']};
+var CAN={
+ dr:{q:'وش الفرق بين المدين والدائن؟',a:'كل قيد له طرفين بنفس المبلغ: **مدين** و**دائن**.\n\n• الأصول والمصروفات تزيد بالمدين.\n• الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.\n\nمثال: شريت أثاث نقداً بـ5,000:\nمن حـ/ الأثاث 5,000\nإلى حـ/ الصندوق 5,000\n\nالأثاث زاد، والنقد نقص.',g:['course']},
+ sc:{q:'كيف أستعد لاختبار سوكبا؟',a:'أول شي حدّد الشهادة اللي تناسبك: إذا بادئ، **فني المحاسبة** بداية حلوة، و**الزمالة** هي أعلى شهادة.\n\n• ابدأ بمادة وحدة وركّز عليها.\n• حدّد موعد الاختبار من الحين، عشان تمشي على خطة.\n• حل أسئلة كثير، ولا تكتفي بالقراءة.',g:['certs','c-fellow']},
+ vt:{q:'وش هي ضريبة القيمة المضافة؟',a:'ضريبة غير مباشرة على أغلب السلع والخدمات، ونسبتها في السعودية **15%**. المنشأة تجمعها من العميل وتوردها للهيئة، فما تعتبر إيراد لها.\n\nمثال: بعت خدمة بـ1,000:\nمن حـ/ العميل 1,150\nإلى حـ/ الإيرادات 1,000\nإلى حـ/ ضريبة المخرجات 150',g:['calc-vat','c-vat']},
+ gr:{q:'تخرجت، وش أبدأ فيه؟',a:'لا تنتظر الوظيفة عشان تبدأ:\n\n• قدّم على الوظائف من أول يوم.\n• جرّب مهام الوظائف المحاسبية عشان تعرف وش يناسبك.\n• قوّ أساسك، وجهّز للمقابلة.',g:['journey','cvs']}};
+var W=document.getElementById('aiW'),P=document.getElementById('aiP'),M=document.getElementById('aiM'),C=document.getElementById('aiCh'),F=document.getElementById('aiF'),I=document.getElementById('aiI'),B=document.getElementById('aiFab'),H=[],busy=false;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(t){var L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n'),o='',jr=[],p=[];
+ function fp(){if(p.length){o+='<p>'+p.join('<br>')+'</p>';p=[]}}function fj(){if(jr.length){o+='<span class="jr">'+jr.join('<br>')+'</span>';jr=[]}}
+ L.forEach(function(l){l=l.trim().replace(/^[-*]\s+/,'• ').replace(/^#+\s*/,'');if(/^(من|إلى|الى)\s*(حـ|ح)\s*\//.test(l)){fp();jr.push(l)}else if(!l){fp();fj()}else{fj();p.push(l)}});fp();fj();return o}
+function add(cls,h){var d=document.createElement('div');d.className='ai-b '+cls;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
+function bot(t,g){var h=fmt(t),k=(g||[]).filter(function(x){return SEC[x]});if(k.length)h+='<div class="ai-go">'+k.map(function(x){return '<button type="button" data-sec="'+x+'">'+SEC[x][0]+' ←</button>'}).join('')+'</div>';var d=add('bot',h);M.scrollTop=d.offsetTop-10}
+function chips(){C.innerHTML=Object.keys(CAN).map(function(k){return '<button type="button" data-k="'+k+'">'+CAN[k].q+'</button>'}).join('')}
+function nav(id){var s=SEC[id];if(!s)return;if(matchMedia('(max-width:640px)').matches)open(false);
+ try{if(location.hash.slice(1)===s[1])window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=s[1]}catch(e){}
+ if(s[2])setTimeout(function(){var el=document.getElementById(s[2]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},400)}
+function done(){busy=false;F.querySelector('button').disabled=false;chips()}
+function ask(t,k){t=String(t||'').trim().slice(0,500);if(busy||!t)return;busy=true;F.querySelector('button').disabled=true;add('me',esc(t));C.innerHTML='';
+ var ty=add('bot','<div class="ai-ty"><i></i><i></i><i></i></div>');ty.style.padding='0';
+ if(k){setTimeout(function(){ty.remove();bot(CAN[k].a,CAN[k].g);H.push({r:'u',t:t},{r:'a',t:CAN[k].a});done()},700);return}
+ H.push({r:'u',t:t});
+ fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:H.slice(-8)})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}},function(){return {s:r.status,j:null}})})
+ .then(function(x){ty.remove();if(x.s===200&&x.j&&x.j.t){bot(x.j.t,x.j.go);H.push({r:'a',t:x.j.t})}else{H.pop();
+   bot(x.s===429?(x.j&&x.j.e)||'وصلت حد الأسئلة لليوم، ارجع بكرة 🙏':x.s===404?'هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.':'صار خطأ بسيط، جرّب بعد شوي.')}done()})
+ .catch(function(){ty.remove();H.pop();bot('هذي نسخة تجريبية، فالذكاء الاصطناعي ما يشتغل هنا. جرّب الأسئلة الجاهزة تحت.');done()})}
+function open(o){P.hidden=!o;W.classList.toggle('open',o);B.setAttribute('aria-expanded',o);if(o){if(!M.children.length){bot('هلا 👋 عندك سؤال؟ اكتبه هنا وأساعدك، وإذا فيه قسم في الموقع يفيدك أدلّك عليه.');chips()}if(!matchMedia('(max-width:640px)').matches)setTimeout(function(){I.focus()},50)}else B.focus()}
+B.addEventListener('click',function(){open(true)});
+document.getElementById('aiX').addEventListener('click',function(){open(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden)open(false)});
+C.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(CAN[b.dataset.k].q,b.dataset.k)});
+M.addEventListener('click',function(e){var b=e.target.closest('button[data-sec]');if(b)nav(b.dataset.sec)});
+F.addEventListener('submit',function(e){e.preventDefault();var t=I.value;I.value='';ask(t)});
+})();
+</script><!--CHAT-END-->
