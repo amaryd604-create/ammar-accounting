@@ -1771,7 +1771,7 @@ window.cvbAddBullet=function(t){if(!t)return false;if(!D.started){D=blank()}if(!
 .ivs-hd{display:grid;gap:6px;margin-bottom:14px}.ivs-hd h2{margin:0;font-size:23px}.ivs-hd p{margin:0;color:var(--mut);line-height:1.85;max-width:75ch}
 .ivs-new{justify-self:start;font-size:12px;font-weight:800;background:#e3b23c;color:#2e2412;padding:3px 10px;border-radius:99px}
 .ivs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.ivs-card{all:unset;cursor:pointer;display:grid;background:var(--pan);border:1px solid var(--ln);border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s}
+.ivs-card{display:grid;background:var(--pan);border:1px solid var(--ln);border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s}
 .ivs-card:hover,.ivs-card:focus-visible{transform:translateY(-2px);border-color:#e3b23c}
 .ivs-card.is-done{border-color:light-dark(#d8c08a,#2c6b5c)}
 .ivs-th svg{display:block;width:100%;height:auto}
@@ -1809,6 +1809,14 @@ window.cvbAddBullet=function(t){if(!t)return false;if(!D.started){D=blank()}if(!
 .ivs-ctl{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--ln);background:var(--pan)}.ivs-ctl .b{cursor:pointer}
 @media (max-width:760px){.ivs-dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.ivs-msg{max-width:96%}.ivs-scene svg{max-height:160px}}
 .ivs-stg span{flex:none}
+.ivs-lb{display:flex;gap:8px;margin-top:4px}.ivs-lb .b{cursor:pointer;flex:1;justify-content:center;text-align:center}
+.ivs-card{cursor:default}.ivs-tags .fld{background:#2e2412;color:#ffd36a}
+.ivs-lgs{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.ivs-lgs button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border:0;background:var(--pan);color:var(--mut);cursor:pointer}.ivs-lgs button[aria-pressed=true]{background:#2e2412;color:#ffd36a}
+.ivs-avoid{background:light-dark(#fdeeee,#3a1d22);border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.8;border-inline-start:4px solid var(--cr)}.ivs-avoid p{margin:2px 0 0;color:var(--mut)}.ivs-avoid small{display:block;color:var(--mut)}
+.ivs-in{animation:ivsIn .35s ease both}@keyframes ivsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ivs-ctl .b:disabled{opacity:.6;cursor:default}
+.ivs-top .ivs-lgs{display:flex;flex:none}
+@media (max-width:760px){.ivs-top b span[dir=ltr]{display:none}.ivs-top small{font-size:11px}.ivs-ctl .b{font-size:14px}}
 </style><section class="band ivs-band"><div class="wrap"><div id="ivsim"></div></div></section><dialog id="ivs-dlg" class="ivs-dlg" aria-label="محاكاة مقابلة"></dialog><!--IVS-END-->
 </main>
 <style>
@@ -5139,173 +5147,198 @@ M.addEventListener('click',function(e){var b=e.target.closest('button[data-sec]'
 F.addEventListener('submit',function(e){e.preventDefault();var t=I.value;I.value='';ask(t)});
 })();
 </script><!--CHAT-END-->
+
 <!--IVSJS-START--><script>window.IVS=[
-{id:'acc',lang:'ar',fmt:'office',title:'أول مقابلة: محاسب عام',sub:'مقابلة حضورية في شركة تجارية · 15 دقيقة',lvl:'مبتدئ',
- co:'مجموعة الأفق التجارية (افتراضية)',
- ppl:{a:{n:'منيرة',r:'أخصائية موارد بشرية',av:'hijab'},b:{n:'سعد',r:'المدير المالي',av:'shemagh'},c:{n:'أنت',r:'متقدم لوظيفة محاسب',av:'cand'}},
+{id:'acc',f:'acc',fmt:'office',title:{ar:'محاسب عام',en:'General Accountant'},sub:'مقابلة حضورية في شركة تجارية',co:'مجموعة الأفق التجارية (افتراضية)',
+ ppl:{a:{n:{ar:'منيرة',en:'Munira'},r:{ar:'الموارد البشرية',en:'HR Specialist'},av:'hijab'},b:{n:{ar:'سعد',en:'Saad'},r:{ar:'المدير المالي',en:'Finance Manager'},av:'shemagh'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
  steps:[
  {st:'الاستقبال'},
- {w:'a',t:'هلا والله، تفضل اجلس. أنا منيرة من الموارد البشرية، ومعي أستاذ سعد المدير المالي. كيف حالك؟ لقيت المكان بسهولة؟'},
- {w:'c',t:'الحمد لله بخير، وشكراً على الدعوة. إيه، وصلت قبل الموعد بعشر دقايق.'},
- {tip:'الوصول قبل الموعد بـ 10 دقايق، والابتسامة، والمصافحة إذا مدّوا يدهم، كلها تبني انطباع أول قبل أي سؤال.'},
+ {w:'a',ar:'هلا والله، تفضل. أنا منيرة من الموارد البشرية، ومعي أستاذ سعد المدير المالي. كيف حالك؟',en:"Welcome, please have a seat. I'm Munira from HR, and this is Saad, our finance manager. How are you?"},
+ {w:'c',ar:'الحمد لله بخير، وشكراً على الدعوة. سعيد بمقابلتكم.',en:"I'm well, thank you for inviting me. It's a pleasure to meet you."},
+ {tip:'وصّل قبل الموعد بعشر دقايق، وابتسم، وخل جوالك صامت. الانطباع الأول يتكوّن قبل أول سؤال.'},
  {st:'عرّف بنفسك'},
- {w:'a',t:'ممتاز. خلنا نبدأ: عرّفنا على نفسك باختصار.'},
- {ch:{q:'وش أفضل بداية؟',o:[
-  {t:'اسمي فلان، عمري 24، من الرياض، أحب كرة القدم والسفر، وتخرجت السنة اللي فاتت.',s:'bad',f:'معلومات شخصية ما تهم الوظيفة. المقابل يبي يعرف وش تقدر تقدم للشركة.'},
-  {t:'خريج محاسبة من جامعة الملك سعود بمعدل 4.3، تدربت 3 أشهر في مكتب مراجعة على المطابقات البنكية وكشوف الحسابات، وأشتغل حالياً على شهادة فني المحاسبة. أبحث عن وظيفة أطبق فيها اللي تعلمته في شركة بحجمكم.',s:'best',f:'تعريف مثالي: تعليمك، وخبرتك العملية بأرقام، وتطويرك لنفسك، وليه تبي هالوظيفة، كلها في أقل من دقيقة.'},
-  {t:'أنا شخص طموح ومجتهد وأحب التحدي وأتعلم بسرعة.',s:'ok',f:'صفات عامة كل المتقدمين يقولونها. أثبتها بموقف أو رقم بدل ما تسردها.'}]}},
- {st:'أسئلة شخصية'},
- {w:'a',t:'ليش اخترت تقدم على شركتنا بالذات؟'},
- {w:'c',t:'قريت عن توسعكم في فتح فروع جديدة، وهذا يعني شغل محاسبي متنوع: مخزون، وفروع، وإقفالات شهرية. وأنا أبي أبدأ في بيئة أتعلم فيها كثير.'},
- {tip:'قبل المقابلة اقرأ عن الشركة: نشاطها، وأخبارها، وفروعها. الإجابة اللي تذكر معلومة حقيقية عن الشركة تفرّقك عن غيرك.'},
- {w:'a',t:'وش أكبر نقطة ضعف عندك؟'},
- {w:'c',t:'كنت أتأخر في تسليم الشغل لأني أراجع التفاصيل أكثر من اللازم. الحين صرت أحط وقت محدد للمراجعة، وأستخدم قائمة تدقيق في الإكسل تختصر علي الوقت.'},
- {tip:'اذكر ضعف حقيقي بس مو قاتل للوظيفة، ووش سويت عشان تحسنه. لا تقول «أنا ما عندي نقاط ضعف».'},
+ {w:'a',ar:'عرّفنا على نفسك باختصار.',en:'Tell us briefly about yourself.'},
+ {w:'c',ar:'خريج محاسبة بمعدل 4.3، تدربت ثلاث شهور في مكتب مراجعة على المطابقات البنكية وكشوف الحسابات، وأشتغل حالياً على شهادة فني المحاسبة. أبحث عن وظيفة أطبق فيها اللي تعلمته في شركة بحجمكم.',en:"I graduated in accounting with a 4.3 GPA. I did a three-month internship at an audit firm working on bank reconciliations and customer statements, and I'm currently studying for the Accounting Technician certificate. I'm looking for a role where I can apply what I've learned in a company of your size."},
+ {avoid:{ar:'اسمي فلان، عمري 24، أحب كرة القدم والسفر.',en:"My name is ..., I'm 24, I like football and travelling."},why:'معلومات شخصية ما تهم الوظيفة. ركز على تعليمك وخبرتك وليه تبي الوظيفة.'},
  {st:'أسئلة فنية'},
- {w:'b',t:'خلنا ندخل في الشغل. لو رصيد البنك في دفاترنا ما يطابق كشف البنك آخر الشهر، وش تسوي؟'},
- {ch:{q:'وش بتجاوب؟',o:[
-  {t:'أعدّل رصيد الدفاتر عشان يطابق كشف البنك.',s:'bad',f:'خطأ كبير. ما تعدّل بدون ما تعرف السبب. ممكن الفرق شيكات ما انصرفت للحين.'},
-  {t:'أسوي مطابقة بنكية: أقارن الحركات بالمرجع، وأطلع الشيكات المعلقة والإيداعات اللي بالطريق، وأسجّل قيود للحركات اللي سجلها البنك وإحنا لا، مثل الرسوم البنكية، لين الفرق يصير صفر.',s:'best',f:'إجابة كاملة: عرفت أنواع الفروقات، وأي طرف يتعدّل، وإن المطابقة لازم تقفل على صفر.'},
-  {t:'أتواصل مع البنك وأسألهم عن الفرق.',s:'ok',f:'ممكن تحتاجه في حالات نادرة، بس أول خطوة إنك تسوي المطابقة بنفسك.'}]}},
- {w:'b',t:'زين. وش الفرق بين المصروف المستحق والمصروف المدفوع مقدماً؟'},
- {w:'c',t:'المستحق مصروف استفدنا منه وما دفعناه للحين، مثل كهرباء ديسمبر اللي فاتورتها تجي يناير، فيظهر التزام. والمدفوع مقدماً دفعناه قبل ما نستفيد منه، مثل التأمين السنوي، فيظهر أصل ويتوزع على الشهور.'},
- {tip:'الأسئلة الفنية في وظائف المبتدئين غالباً عن الأساسيات: القيود، والتسويات، والمطابقات، والإهلاك. جاوب بمثال من الواقع، يبيّن إنك فاهم ومو حافظ.'},
- {w:'b',t:'وكيف مستواك في الإكسل؟'},
- {w:'c',t:'أستخدم SUMIFS وXLOOKUP والجداول المحورية بشكل يومي، وطابقت فيها ميزان مراجعة بين نسختين وجهزت أعمار ذمم أثناء تدريبي.'},
- {st:'الراتب'},
- {w:'a',t:'كم الراتب اللي تتوقعه؟'},
- {w:'c',t:'حسب اطلاعي على رواتب حديثي التخرج في نفس المجال، أتوقع يكون في حدود السوق. ويهمني أكثر فرصة التعلم والتطور، فأنا مرن ومنفتح على العرض اللي يناسب الشركة.'},
- {tip:'لا تبدأ أنت بالرقم إذا تقدر. وإذا طلبوا رقم، اعطهم نطاق مبني على بحث في رواتب السوق، مو رقم من راسك.'},
- {st:'أسئلتك أنت'},
- {w:'a',t:'عندك أي سؤال لنا؟'},
- {w:'c',t:'إيه، كيف يكون أول ثلاث شهور للموظف الجديد في القسم؟ ووش أهم شي تبونه يتقنه خلالها؟'},
- {tip:'لا تقول «لا ما عندي». السؤال عن التدريب وتوقعاتهم منك يبيّن جديتك. وتجنب تسأل عن الإجازات والبدلات في أول مقابلة.'},
+ {w:'b',ar:'لو رصيد البنك في دفاترنا ما يطابق كشف البنك آخر الشهر، وش تسوي؟',en:"If our book balance doesn't match the bank statement at month end, what would you do?"},
+ {w:'c',ar:'أسوي مطابقة بنكية: أقارن الحركات بالمرجع، وأطلع الشيكات المعلقة والإيداعات اللي بالطريق، وأسجّل قيود للحركات اللي سجلها البنك وإحنا لا، مثل الرسوم البنكية، لين الفرق يصير صفر.',en:"I'd prepare a bank reconciliation: match transactions by reference, identify outstanding cheques and deposits in transit, and record entries for items the bank recorded but we didn't, like bank charges, until the difference is zero."},
+ {avoid:{ar:'أعدّل رصيد الدفاتر عشان يطابق البنك.',en:'I would adjust the book balance to match the bank.'},why:'ما تعدّل بدون ما تعرف سبب الفرق.'},
+ {w:'b',ar:'وكيف مستواك في الإكسل؟',en:'How good are you at Excel?'},
+ {w:'c',ar:'أستخدم SUMIFS وXLOOKUP والجداول المحورية، وطابقت فيها ميزان مراجعة بين نسختين أثناء تدريبي.',en:'I use SUMIFS, XLOOKUP and pivot tables, and during my internship I used them to compare two versions of a trial balance.'},
+ {st:'الراتب وأسئلتك'},
+ {w:'a',ar:'كم الراتب اللي تتوقعه؟ وعندك أي سؤال لنا؟',en:'What salary do you expect? And do you have any questions for us?'},
+ {w:'c',ar:'أتوقع راتب ضمن نطاق السوق لحديثي التخرج، وأنا مرن. وسؤالي: كيف تكون أول ثلاث شهور للموظف الجديد في القسم؟',en:"I expect a salary within the market range for fresh graduates, and I'm flexible. My question is: what do the first three months look like for a new team member?"},
+ {tip:'جهّز سؤالين على الأقل. السؤال عن التدريب وتوقعاتهم منك يبيّن جديتك.'},
  {st:'الختام'},
- {w:'b',t:'سؤال حلو. أول شهرين تشتغل مع المحاسب الأول على الإقفال الشهري، وبعدها تمسك حسابات الموردين. نتواصل معك خلال أسبوع إن شاء الله.'},
- {w:'c',t:'شكراً لكم على وقتكم، وسعدت بالتعرف عليكم. أنتظر تواصلكم.'}],
- end:{learn:['جهّز تعريف بنفسك مدته دقيقة: تعليمك، وتدريبك بالأرقام، وتطويرك، وليه هالوظيفة.','اقرأ عن الشركة قبل المقابلة واذكر معلومة حقيقية عنها.','في الأسئلة الفنية جاوب بخطوات ومثال من الواقع.','جهّز سؤالين على الأقل تسألهم في النهاية.'],
-  thx:'السلام عليكم أستاذة منيرة وأستاذ سعد،\nأشكركم على وقتكم في مقابلة اليوم لوظيفة محاسب. استمتعت بالحديث عن خطط التوسع في الفروع، وزاد حماسي للانضمام للفريق والمساهمة في الإقفالات الشهرية.\nأتطلع لتواصلكم، وتحياتي.\n[اسمك] · [رقم جوالك]'}},
+ {w:'b',ar:'أول شهرين تشتغل مع المحاسب الأول على الإقفال الشهري. نتواصل معك خلال أسبوع.',en:"In the first two months you'll work with the senior accountant on the month-end close. We'll get back to you within a week."},
+ {w:'c',ar:'شكراً لكم على وقتكم، وأنتظر تواصلكم.',en:'Thank you for your time. I look forward to hearing from you.'}],
+ thx:{ar:'السلام عليكم أستاذة منيرة وأستاذ سعد،\nأشكركم على وقتكم في مقابلة اليوم لوظيفة محاسب، ويسعدني الانضمام للفريق والمساهمة في الإقفالات الشهرية.\nتحياتي،\n[اسمك] · [جوالك]',en:'Dear Munira and Saad,\nThank you for meeting with me today about the Accountant role. I would be glad to join the team and contribute to the month-end close.\nBest regards,\n[Your name] · [Phone]'}},
 
-{id:'audit',lang:'en',fmt:'panel',title:'Audit Associate Interview',sub:'مقابلة مساعد مراجع خارجي بالإنجليزي أمام لجنة · 20 دقيقة',lvl:'متوسط',
- co:'Al Bayan Audit & Advisory (افتراضية)',
- ppl:{a:{n:'Sarah',r:'Audit Manager',av:'suitw'},b:{n:'Omar',r:'Audit Senior',av:'suitm'},c:{n:'You',r:'Candidate',av:'cand'}},
+{id:'audit',f:'ext',fmt:'panel',title:{ar:'مساعد مراجع خارجي',en:'Audit Associate'},sub:'مقابلة أمام لجنة في مكتب مراجعة',co:'مكتب البيان للمراجعة (افتراضي)',
+ ppl:{a:{n:{ar:'سارة',en:'Sarah'},r:{ar:'مديرة المراجعة',en:'Audit Manager'},av:'suitw'},b:{n:{ar:'عمر',en:'Omar'},r:{ar:'مراجع أول',en:'Audit Senior'},av:'suitm'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
  steps:[
  {st:'الاستقبال'},
- {w:'a',t:"Good morning, thanks for coming in. I'm Sarah, the audit manager, and this is Omar, one of our seniors. How are you today?",tr:'صباح الخير، شكراً إنك جيت. أنا سارة، مديرة المراجعة، وهذا عمر، واحد من الـ Seniors عندنا. كيف حالك اليوم؟'},
- {w:'c',t:"Good morning, I'm doing well, thank you. It's a pleasure to meet you both.",tr:'صباح النور، أنا بخير، شكراً. سعيد بمقابلتكم.'},
- {tip:'في المقابلات الإنجليزية الجملة الأولى مهمة. احفظ جملة افتتاحية ثابتة وقلها بهدوء. ما يحتاج تتكلم بسرعة عشان تبيّن إنك قوي في اللغة.'},
+ {w:'a',ar:'صباح الخير، شكراً إنك جيت. أنا سارة مديرة المراجعة، وهذا عمر من المراجعين الأوائل.',en:"Good morning, thanks for coming in. I'm Sarah, the audit manager, and this is Omar, one of our seniors."},
+ {w:'c',ar:'صباح النور، سعيد بمقابلتكم.',en:"Good morning, it's a pleasure to meet you both."},
  {st:'عرّف بنفسك'},
- {w:'a',t:'Could you start by telling us a little about yourself?',tr:'ممكن تبدأ وتعرّفنا على نفسك شوي؟'},
- {ch:{q:'وش أفضل إجابة؟',o:[
-  {t:"I graduated in accounting last year with a GPA of 4.4. During my internship at a mid-size audit firm, I tested receivables and prepared bank confirmations for three clients. I'm now preparing for SOCPA, and I'm looking to build my audit career here.",tr:'تخرجت محاسبة السنة اللي فاتت بمعدل 4.4. وفي تدريبي في مكتب مراجعة متوسط الحجم اختبرت الذمم المدينة وجهزت مصادقات بنكية لثلاث عملاء. أستعد للحين لزمالة سوكبا، وأبي أبني مسيرتي في المراجعة عندكم.',s:'best',f:'منظمة: الماضي (التعليم)، ثم الحاضر (الخبرة بأرقام)، ثم المستقبل (الهدف). وقصيرة وواضحة.'},
-  {t:'My name is Khalid, I am 23 years old, I like football and reading.',tr:'اسمي خالد، عمري 23، أحب كرة القدم والقراءة.',s:'bad',f:'معلومات شخصية ما لها علاقة بالوظيفة.'},
-  {t:"I'm a hardworking and fast learner who loves challenges.",tr:'أنا مجتهد وأتعلم بسرعة وأحب التحدي.',s:'ok',f:'عامة. أضف دليل: وين اشتغلت ووش سويت.'}]}},
+ {w:'a',ar:'عرّفنا على نفسك.',en:'Could you tell us a little about yourself?'},
+ {w:'c',ar:'تخرجت محاسبة بمعدل 4.4، وفي تدريبي اختبرت الذمم المدينة وجهزت مصادقات بنكية لثلاث عملاء. وأستعد حالياً لزمالة سوكبا.',en:"I graduated in accounting with a 4.4 GPA. During my internship I tested receivables and prepared bank confirmations for three clients, and I'm now preparing for the SOCPA fellowship."},
+ {tip:'رتّب تعريفك: الماضي (تعليمك)، ثم الحاضر (خبرتك بالأرقام)، ثم المستقبل (هدفك).'},
  {st:'أسئلة سلوكية'},
- {w:'b',t:'Tell me about a time you worked under a tight deadline.',tr:'احكِ لي عن موقف اشتغلت فيه تحت ضغط وقت.'},
- {w:'c',t:'During my internship, a client sent their final trial balance two days before the deadline. I split the testing with another intern, prioritised the high-risk areas, and we stayed in contact with the senior every few hours. We delivered the working papers on time with no review points on our sections.',tr:'في تدريبي، عميل أرسل ميزان المراجعة النهائي قبل الموعد بيومين. قسمت الاختبارات مع متدرب ثاني، وبدأنا بالبنود عالية المخاطر، وكنا نتواصل مع الـ Senior كل كم ساعة. وسلمنا أوراق العمل في وقتها بدون ملاحظات على أجزائنا.'},
- {tip:'هذا أسلوب STAR: Situation (الموقف)، Task (المطلوب)، Action (اللي سويته)، Result (النتيجة). المقابلين في المراجعة يحبونه، فجهّز له 3 قصص قبل المقابلة.'},
+ {w:'b',ar:'احكِ لي عن موقف اشتغلت فيه تحت ضغط وقت.',en:'Tell me about a time you worked under a tight deadline.'},
+ {w:'c',ar:'عميل أرسل الميزان النهائي قبل الموعد بيومين. قسمت الاختبارات مع زميلي، وبدأنا بالبنود عالية المخاطر، وسلمنا أوراق العمل في وقتها بدون ملاحظات.',en:'A client sent the final trial balance two days before the deadline. I split the testing with a colleague, prioritised high-risk areas, and we delivered the working papers on time with no review points.'},
+ {tip:'هذا أسلوب STAR: الموقف، والمطلوب، واللي سويته، والنتيجة. جهّز له 3 قصص.'},
  {st:'أسئلة فنية'},
- {w:'a',t:'What is materiality, and how is it used in an audit?',tr:'وش هي الأهمية النسبية، وكيف تُستخدم في المراجعة؟'},
- {ch:{q:'وش بتجاوب؟',o:[
-  {t:'Materiality is the threshold above which a misstatement could influence the decisions of financial statement users. We set an overall materiality, often as a percentage of a benchmark like profit before tax, and a lower performance materiality to plan our testing and evaluate errors.',tr:'الأهمية النسبية هي الحد اللي أي خطأ فوقه ممكن يأثر على قرارات مستخدمي القوائم المالية. نحدد أهمية نسبية عامة، غالباً نسبة من مقياس مثل الربح قبل الضريبة، وأهمية تنفيذية أقل منها نخطط فيها الاختبارات ونقيّم فيها الأخطاء.',s:'best',f:'تعريف دقيق، ومثال على المقياس، وذكرت الأهمية التنفيذية. هذا اللي يبيّن إنك فاهم.'},
-  {t:'It means the important accounts in the financial statements.',tr:'يعني الحسابات المهمة في القوائم المالية.',s:'bad',f:'غير دقيق. الأهمية النسبية حد كمّي ونوعي، مو قائمة حسابات.'},
-  {t:'It is a percentage of revenue.',tr:'هي نسبة من الإيرادات.',s:'ok',f:'نص صح. الإيرادات ممكن تكون مقياس، بس ما شرحت الهدف منها.'}]}},
- {w:'b',t:'How would you test the existence of accounts receivable?',tr:'كيف تختبر وجود الذمم المدينة؟'},
- {w:'c',t:"I would send confirmation requests to a sample of customers and reconcile the replies to the ledger. For non-replies, I would perform alternative procedures, such as checking cash received after year end and reviewing invoices and delivery notes.",tr:'أرسل مصادقات لعينة من العملاء وأطابق ردودهم مع الأستاذ. واللي ما ردوا أطبق عليهم إجراءات بديلة، مثل فحص التحصيلات بعد نهاية السنة ومراجعة الفواتير وإشعارات التسليم.'},
- {tip:'لاحظ الكلمات المفتاحية: confirmation, sample, alternative procedures, subsequent receipts. استخدامها بشكل طبيعي يبيّن إنك تعرف لغة المراجعة.'},
- {st:'أسئلتك أنت'},
- {w:'a',t:'Do you have any questions for us?',tr:'عندك أي أسئلة لنا؟'},
- {w:'c',t:'Yes. What does a typical first busy season look like for a new associate here, and how is performance feedback given?',tr:'إيه. كيف يكون أول موسم ضغط (Busy season) للموظف الجديد عندكم، وكيف يتم تقييم الأداء وإعطاء الملاحظات؟'},
+ {w:'a',ar:'وش هي الأهمية النسبية؟',en:'What is materiality?'},
+ {w:'c',ar:'الحد اللي أي خطأ فوقه ممكن يأثر على قرارات مستخدمي القوائم المالية. نحدد أهمية نسبية عامة من مقياس مثل الربح قبل الضريبة، وأهمية تنفيذية أقل منها نخطط فيها الاختبارات.',en:'It is the threshold above which a misstatement could influence the decisions of financial statement users. We set overall materiality from a benchmark such as profit before tax, and a lower performance materiality to plan our testing.'},
+ {avoid:{ar:'هي الحسابات المهمة في القوائم.',en:'It means the important accounts in the financial statements.'},why:'غير دقيق. الأهمية النسبية حد كمّي ونوعي، مو قائمة حسابات.'},
+ {w:'b',ar:'كيف تختبر وجود الذمم المدينة؟',en:'How would you test the existence of receivables?'},
+ {w:'c',ar:'أرسل مصادقات لعينة من العملاء، واللي ما ردوا أفحص تحصيلاتهم بعد نهاية السنة والفواتير وإشعارات التسليم.',en:'I would send confirmations to a sample of customers, and for non-replies I would check cash received after year end, invoices and delivery notes.'},
  {st:'الختام'},
- {w:'a',t:"Great question. You'll join two engagements with a senior, and we review performance at the end of each one. We'll be in touch within a week. Thank you for your time.",tr:'سؤال ممتاز. بتنضم لمهمتين مع Senior، ونقيّم الأداء بنهاية كل مهمة. بنتواصل معك خلال أسبوع. شكراً على وقتك.'},
- {w:'c',t:'Thank you, I really enjoyed our conversation. I look forward to hearing from you.',tr:'شكراً، استمتعت فعلاً بحديثنا. أتطلع لتواصلكم.'}],
- end:{learn:['رتّب تعريفك: الماضي ثم الحاضر ثم المستقبل، وبالأرقام.','جهّز 3 قصص بأسلوب STAR: ضغط وقت، وخطأ وتعلمت منه، وشغل جماعي.','ذاكر أساسيات المراجعة بالإنجليزي: الأهمية النسبية، ومخاطر المراجعة، والمصادقات.','اسأل عن موسم الضغط والتقييم، وهذا يبيّن إنك فاهم طبيعة الشغل.'],
-  thx:'Dear Sarah and Omar,\nThank you for taking the time to meet with me today about the Audit Associate role. I enjoyed learning about how new associates join engagements and receive feedback, and I am excited about the opportunity to contribute to your team.\nI look forward to hearing from you.\nBest regards,\n[Your name] · [Phone]'}},
+ {w:'a',ar:'عندك أسئلة؟',en:'Do you have any questions for us?'},
+ {w:'c',ar:'كيف يكون أول موسم ضغط للموظف الجديد، وكيف يتم التقييم؟',en:'What does the first busy season look like for a new associate, and how is performance reviewed?'},
+ {w:'a',ar:'بتنضم لمهمتين مع مراجع أول، ونقيّم بنهاية كل مهمة. بنتواصل معك خلال أسبوع.',en:"You'll join two engagements with a senior, and we review performance after each one. We'll be in touch within a week."}],
+ thx:{ar:'أستاذة سارة وأستاذ عمر،\nأشكركم على وقت المقابلة اليوم لوظيفة مساعد مراجع، ويسعدني أكون جزء من فريقكم.\nتحياتي،\n[اسمك]',en:'Dear Sarah and Omar,\nThank you for meeting with me today about the Audit Associate role. I am excited about the opportunity to join your team.\nBest regards,\n[Your name]'}},
 
-{id:'phone',lang:'en',fmt:'phone',title:'HR Phone Screening',sub:'مكالمة فرز أولية من الموارد البشرية بالإنجليزي · 8 دقائق',lvl:'مبتدئ',
- co:'Gulf Trading Co. (افتراضية)',
- ppl:{a:{n:'Lina',r:'Talent Acquisition',av:'hijab'},c:{n:'You',r:'Candidate',av:'cand'}},
+{id:'ia',f:'int',fmt:'video',title:{ar:'مراجع داخلي',en:'Internal Auditor'},sub:'مقابلة مرئية عن بُعد',co:'شركة الواحة للصناعات (افتراضية)',
+ ppl:{a:{n:{ar:'نورة',en:'Noura'},r:{ar:'مديرة المراجعة الداخلية',en:'Head of Internal Audit'},av:'hijab'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
  steps:[
  {st:'الاستقبال'},
- {w:'a',t:"Hello, this is Lina from Gulf Trading's HR team. Is this a good time to talk for about ten minutes?",tr:'مرحباً، معك لينا من فريق الموارد البشرية في شركة الخليج للتجارة. هل الوقت مناسب نتكلم حوالي عشر دقايق؟'},
- {ch:{q:'جاك الاتصال وأنت في مكان فيه إزعاج. وش تسوي؟',o:[
-  {t:"Thank you for calling. I'm in a noisy place right now. Could I call you back in fifteen minutes, or would another time suit you better?",tr:'شكراً على الاتصال. أنا في مكان فيه إزعاج الحين. أقدر أرجع لك خلال ربع ساعة، أو يناسبك وقت ثاني؟',s:'best',f:'تصرف احترافي: شكرت، وبيّنت السبب، واقترحت وقت قريب ومحدد.'},
-  {t:'Yes, sure, go ahead.',tr:'إيه أكيد، تفضلي.',s:'ok',f:'مقبول، بس الإزعاج بيأثر على كلامك وانطباعك.'},
-  {t:"Sorry, I'm busy.",tr:'آسف، أنا مشغول.',s:'bad',f:'ممكن تخسر الفرصة. لا ترفض بدون ما تقترح بديل.'}]}},
- {st:'أسئلة شخصية'},
- {w:'a',t:'Thanks. I can see you applied for the Junior Accountant role. Are you currently working?',tr:'شكراً. أشوفك متقدم على وظيفة محاسب مبتدئ. تشتغل حالياً؟'},
- {w:'c',t:"I'm not working at the moment. I graduated in June, completed a three-month internship, and I'm available to start immediately.",tr:'ما أشتغل حالياً. تخرجت في يونيو، وخلصت تدريب مدته ثلاث شهور، وأقدر أبدأ على طول.'},
- {tip:'مكالمة الفرز هدفها تتأكد من الأساسيات: متى تقدر تبدأ، ومستوى الإنجليزي، والراتب المتوقع. خل إجاباتك قصيرة وواضحة.'},
- {w:'a',t:'How would you rate your English, and do you use it at work?',tr:'كيف تقيّم مستواك في الإنجليزي، وهل تستخدمه في الشغل؟'},
- {w:'c',t:'I would say it is good. I studied several accounting courses in English, and during my internship I wrote client emails and working paper notes in English.',tr:'أقول إنه جيد. درست كذا مقرر محاسبة بالإنجليزي، وفي التدريب كنت أكتب إيميلات للعملاء وملاحظات أوراق العمل بالإنجليزي.'},
- {st:'الراتب'},
- {w:'a',t:'What are your salary expectations?',tr:'وش توقعاتك للراتب؟'},
- {w:'c',t:"Based on my research for junior accountant roles in Riyadh, I'm expecting a salary within the market range. I'm flexible, and I'd be happy to discuss the full package.",tr:'حسب بحثي عن رواتب المحاسبين المبتدئين في الرياض، أتوقع راتب ضمن نطاق السوق. وأنا مرن، ويسعدني نتناقش في الباقة كاملة.'},
- {tip:'Package يعني الراتب مع البدلات والتأمين والمزايا. ذكرها يفتح باب للنقاش بدل ما تتقيد برقم.'},
- {st:'الختام'},
- {w:'a',t:"Great. The next step is an interview with our finance manager. I'll email you the details today. Do you have any questions?",tr:'ممتاز. الخطوة الجاية مقابلة مع المدير المالي، وبأرسل لك التفاصيل بالإيميل اليوم. عندك أي سؤال؟'},
- {w:'c',t:'Could you tell me how many interview stages there are? And thank you for your time, Lina.',tr:'ممكن تقولين لي كم مرحلة للمقابلات؟ وشكراً على وقتك يا لينا.'}],
- end:{learn:['إذا الوقت ما يناسب، اشكر واقترح وقت قريب محدد.','جهّز إجابات قصيرة: متى تبدأ، ومستواك في الإنجليزي، والراتب.','اسأل عن الخطوة الجاية وعدد المراحل.','بعد المكالمة سجّل اسم الموظفة وموعد المرحلة الجاية.'],
-  thx:'Dear Lina,\nThank you for the call today regarding the Junior Accountant position. I look forward to the next stage with the finance manager and remain available at your convenience.\nBest regards,\n[Your name] · [Phone]'}},
-
-{id:'ia',lang:'ar',fmt:'video',title:'مراجع داخلي: مقابلة عن بُعد',sub:'مقابلة مرئية على Teams · 15 دقيقة',lvl:'متوسط',
- co:'شركة الواحة للصناعات (افتراضية)',
- ppl:{a:{n:'نورة',r:'مديرة المراجعة الداخلية',av:'hijab'},c:{n:'أنت',r:'متقدم لوظيفة مراجع داخلي',av:'cand'}},
- steps:[
- {st:'الاستقبال'},
- {w:'a',t:'مساء الخير، توصلك الصورة والصوت واضحين؟'},
- {w:'c',t:'مساء النور، إيه واضحين الحمد لله. وصوتي يوصلك؟'},
- {tip:'قبل المقابلة المرئية جرّب الكاميرا والمايك والإنترنت، وخل الخلفية مرتبة والإضاءة قدامك مو وراك. وادخل الرابط قبل الموعد بخمس دقايق.'},
+ {w:'a',ar:'مساء الخير، الصوت والصورة واضحين عندك؟',en:'Good evening, can you hear and see me clearly?'},
+ {w:'c',ar:'مساء النور، إيه واضحين. وصوتي يوصلك؟',en:'Good evening, yes, clearly. Can you hear me well?'},
+ {tip:'جرّب الكاميرا والمايك قبل الموعد، وخل الإضاءة قدامك والخلفية مرتبة، وادخل الرابط قبل الموعد بخمس دقايق.'},
  {st:'عرّف بنفسك'},
- {w:'a',t:'تمام. عرّفني على نفسك، وليش المراجعة الداخلية بالذات؟'},
- {w:'c',t:'خريج محاسبة، وتدربت ستة أشهر في إدارة المراجعة الداخلية في شركة صناعية. ساعدت في اختبار ضوابط المشتريات والمخزون. اللي شدني للمراجعة الداخلية إنها تحسّن العمليات قبل ما تصير المشاكل، مو بعدها.'},
+ {w:'a',ar:'عرّفني على نفسك، وليش المراجعة الداخلية؟',en:'Tell me about yourself, and why internal audit?'},
+ {w:'c',ar:'تدربت ستة أشهر في المراجعة الداخلية في شركة صناعية واختبرت ضوابط المشتريات والمخزون. يعجبني إنها تحسّن العمليات قبل ما تصير المشاكل.',en:'I spent six months in internal audit at a manufacturing company testing purchasing and inventory controls. I like that it improves processes before problems happen.'},
  {st:'أسئلة فنية'},
- {w:'a',t:'وش الفرق بين المراجعة الداخلية والخارجية؟'},
- {w:'c',t:'الخارجية مستقلة عن الشركة وهدفها إبداء رأي في عدالة القوائم المالية. والداخلية جزء من الشركة، وتقدّم تأكيد واستشارات عن الحوكمة وإدارة المخاطر والرقابة، وترفع تقاريرها للجنة المراجعة.'},
- {w:'a',t:'لو لاحظت إن نفس الموظف يطلب أمر الشراء ويعتمده ويستلم البضاعة، وش تشوف؟'},
- {ch:{q:'وش بتجاوب؟',o:[
-  {t:'هذا ضعف في الفصل بين المهام. موظف واحد يقدر يسوي العملية من أولها لآخرها بدون رقابة، وهذا يفتح باب للخطأ أو الاحتيال. أوصي بفصل الطلب عن الاعتماد عن الاستلام، وإذا ما ينفع بسبب قلة الموظفين، نحط رقابة تعويضية مثل مراجعة دورية من المدير.',s:'best',f:'سمّيت المشكلة باسمها (الفصل بين المهام)، وبيّنت الخطر، وأعطيت توصية وحل بديل واقعي.'},
-  {t:'أبلغ المدير إن الموظف يسرق.',s:'bad',f:'ما عندك دليل على احتيال. الملاحظة هي ضعف في الرقابة، والحكم على الأشخاص مو دورك.'},
-  {t:'عادي إذا الموظف موثوق.',s:'bad',f:'الرقابة ما تعتمد على الثقة في الأشخاص. حتى الموظف الموثوق ممكن يغلط.'}]}},
- {tip:'في أسئلة المواقف، المراجع الداخلي القوي يسوي ثلاثة أشياء: يحدد الضعف، ويقيّم الخطر، ويعطي توصية عملية.'},
- {w:'a',t:'كيف تختار العينة لاختبار ضابط معين؟'},
- {w:'c',t:'أحدد المجتمع أول، مثل كل أوامر الشراء خلال الفترة، وبعدها حجم العينة حسب درجة المخاطر وتكرار الضابط، وأختارها عشوائياً أو بشكل منتظم، وأوثّق طريقة الاختيار في ورقة العمل عشان أي أحد يقدر يعيدها.'},
- {st:'أسئلتك أنت'},
- {w:'a',t:'عندك أسئلة؟'},
- {w:'c',t:'وش أهم المخاطر اللي تركز عليها خطة المراجعة هالسنة؟ وهل فيه استخدام لتحليل البيانات في الاختبارات؟'},
+ {w:'a',ar:'وش الفرق بين المراجعة الداخلية والخارجية؟',en:'What is the difference between internal and external audit?'},
+ {w:'c',ar:'الخارجية مستقلة وتبدي رأي في عدالة القوائم المالية. والداخلية جزء من الشركة، وتقدّم تأكيد واستشارات عن الحوكمة والمخاطر والرقابة، وترفع للجنة المراجعة.',en:'External audit is independent and gives an opinion on the financial statements. Internal audit is part of the company and provides assurance and advice on governance, risk and control, reporting to the audit committee.'},
+ {st:'موقف عملي'},
+ {w:'a',ar:'لو نفس الموظف يطلب أمر الشراء ويعتمده ويستلم البضاعة، وش تشوف؟',en:'If the same employee raises, approves and receives a purchase order, what do you see?'},
+ {w:'c',ar:'ضعف في الفصل بين المهام يفتح باب للخطأ أو الاحتيال. أوصي بفصل الطلب عن الاعتماد عن الاستلام، وإذا قلة الموظفين تمنع، نحط مراجعة دورية من المدير كرقابة بديلة.',en:'A segregation of duties weakness that creates a risk of error or fraud. I would recommend separating requesting, approving and receiving, and if staffing does not allow it, a periodic manager review as a compensating control.'},
+ {avoid:{ar:'أبلغ إن الموظف يسرق.',en:'I would report that the employee is stealing.'},why:'ما عندك دليل. هذا ضعف رقابي، والحكم على الأشخاص مو دورك.'},
  {st:'الختام'},
- {w:'a',t:'أسئلة ممتازة. نركز هالسنة على المخزون والمشتريات، ونستخدم الإكسل وأدوات تحليل البيانات. بنرد عليك الأسبوع الجاي.'},
- {w:'c',t:'شكراً أستاذة نورة، سعدت بالحديث معك.'}],
- end:{learn:['جهّز الكاميرا والصوت والخلفية قبل المقابلة المرئية.','افهم الفرق بين المراجعة الداخلية والخارجية جيداً.','في أسئلة المواقف: حدد الضعف، ثم الخطر، ثم التوصية.','اسأل عن خطة المراجعة واستخدام تحليل البيانات.'],
-  thx:'السلام عليكم أستاذة نورة،\nأشكرك على وقتك في مقابلة اليوم لوظيفة مراجع داخلي. استفدت من حديثك عن تركيز خطة هذه السنة على المخزون والمشتريات، ويسعدني أكون جزءاً من الفريق.\nتحياتي،\n[اسمك] · [رقم جوالك]'}},
+ {w:'c',ar:'وش أهم المخاطر اللي تركز عليها خطة المراجعة هالسنة؟',en:"What are the key risks in this year's audit plan?"},
+ {w:'a',ar:'المخزون والمشتريات. بنرد عليك الأسبوع الجاي.',en:"Inventory and procurement. We'll get back to you next week."}],
+ thx:{ar:'أستاذة نورة،\nأشكرك على وقت المقابلة اليوم، واستفدت من حديثك عن خطة المراجعة، ويسعدني الانضمام للفريق.\nتحياتي،\n[اسمك]',en:'Dear Noura,\nThank you for the interview today. I enjoyed hearing about this year\'s audit plan and would be glad to join the team.\nBest regards,\n[Your name]'}},
 
-{id:'tax',lang:'ar',fmt:'office',title:'مختص زكاة وضريبة',sub:'مقابلة حضورية في مكتب استشارات · 15 دقيقة',lvl:'متوسط',
- co:'مكتب الرؤية للاستشارات (افتراضي)',
- ppl:{a:{n:'فيصل',r:'مدير الضرائب',av:'shemagh'},c:{n:'أنت',r:'متقدم لوظيفة مختص زكاة وضريبة',av:'cand'}},
+{id:'tax',f:'zak',fmt:'office',title:{ar:'مختص زكاة وضريبة',en:'Tax & Zakat Specialist'},sub:'مقابلة حضورية في مكتب استشارات',co:'مكتب الرؤية للاستشارات (افتراضي)',
+ ppl:{a:{n:{ar:'فيصل',en:'Faisal'},r:{ar:'مدير الضرائب',en:'Tax Manager'},av:'shemagh'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
  steps:[
  {st:'الاستقبال'},
- {w:'a',t:'حياك الله، تفضل. قريت سيرتك وشفت إنك متدرب في قسم الضرائب. خلنا نتكلم بشكل عملي.'},
- {w:'c',t:'الله يحييك، شكراً على الفرصة. أكيد، جاهز.'},
+ {w:'a',ar:'حياك الله. قريت سيرتك، خلنا نتكلم بشكل عملي.',en:"Welcome. I've read your CV, so let's keep it practical."},
+ {w:'c',ar:'الله يحييك، جاهز.',en:"Thank you, I'm ready."},
  {st:'أسئلة فنية'},
- {w:'a',t:'متى تقدر الشركة تخصم ضريبة المدخلات على مشترياتها؟'},
- {w:'c',t:'إذا كانت المشتريات لأغراض نشاطها الخاضع للضريبة، وعندها فاتورة ضريبية صحيحة من مورد مسجل فيها البيانات المطلوبة، مثل الرقم الضريبي للمورد. وفيه مصروفات ما يُسمح بخصم ضريبتها حتى لو فيها فاتورة.'},
- {tip:'في وظائف الضريبة، الدقة أهم من سرعة الإجابة. إذا ما كنت متأكد من حالة معينة، قل «أرجع للنظام واللائحة وأتأكد»، وهذا يُحسب لك مو عليك.'},
- {w:'a',t:'عميل أرسل لك فاتورة مشتريات رقمها الضريبي للمورد ناقص خانتين. وش تسوي؟'},
- {ch:{q:'وش بتجاوب؟',o:[
-  {t:'أخصم الضريبة عادي، الخطأ بسيط.',s:'bad',f:'الفاتورة بدون رقم ضريبي صحيح ممكن ترفض في الفحص، والعميل يتحمل الغرامة.'},
-  {t:'ما أخصم ضريبتها في الإقرار الحالي، وأطلب من العميل يتواصل مع المورد عشان يصدر فاتورة صحيحة. ولما تجي الفاتورة الصحيحة، يُنظر في خصمها حسب الأنظمة.',s:'best',f:'تصرف سليم: حميت العميل، وطلبت التصحيح من المصدر، وما خسرت حقه في الخصم.'},
-  {t:'أصحح الرقم بنفسي من موقع المورد.',s:'ok',f:'التحقق من الرقم شي زين، بس المستند نفسه لازم يتصحح من المورد.'}]}},
- {w:'a',t:'وش تعرف عن الفوترة الإلكترونية؟'},
- {w:'c',t:'الفوترة الإلكترونية (فاتورة) تلزم المنشآت المسجلة بإصدار الفواتير وحفظها إلكترونياً بصيغة معتمدة، وتطبقت على مرحلتين: مرحلة الإصدار والحفظ، ومرحلة الربط والتكامل مع منصة الهيئة، وهذي تتطبق على المنشآت على شكل موجات.'},
- {st:'الراتب'},
- {w:'a',t:'متى تقدر تبدأ؟ وكم راتبك المتوقع؟'},
- {w:'c',t:'أقدر أبدأ بعد أسبوعين. والراتب أتوقعه ضمن نطاق السوق لوظائف الضريبة بمستوى خبرتي، ويهمني أكثر التطور، مثل دعم شهادة أخصائي ضريبة القيمة المضافة.'},
+ {w:'a',ar:'متى تقدر الشركة تخصم ضريبة المدخلات؟',en:'When can a company recover input VAT?'},
+ {w:'c',ar:'إذا المشتريات لنشاطها الخاضع للضريبة، وعندها فاتورة ضريبية صحيحة من مورد مسجل فيها البيانات المطلوبة. وفيه مصروفات ما يُسمح بخصم ضريبتها.',en:'When the purchases relate to its taxable activity and it holds a valid tax invoice from a registered supplier with the required details. Some expenses are not eligible even with an invoice.'},
+ {tip:'في الضريبة الدقة أهم من السرعة. إذا ما كنت متأكد قل «أرجع للنظام واللائحة وأتأكد».'},
+ {st:'موقف عملي'},
+ {w:'a',ar:'فاتورة مشتريات رقمها الضريبي ناقص خانتين. وش تسوي؟',en:'A purchase invoice has a VAT number missing two digits. What do you do?'},
+ {w:'c',ar:'ما أخصم ضريبتها في الإقرار الحالي، وأطلب من العميل يتواصل مع المورد لإصدار فاتورة صحيحة، وبعدها يُنظر في الخصم حسب الأنظمة.',en:"I wouldn't claim the input VAT in the current return, and I'd ask the client to get a corrected invoice from the supplier, then consider recovery under the regulations."},
+ {avoid:{ar:'أخصمها عادي، الخطأ بسيط.',en:"I'd claim it anyway, it's a small error."},why:'الفاتورة غير الصحيحة ممكن ترفض في الفحص والعميل يتحمل الغرامة.'},
+ {w:'a',ar:'وش تعرف عن الفوترة الإلكترونية؟',en:'What do you know about e-invoicing?'},
+ {w:'c',ar:'تلزم المنشآت بإصدار الفواتير وحفظها إلكترونياً، وتطبقت على مرحلتين: الإصدار والحفظ، ثم الربط مع منصة الهيئة على شكل موجات.',en:'It requires businesses to issue and store invoices electronically. It was rolled out in two phases: generation and storage, then integration with the authority\'s platform in waves.'},
  {st:'الختام'},
- {w:'a',t:'تمام. نعطيك اختبار عملي قصير الأسبوع الجاي، وبعده نقرر.'},
- {w:'c',t:'ممتاز، شكراً أستاذ فيصل. هل فيه موضوع معين تنصحني أراجعه قبل الاختبار؟'},
- {tip:'السؤال عن الاختبار العملي يبيّن حماسك. وغالباً يعطونك تلميح عن المواضيع المهمة.'}],
- end:{learn:['ذاكر شروط خصم ضريبة المدخلات وصحة الفاتورة الضريبية.','في المواقف: احمِ العميل واطلب التصحيح من المصدر.','اعرف أساسيات الفوترة الإلكترونية ومراحلها.','إذا ما كنت متأكد، قل إنك بترجع للنظام. الدقة تُقدّر.'],
-  thx:'السلام عليكم أستاذ فيصل،\nأشكرك على وقتك في مقابلة اليوم لوظيفة مختص زكاة وضريبة. استفدت من النقاش في الحالات العملية، وأنا مستعد للاختبار العملي في الموعد اللي يناسبكم.\nتحياتي،\n[اسمك] · [رقم جوالك]'}}
+ {w:'a',ar:'نعطيك اختبار عملي قصير الأسبوع الجاي.',en:"We'll give you a short practical test next week."},
+ {w:'c',ar:'ممتاز، هل فيه موضوع تنصحني أراجعه قبله؟',en:'Great. Is there a topic you recommend I review before it?'}],
+ thx:{ar:'أستاذ فيصل،\nأشكرك على وقت المقابلة اليوم، وأنا مستعد للاختبار العملي في الموعد المناسب لكم.\nتحياتي،\n[اسمك]',en:'Dear Faisal,\nThank you for the interview today. I am ready for the practical test at your convenience.\nBest regards,\n[Your name]'}},
+
+{id:'lc',f:'lc',fmt:'office',title:{ar:'مدقق محتوى محلي',en:'Local Content Analyst'},sub:'مقابلة حضورية في مكتب استشارات',co:'مكتب المسار للاستشارات (افتراضي)',
+ ppl:{a:{n:{ar:'ريم',en:'Reem'},r:{ar:'مديرة المحتوى المحلي',en:'Local Content Manager'},av:'hijab'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
+ steps:[
+ {st:'الاستقبال'},
+ {w:'a',ar:'هلا فيك. وش اللي شدك لمجال المحتوى المحلي؟',en:'Welcome. What attracted you to local content?'},
+ {w:'c',ar:'إنه يربط المحاسبة بأهداف الاقتصاد الوطني، وفيه طلب متزايد من الشركات اللي تدخل المنافسات الحكومية.',en:'It connects accounting with national economic goals, and demand is growing from companies bidding for government tenders.'},
+ {st:'أسئلة فنية'},
+ {w:'a',ar:'وش أهم المكونات اللي تدخل في حساب المحتوى المحلي؟',en:'What are the main components in calculating local content?'},
+ {w:'c',ar:'تعويضات القوى العاملة السعودية، والسلع والخدمات المشتراة من موردين محليين حسب نسبة محتواهم، والأصول، والتدريب والتطوير. وكل مكون له طريقة احتساب في المنهجية المعتمدة.',en:'Compensation of the Saudi workforce, goods and services bought from local suppliers based on their local content score, assets, and training and development. Each has its own method in the approved methodology.'},
+ {tip:'إذا ما تحفظ تفاصيل المنهجية، قل المكونات الرئيسية وإنك ترجع للدليل المعتمد. هذا أفضل من تخمين نسب.'},
+ {st:'موقف عملي'},
+ {w:'a',ar:'عميل يقول كل مشترياته من موردين سعوديين، فنسبته عالية. وش تسوي؟',en:'A client says all purchases are from Saudi suppliers, so their score is high. What do you do?'},
+ {w:'c',ar:'أطلب شهادات المحتوى المحلي للموردين، لأن المورد السعودي يُحسب بنسبة محتواه وليس 100%. وأطابق المبالغ مع دفتر الأستاذ والفواتير.',en:"I'd request the suppliers' local content certificates, because a Saudi supplier counts by its own score, not 100%. And I'd reconcile the amounts to the ledger and invoices."},
+ {avoid:{ar:'أصدّقه وأحسبها 100%.',en:"I'd take their word and count it as 100%."},why:'المورد المحلي يُحسب بنسبة محتواه، والأرقام لازم تتطابق مع المستندات.'},
+ {st:'الختام'},
+ {w:'c',ar:'كم عدد العملاء اللي يشتغل عليهم المدقق في نفس الوقت؟',en:'How many clients does an analyst usually work on at the same time?'},
+ {w:'a',ar:'من ثلاثة لخمسة. بنتواصل معك قريب.',en:"Three to five. We'll be in touch soon."}],
+ thx:{ar:'أستاذة ريم،\nأشكرك على وقت المقابلة، ويسعدني المساهمة في مشاريع المحتوى المحلي معكم.\nتحياتي،\n[اسمك]',en:'Dear Reem,\nThank you for the interview. I would be glad to contribute to your local content engagements.\nBest regards,\n[Your name]'}},
+
+{id:'off',f:'off',fmt:'office',title:{ar:'محاسب مشاريع عقارية',en:'Real Estate Project Accountant'},sub:'مقابلة في شركة تطوير عقاري (بيع على الخارطة)',co:'شركة الركن المتين للتطوير (افتراضية)',
+ ppl:{a:{n:{ar:'خالد',en:'Khalid'},r:{ar:'مدير مالي المشاريع',en:'Projects Finance Manager'},av:'shemagh'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
+ steps:[
+ {st:'الاستقبال'},
+ {w:'a',ar:'حياك. عندنا مشروع بيع على الخارطة، فخلنا نركز على هالنوع من المحاسبة.',en:"Welcome. We have an off-plan project, so let's focus on that type of accounting."},
+ {w:'c',ar:'ممتاز، قريت عن مشروعكم في شمال الرياض.',en:'Great, I read about your project in north Riyadh.'},
+ {st:'أسئلة فنية'},
+ {w:'a',ar:'ليش فيه حساب ضمان في مشاريع البيع على الخارطة؟',en:'Why is there an escrow account in off-plan projects?'},
+ {w:'c',ar:'لحماية المشترين: دفعاتهم تودَع فيه، وما ينصرف منه إلا للمشروع حسب نسب الإنجاز المعتمدة، تحت إشراف الجهة المنظمة.',en:"To protect buyers: their payments are deposited there and released only for the project based on certified progress, under the regulator's supervision."},
+ {w:'a',ar:'ومتى نعترف بإيراد الوحدات المباعة؟',en:'When do we recognise revenue from units sold?'},
+ {w:'c',ar:'حسب IFRS 15 وشروط العقد: إذا تحققت شروط الاعتراف على مدى زمني، نعترف حسب نسبة الإنجاز، وإلا عند تسليم الوحدة.',en:'Under IFRS 15 and the contract terms: if the criteria for recognition over time are met, by stage of completion; otherwise at handover.'},
+ {tip:'لا تحفظ إجابة واحدة لكل الحالات. قل «حسب شروط العقد»، واذكر المعيار، وهذا يبيّن فهمك.'},
+ {st:'موقف عملي'},
+ {w:'a',ar:'رصيد حساب الضمان في دفاترنا ما يطابق كشف البنك. وش تراجع؟',en:"The escrow balance in our books doesn't match the bank. What do you check?"},
+ {w:'c',ar:'أطابق دفعات المشترين وحدة وحدة مع الإيداعات، وأتأكد من سحوبات المقاول ومستندات اعتمادها، وأشوف إذا فيه دفعات انودعت في الحساب الجاري بالغلط.',en:"I'd match buyer payments unit by unit to deposits, verify contractor withdrawals and their approvals, and check whether any payments went to the current account by mistake."},
+ {st:'الختام'},
+ {w:'a',ar:'بنتواصل معك خلال أسبوع.',en:"We'll get back to you within a week."},
+ {w:'c',ar:'شكراً أستاذ خالد.',en:'Thank you, Khalid.'}],
+ thx:{ar:'أستاذ خالد،\nأشكرك على المقابلة اليوم، واستمتعت بالنقاش عن محاسبة مشاريع البيع على الخارطة.\nتحياتي،\n[اسمك]',en:'Dear Khalid,\nThank you for the interview today. I enjoyed our discussion on off-plan project accounting.\nBest regards,\n[Your name]'}},
+
+{id:'for',f:'for',fmt:'office',title:{ar:'خبير محاسبي (محاسبة قضائية)',en:'Forensic Accountant'},sub:'مقابلة في مكتب خبرة محاسبية',co:'مكتب البرهان للخبرة (افتراضي)',
+ ppl:{a:{n:{ar:'ماجد',en:'Majed'},r:{ar:'شريك الخبرة',en:'Forensic Partner'},av:'suitm'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
+ steps:[
+ {st:'الاستقبال'},
+ {w:'a',ar:'أهلاً. شغلنا تقارير خبرة للمحاكم والنزاعات. وش تعرف عن هالمجال؟',en:'Hello. Our work is expert reports for courts and disputes. What do you know about the field?'},
+ {w:'c',ar:'إنه يجمع بين المحاسبة والتحقيق: نحلل السجلات ونقدّم الأرقام بشكل محايد وموثّق يساعد القاضي يفهم النزاع.',en:'It combines accounting and investigation: we analyse records and present the numbers in a neutral, documented way that helps the judge understand the dispute.'},
+ {st:'أسئلة فنية'},
+ {w:'a',ar:'وش أهم صفة في الخبير المحاسبي؟',en:'What is the most important quality of a forensic accountant?'},
+ {w:'c',ar:'الحياد والتوثيق: كل رقم في التقرير لازم يكون له مصدر يقدر أي أحد يرجع له، بغض النظر مين الطرف اللي عيّنا.',en:'Neutrality and documentation: every number in the report must trace to a source anyone can verify, regardless of which party appointed us.'},
+ {st:'موقف عملي'},
+ {w:'a',ar:'لقيت سندات صرف كثيرة قريبة من حد الاعتماد لنفس المستفيد. كيف تكتبها في التقرير؟',en:'You find many payments just below the approval limit to the same payee. How do you write it in the report?'},
+ {w:'c',ar:'أوصف الوقائع بالأرقام: عدد السندات، ومبالغها، وتواريخها، ونمط التكرار، وأذكر إنها مؤشر يحتاج فحص المستندات المؤيدة. والحكم على النية للمحكمة.',en:'I describe the facts with numbers: count, amounts, dates and the pattern, and note it is an indicator requiring review of supporting documents. Judging intent is for the court.'},
+ {avoid:{ar:'أكتب إن أمين الصندوق اختلس.',en:'I would write that the cashier embezzled.'},why:'الخبير يوصف الوقائع، والحكم على النية والإدانة للمحكمة.'},
+ {tip:'المحاسب القضائي يشتغل دايم على نسخة من الملفات، ويحافظ على الأصل كما هو.'},
+ {st:'الختام'},
+ {w:'c',ar:'هل يحضر الخبير جلسات المحكمة؟',en:'Does the expert attend court hearings?'},
+ {w:'a',ar:'أحياناً لمناقشة التقرير. بنتواصل معك.',en:"Sometimes, to discuss the report. We'll be in touch."}],
+ thx:{ar:'أستاذ ماجد،\nأشكرك على المقابلة، وأقدّر حديثك عن أهمية الحياد والتوثيق في تقارير الخبرة.\nتحياتي،\n[اسمك]',en:'Dear Majed,\nThank you for the interview. I appreciated your insights on neutrality and documentation in expert reports.\nBest regards,\n[Your name]'}},
+
+{id:'con',f:'con',fmt:'video',title:{ar:'مستشار محاسبي',en:'Accounting Consultant'},sub:'مقابلة مرئية في شركة استشارات',co:'شركة المدار للاستشارات (افتراضية)',
+ ppl:{a:{n:{ar:'هيا',en:'Haya'},r:{ar:'مديرة الاستشارات',en:'Consulting Manager'},av:'hijab'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
+ steps:[
+ {st:'الاستقبال'},
+ {w:'a',ar:'مرحباً، خلنا نبدأ بحالة عملية بدل الأسئلة التقليدية.',en:"Hi, let's start with a case instead of the usual questions."},
+ {w:'c',ar:'ممتاز، تفضلي.',en:'Sure, go ahead.'},
+ {st:'حالة عملية'},
+ {w:'a',ar:'عميل يقول الإقفال الشهري عنده ياخذ 20 يوم. كيف تبدأ؟',en:'A client says their month-end close takes 20 days. Where do you start?'},
+ {w:'c',ar:'أفهم خطوات الإقفال الحالية ومين يسوي كل خطوة وكم تاخذ، وأحدد اللي يأخر: مطابقات يدوية، أو انتظار مستندات من أقسام ثانية، أو قيود تتكرر يدوي. بعدها أقترح جدول إقفال وأتمتة للمطابقات.',en:"I'd map the current close steps, who does each and how long they take, and find the bottlenecks: manual reconciliations, waiting for documents from other departments, or repeated manual entries. Then I'd propose a close calendar and automate reconciliations."},
+ {tip:'في حالات الاستشارات ما يبون الحل الصح من أول جملة. يبون يشوفون طريقة تفكيرك: افهم، ثم حلّل، ثم اقترح.'},
+ {w:'a',ar:'وكيف تقنع المدير المالي بالتغيير؟',en:'And how would you convince the CFO to change?'},
+ {w:'c',ar:'بالأرقام: كم يوم بنوفر، ووش أثرها على سرعة التقارير والقرارات، وأبدأ بخطوة صغيرة تبيّن نتيجة سريعة.',en:"With numbers: how many days we save and the impact on reporting speed and decisions, starting with a small quick win."},
+ {avoid:{ar:'أقول له لازم تغيّر النظام كله.',en:'I would tell him to replace the whole system.'},why:'اقتراح مكلف بدون تحليل. ابدأ بخطوات صغيرة تبيّن النتيجة.'},
+ {st:'الختام'},
+ {w:'c',ar:'وش أنواع العملاء اللي تشتغلون معهم أكثر؟',en:'What types of clients do you work with most?'},
+ {w:'a',ar:'شركات متوسطة في التجزئة والمقاولات. بنتواصل معك.',en:"Mid-sized retail and contracting companies. We'll be in touch."}],
+ thx:{ar:'أستاذة هيا،\nأشكرك على المقابلة، واستمتعت بالحالة العملية عن تسريع الإقفال الشهري.\nتحياتي،\n[اسمك]',en:'Dear Haya,\nThank you for the interview. I enjoyed working through the month-end close case.\nBest regards,\n[Your name]'}},
+
+{id:'phone',f:'all',fmt:'phone',title:{ar:'مكالمة الفرز الأولى',en:'HR Phone Screening'},sub:'أول خطوة في أغلب الوظائف، لكل المجالات',co:'شركة الخليج للتجارة (افتراضية)',
+ ppl:{a:{n:{ar:'لينا',en:'Lina'},r:{ar:'استقطاب المواهب',en:'Talent Acquisition'},av:'hijab'},c:{n:{ar:'أنت',en:'You'},r:{ar:'متقدم',en:'Candidate'},av:'cand'}},
+ steps:[
+ {st:'الاستقبال'},
+ {w:'a',ar:'مرحباً، معك لينا من الموارد البشرية. الوقت مناسب نتكلم عشر دقايق؟',en:'Hello, this is Lina from HR. Is this a good time to talk for ten minutes?'},
+ {w:'c',ar:'شكراً على الاتصال. أنا في مكان فيه إزعاج، أقدر أرجع لك خلال ربع ساعة؟',en:"Thank you for calling. I'm somewhere noisy, could I call you back in fifteen minutes?"},
+ {tip:'إذا الوقت ما يناسب، اشكر واقترح وقت قريب محدد. لا ترد وأنت في مكان فيه إزعاج.'},
+ {st:'أسئلة سريعة'},
+ {w:'a',ar:'تشتغل حالياً؟ ومتى تقدر تبدأ؟',en:'Are you currently working, and when can you start?'},
+ {w:'c',ar:'ما أشتغل حالياً، خلصت تدريب ثلاث شهور، وأقدر أبدأ على طول.',en:"I'm not working at the moment. I finished a three-month internship and can start immediately."},
+ {w:'a',ar:'كيف مستواك في الإنجليزي؟',en:'How would you rate your English?'},
+ {w:'c',ar:'جيد، درست مقررات بالإنجليزي وكتبت إيميلات للعملاء في تدريبي.',en:'Good. I studied courses in English and wrote client emails during my internship.'},
+ {st:'الراتب'},
+ {w:'a',ar:'وش توقعاتك للراتب؟',en:'What are your salary expectations?'},
+ {w:'c',ar:'حسب بحثي، ضمن نطاق السوق للمحاسب المبتدئ، وأنا مرن ويسعدني نتناقش في الباقة كاملة.',en:"Based on my research, within the market range for junior accountants. I'm flexible and happy to discuss the full package."},
+ {st:'الختام'},
+ {w:'a',ar:'الخطوة الجاية مقابلة مع المدير المالي، بأرسل لك التفاصيل.',en:"The next step is an interview with the finance manager. I'll email you the details."},
+ {w:'c',ar:'كم عدد مراحل المقابلات؟ وشكراً على وقتك.',en:'How many interview stages are there? And thank you for your time.'}],
+ thx:{ar:'أستاذة لينا،\nأشكرك على الاتصال اليوم، وأنتظر تفاصيل المقابلة مع المدير المالي.\nتحياتي،\n[اسمك]',en:'Dear Lina,\nThank you for the call today. I look forward to the interview with the finance manager.\nBest regards,\n[Your name]'}}
 ];
 
 (function(){'use strict';
@@ -5329,7 +5362,7 @@ function person(t,x,y,s,act,back){s=s||1;var h='',sk=t==='suitw'?'#f0c9a5':t==='
  if(t==='suitm')h+='<path d="M'+(x-17*s)+' '+(y-6*s)+' Q'+(x-16*s)+' '+(y-21*s)+' '+x+' '+(y-20*s)+' Q'+(x+16*s)+' '+(y-21*s)+' '+(x+17*s)+' '+(y-6*s)+' Q'+(x+10*s)+' '+(y-13*s)+' '+(x-17*s)+' '+(y-6*s)+' Z" fill="#2b1d12"/>';
  if(t==='suitw')h+='<path d="M'+(x-19*s)+' '+(y+16*s)+' Q'+(x-23*s)+' '+(y-24*s)+' '+x+' '+(y-21*s)+' Q'+(x+23*s)+' '+(y-24*s)+' '+(x+19*s)+' '+(y+16*s)+' L'+(x+14*s)+' '+(y-6*s)+' Q'+x+' '+(y-14*s)+' '+(x-14*s)+' '+(y-6*s)+' Z" fill="#7a4b2a"/>';
  return h}
-function scene(iv,act,small){var W=720,H=250,p=iv.ppl,h='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(iv.title)+'">';
+function scene(iv,act,small){var W=720,H=250,p=iv.ppl,h='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(iv.title.ar)+'">';
  var ks=Object.keys(p).filter(function(k){return k!=='c'});
  if(iv.fmt==='office'||iv.fmt==='panel'){
   h+='<rect width="720" height="250" fill="#f6ecd9"/><rect y="190" width="720" height="60" fill="#e8d6b4"/><rect x="40" y="30" width="150" height="110" rx="6" fill="#dfeaf3" stroke="#c9b48a" stroke-width="4"/><line x1="115" y1="30" x2="115" y2="140" stroke="#c9b48a" stroke-width="3"/>';
@@ -5348,58 +5381,53 @@ function scene(iv,act,small){var W=720,H=250,p=iv.ppl,h='<svg viewBox="0 0 '+W+'
   h+='<rect width="720" height="250" fill="#f6ecd9"/><circle cx="160" cy="125" r="90" fill="#efdcb5"/><circle cx="560" cy="125" r="70" fill="#f1e2c4"/>';
   h+='<rect x="285" y="12" width="150" height="226" rx="22" fill="#1d160c"/><rect x="295" y="26" width="130" height="198" rx="14" fill="#fbf4e4"/>';
   h+=person(p[ks[0]].av,360,92,1,act===ks[0]).replace(/r="48"/,'r="46"');
-  h+='<text x="360" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#2e2412">'+esc(p[ks[0]].n)+'</text><text x="360" y="190" text-anchor="middle" font-size="11" fill="#7a6a4f" font-family="monospace">02:14</text>';
+  h+='<text x="360" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#2e2412">'+esc(p[ks[0]].n[LG]||p[ks[0]].n.ar)+'</text><text x="360" y="190" text-anchor="middle" font-size="11" fill="#7a6a4f" font-family="monospace">02:14</text>';
   h+='<circle cx="335" cy="208" r="10" fill="#c0392b"/><circle cx="385" cy="208" r="10" fill="#d9c7a3"/>';
   if(act==='c')h+='<g><path d="M500 70 q28 22 0 44" stroke="#e3b23c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M518 56 q42 36 0 72" stroke="#e3b23c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></g>';
   else h+='<g><path d="M220 70 q-28 22 0 44" stroke="#e3b23c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M202 56 q-42 36 0 72" stroke="#e3b23c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></g>';
  }
  return h+'</svg>'}
 /* ---------- list ---------- */
+var LG='ar',FLD={acc:'📒 المحاسبة',ext:'🔍 المراجعة الخارجية',int:'🛡️ المراجعة الداخلية',zak:'🧾 الزكاة والضريبة',lc:'🇸🇦 المحتوى المحلي',off:'🏗️ البيع على الخارطة',for:'⚖️ المحاسبة القضائية',con:'📈 الاستشارات المحاسبية',all:'📞 لكل المجالات'};
+var FMT={office:'🏢 حضورية',panel:'👥 أمام لجنة',video:'💻 عن بُعد',phone:'📞 مكالمة'};
 function list(){var el=$('#ivsim');if(!el||!window.IVS)return;
- el.innerHTML='<div class="ivs-hd"><span class="ivs-new">جديد</span><h2>🎬 عيش المقابلة قبل لا تدخلها</h2><p>محاكاة مقابلات كاملة من أول «السلام عليكم» لين رسالة الشكر بعد المقابلة. تشوف كل مرحلة، وتختار إجابتك في المواقف المهمة، وتعرف ليه الإجابة قوية أو ضعيفة. والمقابلات الإنجليزية تحت كل رسالة فيها زر ترجمة.</p></div>'+
- '<div class="ivs-grid">'+IVS.map(function(v){return '<button class="ivs-card'+(done[v.id]?' is-done':'')+'" data-ivs="'+v.id+'"><div class="ivs-th">'+scene(v,null,1)+'</div><div class="ivs-cb"><div class="ivs-tags"><span class="'+(v.lang==='en'?'en':'')+'">'+(v.lang==='en'?'English + ترجمة':'بالعربي')+'</span><span>'+({office:'🏢 حضورية',panel:'👥 لجنة',video:'💻 عن بُعد',phone:'📞 مكالمة'}[v.fmt])+'</span><span>'+esc(v.lvl)+'</span>'+(done[v.id]?'<span class="ok">✓ شفتها</span>':'')+'</div><h3 dir="auto">'+esc(v.title)+'</h3><p>'+esc(v.sub)+'</p><em>ابدأ المقابلة ←</em></div></button>'}).join('')+'</div>'}
+ el.innerHTML='<div class="ivs-hd"><span class="ivs-new">جديد</span><h2>🎬 عيش المقابلة قبل لا تدخلها</h2><p><b>الهدف:</b> تشوف كيف تمشي المقابلة من أول «السلام عليكم» لين رسالة الشكر، ووش يسألونك في كل مرحلة، وكيف ترد. لكل مجال مقابلة، واختر تشوفها بالعربي أو بالإنجليزي، والإنجليزي فيه ترجمة لكل رسالة.</p></div>'+
+ '<div class="ivs-grid">'+IVS.map(function(v){return '<article class="ivs-card'+(done[v.id]?' is-done':'')+'"><div class="ivs-th">'+scene(v,null)+'</div><div class="ivs-cb"><div class="ivs-tags"><span class="fld">'+FLD[v.f]+'</span><span>'+FMT[v.fmt]+'</span>'+(done[v.id]?'<span class="ok">✓ شفتها</span>':'')+'</div><h3>'+esc(v.title.ar)+'</h3><p>'+esc(v.sub)+'</p><div class="ivs-lb"><button class="b a" data-ivs="'+v.id+'" data-lg="ar">عربي</button><button class="b" data-ivs="'+v.id+'" data-lg="en">English</button></div></div></article>'}).join('')+'</div>'}
 /* ---------- player ---------- */
-var cur=null,pos=0,timer=null,trAll=false,stage='';
-function open(id){var v=IVS.filter(function(x){return x.id===id})[0];if(!v)return;cur=v;pos=0;stage='';trAll=false;stop();
- var d=$('#ivs-dlg'),stg=v.steps.filter(function(s){return s.st}).map(function(s){return s.st});
- d.innerHTML='<div class="ivs-top"><button class="ivs-x" data-ivsx aria-label="إغلاق">✕</button><div><b dir="auto">'+esc(v.title)+'</b><small>'+esc(v.co)+'</small></div>'+(v.lang==='en'?'<label class="ivs-trall"><input type="checkbox" id="ivsTr"> 🌐 اعرض الترجمة دايم</label>':'')+'</div>'+
-  '<div class="ivs-scene" id="ivsScene">'+scene(v,null)+'</div><div class="ivs-stg">'+stg.map(function(s,i){return '<span data-stg="'+esc(s)+'">'+(i+1)+'. '+esc(s)+'</span>'}).join('')+'</div>'+
-  '<div class="ivs-chat" id="ivsChat"></div>'+
-  '<div class="ivs-ctl"><button class="b" data-ivsauto>▶ تشغيل تلقائي</button><button class="b a" data-ivsnext>التالي ←</button></div>';
- if(d.showModal&&!d.open)d.showModal();next()}
-function stop(){if(timer){clearInterval(timer);timer=null}var b=$('[data-ivsauto]');if(b)b.textContent='▶ تشغيل تلقائي'}
-function who(k){return cur.ppl[k]}
-function bub(k,t,tr){var me=k==='c',p=who(k),en=cur.lang==='en';
- return '<div class="ivs-msg '+(me?'me':'them')+'"><div class="ivs-av">'+esc(p.n.charAt(0))+'</div><div class="ivs-b"><small>'+esc(p.n)+' · '+esc(p.r)+'</small><p dir="'+(en?'ltr':'rtl')+'">'+esc(t)+'</p>'+(en&&tr?'<button class="ivs-tr" data-ivstr>ترجم</button><p class="ivs-ar"'+(trAll?'':' hidden')+'>'+esc(tr)+'</p>':'')+'</div></div>'}
-function next(){var c=$('#ivsChat');if(!c)return;if($('.ivs-ch:not(.done)',c)){stop();return}
- if(pos>=cur.steps.length){finish();stop();return}
- var s=cur.steps[pos++],act=null;
- if(s.st){stage=s.st;[].forEach.call(document.querySelectorAll('.ivs-stg span'),function(x){var on=x.dataset.stg===stage;x.classList.toggle('on',on);if(on){x.classList.add('seen');var bar=x.parentElement;bar.scrollLeft+=x.getBoundingClientRect().left+x.offsetWidth/2-(bar.getBoundingClientRect().left+bar.clientWidth/2)}});c.insertAdjacentHTML('beforeend','<div class="ivs-sep"><span>'+esc(s.st)+'</span></div>');return next()}
- if(s.w){c.insertAdjacentHTML('beforeend',bub(s.w,s.t,s.tr));act=s.w}
- else if(s.tip){c.insertAdjacentHTML('beforeend','<div class="ivs-tip">💡 '+esc(s.tip)+'</div>')}
- else if(s.ch){stop();var q=s.ch;c.insertAdjacentHTML('beforeend','<div class="ivs-ch" data-pos="'+(pos-1)+'"><b>🤔 '+esc(q.q)+'</b>'+q.o.map(function(o,i){return '<button data-ivso="'+i+'"><span dir="'+(cur.lang==='en'?'ltr':'rtl')+'">'+esc(o.t)+'</span>'+(o.tr?'<small>'+esc(o.tr)+'</small>':'')+'</button>'}).join('')+'</div>');act='c'}
- $('#ivsScene').innerHTML=scene(cur,act);scrollEnd()}
-function scrollEnd(){var c=$('#ivsChat');c.scrollTop=c.scrollHeight;var last=c.lastElementChild;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest',behavior:'smooth'})}
-function pick(btn){var box=btn.closest('.ivs-ch'),s=cur.steps[+box.dataset.pos].ch,o=s.o[+btn.dataset.ivso],best=s.o.filter(function(x){return x.s==='best'})[0];
- box.classList.add('done');[].forEach.call(box.querySelectorAll('button'),function(b,i){b.disabled=true;b.classList.add(s.o[i].s)});
- box.insertAdjacentHTML('beforeend','<div class="ivs-fb '+o.s+'">'+(o.s==='best'?'✅ ممتازة! ':o.s==='ok'?'🟡 مقبولة، بس فيه أفضل. ':'❌ لا. ')+esc(o.f)+'</div>');
- var c=$('#ivsChat');c.insertAdjacentHTML('beforeend',(o.s==='best'?'':'<div class="ivs-sep sm"><span>الإجابة الأقوى</span></div>')+bub('c',best.t,best.tr));$('#ivsScene').innerHTML=scene(cur,'c');scrollEnd()}
-function finish(){var c=$('#ivsChat');if($('.ivs-end',c))return;done[cur.id]=1;ls('ivs_done',done);
- var others=IVS.filter(function(x){return x.id!==cur.id&&!done[x.id]});
- c.insertAdjacentHTML('beforeend','<div class="ivs-end"><h3>🎉 خلصت المقابلة</h3><b>وش تاخذ منها:</b><ul>'+cur.end.learn.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>'+
- '<b>✉️ رسالة شكر ترسلها بعد المقابلة بنفس اليوم:</b><pre dir="'+(cur.lang==='en'?'ltr':'rtl')+'">'+esc(cur.end.thx)+'</pre><div class="xl-btns"><button class="b" data-ivscp>نسخ الرسالة</button>'+(others[0]?'<button class="b a" data-ivs="'+others[0].id+'">المقابلة الجاية: '+esc(others[0].title)+' ←</button>':'')+'</div></div>');
- var n=$('[data-ivsnext]');if(n)n.textContent='✓ انتهت';scrollEnd();list()}
+var cur=null,shown=0,groups=[];
+function grp(v){var g=[],c=null;v.steps.forEach(function(s){if(s.st){c={st:s.st,items:[]};g.push(c)}else if(c)c.items.push(s)});return g}
+function nm(k){var p=cur.ppl[k];return {n:p.n[LG]||p.n.ar,r:p.r[LG]||p.r.ar}}
+function bub(s,anim,d){var me=s.w==='c',p=nm(s.w),en=LG==='en',t=en?s.en:s.ar;
+ return '<div class="ivs-msg '+(me?'me':'them')+(anim?' ivs-in':'')+'"'+(anim?' style="animation-delay:'+d+'ms"':'')+'><div class="ivs-av">'+esc(p.n.charAt(0))+'</div><div class="ivs-b"><small>'+esc(p.n)+' · '+esc(p.r)+'</small><p dir="'+(en?'ltr':'rtl')+'">'+esc(t)+'</p>'+(en?'<button class="ivs-tr" data-ivstr>ترجم</button><p class="ivs-ar" hidden>'+esc(s.ar)+'</p>':'')+'</div></div>'}
+function item(s,anim,d){var st=anim?' ivs-in" style="animation-delay:'+d+'ms':'';
+ if(s.w)return bub(s,anim,d);
+ if(s.tip)return '<div class="ivs-tip'+st+'">💡 '+esc(s.tip)+'</div>';
+ if(s.avoid)return '<div class="ivs-avoid'+st+'"><b>❌ تجنب تقول:</b> <span dir="'+(LG==='en'?'ltr':'rtl')+'">«'+esc(s.avoid[LG])+'»</span>'+(LG==='en'?'<small>('+esc(s.avoid.ar)+')</small>':'')+'<p>'+esc(s.why)+'</p></div>';return ''}
+function render(animFrom){var c=$('#ivsChat'),h='';
+ groups.slice(0,shown).forEach(function(g,gi){var an=animFrom!=null&&gi>=animFrom,d=0;h+='<div class="ivs-sep'+(an?' ivs-in':'')+'"><span>'+esc(g.st)+'</span></div>';g.items.forEach(function(s){h+=item(s,an,d);if(an)d+=170})});
+ if(shown>=groups.length){done[cur.id]=1;ls('ivs_done',done);var nx=IVS.filter(function(x){return x.id!==cur.id&&!done[x.id]})[0];
+  h+='<div class="ivs-end'+(animFrom!=null?' ivs-in':'')+'"><h3>🎉 خلصت المقابلة</h3><b>✉️ رسالة شكر ترسلها بعد المقابلة بنفس اليوم:</b><pre dir="'+(LG==='en'?'ltr':'rtl')+'">'+esc(cur.thx[LG])+'</pre><div class="xl-btns"><button class="b" data-ivscp>نسخ الرسالة</button>'+(nx?'<button class="b a" data-ivs="'+nx.id+'" data-lg="'+LG+'">المقابلة الجاية: '+esc(nx.title.ar)+' ←</button>':'')+'</div></div>'}
+ c.innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.ivs-stg span'),function(x,i){x.classList.toggle('seen',i<shown);x.classList.toggle('on',i===shown-1)});
+ var last=null;groups.slice(0,shown).forEach(function(g){g.items.forEach(function(s){if(s.w)last=s.w})});$('#ivsScene').innerHTML=scene(cur,last);
+ var nb=$('[data-ivsnext]'),ab=$('[data-ivsall]');if(nb){nb.disabled=shown>=groups.length;nb.textContent=shown>=groups.length?'✓ انتهت':'المرحلة الجاية: '+groups[shown].st+' ←'}if(ab)ab.hidden=shown>=groups.length;
+ if(animFrom!=null){var t=c.querySelectorAll('.ivs-sep')[animFrom];if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},40)}
+ var sb=document.querySelector('.ivs-stg span.on');if(sb){var bar=sb.parentElement;bar.scrollLeft+=sb.getBoundingClientRect().left+sb.offsetWidth/2-(bar.getBoundingClientRect().left+bar.clientWidth/2)}}
+function open(id,lg){var v=IVS.filter(function(x){return x.id===id})[0];if(!v)return;cur=v;LG=lg||'ar';groups=grp(v);shown=1;
+ var d=$('#ivs-dlg');
+ d.innerHTML='<div class="ivs-top"><button class="ivs-x" data-ivsx aria-label="إغلاق">✕</button><div><b>'+esc(v.title.ar)+(LG==='en'?' <span dir="ltr">· '+esc(v.title.en)+'</span>':'')+'</b><small>'+FLD[v.f]+' · '+esc(v.co)+'</small></div><div class="ivs-lgs"><button data-ivlg="ar" aria-pressed="'+(LG==='ar')+'">عربي</button><button data-ivlg="en" aria-pressed="'+(LG==='en')+'">English</button></div></div>'+
+  '<div class="ivs-scene" id="ivsScene"></div><div class="ivs-stg">'+groups.map(function(g,i){return '<span>'+(i+1)+'. '+esc(g.st)+'</span>'}).join('')+'</div>'+
+  '<div class="ivs-chat" id="ivsChat"></div><div class="ivs-ctl"><button class="b" data-ivsall>اعرض المقابلة كاملة</button><button class="b a" data-ivsnext></button></div>';
+ if(d.showModal&&!d.open)d.showModal();render(0)}
 document.addEventListener('click',function(e){var x;
  if(e.target.closest('[data-ivsgo]')){var t=document.getElementById('ivsim');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
- if((x=e.target.closest('[data-ivs]'))){e.preventDefault();open(x.dataset.ivs);return}
- if(e.target.closest('[data-ivsx]')){stop();$('#ivs-dlg').close();return}
- if(e.target.closest('[data-ivsnext]')){next();return}
- if(e.target.closest('[data-ivsauto]')){if(timer){stop();return}next();timer=setInterval(next,2600);e.target.closest('[data-ivsauto]').textContent='⏸ إيقاف';return}
- if((x=e.target.closest('[data-ivso]'))){pick(x);return}
+ if((x=e.target.closest('[data-ivs]'))){e.preventDefault();open(x.dataset.ivs,x.dataset.lg);return}
+ if(e.target.closest('[data-ivsx]')){$('#ivs-dlg').close();list();return}
+ if(e.target.closest('[data-ivsnext]')){if(shown<groups.length){shown++;render(shown-1)}return}
+ if(e.target.closest('[data-ivsall]')){var f=shown;shown=groups.length;render(f);return}
+ if((x=e.target.closest('[data-ivlg]'))){LG=x.dataset.ivlg;[].forEach.call(document.querySelectorAll('[data-ivlg]'),function(b){b.setAttribute('aria-pressed',String(b===x))});var tb=document.querySelector('.ivs-top b');if(tb)tb.innerHTML=esc(cur.title.ar)+(LG==='en'?' <span dir="ltr">· '+esc(cur.title.en)+'</span>':'');render(null);return}
  if((x=e.target.closest('[data-ivstr]'))){var p=x.nextElementSibling;p.hidden=!p.hidden;x.textContent=p.hidden?'ترجم':'إخفاء الترجمة';return}
- if(e.target.closest('[data-ivscp]')){try{navigator.clipboard.writeText(cur.end.thx);e.target.closest('[data-ivscp]').textContent='انتسخت ✓'}catch(_){}}});
-document.addEventListener('change',function(e){if(e.target.id==='ivsTr'){trAll=e.target.checked;[].forEach.call(document.querySelectorAll('#ivsChat .ivs-ar'),function(p){p.hidden=!trAll});[].forEach.call(document.querySelectorAll('#ivsChat [data-ivstr]'),function(b){b.textContent=trAll?'إخفاء الترجمة':'ترجم'})}});
-var d0=document.getElementById('ivs-dlg');if(d0)d0.addEventListener('close',stop);
+ if(e.target.closest('[data-ivscp]')){try{navigator.clipboard.writeText(cur.thx[LG]);e.target.closest('[data-ivscp]').textContent='انتسخت ✓'}catch(_){}}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',list);else list();
 window.ivsOpen=open;
 })();
