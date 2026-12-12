@@ -408,6 +408,9 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 <dialog id="xl-dlg" class="xl-dlg" aria-label="مهمة إكسل"></dialog>
 <div id="xlToast" class="xl-toast" role="status" aria-live="polite"></div>
 <!--XL-END-->
+
+
+
 <!--JR-START--><style>.jr-hero{background:var(--ox);color:#fff;overflow:hidden}
 .jr-hero .wrap{padding-block:clamp(22px,4vw,46px)}
 .jr-hero h1{font-size:clamp(30px,4.8vw,48px);margin:.1em 0 .2em}
@@ -846,142 +849,60 @@ html:not(.isdark) :is(.prof,.jr-hero,.jr-final,.uhead,.pbar,.cbar,footer.foot) b
 .jr-h3{margin:22px 0 10px;font-size:19px}
 
 .jr-plansec{background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
-</style><main id="v-journey" class="view" hidden>
-<section class="jr-hero"><div class="wrap">
+</style><style>.jr-hero2{padding:22px 0 8px}.jr-hero2 h1{margin:6px 0 6px;font-size:clamp(24px,5vw,34px)}.jr-hero2 p{margin:0;line-height:1.9;color:var(--mut)}
+.jr-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.jr-jump a{text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;border:1.5px solid #d9b064;color:inherit;background:light-dark(#fffaf0,#ffffff0d)}.jr-jump a.p{background:#2e2412;color:#ffd36a;border-color:#2e2412}
+.jr-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.jr-steps li{display:flex;gap:12px;align-items:flex-start;border:1.5px solid light-dark(#ecd9ad,#ffffff22);background:light-dark(#fffdf7,#ffffff08);border-radius:16px;padding:12px 14px}
+.jr-steps .n{flex:none;width:32px;height:32px;border-radius:50%;background:#e3b23c;color:#2e2412;font-weight:900;display:grid;place-items:center}.jr-steps b{display:block;font-size:16px}.jr-steps small{display:block;color:var(--mut);line-height:1.8;margin:2px 0 8px}
+.jr-sbtn{font:inherit;font-weight:800;font-size:13.5px;border:1.5px solid #d9b064;background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}.jr-sbtn:hover{background:#e3b23c;color:#2e2412}
+.jr-steps li.job{background:#2e2412;color:#ffe7a6;border-color:#2e2412}.jr-steps li.job .n{background:#ffd36a}.jr-steps li.job small{color:#e9d6a8}
+.jr-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none}.jr-week li{border:1px dashed #d9b064;border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.7}
+.jr-after2{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.jr-after2 li{line-height:1.8}
+.jr-pl .bd small{font-size:13.5px}.jr-steps li::before,.jr-steps li::marker{content:none!important;display:none!important}.jr-jump a.p,.jr-jump a.p:visited{color:#ffd36a!important}.jr-jump a{color:inherit}#jr-plan .jr-pl li{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:10px 12px}#jr-plan .jr-pl .ck{grid-column:1;grid-row:1}#jr-plan .jr-pl .bd{grid-column:2;grid-row:1}#jr-plan .jr-pl .tm{grid-column:3;grid-row:1;justify-self:end}#jr-plan .jr-pl .jr-go{margin-top:6px}</style><main id="v-journey" class="view" hidden>
+<section class="jr-hero jr-hero2"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
   <div class="jr-eye">رحلة المحاسب</div>
-  <h1>من التخرج الجامعي إلى سوق العمل</h1>
-  <p>تخيل أنك أحمد، خريج بكالوريوس محاسبة، واستلمت وثيقة التخرج. <b>لا تنتظر الوظيفة عشان تبدأ:</b> قدّم على الوظائف من أول يوم، وخلّ وقت الانتظار يشتغل لصالحك. هذي خريطتك، وكل محطة فيها تنقلك للقسم اللي يساعدك.</p>
-  <div id="jr-road" hidden></div>
-  <div class="jr-map">
-   <div class="jr-skip">توظفت على طول؟ <a href="#jr-after" data-jr>انزل لـ«بعد الوظيفة» ↓</a></div>
-   <div class="jr-lane"><span>📮</span><b>طول الطريق:</b> قدّم على الوظائف كل أسبوع، ولا توقف التقديم لين تتوظف</div>
-   <div class="jr-try"><span class="jr-tryi">💼</span><div><b>جرّب تشتغل كموظف الحين</b><small>استلم مهمة من مديرك واشتغل عليها بنفسك. وأول ما تخلصها، تقدر تبدأ مسار جديد.</small></div><button type="button" class="jr-trybtn" data-jrtask="1">جرّب تشتغل ←</button></div>
-   <ol class="jr-stops">
-    <li class="st0"><i>🎓</i><div><b>تخرجت</b><small>وثيقة التخرج بيدك، والرحلة تبدأ الحين</small><span class="jr-go"><a href="#jr-plan" data-jr>جدولك اليومي ↓</a></span></div></li>
-    <li><i>🧭</i><div><b>اعرف وين تبي تشتغل</b><small>اقرأ مسارات المحاسبة الثمانية، وجرّب مهمة من مديرك في كل مسار</small><span class="jr-go"><button type="button" data-go="fields">مجالات المحاسبة ←</button><button type="button" data-jrtask="1">جرّب مهمة ←</button></span></div></li>
-    <li><i>💻</i><div><b>قوّ أساسك</b><small>راجع القيود والقوائم المالية، وطوّر الإكسل والإنجليزي</small><span class="jr-go"><button data-go="course">مبادئ المحاسبة</button><button data-go="excel">الإكسل المحاسبي</button><button data-go="eng">تعلّم إنجليزي</button></span></div></li>
-    <li><i>🏅</i><div><b>شهادة تناسبك الحين</b><small>شهادة قصيرة مثل فني المحاسبة أو IFRS تقوّي سيرتك وأنت تقدّم</small><span class="jr-go"><a href="#jr-c2" data-jr>وش الشهادات المناسبة؟ ↓</a></span></div></li>
-    <li><i>🎤</i><div><b>جهّز للمقابلة</b><small>سيرة ذاتية مرتبة، وتدرّب على أسئلة المقابلات قبل ما يتصلون</small><span class="jr-go"><a href="#jr-c5" data-jr>السيرة الذاتية ↓</a><button data-go="iv">أسئلة المقابلات</button></span></div></li>
-    <li class="stj"><i>💼</i><div><b>الوظيفة 🎉</b><small>وصلت! وهنا تبدأ مرحلة ثانية</small></div></li>
-   </ol>
-   <div class="jr-after" id="jr-after">
-    <div class="jr-afh"><span>💼</span><div><small>بعد الوظيفة، أو إذا توظفت على طول</small><b>كمّل تطوير نفسك</b></div></div>
-    <ul>
-     <li><i>🎓</i><div><b>خطّط لشهادتك المهنية</b><small>الشهادات الكبيرة مثل الزمالة تحتاج خبرة، فابدأ التخطيط لها من أول سنة</small></div></li>
-     <li><i>📈</i><div><b>تطوّر داخل شغلك</b><small>تعلّم أنظمة الشركة، واطلب مهام جديدة، وافهم سبب كل قيد</small></div></li>
-     <li><i>🗂️</i><div><b>وثّق إنجازاتك أول بأول</b><small>تفيدك في التقييم والترقية وتحديث سيرتك</small></div></li>
-    </ul>
-    <span class="jr-go"><a href="#jr-c2" data-jr>الشهادات المهنية ↓</a></span>
-   </div>
-  </div>
+  <h1>من التخرج إلى أول وظيفة</h1>
+  <p>خطتك بسيطة: <b>كل يوم</b> سوّ الجدول اليومي، و<b>بالترتيب</b> امش على الخطوات الخمس. وكل خطوة توديك للقسم اللي يساعدك فيها.</p>
+  <div class="jr-jump"><a class="p" href="#jr-plan" data-jr style="color:#ffd36a!important;-webkit-text-fill-color:#ffd36a">📅 جدولك اليومي ↓</a><a href="#jr-steps" data-jr>🧭 خطواتك لين تتوظف ↓</a><a href="#jr-after" data-jr>💼 توظفت؟ ↓</a></div>
 </div></section>
 <section class="jr-sec jr-plansec" id="jr-plan"><div class="wrap">
-  <div class="jr-kick"><i>📅</i>خطتك لين تتوظف</div>
-  <h2 class="jr-h">جدولك اليومي بعد التخرج</h2>
-  <p class="jr-lead">فترة الانتظار تفرق كثير إذا كان عندك روتين. هذا جدول مقترح ياخذ <b>قرابة 3 ساعات في اليوم</b>، وتقدر تعدّله على وقتك. علّم على اللي خلصته، والعلامات ترجع من جديد كل يوم.</p>
-  <div class="jr-plan"><div class="jr-ph2"><b>📅 روتينك اليومي</b><span id="jr-pcount">0 من 6</span></div><ol class="jr-pl"><li data-pk="0"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">30 د</div><div class="bd"><b>📮 قدّم على الوظائف</b><small>كل يوم: لينكدإن، وجدارات، ومواقع الشركات. قدّم على 3 إلى 5 وظائف، وسجّل وين قدّمت ومتى.</small><span class="jr-go"><button type="button" data-go="iv">صفحة البيق فور ←</button></span></div></li><li data-pk="1"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">30 د</div><div class="bd"><b>🔤 إنجليزي</b><small>درس قصير ومصطلحات محاسبية بالإنجليزي. الشركات الكبيرة تسوي المقابلة بالإنجليزي.</small><span class="jr-go"><button type="button" data-go="eng">تعلّم إنجليزي ←</button></span></div></li><li data-pk="2"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">60 د</div><div class="bd"><b>📘 طوّر معلوماتك المحاسبية</b><small>وحدة من مبادئ المحاسبة، أو معيار من IFRS، أو مذاكرة لشهادة مهنية. قليل كل يوم أحسن من كثير مرة بالأسبوع.</small><span class="jr-go"><button type="button" data-go="course">مبادئ المحاسبة ←</button><button type="button" data-go="ifrs">شهادة IFRS ←</button><button type="button" data-go="certs">الشهادات المهنية ←</button></span></div></li><li data-pk="3"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">30 د</div><div class="bd"><b>💼 جرّب تشتغل</b><small>مهمة وحدة من مجالات المحاسبة: تستلمها من مديرك وتشتغل عليها كأنك موظف.</small><span class="jr-go"><button type="button" data-go="fields">مجالات المحاسبة ←</button></span></div></li><li data-pk="5"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">20 د</div><div class="bd"><b>📊 تعلّم الإكسل</b><small>تمرين معادلة واحد (5 دقائق)، أو خطوات من مهمة إكسل في الشركة الافتراضية. الإكسل مطلوب في كل وظيفة محاسبية، وأسرع طريقة تتعلمه بالتطبيق.</small><span class="jr-go"><button type="button" data-go="excel">الإكسل المحاسبي ←</button></span></div></li><li data-pk="4"><label class="ck"><input type="checkbox"><span></span></label><div class="tm">20 د</div><div class="bd"><b>🎤 جهّز للمقابلة</b><small>جاوب على 3 أسئلة بصوت عالي، وسجّل نفسك وشوف وين تتحسن.</small><span class="jr-go"><button type="button" data-go="iv">أسئلة المقابلات ←</button></span></div></li></ol></div>
-  <h3 class="jr-h3">🗓️ مرة كل أسبوع</h3>
-  <div class="jr-g3"><div class="jr-c"><h3><span class="jr-ic">📊</span>مهمة إكسل كاملة</h3><p>خلّص مهمة كاملة من مجالك في الإكسل المحاسبي، وأضف سطرها الجاهز لسيرتك الذاتية.</p><span class="jr-go"><button type="button" data-go="excel">الإكسل المحاسبي ←</button></span></div><div class="jr-c"><h3><span class="jr-ic">📄</span>السيرة الذاتية ولينكدإن</h3><p>حدّثها بكل مهارة أو شهادة أو مهمة جديدة أنجزتها.</p></div><div class="jr-c"><h3><span class="jr-ic">🤝</span>التواصل</h3><p>تواصل مع محاسبين وخريجين سبقوك على لينكدإن، واسألهم عن تجاربهم.</p></div><div class="jr-c"><h3><span class="jr-ic">🎁</span>المقاعد المجانية</h3><p>تابع حساب المنصة @Acc_A12 وصفحة الدورات المجانية، عشان ما تفوتك فرصة.</p></div></div>
-  <div class="jr-tip">الاستمرار أهم من الكمية. لو يومك مزحوم، لا تترك اليوم كله: قدّم على وظيفة، وسوّ نص ساعة من المحاسبة أو الإنجليزي.</div>
+  <h2 class="jr-h">📅 جدولك اليومي</h2>
+  <p class="jr-lead">تقريباً 3 ساعات في اليوم، وعدّلها على وقتك. علّم على اللي خلصته، والعلامات ترجع من جديد كل يوم.</p>
+  <div class="jr-plan"><div class="jr-ph2"><b>اليوم</b><span id="jr-pcount">0 من 6</span></div><ol class="jr-pl"><li data-pk="0"><label class="ck"><input type="checkbox" aria-label="📮 قدّم على الوظائف"><span></span></label><div class="tm">30 د</div><div class="bd"><b>📮 قدّم على الوظائف</b><small>3 إلى 5 وظائف كل يوم من لينكدإن وجدارات ومواقع الشركات، وسجّل وين قدّمت.</small><span class="jr-go"><button type="button" data-go="op">فرص التدريب ←</button></span></div></li><li data-pk="1"><label class="ck"><input type="checkbox" aria-label="🔤 إنجليزي"><span></span></label><div class="tm">30 د</div><div class="bd"><b>🔤 إنجليزي</b><small>درس قصير ومصطلحات محاسبية، لأن أغلب المقابلات بالإنجليزي.</small><span class="jr-go"><button type="button" data-go="eng">تعلّم إنجليزي ←</button></span></div></li><li data-pk="2"><label class="ck"><input type="checkbox" aria-label="📘 معلومات محاسبية"><span></span></label><div class="tm">60 د</div><div class="bd"><b>📘 معلومات محاسبية</b><small>وحدة من مبادئ المحاسبة، أو معيار من IFRS، أو مذاكرة لشهادة.</small><span class="jr-go"><button type="button" data-go="course">مبادئ المحاسبة ←</button></span></div></li><li data-pk="5"><label class="ck"><input type="checkbox" aria-label="📊 الإكسل"><span></span></label><div class="tm">20 د</div><div class="bd"><b>📊 الإكسل</b><small>تمرين معادلة، أو خطوات من مهمة في الشركة الافتراضية.</small><span class="jr-go"><button type="button" data-go="excel">الإكسل المحاسبي ←</button></span></div></li><li data-pk="3"><label class="ck"><input type="checkbox" aria-label="💼 جرّب تشتغل"><span></span></label><div class="tm">30 د</div><div class="bd"><b>💼 جرّب تشتغل</b><small>مهمة وحدة من مجالك، كأنك موظف.</small><span class="jr-go"><button type="button" data-go="fields">مجالات المحاسبة ←</button></span></div></li><li data-pk="4"><label class="ck"><input type="checkbox" aria-label="🎤 المقابلة"><span></span></label><div class="tm">20 د</div><div class="bd"><b>🎤 المقابلة</b><small>جاوب على 3 أسئلة بصوت عالي، وسجّل نفسك.</small><span class="jr-go"><button type="button" data-go="iv">أسئلة المقابلات ←</button></span></div></li></ol></div>
+  <h3 class="jr-h3">🗓️ ومرة كل أسبوع</h3>
+  <ul class="jr-week"><li>📊 خلّص مهمة إكسل كاملة وأضفها لسيرتك.</li><li>📄 حدّث سيرتك ولينكدإن بكل شي جديد.</li><li>🤝 كلّم محاسب أو خريج سبقك على لينكدإن.</li><li>🎁 شيك على المقاعد المجانية وفرص التدريب.</li></ul>
+  <div class="jr-tip">يومك مزحوم؟ لا تترك اليوم كله: قدّم على وظيفة، وسوّ نص ساعة بس.</div>
 </div></section>
 <script>(function(){var K='jr_plan',d=new Date().toISOString().slice(0,10),S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}if(S.d!==d)S={d:d,v:{}};
 var L=document.querySelectorAll('#jr-plan .jr-pl li'),C=document.getElementById('jr-pcount');function up(){var n=0;L.forEach(function(li){var on=!!S.v[li.dataset.pk];li.classList.toggle('dn',on);li.querySelector('input').checked=on;if(on)n++});if(C)C.textContent=(n===L.length?'🎉 ':'')+n+' من '+L.length}
 L.forEach(function(li){li.querySelector('input').addEventListener('change',function(e){S.v[li.dataset.pk]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}up()})});up()})();</script>
-
-<nav class="jr-chaps" aria-label="فصول الرحلة"><div class="wrap">
-  <a href="#jr-c1" data-jr><b>1</b>تخرجت.. ماذا بعد؟</a>
-  <a href="#jr-c2" data-jr><b>2</b>الشهادات المهنية</a>
-  <a href="#jr-c4" data-jr><b>3</b>اكتشف مجالك</a>
-  <a href="#jr-c5" data-jr><b>4</b>سيرتك الذاتية</a>
-  <a href="#jr-c6" data-jr><b>5</b>رسالة أخيرة</a>
-  <a href="#fields" data-go="fields"><b>🧭</b>مجالات المحاسبة ←</a>
-</div></nav>
-
-<section class="jr-sec" id="jr-c1"><div class="wrap jr-split">
-  <div>
-    <div class="jr-kick"><i>1</i>الفصل الأول</div>
-    <h2 class="jr-h">تخرجت.. ماذا بعد؟</h2>
-    <p class="jr-lead">بين التخرج والوظيفة فترة قد تطول أو تقصر. السؤال: كيف تستغلها؟</p>
-    <div class="jr-tip">لا تجعل فترة الانتظار فترة ضائعة، بل استثمرها في تطوير نفسك والاستعداد لسوق العمل.</div>
-    <div class="jr-g3">
-      <div class="jr-c"><h3><span class="jr-ic">📘</span>المعرفة المحاسبية</h3><p>راجع القيود اليومية، والتسويات، وميزان المراجعة، والقوائم المالية.</p></div>
-      <div class="jr-c"><h3><span class="jr-ic">💻</span>المهارات التقنية</h3><p>تعلّم Excel والأنظمة المحاسبية والبرامج المستخدمة في بيئة العمل.</p><span class="jr-go"><button type="button" data-go="excel">الإكسل المحاسبي ←</button></span></div>
-      <div class="jr-c"><h3><span class="jr-ic">🏅</span>شهادة مهنية</h3><p>اختر شهادة تناسب المجال اللي ترغب تشتغل فيه.</p></div>
-      <div class="jr-c"><h3><span class="jr-ic">🎤</span>المقابلات الشخصية</h3><p>تدرّب على أسئلة المقابلات الشخصية قبل ما تبدأ تقدّم على الوظائف.</p><a class="jr-lnk" href="#iv" data-go="iv">تدرّب على أسئلة المقابلات ←</a></div>
-    </div>
-    <div class="jr-row"><a class="jr-btn" href="#course" data-go="course">ابدأ بمراجعة مبادئ المحاسبة ←</a><a class="jr-btn o" href="#iv" data-go="iv">🎤 أسئلة المقابلات الشخصية</a></div>
-  </div>
-  <div class="jr-art" data-scene="grad"></div>
+<section class="jr-sec" id="jr-steps"><div class="wrap">
+  <h2 class="jr-h">🧭 خطواتك لين تتوظف</h2>
+  <p class="jr-lead">امش عليها بالترتيب، وكمّل التقديم على الوظائف طول الطريق.</p>
+  <ul class="jr-steps"><li><span class="n">1</span><div><b>🧭 اعرف مجالك</b><small>اقرأ عن مجالات المحاسبة الثمانية، وجرّب مهمة في المجال اللي يعجبك.</small><button type="button" class="jr-sbtn" data-go="fields">مجالات المحاسبة ←</button></div></li><li><span class="n">2</span><div><b>💻 قوّ أساسك</b><small>مبادئ المحاسبة والإكسل والإنجليزي، وهذي اللي في جدولك اليومي.</small><button type="button" class="jr-sbtn" data-go="course">مبادئ المحاسبة ←</button></div></li><li><span class="n">3</span><div><b>🏅 خذ شهادة تناسبك الحين</b><small>ابدأ بشهادة قصيرة مثل فني المحاسبة أو IFRS أو القيمة المضافة، وخلّ الزمالة لبعد الخبرة.</small><button type="button" class="jr-sbtn" data-go="certs">الشهادات المهنية ←</button></div></li><li><span class="n">4</span><div><b>📄 جهّز سيرتك الذاتية</b><small>اكتب المهام اللي سويتها فعلاً، مو أشياء قريت عنها بس. والأداة تسويها لك جاهزة.</small><button type="button" class="jr-sbtn" data-go="res">اصنع سيرتك الذاتية ←</button></div></li><li><span class="n">5</span><div><b>🎤 تدرّب على المقابلات</b><small>الأسئلة العامة والفنية، وأسئلة شركات البيق فور، ومحاكاة مقابلات كاملة.</small><button type="button" class="jr-sbtn" data-go="iv">أسئلة المقابلات ←</button></div></li><li class="job"><span class="n">🎉</span><div><b>الوظيفة</b><small>وصلت! وهنا تبدأ مرحلة ثانية.</small></div></li></ul>
 </div></section>
-
-<section class="jr-sec" id="jr-c2"><div class="wrap">
-  <div class="jr-kick"><i>2</i>الفصل الثاني</div>
-  <h2 class="jr-h">الشهادات المهنية.. استثمر في نفسك</h2>
-  <p class="jr-lead">الشهادات تطور معرفتك وتعزز فرصك، لكن الهدف مو تجمع أكبر عدد. ابدأ بشهادة قصيرة تناسبك كخريج، وخل الشهادات الطويلة لما تثبت قدمك في الشغل.</p>
-  <div class="jr-ch"><span class="jr-tag now">✅ تناسبك الحين</span><b>شهادات تقدر تاخذها وأنت حديث تخرج</b></div>
-  <div class="jr-g3 jr-certs">
-    <div class="jr-c jr-cert"><div class="ab">فني المحاسبة</div><p>من سوكبا. بداية المسار المهني، وتثبت إنك تقدر تمسك الدفاتر وتعد القوائم المالية.</p><span class="fit">المحاسبة</span></div>
-    <div class="jr-c jr-cert"><div class="ab">IFRS</div><p>من سوكبا. شهادة المعايير الدولية للتقرير المالي لحامل بكالوريوس أو دبلوم المحاسبة.</p><span class="fit">إعداد القوائم ومراجعتها</span></div>
-    <div class="jr-c jr-cert"><div class="ab">ضريبة القيمة المضافة</div><p>من سوكبا. أخصائي ضريبة القيمة المضافة، وتناسب حامل بكالوريوس المحاسبة.</p><span class="fit">الزكاة والضريبة</span></div>
-    <div class="jr-c jr-cert"><div class="ab">المحتوى المحلي</div><p>من سوكبا مع هيئة المحتوى المحلي. برنامج تأهيلي واختبار، وكثير من وظائف مساعد مراجع تطلبه.</p><span class="fit">المحتوى المحلي والمراجعة</span></div>
-    <div class="jr-c jr-cert"><div class="ab">CME-1</div><p>من الأكاديمية المالية. مقدمة في الأوراق المالية والاستثمار، ومطلوبة في كثير من وظائف القطاع المالي.</p><span class="fit">البنوك والقطاع المالي</span></div>
-  </div>
-  <div class="jr-ch"><span class="jr-tag later">⏳ لاحقاً مع الخبرة</span><b>شهادات تحتاج وقت أطول، وبعضها يشترط خبرة عملية</b></div>
-  <div class="jr-g3 jr-certs jr-later">
-    <div class="jr-c jr-cert"><div class="ab">زمالة SOCPA</div><p>أعلى شهادة محاسبية في المملكة، والطريق لممارسة المراجعة القانونية.</p><span class="fit">المراجعة القانونية</span></div>
-    <div class="jr-c jr-cert"><div class="ab">CMA</div><p>المحاسبة الإدارية والتكاليف والتحليل المالي.</p><span class="fit">التكاليف والإدارة المالية</span></div>
-    <div class="jr-c jr-cert"><div class="ab">CIA</div><p>متخصصة في المراجعة الداخلية.</p><span class="fit">المراجعة الداخلية</span></div>
-    <div class="jr-c jr-cert"><div class="ab">ACCA</div><p>مؤهل مهني دولي في المحاسبة.</p><span class="fit">المحاسبة والمراجعة دولياً</span></div>
-    <div class="jr-c jr-cert"><div class="ab">CPA</div><p>شهادة المحاسب القانوني المعتمد الأمريكية.</p><span class="fit">المراجعة الخارجية دولياً</span></div>
-  </div>
-  <div class="jr-tip">الشهادة لا تغني عن الخبرة العملية، لكنها تبني لك أساساً معرفياً أقوى.</div>
-  <div class="jr-row"><a class="jr-btn" href="#certs" data-go="certs">تفاصيل الشهادات واختبارات تجريبية ←</a><a class="jr-btn o" href="#ifrs" data-go="ifrs">ذاكر IFRS مجاناً</a></div>
+<section class="jr-sec" id="jr-after"><div class="wrap">
+  <h2 class="jr-h">💼 بعد ما تتوظف</h2>
+  <ul class="jr-after2"><li>🎓 <b>خطّط لشهادتك الكبيرة:</b> مثل الزمالة، لأنها تحتاج خبرة، فابدأ التخطيط من أول سنة.</li><li>📈 <b>تطوّر داخل شغلك:</b> تعلّم أنظمة الشركة، واطلب مهام جديدة، وافهم سبب كل قيد.</li><li>🗂️ <b>وثّق إنجازاتك أول بأول:</b> تفيدك في التقييم والترقية وتحديث سيرتك.</li></ul>
 </div></section>
-
-<section class="jr-sec" id="jr-c4"><div class="wrap">
-  <div class="jr-kick"><i>3</i>الفصل الثالث</div>
-  <h2 class="jr-h">محتار؟ اكتشف المجال الأقرب لك</h2>
-  <p class="jr-lead">أربعة أسئلة سريعة تعطيك ترشيحاً مبدئياً. هي للاستكشاف فقط، والقرار لك.</p>
-  <div class="jr-quiz" id="jr-quiz"></div>
-</div></section>
-
-<section class="jr-sec" id="jr-fl"><div class="wrap"><div class="jr-flink"><span class="ic">🧭</span><div><b>مجالات المحاسبة والمهام</b><small>تعرّف على مجالات المحاسبة الثمانية، وجرّب 24 مهمة من مديرك، كلها في قسم «مجالات المحاسبة».</small></div><button type="button" class="jr-btn" data-go="fields">افتح مجالات المحاسبة ←</button></div></div></section>
-
-<section class="jr-sec" id="jr-c5"><div class="wrap">
-  <div class="jr-kick"><i>4</i>الفصل الرابع</div>
-  <h2 class="jr-h">كيف تستفيد من تجاربك في سيرتك الذاتية؟</h2>
-  <p class="jr-lead">سوق العمل لا يبحث فقط عن شخص يحمل شهادة بكالوريوس، بل عن شخص يفهم طبيعة العمل ويستطيع تنفيذ المهام. كل تجربة تضيف لك مهارات:</p>
-  <div class="jr-cv" id="jr-cv"></div>
-  <div class="jr-cmp">
-    <div class="x1"><b>❌ لا تكتب هكذا</b>«خبرة في المراجعة الخارجية والمحتوى المحلي»، وأنت قرأت عنهما فقط.</div>
-    <div class="v1"><b>✅ اكتب هكذا (بعد ما تمارسها فعلاً)</b>«فحص عينة من فواتير المشتريات ومطابقتها مع إثباتات السداد، وتوثيق النتائج في أوراق العمل».</div>
-  </div>
-  <div class="jr-tip">وثّق المهام اللي مارستها فعلاً. السيرة الصادقة والمحددة أقوى من السيرة الطويلة.</div>
-  <div class="jr-row"><a class="jr-btn" href="#res" data-go="res">نماذج سيرة ذاتية جاهزة ←</a><a class="jr-btn o" href="#iv" data-go="iv">استعد للمقابلة</a></div>
-</div></section>
-
 <section class="jr-final" id="jr-c6"><div class="wrap">
-  <div class="jr-eye">الفصل الخامس · رسالة أخيرة للخريج</div>
-  <h2>أول وظيفة ليست آخر وظيفة، بل بداية رحلتك</h2>
-  <p>تخصص المحاسبة ليس مجرد قيود يومية أو قوائم مالية، بل مجال واسع يفتح لك قطاعات ومسارات متعددة. لا تنتظر أول وظيفة لكي تبدأ التعلم: استغل فترة ما بعد التخرج، وطوّر مهاراتك، وتعرّف على المجالات، واختر المسار الذي يناسبك.</p>
+  <h2>أول وظيفة بداية رحلتك، مو آخرها</h2>
   <p class="jr-quote">«كل مهارة تتعلمها اليوم قد تكون سبباً في حصولك على فرصة أفضل غداً»</p>
   <div class="jr-share">
     <div class="jr-sic">🔗</div>
     <h3>شارك رحلة المحاسب</h3>
-    <p>إذا أفادتك هذه الرحلة، لا تحتفظ بها لنفسك. كثير من الخريجين لا يعرفون من أين يبدأون، ومشاركتك قد تختصر على أحدهم شهوراً من الحيرة، وقد تكون الخطوة الأولى في تغيير مسار حياته المهنية.</p>
+    <p>كثير من الخريجين ما يعرفون من وين يبدأون. لو أفادتك، شاركها مع غيرك.</p>
     <div class="jr-msg" id="jr-msg"></div>
     <div class="jr-sb" id="jr-share"></div>
-  </div></div>
+  </div>
 </div></section>
-
 </main>
 <main id="v-fields" class="view" hidden>
 <section class="pbar"><div class="wrap">
   <button class="back" data-back>→ رجوع</button>
   <h1>مجالات المحاسبة</h1>
   <p>تخصص المحاسبة يفتح لك أبواب كثيرة، مو وظيفة وحدة. هنا 8 مجالات: لكل مجال وش مهامه، ومثال من الواقع، والمستندات اللي بتشتغل عليها، و3 مهام من مديرك تجرب فيها الشغل بنفسك، من المبتدئ للمتقدم.</p>
-  <div class="jr-fq"><a href="#jr-c3" data-jr>اختر المجال ↓</a><button type="button" data-go="journey">محتار؟ اكتشف مجالك في رحلة المحاسب ←</button></div>
+  <div class="jr-fq"><a href="#jr-c3" data-jr>اختر المجال ↓</a><a href="#jr-c4" data-jr>محتار؟ اكتشف مجالك ↓</a></div>
 </div></section>
 <section class="jr-sec" id="jr-c3"><div class="wrap">
   <h2 class="jr-h">اختر المجال</h2>
@@ -991,6 +912,12 @@ L.forEach(function(li){li.querySelector('input').addEventListener('change',funct
 </div></section>
 
 
+<section class="jr-sec" id="jr-c4"><div class="wrap">
+  <div class="jr-kick"><i>🤔</i>محتار؟</div>
+  <h2 class="jr-h">محتار؟ اكتشف المجال الأقرب لك</h2>
+  <p class="jr-lead">أربعة أسئلة سريعة تعطيك ترشيحاً مبدئياً. هي للاستكشاف فقط، والقرار لك.</p>
+  <div class="jr-quiz" id="jr-quiz"></div>
+</div></section>
 </main>
 <dialog class="jr-dlg" id="jr-dlg" aria-label="مستند مكبّر"><button class="x" id="jr-x" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-pv"></div><div class="nt" id="jr-nt"></div></div></dialog>
 <dialog class="jr-dlg jr-tdlg" id="jr-tdlg" aria-label="مهمة افتراضية"><button class="x" data-tclose="1" aria-label="إغلاق">×</button><div class="in"><div class="pv" id="jr-tpv"></div><div class="nt" id="jr-tnt"></div></div></dialog>
@@ -2081,7 +2008,7 @@ select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px so
  function copy(){var u=url();try{navigator.clipboard.writeText(u).then(function(){hint('✓ انسخ الرابط: <span dir="ltr">'+u+'</span>')},function(){hint('<span dir="ltr">'+u+'</span>')})}catch(e){hint('<span dir="ltr">'+u+'</span>')}}
 })();
 </script><!--SB-END-->
-<!--WAJOIN-START--><style>.wajoin{max-width:1100px;margin:22px auto 8px;padding:0 16px}.wajoin>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;justify-content:space-between;background:linear-gradient(135deg,#2e2412,#4a3a1c);color:#ffe7a6;border-radius:18px;padding:14px 18px;box-shadow:0 8px 20px #6b4a1230}.wajoin .wt{display:flex;align-items:center;gap:12px}.wajoin .wi{flex:none;width:44px;height:44px;border-radius:50%;background:#e3b23c;color:#2e2412;display:grid;place-items:center}.wajoin b{display:block;font-size:16px;color:#ffd36a}.wajoin small{font-size:13.5px;line-height:1.6}.wajoin a{flex:none;text-decoration:none;font-weight:900;background:#e3b23c;color:#2e2412;border-radius:999px;padding:9px 18px;display:inline-flex;align-items:center;gap:8px}.wajoin a:hover{background:#ffd36a}html.isdark .wajoin .wi,html.isdark .wajoin a{background:#25d366;color:#0b2a17}</style><section class="wajoin" aria-label="قروب الواتساب"><div><div class="wt"><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></span><span><b>انضم لقروب منصة عمار بن ياسر في الواتساب</b><small>يوصلك أول بأول: المقاعد المجانية، وفرص التدريب، وكل جديد في المنصة.</small></span></div><a href="https://chat.whatsapp.com/Cna5Xh3XnYU4PWj12gPF7J" target="_blank" rel="noopener" data-wajoin><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 18l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>انضم للقروب</a></div></section><!--WAJOIN-END--><footer class="foot"><div class="wrap fw">
+<!--WAJOIN-START--><style>.wajoin{max-width:1100px;margin:22px auto 8px;padding:0 16px}.wajoin>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;justify-content:space-between;background:linear-gradient(135deg,#2e2412,#4a3a1c);color:#ffe7a6;border-radius:18px;padding:14px 18px;box-shadow:0 8px 20px #6b4a1230}.wajoin .wt{display:flex;align-items:center;gap:12px}.wajoin .wi{flex:none;width:44px;height:44px;border-radius:50%;background:#e3b23c;color:#2e2412;display:grid;place-items:center}.wajoin b{display:block;font-size:16px;color:#ffd36a}.wajoin small{font-size:13.5px;line-height:1.6}.wajoin a{flex:none;text-decoration:none;font-weight:900;background:#e3b23c;color:#2e2412;border-radius:999px;padding:9px 18px;display:inline-flex;align-items:center;gap:8px}.wajoin a:hover{background:#ffd36a}html.isdark .wajoin .wi,html.isdark .wajoin a{background:light-dark(#d38d25,#25d366);color:light-dark(#2a1e0b,#0b2a17)}</style><section class="wajoin" aria-label="قروب الواتساب"><div><div class="wt"><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></span><span><b>انضم لقروب منصة عمار بن ياسر في الواتساب</b><small>يوصلك أول بأول: المقاعد المجانية، وفرص التدريب، وكل جديد في المنصة.</small></span></div><a href="https://chat.whatsapp.com/Cna5Xh3XnYU4PWj12gPF7J" target="_blank" rel="noopener" data-wajoin><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 18l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>انضم للقروب</a></div></section><!--WAJOIN-END--><footer class="foot"><div class="wrap fw">
   <a class="fb" href="#about" data-go="about"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#3d290a" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#3d290a" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span><b>منصة عمار بن ياسر</b></span></a>
   <p class="ftag">رحلة متكاملة لطلاب وخريجي المحاسبة، تجمع بين التعلم والتطبيق العملي والتطوير المهني، وتساعدك على اكتشاف التخصصات والاستعداد لسوق العمل.</p>
   <p class="ftag" style="font-size:13px;opacity:.75">في المنصة: شرح مبادئ المحاسبة والقيود اليومية وميزان المراجعة والقوائم المالية، أسئلة اختبار فني المحاسبة وزمالة سوكبا SOCPA والمعايير الدولية IFRS، أسئلة مقابلات المحاسب والمراجع الداخلي والخارجي، نماذج سيرة ذاتية للمحاسب والمراجع، حاسبة مكافأة نهاية الخدمة وضريبة القيمة المضافة والاستهلاك والزكاة، فرص تدريب، ودورات ومقاعد مجانية.</p>
@@ -4812,6 +4739,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.ivsOpen=open;
 })();
 </script><!--IVSJS-END-->
+
+
+
+
+<!--TABHINT-START--><style>.tabwrap{display:contents}.tabmore{display:none}@media(max-width:960px){.tabwrap{display:block;order:3;flex-basis:100%;position:relative;min-width:0}.tabwrap>.tabs{-webkit-mask-image:none!important;mask-image:none!important;position:relative;z-index:1}.tabmore{position:absolute;top:2px;bottom:0;width:46px;border:0;padding:0;display:flex;align-items:center;cursor:pointer;z-index:50;font:inherit;color:#2e2412;opacity:0;pointer-events:none;transition:opacity .25s}.tabmore.on{opacity:1;pointer-events:auto}.tabmore.l{left:0;justify-content:flex-start;background:linear-gradient(to right,var(--pan,#fff) 45%,transparent)}.tabmore.r{right:0;justify-content:flex-end;background:linear-gradient(to left,var(--pan,#fff) 45%,transparent)}.tabmore span{width:28px;height:28px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px;font-weight:900;line-height:1;box-shadow:0 3px 8px #6b4a1240}.tabmore.l span{animation:tabnudge 1.4s ease-in-out infinite}@keyframes tabnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}@media(prefers-reduced-motion:reduce){.tabmore.l span{animation:none}}}</style><script>(function(){var t=document.querySelector('header.top nav.tabs');if(!t||t.parentNode.classList.contains('tabwrap'))return;var w=document.createElement('div');w.className='tabwrap';t.parentNode.insertBefore(w,t);w.appendChild(t);function mk(c,ch,lab,dx){var b=document.createElement('button');b.type='button';b.className='tabmore '+c;b.setAttribute('aria-label',lab);b.innerHTML='<span dir="ltr" aria-hidden="true">'+ch+'</span>';b.onclick=function(){try{t.scrollBy({left:dx,behavior:'smooth'})}catch(e){t.scrollLeft+=dx}};w.appendChild(b);return b}var L=mk('l','<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg>','المزيد من الأقسام',-180),R=mk('r','<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5l7 7-7 7\"/></svg>','رجوع لأول الأقسام',180);function u(){var m=t.scrollWidth-t.clientWidth,s=Math.abs(t.scrollLeft);L.classList.toggle('on',m>4&&s<m-4);R.classList.toggle('on',m>4&&s>4)}t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setTimeout(u,300);u();try{if(matchMedia('(max-width:960px)').matches&&!localStorage.getItem('tabNudge')){setTimeout(function(){if(Math.abs(t.scrollLeft)<4){try{t.scrollBy({left:-90,behavior:'smooth'})}catch(e){}setTimeout(function(){try{t.scrollBy({left:90,behavior:'smooth'})}catch(e){}},700)}},1200);localStorage.setItem('tabNudge','1')}}catch(e){}})()</script><!--TABHINT-END-->
+<!--STATS-START--><script>(function(){var seen={};try{seen=JSON.parse(sessionStorage.getItem('stSeen')||'{}')}catch(e){}function hit(k){if(seen[k])return;seen[k]=1;try{sessionStorage.setItem('stSeen',JSON.stringify(seen))}catch(e){}var b=JSON.stringify({k:k});try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}window.stHit=hit;function view(){var v=document.querySelector('main.view:not([hidden])');if(v&&v.id)hit('s:'+v.id.slice(2).replace(/[^a-z0-9_-]/g,'').slice(0,30))}addEventListener('hashchange',function(){setTimeout(view,400)});addEventListener('load',function(){setTimeout(view,800)});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="xl/tpl/"]');if(a){var m=/xl\/tpl\/([a-z0-9_-]+)\.(xlsx|zip)/.exec(a.getAttribute('href'));if(m)hit('dl:'+(m[2]==='zip'?'all':m[1]))}var f=e.target.closest&&e.target.closest('[data-ib]');if(f)hit('b4:'+String(f.dataset.ib).replace(/[^a-z0-9]/g,''));var d=e.target.closest&&e.target.closest('[data-b4d]');if(d)hit('dep:'+String(d.dataset.b4d).replace(/[^a-z0-9]/g,''));var c=e.target.closest&&e.target.closest('[data-ropen=cvbs]');if(c)hit('s:cv');var w=e.target.closest&&e.target.closest('a[href*="chat.whatsapp.com"]');if(w)hit('s:wa')},true)})()</script><!--STATS-END-->
+
+
 <!--JRJS-START--><script>/* ===== رسومات رحلة المحاسب (SVG أصلية) ===== */
 var JR_SKIN=['#e8b48c','#d9a07a','#c98b62'];
 function jrDefs(id){return '<defs><pattern id="sh'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.2" height="7" fill="#d8323a"/><rect width="7" height="3.2" fill="#d8323a" opacity=".55"/></pattern><linearGradient id="bg'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ede3"/><stop offset="1" stop-color="#eadecd"/></linearGradient></defs>';}
@@ -5441,7 +5376,7 @@ function build(){
   var _r=Q('#jr-road');if(_r&&!_r.hidden)_r.innerHTML=jrRoad();
   document.querySelectorAll('#v-journey [data-scene],#v-fields [data-scene]').forEach(function(d){d.innerHTML=sc(d.dataset.scene)});
   renderPicker();renderPanel();renderQuiz();shareBox();
-  Q('#jr-cv').innerHTML=CV.map(function(c){return '<div class="jr-cvr"><span class="e">'+c[0]+'</span><div><b>'+c[1]+'</b><span>'+c[2]+'</span></div></div>'}).join('');
+  if(Q('#jr-cv'))Q('#jr-cv').innerHTML=CV.map(function(c){return '<div class="jr-cvr"><span class="e">'+c[0]+'</span><div><b>'+c[1]+'</b><span>'+c[2]+'</span></div></div>'}).join('');
   document.addEventListener('click',function(ev){
     var t=ev.target.closest('button,a');if(!t||!t.closest('#v-journey,#v-fields,#jr-dlg,#jr-tdlg'))return;
     if(t.hasAttribute('data-jr')){ev.preventDefault();var s=document.querySelector(t.getAttribute('href'));if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -5470,10 +5405,5 @@ window.jrOpen=function(pid){build();if(pid){var i=-1;JR_PATHS.forEach(function(p
 if(location.hash==='#journey'||location.hash==='#fields')build();else if(/^#(journey|fields)-[a-z]+$/.test(location.hash))window.jrOpen(location.hash.slice(location.hash.indexOf('-')+1));
 })();
 </script><!--JRJS-END-->
-
-
-
-<!--TABHINT-START--><style>.tabwrap{display:contents}.tabmore{display:none}@media(max-width:960px){.tabwrap{display:block;order:3;flex-basis:100%;position:relative;min-width:0}.tabwrap>.tabs{-webkit-mask-image:none!important;mask-image:none!important;position:relative;z-index:1}.tabmore{position:absolute;top:2px;bottom:0;width:46px;border:0;padding:0;display:flex;align-items:center;cursor:pointer;z-index:50;font:inherit;color:#2e2412;opacity:0;pointer-events:none;transition:opacity .25s}.tabmore.on{opacity:1;pointer-events:auto}.tabmore.l{left:0;justify-content:flex-start;background:linear-gradient(to right,var(--pan,#fff) 45%,transparent)}.tabmore.r{right:0;justify-content:flex-end;background:linear-gradient(to left,var(--pan,#fff) 45%,transparent)}.tabmore span{width:28px;height:28px;border-radius:50%;background:#e3b23c;display:grid;place-items:center;font-size:20px;font-weight:900;line-height:1;box-shadow:0 3px 8px #6b4a1240}.tabmore.l span{animation:tabnudge 1.4s ease-in-out infinite}@keyframes tabnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}@media(prefers-reduced-motion:reduce){.tabmore.l span{animation:none}}}</style><script>(function(){var t=document.querySelector('header.top nav.tabs');if(!t||t.parentNode.classList.contains('tabwrap'))return;var w=document.createElement('div');w.className='tabwrap';t.parentNode.insertBefore(w,t);w.appendChild(t);function mk(c,ch,lab,dx){var b=document.createElement('button');b.type='button';b.className='tabmore '+c;b.setAttribute('aria-label',lab);b.innerHTML='<span dir="ltr" aria-hidden="true">'+ch+'</span>';b.onclick=function(){try{t.scrollBy({left:dx,behavior:'smooth'})}catch(e){t.scrollLeft+=dx}};w.appendChild(b);return b}var L=mk('l','<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg>','المزيد من الأقسام',-180),R=mk('r','<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5l7 7-7 7\"/></svg>','رجوع لأول الأقسام',180);function u(){var m=t.scrollWidth-t.clientWidth,s=Math.abs(t.scrollLeft);L.classList.toggle('on',m>4&&s<m-4);R.classList.toggle('on',m>4&&s>4)}t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setTimeout(u,300);u();try{if(matchMedia('(max-width:960px)').matches&&!localStorage.getItem('tabNudge')){setTimeout(function(){if(Math.abs(t.scrollLeft)<4){try{t.scrollBy({left:-90,behavior:'smooth'})}catch(e){}setTimeout(function(){try{t.scrollBy({left:90,behavior:'smooth'})}catch(e){}},700)}},1200);localStorage.setItem('tabNudge','1')}}catch(e){}})()</script><!--TABHINT-END-->
-<!--STATS-START--><script>(function(){var seen={};try{seen=JSON.parse(sessionStorage.getItem('stSeen')||'{}')}catch(e){}function hit(k){if(seen[k])return;seen[k]=1;try{sessionStorage.setItem('stSeen',JSON.stringify(seen))}catch(e){}var b=JSON.stringify({k:k});try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}window.stHit=hit;function view(){var v=document.querySelector('main.view:not([hidden])');if(v&&v.id)hit('s:'+v.id.slice(2).replace(/[^a-z0-9_-]/g,'').slice(0,30))}addEventListener('hashchange',function(){setTimeout(view,400)});addEventListener('load',function(){setTimeout(view,800)});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="xl/tpl/"]');if(a){var m=/xl\/tpl\/([a-z0-9_-]+)\.(xlsx|zip)/.exec(a.getAttribute('href'));if(m)hit('dl:'+(m[2]==='zip'?'all':m[1]))}var f=e.target.closest&&e.target.closest('[data-ib]');if(f)hit('b4:'+String(f.dataset.ib).replace(/[^a-z0-9]/g,''));var d=e.target.closest&&e.target.closest('[data-b4d]');if(d)hit('dep:'+String(d.dataset.b4d).replace(/[^a-z0-9]/g,''));var c=e.target.closest&&e.target.closest('[data-ropen=cvbs]');if(c)hit('s:cv');var w=e.target.closest&&e.target.closest('a[href*="chat.whatsapp.com"]');if(w)hit('s:wa')},true)})()</script><!--STATS-END-->
 </body>
 </html>
