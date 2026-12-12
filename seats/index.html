@@ -140,6 +140,17 @@ td .tag.r{background:#f3e2b8}
 .know .ki{font-size:44px;line-height:1}.know .kt{flex:1}.know b{display:block;font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.3}.know small{display:block;font-size:15px;font-weight:600;color:#4a3410;margin-top:4px}
 .know .kg{background:#2e2412;color:#ffd36a;font-weight:900;border-radius:999px;padding:12px 20px;white-space:nowrap;font-size:16px}
 @media(max-width:560px){.know{flex-wrap:wrap}.know .kg{width:100%;text-align:center}}
+.ov{position:fixed;inset:0;z-index:50;background:#fbf3e2;overflow:auto;-webkit-overflow-scrolling:touch}
+.ovw{max-width:1000px;margin:0 auto;padding:22px 16px 40px}
+.ovh{text-align:center}.ovh h2{margin:6px 0 2px;font-size:clamp(22px,5vw,30px)}.ovh p{margin:0;color:var(--mut)}#ovn{background:var(--gold);border-radius:10px;padding:0 10px}
+.ovr{margin:18px 0;background:#2e2412;color:#fff4d6;border-radius:20px;padding:16px}.ovr>b{color:#ffd36a;font-size:18px}.ovr p{margin:6px 0 12px;line-height:1.8}.ovr p b{color:#ffd36a}
+.ovr .plk .pb{background:#e3b23c;color:#2e2412}
+.ovi h2{margin:6px 0;font-size:clamp(22px,5vw,30px)}.ovi p{margin:0;line-height:1.9;font-size:16.5px;color:#4a3d28}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.pc{display:flex;flex-direction:column;gap:4px;background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);transition:.15s}
+.pc:hover{border-color:var(--gold);box-shadow:0 8px 20px rgba(120,80,10,.12);transform:translateY(-2px)}
+.pc .pe{font-size:28px}.pc b{font-size:17.5px}.pc small{color:var(--mut);line-height:1.7;font-size:14.5px;flex:1}.pc .po{margin-top:8px;color:#8a5a12;font-weight:900}
+.ovf{text-align:center;color:var(--mut);margin-top:16px}
 </style></head><body>
 <header class="top"><div class="w">
  <a class="lg" href="/" style="color:inherit;text-decoration:none"><svg viewBox="0 0 40 40"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cd6b"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#a)"/><path d="M8.5 12.5h23M20 12.5v18" stroke="#3d290a" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18.5h5.5M11 23.5h4M24 18.5h5.5M24.5 23.5h5" stroke="#3d290a" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg>منصة عمار بن ياسر</a>
@@ -208,6 +219,15 @@ td .tag.r{background:#f3e2b8}
  </div>
 </div></section>
 </main>
+<div class="ov" id="ov" hidden><div class="ovw">
+ <div class="ovh"><div style="font-size:44px">🎉</div><h2>تم تسجيلك! رقمك <span id="ovn"></span></h2><p>المادة: <b id="ovs"></b></p></div>
+ <div class="ovr"><b>⚠️ خطوة ضرورية عشان تدخل الاختيار</b><p>اكتب رأيك في تعليق أو اقتباس على منشور الإعلان في لينكدإن وإكس: <b>وش أفضل قسم في المنصة، ووش تعلمت منه</b>. الفائزين نختارهم من أفضل التعليقات.</p><div class="plk" id="ovl"></div></div>
+ <div class="ovi"><h2>تعرّف على منصة عمار بن ياسر</h2><p>منصة مجانية بالكامل لطلاب وخريجي المحاسبة. فيها كل اللي يحتاجه المحاسب من أول يوم بعد التخرج لين يتوظف ويتطور: تفهم المحاسبة صح، تتدرب على شغل حقيقي، تجهّز سيرتك ومقابلتك، وتستعد للشهادات المهنية. <b>المنصة بتفيدك كمحاسب وبتطورك.</b></p><p style="margin-top:6px">اضغط على أي قسم وينفتح لك:</p></div>
+ <div class="pg"><a class="pc" href="/#journey"><span class="pe">🧭</span><b>رحلة المحاسب</b><small>خريطة من التخرج لأول وظيفة، وجدول يومي تمشي عليه: تقديم على الوظائف، إنجليزي، تطوير محاسبي، ومهمة عملية، لين تتوظف.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#fields"><span class="pe">💼</span><b>مجالات المحاسبة</b><small>8 مجالات (محاسب، مراجع خارجي وداخلي، زكاة وضريبة، محتوى محلي وغيرها). لكل مجال وش تسوي فيه، ومهام عملية من مدير افتراضي، واختبار يرشح لك الأنسب.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#excel"><span class="pe">📊</span><b>الإكسل المحاسبي</b><small>تتوظف في شركة افتراضية وتحل 20 مهمة إكسل من شغل المحاسب اليومي، ومكتبة معادلات (XLOOKUP وSUMIFS وغيرها)، و23 نموذج محاسبي جاهز.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#course"><span class="pe">📘</span><b>مبادئ المحاسبة</b><small>5 وحدات من الصفر: القيود، الترحيل، ميزان المراجعة، التسويات والقوائم المالية، بأمثلة محلولة ومقاطع واختبار نهائي.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#ifrs"><span class="pe">🌐</span><b>شهادة IFRS</b><small>مذاكرة المنهج كامل: كل معيار بشرح مبسط وأمثلة وخريطة ذهنية ومقاطع، وبنك أكثر من 600 سؤال أغلبها حسابية بمستوى الاختبار.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#certs"><span class="pe">🎓</span><b>الشهادات المهنية</b><small>الزمالة، فني المحاسبة، IFRS، ضريبة القيمة المضافة، المحتوى المحلي، وشهادات البنوك: شروطها واختبارها وأسئلة تجريبية.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#iv"><span class="pe">🎤</span><b>استعد للمقابلات</b><small>أسئلة المقابلات المحاسبية بإجابات نموذجية، ومراحل التوظيف في Deloitte وPwC وEY وKPMG خطوة بخطوة، وطريقة STAR.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#res"><span class="pe">📄</span><b>سيرتك الذاتية بنظام ATS</b><small>أداة تبني لك سيرة ذاتية تعدّي أنظمة فرز الشركات (ATS)، وتفحصها وتطابقها مع إعلان الوظيفة، وتنزلها Word أو PDF. ومعها نماذج جاهزة.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#eng"><span class="pe">🔤</span><b>تعلّم إنجليزي</b><small>دروس قصيرة بالمصطلحات المحاسبية وجمل المقابلة والعمل اللي تحتاجها كمحاسب.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#calc"><span class="pe">🧮</span><b>الحاسبات</b><small>ضريبة القيمة المضافة، مكافأة نهاية الخدمة، الاستهلاك، والزكاة، مع طريقة الحساب.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#op"><span class="pe">🤝</span><b>فرص التدريب</b><small>فرص تدريب عملي في المحاسبة والمراجعة تنزل أول بأول.</small><span class="po">افتح القسم ←</span></a><a class="pc" href="/#free"><span class="pe">🎟️</span><b>دورات ومقاعد مجانية</b><small>كل دورة أو مقعد مجاني ننشره، مع قروب واتساب يوصلك فيه الجديد.</small><span class="po">افتح القسم ←</span></a></div>
+ <a class="know" href="/#about" style="margin-top:18px"><span class="ki">👋</span><span class="kt"><b>ابدأ من «عني»</b><small>تعرّف على صاحب المنصة، وبعدها تنقل بين الأقسام من القائمة فوق.</small></span><span class="kg">ادخل المنصة ←</span></a>
+ <p class="ovf">💬 وفي المنصة «مساعد المنصة» تسأله أي سؤال في المحاسبة ويجاوبك.</p>
+</div></div>
+
 <script>
 var SUBJ=[{id:'acc',e:'📘',t:'المحاسبة المالية',d:'المعايير الدولية والقوائم المالية'},{id:'mga',e:'🏛️',t:'المحاسبة الإدارية والحكومية',d:'التكاليف والموازنات ومحاسبة الجهات الحكومية'},{id:'aud',e:'🔍',t:'المراجعة',d:'معايير المراجعة وأخلاقيات المهنة'},{id:'zak',e:'🧾',t:'الزكاة والضريبة',d:'الزكاة وضريبة القيمة المضافة والدخل'},{id:'law',e:'⚖️',t:'الأنظمة التجارية',d:'الشركات والإفلاس والسوق المالية'},{id:'env',e:'🌐',t:'بيئة الأعمال',d:'من مواد الزمالة الست'}];
 var SEC=['رحلة المحاسب','مجالات المحاسبة','نماذج السيرة الذاتية','الإكسل المحاسبي','شهادة IFRS وبنك الأسئلة','مبادئ المحاسبة','أسئلة المقابلات','الشهادات المهنية','فرص التدريب','الحاسبات والنماذج'];
@@ -230,9 +250,10 @@ $('f').addEventListener('submit',function(e){
  fetch('/api/seats/reg',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,sub:sub,email:email,phone:phone,city:f.city.value.trim(),status:f.status.value,before:f.before.value,best:f.best.value,hp:f.hp.value})})
  .then(function(r){return r.json()}).then(function(j){
   if(!j.ok){$('err').textContent=j.e||'صار خطأ، جرب مرة ثانية';btn.disabled=false;btn.textContent='سجّلني ←';return}
+  $('ovn').textContent='#'+j.no;$('ovs').textContent=sname(sub);$('ovl').innerHTML=$('plk').innerHTML;$('ovl').hidden=!$('plk').innerHTML;$('ov').hidden=false;document.body.style.overflow='hidden';$('ov').scrollTop=0;
   f.hidden=true;$('done').hidden=false;
   $('done').innerHTML='<div style="font-size:40px">🎉</div><h2>تم تسجيلك</h2><p style="margin:0">المادة: <b>'+sname(sub)+'</b></p><div class="n">#'+j.no+'</div><p style="margin:0;color:var(--mut)">هذا رقم تسجيلك. تأكد إن اقتباسك منشور في لينكدإن وإكس، والفائزين نعلنهم هنا وعلى حسابات المنصة.</p>';
-  $('done').scrollIntoView({behavior:'smooth',block:'center'});
+
  }).catch(function(){$('err').textContent='تعذر الاتصال، جرب مرة ثانية';btn.disabled=false;btn.textContent='سجّلني ←'});
 });
 var DAYS=[],WN=[];
