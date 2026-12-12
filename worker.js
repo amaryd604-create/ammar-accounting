@@ -120,6 +120,7 @@ export class Seats extends DurableObject{
       if(b.no==null)q.exec('DELETE FROM win WHERE day=? AND pf=?',day,pf);
       else{const no=+b.no;if(![...q.exec('SELECT 1 FROM reg WHERE no=?',no)].length)return J({e:'bad'},400);q.exec('DELETE FROM win WHERE no=?',no);q.exec('INSERT OR REPLACE INTO win(day,pf,no) VALUES(?,?,?)',day,pf,no)}
       return J(this.adm())}
+    if(u.pathname==='/del'){const b=await req.json();const no=+b.no;q.exec('DELETE FROM win WHERE no=?',no);q.exec('DELETE FROM reg WHERE no=?',no);return J(this.adm())}
     if(u.pathname==='/cfg'){const b=await req.json();
       if('start' in b){const t=+b.start;if(!(t>1.7e12&&t<2.2e12))return J({e:'bad'},400);q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)','start',String(t))}
       if('closed' in b)q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)','closed',b.closed?'1':'0');
@@ -145,7 +146,7 @@ async function seats(req,env,u){const J=(o,s=200)=>Response.json(o,{status:s,hea
     r.ip=req.headers.get('cf-connecting-ip')||'';return J(await (await go('/reg',r)).json())}
   const k=seKey(req,env);if(k){if(k==='key')await new Promise(r=>setTimeout(r,800));return J({e:k},k==='nokey'?503:401)}
   if(op==='adm')return J(await (await go('/adm')).json());
-  if((op==='win'||op==='cfg')&&req.method==='POST'){let b;try{b=await req.json()}catch(e){return J({e:'bad'},400)}const r=await go('/'+op,b);return J(await r.json(),r.status)}
+  if((op==='win'||op==='cfg'||op==='del')&&req.method==='POST'){let b;try{b=await req.json()}catch(e){return J({e:'bad'},400)}const r=await go('/'+op,b);return J(await r.json(),r.status)}
   return J({e:'no'},404)}
 // ---- SEATS-END ----
 // ---- STATS-START ----
