@@ -92,6 +92,62 @@ export class Results extends DurableObject{
 const CORS={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'content-type'};
 function small(u,title,desc,img){const h=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="منصة عمار بن ياسر"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${img}"><meta property="og:image:secure_url" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${esc(u.href)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"></head><body><h1>${esc(title)}</h1><p>${esc(desc)}</p><a href="${esc(u.href)}">${esc(u.href)}</a></body></html>`;
   return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}})}
+// ---- SEATS-START ----
+const SE_SUB=['acc','aud','zak','law','fiq'],SE_ST=['طالب سنة أخيرة','خريج يبحث عن عمل','موظف في المحاسبة أو المراجعة'],SE_BF=['لا، أول مرة','نعم، ولم أجتز'];
+const SE_SEC=['رحلة المحاسب','مجالات المحاسبة','نماذج السيرة الذاتية','الإكسل المحاسبي','شهادة IFRS وبنك الأسئلة','مبادئ المحاسبة','أسئلة المقابلات','الشهادات المهنية','فرص التدريب','الحاسبات والنماذج'];
+export class Seats extends DurableObject{
+  constructor(c,e){super(c,e);const q=this.ctx.storage.sql;
+    q.exec('CREATE TABLE IF NOT EXISTS reg(no INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,sub TEXT,email TEXT UNIQUE,phone TEXT UNIQUE,city TEXT,status TEXT,bf TEXT,li TEXT,xx TEXT UNIQUE,best TEXT,at INTEGER,ip TEXT)');
+    q.exec('CREATE TABLE IF NOT EXISTS win(day INTEGER,pf TEXT,no INTEGER,PRIMARY KEY(day,pf))');
+    q.exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY,v TEXT)');
+}
+  cfg(){const o={};for(const r of this.ctx.storage.sql.exec('SELECT k,v FROM cfg'))o[r.k]=r.v;return {start:+o.start||0,closed:o.closed==='1'}}
+  adm(){const q=this.ctx.storage.sql;const c=this.cfg();
+    return {rows:[...q.exec('SELECT no,name,sub,email,phone,city,status,bf AS before,li,xx,best,at FROM reg ORDER BY no')],win:[...q.exec('SELECT day,pf,no FROM win ORDER BY day,pf')],start:c.start,closed:c.closed}}
+  async fetch(req){const q=this.ctx.storage.sql,u=new URL(req.url),J=(o,s=200)=>Response.json(o,{status:s});
+    if(u.pathname==='/reg'){const b=await req.json();if(this.cfg().closed)return J({ok:false,e:'التسجيل مغلق'});
+      const ipn=[...q.exec('SELECT COUNT(*) n FROM reg WHERE ip=? AND at>?',b.ip,Date.now()-36e5)][0].n;if(ipn>=5)return J({ok:false,e:'محاولات كثيرة، جرب بعد ساعة'});
+      const d=[...q.exec('SELECT email,phone,xx FROM reg WHERE email=? OR phone=? OR xx=?',b.email,b.phone,b.xx)];
+      if(d.length)return J({ok:false,e:'مسجّل قبل بنفس '+(d[0].email===b.email?'الإيميل':d[0].phone===b.phone?'الجوال':'يوزر إكس')+'. التسجيل مرة وحدة لكل شخص'});
+      q.exec('INSERT INTO reg(name,sub,email,phone,city,status,bf,li,xx,best,at,ip) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',b.name,b.sub,b.email,b.phone,b.city,b.status,b.before,b.li,b.xx,b.best,Date.now(),b.ip);
+      return J({ok:true,no:[...q.exec('SELECT last_insert_rowid() n')][0].n})}
+    if(u.pathname==='/pub'){const c=this.cfg(),now=Date.now(),days=c.start?[1,2,3,4,5].map(i=>({day:i,at:c.start+(i-1)*864e5})):[];
+      const open=days.filter(d=>d.at<=now).map(d=>d.day);
+      const winners=open.length?[...q.exec('SELECT w.day,w.pf,r.name,r.li,r.xx FROM win w JOIN reg r ON r.no=w.no ORDER BY w.day,w.pf')].filter(w=>open.includes(w.day)).map(w=>{const p=String(w.name).split(' ');return {day:w.day,pf:w.pf,name:p[0]+' '+p[p.length-1],h:w.pf==='xx'?w.xx:''}}):[];
+      return J({days,winners,closed:c.closed})}
+    if(u.pathname==='/adm')return J(this.adm());
+    if(u.pathname==='/win'){const b=await req.json();const day=+b.day,pf=b.pf;if(!(day>=1&&day<=5)||!['li','xx'].includes(pf))return J({e:'bad'},400);
+      if(b.no==null)q.exec('DELETE FROM win WHERE day=? AND pf=?',day,pf);
+      else{const no=+b.no;if(![...q.exec('SELECT 1 FROM reg WHERE no=?',no)].length)return J({e:'bad'},400);q.exec('DELETE FROM win WHERE no=?',no);q.exec('INSERT OR REPLACE INTO win(day,pf,no) VALUES(?,?,?)',day,pf,no)}
+      return J(this.adm())}
+    if(u.pathname==='/cfg'){const b=await req.json();
+      if('start' in b){const t=+b.start;if(!(t>1.7e12&&t<2.2e12))return J({e:'bad'},400);q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)','start',String(t))}
+      if('closed' in b)q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)','closed',b.closed?'1':'0');
+      return J(this.adm())}
+    return J({e:'no'},404)}}
+function seKey(req,env){if(!env.STATS_KEY)return 'nokey';const a=new TextEncoder().encode(req.headers.get('x-key')||''),b=new TextEncoder().encode(env.STATS_KEY);
+  let ok=a.length===b.length;for(let i=0;i<b.length;i++)ok=ok&&a[i]===b[i];return ok?'':'key'}
+async function seats(req,env,u){const J=(o,s=200)=>Response.json(o,{status:s,headers:{'cache-control':'no-store'}});
+  const st=env.SE.get(env.SE.idFromName('seats-2026')),go=(p,b)=>st.fetch('https://se'+p,b?{method:'POST',body:JSON.stringify(b)}:undefined);
+  const op=u.pathname.slice('/api/seats/'.length);
+  if(op==='pub')return J(await (await go('/pub')).json());
+  if(op==='reg'){if(req.method!=='POST')return J({ok:false},405);
+    const o=req.headers.get('origin');if(o&&!/^https:\/\/(www\.)?ammaracc\.com$/.test(o))return J({ok:false,e:'no'},403);
+    let b;try{b=await req.json()}catch(e){return J({ok:false,e:'بيانات غير صحيحة'},400)}
+    if(b.hp)return J({ok:true,no:0});
+    const t=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+    const r={name:t(b.name,60),sub:t(b.sub,5),email:t(b.email,90).toLowerCase(),phone:String(b.phone||'').replace(/\D/g,''),city:t(b.city,40),status:t(b.status,40),before:t(b.before,30),li:t(b.li,120),xx:t(b.xx,16),best:t(b.best,40)};
+    const er=[];if(r.name.split(' ').length<3)er.push('اكتب اسمك الثلاثي');if(!SE_SUB.includes(r.sub))er.push('اختر المادة');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email))er.push('الإيميل غير صحيح');if(!/^05\d{8}$/.test(r.phone))er.push('رقم الجوال غير صحيح');
+    if(!SE_ST.includes(r.status))er.push('اختر وضعك الحالي');if(!SE_BF.includes(r.before))er.push('جاوب: هل اختبرت المادة قبل؟');
+    if(r.li.length<3)er.push('اكتب حسابك في لينكدإن');if(!/^@[A-Za-z0-9_]{1,15}$/.test(r.xx))er.push('يوزر إكس غير صحيح');else r.xx='@'+r.xx.slice(1).toLowerCase();
+    if(!SE_SEC.includes(r.best))er.push('اختر القسم');if(er.length)return J({ok:false,e:er.join(' · ')});
+    r.ip=req.headers.get('cf-connecting-ip')||'';return J(await (await go('/reg',r)).json())}
+  const k=seKey(req,env);if(k){if(k==='key')await new Promise(r=>setTimeout(r,800));return J({e:k},k==='nokey'?503:401)}
+  if(op==='adm')return J(await (await go('/adm')).json());
+  if((op==='win'||op==='cfg')&&req.method==='POST'){let b;try{b=await req.json()}catch(e){return J({e:'bad'},400)}const r=await go('/'+op,b);return J(await r.json(),r.status)}
+  return J({e:'no'},404)}
+// ---- SEATS-END ----
 // ---- STATS-START ----
 const ST_OK=/^(s|dl|b4|dep|xl):[a-z0-9_-]{1,32}$/;
 export class Stats extends DurableObject{
@@ -154,6 +210,8 @@ export default{async fetch(req,env){
   if(u.pathname==='/api/chat')return aiChat(req,env);
   if(u.pathname==='/api/hit')return stHit(req,env);
   if(u.pathname==='/api/stats')return stData(req,env);
+  if(u.pathname.startsWith('/api/seats/'))return seats(req,env,u);
+  if(u.pathname==='/seats/admin'||u.pathname==='/seats/admin/'||u.pathname==='/seats/admin.html'){const r=await env.ASSETS.fetch(new Request(new URL('/seats/admin.html',u)));return new Response(r.body,{status:r.status,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}})}
   if(u.pathname==='/stats'||u.pathname==='/stats/')return new Response(ST_PAGE,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
   if(u.pathname==='/ai-test')return aiTest(u,env);
   const am=/^\/api\/r\/([a-z0-9]{6,16})$/.exec(u.pathname);

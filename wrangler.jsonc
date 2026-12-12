@@ -9,6 +9,6 @@
   ],
   "assets": { "directory": "./", "binding": "ASSETS" },
   "ai": { "binding": "AI" },
-  "durable_objects": { "bindings": [ { "name": "R", "class_name": "Results" }, { "name": "Q", "class_name": "Quota" }, { "name": "S", "class_name": "Stats" } ] },
-  "migrations": [ { "tag": "v1", "new_sqlite_classes": [ "Results" ] }, { "tag": "v2", "new_sqlite_classes": [ "Quota" ] }, { "tag": "v3", "new_sqlite_classes": [ "Stats" ] } ]
+  "durable_objects": { "bindings": [ { "name": "R", "class_name": "Results" }, { "name": "Q", "class_name": "Quota" }, { "name": "S", "class_name": "Stats" }, { "name": "SE", "class_name": "Seats" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": [ "Results" ] }, { "tag": "v2", "new_sqlite_classes": [ "Quota" ] }, { "tag": "v3", "new_sqlite_classes": [ "Stats" ] }, { "tag": "v4", "new_sqlite_classes": [ "Seats" ] } ]
 }
