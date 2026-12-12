@@ -101,29 +101,32 @@ export class Seats extends DurableObject{
     q.exec('CREATE TABLE IF NOT EXISTS reg(no INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,sub TEXT,email TEXT UNIQUE,phone TEXT UNIQUE,city TEXT,status TEXT,bf TEXT,li TEXT,xx TEXT UNIQUE,best TEXT,at INTEGER,ip TEXT)');
     q.exec('CREATE TABLE IF NOT EXISTS win(day INTEGER,pf TEXT,no INTEGER,PRIMARY KEY(day,pf))');
     q.exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY,v TEXT)');
+    try{q.exec('ALTER TABLE win ADD COLUMN txt TEXT')}catch(e){}
 }
-  cfg(){const o={};for(const r of this.ctx.storage.sql.exec('SELECT k,v FROM cfg'))o[r.k]=r.v;return {start:+o.start||SE_DEF,closed:o.closed==='1'}}
+  cfg(){const o={};for(const r of this.ctx.storage.sql.exec('SELECT k,v FROM cfg'))o[r.k]=r.v;return {start:+o.start||SE_DEF,closed:o.closed==='1',lp:o.lp||'',xp:o.xp||''}}
   adm(){const q=this.ctx.storage.sql;const c=this.cfg();
-    return {rows:[...q.exec('SELECT no,name,sub,email,phone,city,status,bf AS before,li,xx,best,at FROM reg ORDER BY no')],win:[...q.exec('SELECT day,pf,no FROM win ORDER BY day,pf')],start:c.start,closed:c.closed}}
+    return {rows:[...q.exec('SELECT no,name,sub,email,phone,city,status,bf AS before,li,xx,best,at FROM reg ORDER BY no')],win:[...q.exec('SELECT day,pf,no,txt FROM win ORDER BY day,pf')],start:c.start,closed:c.closed,lp:c.lp,xp:c.xp}}
   async fetch(req){const q=this.ctx.storage.sql,u=new URL(req.url),J=(o,s=200)=>Response.json(o,{status:s});
     if(u.pathname==='/reg'){const b=await req.json();if(this.cfg().closed)return J({ok:false,e:'التسجيل مغلق'});
       const ipn=[...q.exec('SELECT COUNT(*) n FROM reg WHERE ip=? AND at>?',b.ip,Date.now()-36e5)][0].n;if(ipn>=5)return J({ok:false,e:'محاولات كثيرة، جرب بعد ساعة'});
-      const d=[...q.exec('SELECT email,phone,xx FROM reg WHERE email=? OR phone=? OR xx=?',b.email,b.phone,b.xx)];
-      if(d.length)return J({ok:false,e:'مسجّل قبل بنفس '+(d[0].email===b.email?'الإيميل':d[0].phone===b.phone?'الجوال':'يوزر إكس')+'. التسجيل مرة وحدة لكل شخص'});
-      q.exec('INSERT INTO reg(name,sub,email,phone,city,status,bf,li,xx,best,at,ip) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',b.name,b.sub,b.email,b.phone,b.city,b.status,b.before,b.li,b.xx,b.best,Date.now(),b.ip);
+      const d=[...q.exec('SELECT email,phone,xx FROM reg WHERE email=? OR phone=?',b.email,b.phone)];
+      if(d.length)return J({ok:false,e:'مسجّل قبل بنفس '+(d[0].email===b.email?'الإيميل':'الجوال')+'. التسجيل مرة وحدة لكل شخص'});
+      q.exec('INSERT INTO reg(name,sub,email,phone,city,status,bf,li,xx,best,at,ip) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',b.name,b.sub,b.email,b.phone,b.city,b.status,b.before,'',null,b.best,Date.now(),b.ip);
       return J({ok:true,no:[...q.exec('SELECT last_insert_rowid() n')][0].n})}
     if(u.pathname==='/pub'){const c=this.cfg(),now=Date.now(),days=c.start?[1,2,3,4,5].map(i=>({day:i,at:c.start+(i-1)*864e5})):[];
       const open=days.filter(d=>d.at<=now).map(d=>d.day);
-      const winners=open.length?[...q.exec('SELECT w.day,w.pf,r.name,r.li,r.xx FROM win w JOIN reg r ON r.no=w.no ORDER BY w.day,w.pf')].filter(w=>open.includes(w.day)).map(w=>{const p=String(w.name).split(' ');return {day:w.day,pf:w.pf,name:p.length>1?p[0]+' '+p[p.length-1]:p[0],h:w.pf==='xx'?w.xx:''}}):[];
-      return J({days,winners,closed:c.closed})}
+      const winners=open.length?[...q.exec('SELECT w.day,w.pf,w.txt,r.name FROM win w LEFT JOIN reg r ON r.no=w.no ORDER BY w.day,w.pf')].filter(w=>open.includes(w.day)).map(w=>{const nm=w.txt||w.name||'';const p=String(nm).split(' ');return {day:w.day,pf:w.pf,name:w.txt?nm:(p.length>1?p[0]+' '+p[p.length-1]:p[0]),h:''}}):[];
+      return J({days,winners,closed:c.closed,lp:c.lp,xp:c.xp})}
     if(u.pathname==='/adm')return J(this.adm());
     if(u.pathname==='/win'){const b=await req.json();const day=+b.day,pf=b.pf;if(!(day>=1&&day<=5)||!['li','xx'].includes(pf))return J({e:'bad'},400);
-      if(b.no==null)q.exec('DELETE FROM win WHERE day=? AND pf=?',day,pf);
-      else{const no=+b.no;if(![...q.exec('SELECT 1 FROM reg WHERE no=?',no)].length)return J({e:'bad'},400);q.exec('DELETE FROM win WHERE no=?',no);q.exec('INSERT OR REPLACE INTO win(day,pf,no) VALUES(?,?,?)',day,pf,no)}
+      if(b.txt!=null){const t=String(b.txt).replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,60);q.exec('DELETE FROM win WHERE day=? AND pf=?',day,pf);if(t)q.exec('INSERT INTO win(day,pf,no,txt) VALUES(?,?,?,?)',day,pf,null,t)}
+      else if(b.no==null)q.exec('DELETE FROM win WHERE day=? AND pf=?',day,pf);
+      else{const no=+b.no;if(![...q.exec('SELECT 1 FROM reg WHERE no=?',no)].length)return J({e:'bad'},400);q.exec('DELETE FROM win WHERE no=?',no);q.exec('INSERT OR REPLACE INTO win(day,pf,no,txt) VALUES(?,?,?,?)',day,pf,no,null)}
       return J(this.adm())}
     if(u.pathname==='/del'){const b=await req.json();const no=+b.no;q.exec('DELETE FROM win WHERE no=?',no);q.exec('DELETE FROM reg WHERE no=?',no);return J(this.adm())}
     if(u.pathname==='/cfg'){const b=await req.json();
       if('start' in b){const t=+b.start;if(!(t>1.7e12&&t<2.2e12))return J({e:'bad'},400);q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)','start',String(t))}
+      for(const k of ['lp','xp'])if(k in b){const v=String(b[k]||'').trim().slice(0,300);if(v&&!/^https:\/\/(www\.)?(linkedin\.com|x\.com|twitter\.com)\//i.test(v))return J({e:'bad'},400);q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)',k,v)}
       if('closed' in b)q.exec('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)','closed',b.closed?'1':'0');
       return J(this.adm())}
     return J({e:'no'},404)}}
@@ -138,11 +141,10 @@ async function seats(req,env,u){const J=(o,s=200)=>Response.json(o,{status:s,hea
     let b;try{b=await req.json()}catch(e){return J({ok:false,e:'بيانات غير صحيحة'},400)}
     if(b.hp)return J({ok:true,no:0});
     const t=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
-    const r={name:t(b.name,60),sub:t(b.sub,5),email:t(b.email,90).toLowerCase(),phone:String(b.phone||'').replace(/\D/g,''),city:t(b.city,40),status:t(b.status,40),before:t(b.before,30),li:t(b.li,120),xx:t(b.xx,16),best:t(b.best,40)};
+    const r={name:t(b.name,60),sub:t(b.sub,5),email:t(b.email,90).toLowerCase(),phone:String(b.phone||'').replace(/\D/g,''),city:t(b.city,40),status:t(b.status,40),before:t(b.before,30),best:t(b.best,40)};
     const er=[];if(r.name.length<2)er.push('اكتب اسمك');if(!SE_SUB.includes(r.sub))er.push('اختر المادة');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email))er.push('الإيميل غير صحيح');if(!/^05\d{8}$/.test(r.phone))er.push('رقم الجوال غير صحيح');
     if(!SE_ST.includes(r.status))er.push('اختر وضعك الحالي');if(!SE_BF.includes(r.before))er.push('جاوب: هل اختبرت المادة قبل؟');
-    if(r.li.length<3)er.push('اكتب حسابك في لينكدإن');if(!/^@[A-Za-z0-9_]{1,15}$/.test(r.xx))er.push('يوزر إكس غير صحيح');else r.xx='@'+r.xx.slice(1).toLowerCase();
     if(!SE_SEC.includes(r.best))er.push('اختر القسم');if(er.length)return J({ok:false,e:er.join(' · ')});
     r.ip=req.headers.get('cf-connecting-ip')||'';return J(await (await go('/reg',r)).json())}
   const k=seKey(req,env);if(k){if(k==='key')await new Promise(r=>setTimeout(r,800));return J({e:k},k==='nokey'?503:401)}

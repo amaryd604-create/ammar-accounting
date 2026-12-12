@@ -28,13 +28,16 @@ a{color:#8a5a12;font-weight:800}.e{color:#a33;margin:6px 0 0}.ok{color:#6b4c00;f
  <div class="card"><h2>⏰ موعد الإعلان</h2>
   <div class="row"><label>أول يوم إعلان: <input type="datetime-local" id="st"></label><button class="b" id="saveSt">حفظ</button><span class="ok" id="stOk"></span></div>
   <p class="m" style="margin:8px 0 0">الإعلان كل يوم بنفس الساعة لمدة 5 أيام. المؤقت في صفحة التسجيل يعد لهذا الموعد، والفائزين يظهرون للناس بس بعد ما يجي وقت يومهم.</p>
+  <h2 style="margin:16px 0 8px">🔗 روابط الإعلان</h2>
+  <div class="row"><input id="lp" dir="ltr" placeholder="رابط منشور الإعلان في لينكدإن" style="flex:1;min-width:260px"><input id="xp" dir="ltr" placeholder="رابط تغريدة الإعلان في إكس" style="flex:1;min-width:260px"><button class="b" id="saveL">حفظ الروابط</button><span class="ok" id="lOk"></span></div>
+  <p class="m" style="margin:6px 0 0">تطلع للمتقدمين كأزرار في صفحة التسجيل عشان يعلّقون عليها.</p>
   <div class="row" style="margin-top:10px"><label><input type="checkbox" id="closed"> إغلاق التسجيل</label></div>
  </div>
  <div class="kp card" id="kp"></div>
  <div class="card"><h2>🏆 اختيار فائزين اليوم</h2><div class="dsel" id="dsel"></div><div class="slots" id="slots"></div>
-  <p class="m" style="margin:10px 0 0">ادخل على اقتباسات إعلانك، اختر أفضل اقتباس في لينكدإن وأفضل اقتباس في إكس، ابحث عن صاحبه تحت، واضغط «لينكدإن» أو «إكس».</p></div>
- <div class="card"><div class="row" style="margin-bottom:10px"><select id="flt"></select><input id="q" placeholder="بحث بالاسم أو يوزر إكس أو الجوال" style="flex:1;min-width:200px"><button class="b" id="csv">⬇️ تنزيل Excel</button><button id="rf">🔄 تحديث</button><button id="lo">خروج</button></div>
-  <div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>المادة</th><th>الجوال</th><th>الإيميل</th><th>المدينة</th><th>الوضع</th><th>اختبرها قبل</th><th>لينكدإن</th><th>إكس</th><th>القسم</th><th>التاريخ</th><th>اختيار</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <p class="m" style="margin:10px 0 0">اختر أفضل تعليق في لينكدإن وأفضل تعليق في إكس، واكتب اسم صاحبه أو يوزره في المربع واضغط حفظ. أو ابحث عنه في الجدول تحت واضغط «لينكدإن» أو «إكس».</p></div>
+ <div class="card"><div class="row" style="margin-bottom:10px"><select id="flt"></select><input id="q" placeholder="بحث بالاسم أو الإيميل أو الجوال" style="flex:1;min-width:200px"><button class="b" id="csv">⬇️ تنزيل Excel</button><button id="rf">🔄 تحديث</button><button id="lo">خروج</button></div>
+  <div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>المادة</th><th>الجوال</th><th>الإيميل</th><th>المدينة</th><th>الوضع</th><th>اختبرها قبل</th><th>القسم</th><th>التاريخ</th><th>اختيار</th></tr></thead><tbody id="tb"></tbody></table></div></div>
 </div>
 <script>
 var SUBJ={acc:'المحاسبة',aud:'المراجعة',zak:'الزكاة والضريبة',law:'الأنظمة التجارية',fiq:'فقه المعاملات'};
@@ -48,27 +51,29 @@ function refresh(){api('adm').then(function(a){if(a[0]===200){D=a[1];draw()}})}
 function pad(n){return String(n).padStart(2,'0')}
 function init(){$('flt').innerHTML='<option value="">كل المواد</option>'+Object.keys(SUBJ).map(function(k){return '<option value="'+k+'">'+SUBJ[k]+'</option>'}).join('');
  if(D.start){var d=new Date(D.start);$('st').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
- $('closed').checked=!!D.closed}
+ $('closed').checked=!!D.closed;$('lp').value=D.lp||'';$('xp').value=D.xp||''}
+function WO(day,pf){return D.win.find(function(x){return x.day===day&&x.pf===pf})}
+function setT(pf){var v=$('wt_'+pf).value.trim();api('win',{day:DS,pf:pf,txt:v}).then(function(a){if(a[0]===200){D=a[1];draw()}else alert('ما انحفظ')})}
 function W(day,pf){var w=D.win.find(function(x){return x.day===day&&x.pf===pf});return w?w.no:null}
 function byNo(n){return D.rows.find(function(r){return r.no===n})}
-function winTxt(no){var w=D.win.find(function(x){return x.no===no});return w?'اليوم '+w.day+' · '+(w.pf==='li'?'لينكدإن':'إكس'):''}
+function winTxt(no){var w=D.win.find(function(x){return x.no&&x.no===no});return w?'اليوم '+w.day+' · '+(w.pf==='li'?'لينكدإن':'إكس'):''}
 function fmt(t){var d=new Date(t);return d.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}
 function draw(){var R=D.rows,bc={},sc={};R.forEach(function(r){bc[r.best]=(bc[r.best]||0)+1;sc[r.sub]=(sc[r.sub]||0)+1});
  var top=Object.keys(bc).sort(function(a,b){return bc[b]-bc[a]}).slice(0,3);
  $('kp').innerHTML='<div class="k">كل المسجلين<b>'+R.length+'</b></div>'+Object.keys(SUBJ).map(function(k){return '<div class="k">'+SUBJ[k]+'<b>'+(sc[k]||0)+'</b></div>'}).join('')+'<div class="k">فائزين اخترتهم<b>'+D.win.length+' / 10</b></div><div class="k">أكثر الأقسام اختياراً<b style="font-size:15px">'+(top.map(function(k){return esc(k)+' ('+bc[k]+')'}).join('<br>')||'—')+'</b></div>';
  var days=[];for(var i=1;i<=5;i++)days.push(i);if(!DS)DS=1;
  $('dsel').innerHTML=days.map(function(i){var at=D.start?new Date(D.start+(i-1)*864e5):null;return '<button aria-pressed="'+(i===DS)+'" onclick="DS='+i+';draw()">اليوم '+i+(at?' · '+at.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short'}):'')+'</button>'}).join('');
- $('slots').innerHTML=['li','xx'].map(function(pf){var n=W(DS,pf),r=n&&byNo(n);return '<div class="slot'+(r?' on':'')+'"><small>'+(pf==='li'?'فائز لينكدإن':'فائز إكس')+'</small>'+(r?'<b>'+esc(r.name)+'</b><em>'+esc(pf==='li'?r.li:r.xx)+'</em>':'<span style="color:var(--mut)">ما اخترت للحين</span>')+'</div>'}).join('');
+ $('slots').innerHTML=['li','xx'].map(function(pf){var w=WO(DS,pf),r=w&&w.no&&byNo(w.no),nm=w?(w.txt||(r&&r.name)||''):'';return '<div class="slot'+(w?' on':'')+'"><small>'+(pf==='li'?'فائز لينكدإن':'فائز إكس')+'</small>'+(w?'<b>'+esc(nm)+'</b>':'<span style="color:var(--mut)">ما اخترت للحين</span>')+'<div class="row" style="margin-top:6px;justify-content:center"><input id="wt_'+pf+'" placeholder="اسمه أو يوزره" value="'+esc(w&&w.txt||'')+'" style="width:150px;padding:6px 8px"><button onclick="setT(\''+pf+'\')" style="padding:6px 10px">حفظ</button></div></div>'}).join('');
  var fs=$('flt').value,q=$('q').value.trim().toLowerCase();
- var rows=R.filter(function(r){return (!fs||r.sub===fs)&&(!q||(r.name+' '+r.email+' '+r.phone+' '+r.xx+' '+r.li).toLowerCase().indexOf(q)>=0)}).slice().reverse();
- $('tb').innerHTML=rows.map(function(r){var lil=/^https?:/i.test(r.li)?r.li:(/linkedin\.com/i.test(r.li)?'https://'+r.li.replace(/^\/+/,''):'https://www.linkedin.com/in/'+encodeURIComponent(r.li));
-  return '<tr><td>'+r.no+'</td><td>'+esc(r.name)+'</td><td>'+esc(SUBJ[r.sub]||r.sub)+'</td><td dir="ltr">'+esc(r.phone)+'</td><td dir="ltr">'+esc(r.email)+'</td><td>'+esc(r.city)+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.before)+'</td><td dir="ltr"><a href="'+esc(lil)+'" target="_blank" rel="noopener">'+esc(r.li)+'</a></td><td dir="ltr"><a href="https://x.com/'+encodeURIComponent(r.xx.slice(1))+'" target="_blank" rel="noopener">'+esc(r.xx)+'</a></td><td>'+esc(r.best)+'</td><td>'+fmt(r.at)+'</td><td><div class="pk"><button class="'+(W(DS,'li')===r.no?'on':'')+'" onclick="pick('+r.no+',\'li\')">لينكدإن</button><button class="'+(W(DS,'xx')===r.no?'on':'')+'" onclick="pick('+r.no+',\'xx\')">إكس</button></div><small style="color:var(--mut)">'+winTxt(r.no)+'</small> <button onclick="delR('+r.no+')" style="font-size:12px;padding:2px 8px;border-radius:999px;color:#a33;border-color:#e3b4b4">حذف</button></td></tr>'}).join('')||'<tr><td colspan="13" style="text-align:center;color:var(--mut)">ما فيه تسجيلات للحين</td></tr>'}
+ var rows=R.filter(function(r){return (!fs||r.sub===fs)&&(!q||(r.name+' '+r.email+' '+r.phone).toLowerCase().indexOf(q)>=0)}).slice().reverse();
+ $('tb').innerHTML=rows.map(function(r){return '<tr><td>'+r.no+'</td><td>'+esc(r.name)+'</td><td>'+esc(SUBJ[r.sub]||r.sub)+'</td><td dir="ltr">'+esc(r.phone)+'</td><td dir="ltr">'+esc(r.email)+'</td><td>'+esc(r.city)+'</td><td>'+esc(r.status)+'</td><td>'+esc(r.before)+'</td><td>'+esc(r.best)+'</td><td>'+fmt(r.at)+'</td><td><div class="pk"><button class="'+(W(DS,'li')===r.no?'on':'')+'" onclick="pick('+r.no+',\'li\')">لينكدإن</button><button class="'+(W(DS,'xx')===r.no?'on':'')+'" onclick="pick('+r.no+',\'xx\')">إكس</button></div><small style="color:var(--mut)">'+winTxt(r.no)+'</small> <button onclick="delR('+r.no+')" style="font-size:12px;padding:2px 8px;border-radius:999px;color:#a33;border-color:#e3b4b4">حذف</button></td></tr>'}).join('')||'<tr><td colspan="11" style="text-align:center;color:var(--mut)">ما فيه تسجيلات للحين</td></tr>'}
 function delR(no){var r=byNo(no);if(!confirm('حذف تسجيل '+(r?r.name:no)+'؟ ما يمكن الرجوع.'))return;api('del',{no:no}).then(function(a){if(a[0]===200){D=a[1];draw()}})}
 function pick(no,pf){var cur=W(DS,pf);api('win',{day:DS,pf:pf,no:cur===no?null:no}).then(function(a){if(a[0]===200){D=a[1];draw()}else alert('ما انحفظ، جرب مرة ثانية')})}
 $('saveSt').onclick=function(){var v=$('st').value;if(!v)return;var t=new Date(v).getTime();api('cfg',{start:t}).then(function(a){if(a[0]===200){D=a[1];$('stOk').textContent='✓ انحفظ';setTimeout(function(){$('stOk').textContent=''},2500);draw()}})};
+$('saveL').onclick=function(){api('cfg',{lp:$('lp').value.trim(),xp:$('xp').value.trim()}).then(function(a){if(a[0]===200){D=a[1];$('lOk').textContent='✓ انحفظ';setTimeout(function(){$('lOk').textContent=''},2500)}else{$('lOk').textContent='الرابط لازم يكون من لينكدإن أو إكس'}})};
 $('closed').onchange=function(){api('cfg',{closed:this.checked}).then(function(a){if(a[0]===200)D=a[1]})};
-$('csv').onclick=function(){var head=['رقم التسجيل','الاسم','المادة','الجوال','الإيميل','المدينة','الوضع','اختبرها قبل','لينكدإن','يوزر إكس','القسم اللي كتب عنه','تاريخ التسجيل','فائز'];
- var L=[head].concat(D.rows.map(function(r){return [r.no,r.name,SUBJ[r.sub]||r.sub,{f:'="'+r.phone+'"'},r.email,r.city,r.status,r.before,r.li,r.xx.slice(1),r.best,new Date(r.at).toLocaleString('en-GB'),winTxt(r.no)]}));
+$('csv').onclick=function(){var head=['رقم التسجيل','الاسم','المادة','الجوال','الإيميل','المدينة','الوضع','اختبرها قبل','القسم اللي كتب عنه','تاريخ التسجيل','فائز'];
+ var L=[head].concat(D.rows.map(function(r){return [r.no,r.name,SUBJ[r.sub]||r.sub,{f:'="'+r.phone+'"'},r.email,r.city,r.status,r.before,r.best,new Date(r.at).toLocaleString('en-GB'),winTxt(r.no)]}));
  var csv=L.map(function(l){return l.map(function(v){if(v&&v.f)return '"'+v.f.replace(/"/g,'""')+'"';v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v=' '+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='المسجلين في المقاعد المجانية.csv';document.body.appendChild(a);a.click();a.remove()};
 $('flt').onchange=draw;$('q').oninput=draw;$('rf').onclick=refresh;
