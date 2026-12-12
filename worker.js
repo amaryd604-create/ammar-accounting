@@ -94,7 +94,7 @@ function small(u,title,desc,img){const h=`<!DOCTYPE html><html lang="ar" dir="rt
   return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}})}
 // ---- SEATS-START ----
 const SE_DEF=Date.UTC(2026,11,13,11,30);
-const SE_SUB=['acc','aud','zak','law','fiq'],SE_ST=['طالب سنة أخيرة','خريج يبحث عن عمل','موظف في المحاسبة أو المراجعة'],SE_BF=['لا، أول مرة','نعم، ولم أجتز'];
+const SE_SUB=['acc','mga','aud','zak','law','env'],SE_ST=['طالب سنة أخيرة','خريج يبحث عن عمل','موظف في المحاسبة أو المراجعة'],SE_BF=['لا، أول مرة','نعم، ولم أجتز'];
 const SE_SEC=['رحلة المحاسب','مجالات المحاسبة','نماذج السيرة الذاتية','الإكسل المحاسبي','شهادة IFRS وبنك الأسئلة','مبادئ المحاسبة','أسئلة المقابلات','الشهادات المهنية','فرص التدريب','الحاسبات والنماذج'];
 export class Seats extends DurableObject{
   constructor(c,e){super(c,e);const q=this.ctx.storage.sql;
