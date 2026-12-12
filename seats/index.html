@@ -143,7 +143,7 @@ td .tag.r{background:#f3e2b8}
 <section class="hero"><div class="w">
  <div><span class="k">🎓 مقاعد مجانية</span>
  <h1>مقاعد مجانية <em>للاستعداد لاختبار الزمالة</em></h1>
- <p>اختر المادة اللي تبي تستعد لها، واقتبس إعلان المقاعد في لينكدإن وإكس، وسجّل بياناتك. الفائزين نختارهم من المقتبسين ونعلنهم على حسابات المنصة.</p>
+ <p>اختر المادة اللي تبي تستعد لها، واقتبس إعلان المقاعد في لينكدإن وإكس، وسجّل بياناتك. الفائزين أصحاب أفضل تعليق عن قسم استفادوا منه في المنصة، ونعلنهم على حسابات المنصة.</p>
  <div class="stats"><div><b>10</b><span>مقاعد مجانية</span></div><div><b>2</b><span>فائزين كل يوم</span></div><div><b>5</b><span>أيام إعلان</span></div></div></div>
  <div class="sp"><small>بالتعاون مع</small><div class="logo"><img src="/seats/prepito.png" alt="شعار Prepito"></div><b>Prepito</b><a class="h" href="https://x.com/Prepitoo" target="_blank" rel="noopener">@Prepitoo</a>
   <video src="/seats/prepito.mp4" poster="/seats/prepito.jpg" controls muted playsinline preload="metadata"></video>
@@ -244,12 +244,12 @@ function tickB(){var now=Date.now();
  if(nx<0){$('bT').textContent='تم إعلان كل الفائزين 🎉';$('bS').textContent='مبروك للعشرة، وشكراً لكل من شارك';$('cd').hidden=true;return}
  $('cd').hidden=false;
  var r=Math.max(0,Math.floor((DAYS[nx].at-now)/1000)),h=Math.floor(r/3600),m=Math.floor(r%3600/60),x=r%60;
- $('bT').textContent=nx===0?'إعلان أول مقعدين بعد':'إعلان مقعدي اليوم '+(nx+1)+' من 5';$('bS').textContent=dlab(new Date(DAYS[nx].at))+' الساعة '+new Date(DAYS[nx].at).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})+' · مقعد نختاره من اقتباسات لينكدإن ومقعد من اقتباسات إكس';
+ $('bT').textContent=nx===0?'إعلان أول مقعدين بعد':'إعلان مقعدي اليوم '+(nx+1)+' من 5';$('bS').textContent=dlab(new Date(DAYS[nx].at))+' الساعة '+new Date(DAYS[nx].at).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})+' · نختار أفضل تعليق عن قسم في المنصة: واحد من لينكدإن وواحد من إكس';
  $('cH').textContent=String(h).padStart(2,'0');$('cM').textContent=String(m).padStart(2,'0');$('cS').textContent=String(x).padStart(2,'0');
  if(r===0)setTimeout(loadPub,4000)}
 function slots(){var now=Date.now(),nx=DAYS.findIndex(function(d){return d.at>now}),day=nx<0?DAYS.length:nx+1;if(!DAYS.length)day=1;
  $('bsl').innerHTML=['li','xx'].map(function(pf){var w=WN.find(function(x){return x.day===day&&x.pf===pf}),lb=pf==='li'?'مقعد لينكدإن':'مقعد إكس';
-  return w?'<div class="slot won"><span class="pf">'+lb+' · اليوم '+day+'</span><span class="q">🏆</span><b>'+esc(w.name)+'</b><em>'+esc(w.h||'')+'</em></div>':'<div class="slot"><span class="pf">'+lb+' · اليوم '+day+'</span><span class="q">'+(pf==='li'?'💼':'✖️')+'</span><b>نختاره من اقتباسات '+(pf==='li'?'لينكدإن':'إكس')+'</b></div>'}).join('')}
+  return w?'<div class="slot won"><span class="pf">'+lb+' · اليوم '+day+'</span><span class="q">🏆</span><b>'+esc(w.name)+'</b><em>'+esc(w.h||'')+'</em></div>':'<div class="slot"><span class="pf">'+lb+' · اليوم '+day+'</span><span class="q">'+(pf==='li'?'💼':'✖️')+'</span><b>لأفضل تعليق في '+(pf==='li'?'لينكدإن':'إكس')+' عن قسم استفاد منه في المنصة</b></div>'}).join('')}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function loadPub(){fetch('/api/seats/pub',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){DAYS=j.days||[];WN=j.winners||[];slots();
  var w=(j.winners||[]);$('wins').hidden=!w.length;
