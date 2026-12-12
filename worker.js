@@ -93,6 +93,7 @@ const CORS={'access-control-allow-origin':'*','access-control-allow-methods':'GE
 function small(u,title,desc,img){const h=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="منصة عمار بن ياسر"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${img}"><meta property="og:image:secure_url" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${esc(u.href)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"></head><body><h1>${esc(title)}</h1><p>${esc(desc)}</p><a href="${esc(u.href)}">${esc(u.href)}</a></body></html>`;
   return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}})}
 // ---- SEATS-START ----
+const SE_DEF=Date.UTC(2026,11,13,11,30);
 const SE_SUB=['acc','aud','zak','law','fiq'],SE_ST=['طالب سنة أخيرة','خريج يبحث عن عمل','موظف في المحاسبة أو المراجعة'],SE_BF=['لا، أول مرة','نعم، ولم أجتز'];
 const SE_SEC=['رحلة المحاسب','مجالات المحاسبة','نماذج السيرة الذاتية','الإكسل المحاسبي','شهادة IFRS وبنك الأسئلة','مبادئ المحاسبة','أسئلة المقابلات','الشهادات المهنية','فرص التدريب','الحاسبات والنماذج'];
 export class Seats extends DurableObject{
@@ -101,7 +102,7 @@ export class Seats extends DurableObject{
     q.exec('CREATE TABLE IF NOT EXISTS win(day INTEGER,pf TEXT,no INTEGER,PRIMARY KEY(day,pf))');
     q.exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY,v TEXT)');
 }
-  cfg(){const o={};for(const r of this.ctx.storage.sql.exec('SELECT k,v FROM cfg'))o[r.k]=r.v;return {start:+o.start||0,closed:o.closed==='1'}}
+  cfg(){const o={};for(const r of this.ctx.storage.sql.exec('SELECT k,v FROM cfg'))o[r.k]=r.v;return {start:+o.start||SE_DEF,closed:o.closed==='1'}}
   adm(){const q=this.ctx.storage.sql;const c=this.cfg();
     return {rows:[...q.exec('SELECT no,name,sub,email,phone,city,status,bf AS before,li,xx,best,at FROM reg ORDER BY no')],win:[...q.exec('SELECT day,pf,no FROM win ORDER BY day,pf')],start:c.start,closed:c.closed}}
   async fetch(req){const q=this.ctx.storage.sql,u=new URL(req.url),J=(o,s=200)=>Response.json(o,{status:s});
@@ -113,7 +114,7 @@ export class Seats extends DurableObject{
       return J({ok:true,no:[...q.exec('SELECT last_insert_rowid() n')][0].n})}
     if(u.pathname==='/pub'){const c=this.cfg(),now=Date.now(),days=c.start?[1,2,3,4,5].map(i=>({day:i,at:c.start+(i-1)*864e5})):[];
       const open=days.filter(d=>d.at<=now).map(d=>d.day);
-      const winners=open.length?[...q.exec('SELECT w.day,w.pf,r.name,r.li,r.xx FROM win w JOIN reg r ON r.no=w.no ORDER BY w.day,w.pf')].filter(w=>open.includes(w.day)).map(w=>{const p=String(w.name).split(' ');return {day:w.day,pf:w.pf,name:p[0]+' '+p[p.length-1],h:w.pf==='xx'?w.xx:''}}):[];
+      const winners=open.length?[...q.exec('SELECT w.day,w.pf,r.name,r.li,r.xx FROM win w JOIN reg r ON r.no=w.no ORDER BY w.day,w.pf')].filter(w=>open.includes(w.day)).map(w=>{const p=String(w.name).split(' ');return {day:w.day,pf:w.pf,name:p.length>1?p[0]+' '+p[p.length-1]:p[0],h:w.pf==='xx'?w.xx:''}}):[];
       return J({days,winners,closed:c.closed})}
     if(u.pathname==='/adm')return J(this.adm());
     if(u.pathname==='/win'){const b=await req.json();const day=+b.day,pf=b.pf;if(!(day>=1&&day<=5)||!['li','xx'].includes(pf))return J({e:'bad'},400);
@@ -138,7 +139,7 @@ async function seats(req,env,u){const J=(o,s=200)=>Response.json(o,{status:s,hea
     if(b.hp)return J({ok:true,no:0});
     const t=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
     const r={name:t(b.name,60),sub:t(b.sub,5),email:t(b.email,90).toLowerCase(),phone:String(b.phone||'').replace(/\D/g,''),city:t(b.city,40),status:t(b.status,40),before:t(b.before,30),li:t(b.li,120),xx:t(b.xx,16),best:t(b.best,40)};
-    const er=[];if(r.name.split(' ').length<3)er.push('اكتب اسمك الثلاثي');if(!SE_SUB.includes(r.sub))er.push('اختر المادة');
+    const er=[];if(r.name.length<2)er.push('اكتب اسمك');if(!SE_SUB.includes(r.sub))er.push('اختر المادة');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email))er.push('الإيميل غير صحيح');if(!/^05\d{8}$/.test(r.phone))er.push('رقم الجوال غير صحيح');
     if(!SE_ST.includes(r.status))er.push('اختر وضعك الحالي');if(!SE_BF.includes(r.before))er.push('جاوب: هل اختبرت المادة قبل؟');
     if(r.li.length<3)er.push('اكتب حسابك في لينكدإن');if(!/^@[A-Za-z0-9_]{1,15}$/.test(r.xx))er.push('يوزر إكس غير صحيح');else r.xx='@'+r.xx.slice(1).toLowerCase();
